@@ -298,7 +298,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -312,7 +312,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -336,7 +336,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -370,1941 +370,1954 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shoot-Anim_0
+      name: seadra_Shoot_d0_f0
       rect:
         serializedVersion: 2
-        x: 12
-        y: 482
-        width: 23
-        height: 24
+        x: 0
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f7a3f7168388701d0800000000000000
-      internalID: -3384586819210364289
+      spriteID: d96a4abc6ac9fbc4cb253591e3ac0282
+      internalID: -47856099
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_1
+      name: seadra_Shoot_d0_f1
       rect:
         serializedVersion: 2
-        x: 60
-        y: 483
-        width: 23
-        height: 24
+        x: 48
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d886e946c27ac7fa0800000000000000
-      internalID: -5801578410851538803
+      spriteID: 29bb67fc57fb407418d44e91cd1a3f71
+      internalID: -706985802
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_2
+      name: seadra_Shoot_d0_f2
       rect:
         serializedVersion: 2
-        x: 108
-        y: 477
-        width: 23
-        height: 23
+        x: 96
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a3642f499779f0720800000000000000
-      internalID: 2814634840575591994
+      spriteID: 7094d4970c49bde409279d690d35d458
+      internalID: 1770639187
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_3
+      name: seadra_Shoot_d0_f3
       rect:
         serializedVersion: 2
-        x: 156
-        y: 474
-        width: 23
-        height: 23
+        x: 144
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38d7801a466ef2540800000000000000
-      internalID: 4985456632395234691
+      spriteID: 495d96edc524fff40b2361982d6d4fb4
+      internalID: -1259161222
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_4
-      rect:
-        serializedVersion: 2
-        x: 202
-        y: 473
-        width: 27
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a614b8683077e8d80800000000000000
-      internalID: -8246523010642919062
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_5
-      rect:
-        serializedVersion: 2
-        x: 252
-        y: 474
-        width: 23
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1f56e002997c60840800000000000000
-      internalID: 5190055081072813553
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_6
-      rect:
-        serializedVersion: 2
-        x: 298
-        y: 473
-        width: 27
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8411367d20f032330800000000000000
-      internalID: 3684805424997142856
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_7
-      rect:
-        serializedVersion: 2
-        x: 348
-        y: 474
-        width: 23
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1099a452d720bf4a0800000000000000
-      internalID: -6558645695815182079
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_8
-      rect:
-        serializedVersion: 2
-        x: 394
-        y: 473
-        width: 27
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1be4a0b5b1861c9c0800000000000000
-      internalID: -3908728534880072015
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_9
-      rect:
-        serializedVersion: 2
-        x: 444
-        y: 474
-        width: 23
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ab264c1d5017369a0800000000000000
-      internalID: -6241020388797291846
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_10
-      rect:
-        serializedVersion: 2
-        x: 492
-        y: 475
-        width: 23
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8d8252d860523fed0800000000000000
-      internalID: -2381519067880806184
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_11
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 416
-        width: 25
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 81fbfd53cd43115d0800000000000000
-      internalID: -3093633348625514728
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_12
-      rect:
-        serializedVersion: 2
-        x: 53
-        y: 417
-        width: 25
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 591185713f853b4c0800000000000000
-      internalID: -4272973820352523883
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_13
-      rect:
-        serializedVersion: 2
-        x: 107
-        y: 415
-        width: 27
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8a51a25e923654d00800000000000000
-      internalID: 956279527475647912
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_14
-      rect:
-        serializedVersion: 2
-        x: 158
-        y: 412
-        width: 27
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f5c3d3dd59b964ab0800000000000000
-      internalID: -5024157266320999329
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_15
-      rect:
-        serializedVersion: 2
-        x: 207
-        y: 411
-        width: 27
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f910c8f7e9f1a5c30800000000000000
-      internalID: 4348823155784810911
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_16
-      rect:
-        serializedVersion: 2
-        x: 254
-        y: 412
-        width: 27
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8c09ecf6228ac6c80800000000000000
-      internalID: -8328096745056726840
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_17
-      rect:
-        serializedVersion: 2
-        x: 303
-        y: 411
-        width: 27
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 504ef57da2ddad490800000000000000
-      internalID: -7720615435101543419
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_18
-      rect:
-        serializedVersion: 2
-        x: 350
-        y: 412
-        width: 27
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: df4b8138d0aab0600800000000000000
-      internalID: 435628763982116093
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_19
-      rect:
-        serializedVersion: 2
-        x: 399
-        y: 411
-        width: 27
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0e63e58ad8ca1ea00800000000000000
-      internalID: 784097534554289888
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_20
-      rect:
-        serializedVersion: 2
-        x: 446
-        y: 412
-        width: 27
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7d0e580103d603fc0800000000000000
-      internalID: -3517191255773290281
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_21
-      rect:
-        serializedVersion: 2
-        x: 491
-        y: 411
-        width: 26
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 46814976da04bfc50800000000000000
-      internalID: 6700019984155023460
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_22
-      rect:
-        serializedVersion: 2
-        x: 7
-        y: 349
-        width: 26
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2074bad739bbee630800000000000000
-      internalID: 3958307364648208130
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_23
-      rect:
-        serializedVersion: 2
-        x: 54
-        y: 349
-        width: 26
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2b7b4265c38c6ea10800000000000000
-      internalID: 1938456851098417074
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_24
-      rect:
-        serializedVersion: 2
-        x: 107
-        y: 349
-        width: 32
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a311ec6d247356780800000000000000
-      internalID: -8690479145730305734
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_25
-      rect:
-        serializedVersion: 2
-        x: 158
-        y: 349
-        width: 32
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 468eb3f995ec4b8c0800000000000000
-      internalID: -3984332885997131676
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_26
-      rect:
-        serializedVersion: 2
-        x: 210
-        y: 349
-        width: 29
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 90c2e9af8ef620940800000000000000
-      internalID: 5260890361149926409
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_27
-      rect:
-        serializedVersion: 2
-        x: 254
-        y: 349
-        width: 32
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6376a291eff6508f0800000000000000
-      internalID: -574930240285284554
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_28
-      rect:
-        serializedVersion: 2
-        x: 306
-        y: 349
-        width: 29
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6d4b61c47ff3c3880800000000000000
-      internalID: -8629952454582684458
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_29
-      rect:
-        serializedVersion: 2
-        x: 350
-        y: 349
-        width: 32
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d7b52a1021bfc64f0800000000000000
-      internalID: -834015776214983811
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_30
-      rect:
-        serializedVersion: 2
-        x: 402
-        y: 349
-        width: 29
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5a856a7a203afd740800000000000000
-      internalID: 5179037328297318565
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_31
-      rect:
-        serializedVersion: 2
-        x: 446
-        y: 349
-        width: 32
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b2095a4f4e755bf10800000000000000
-      internalID: 2284829026829045803
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_32
-      rect:
-        serializedVersion: 2
-        x: 493
-        y: 349
-        width: 27
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3eac5f83734708ee0800000000000000
-      internalID: -1260880115136083229
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_33
-      rect:
-        serializedVersion: 2
-        x: 5
-        y: 282
-        width: 25
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2ebe16692da2f44c0800000000000000
-      internalID: -4301172035161035806
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_34
-      rect:
-        serializedVersion: 2
-        x: 52
-        y: 281
-        width: 25
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cf4bd54a056eecf00800000000000000
-      internalID: 1139100989800690940
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_35
-      rect:
-        serializedVersion: 2
-        x: 109
-        y: 287
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5c722e4c89a4c2220800000000000000
-      internalID: 2462425116263458757
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_36
-      rect:
-        serializedVersion: 2
-        x: 160
-        y: 290
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f9713b050570b2b00800000000000000
-      internalID: 804744999948457887
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_37
-      rect:
-        serializedVersion: 2
-        x: 210
-        y: 291
-        width: 24
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0db6e45bfd7d5cba0800000000000000
-      internalID: -6069207566992380976
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_38
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 290
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9965358dd2be43730800000000000000
-      internalID: 3978062953010386585
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_39
-      rect:
-        serializedVersion: 2
-        x: 306
-        y: 291
-        width: 24
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 25cfeeb6c23ccd9c0800000000000000
-      internalID: -3901028581652890542
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_40
-      rect:
-        serializedVersion: 2
-        x: 352
-        y: 290
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c7adc308e144423f0800000000000000
-      internalID: -926540725540300164
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_41
-      rect:
-        serializedVersion: 2
-        x: 402
-        y: 291
-        width: 24
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 575a8968329cc7c40800000000000000
-      internalID: 5511501198413833589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_42
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 290
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 55246392e2fd29570800000000000000
-      internalID: 8472079238390235733
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_43
-      rect:
-        serializedVersion: 2
-        x: 491
-        y: 287
-        width: 26
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5aec57700c05565e0800000000000000
-      internalID: -1917037280687173979
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_44
-      rect:
-        serializedVersion: 2
-        x: 10
-        y: 220
-        width: 27
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8b7421feed471e4d0800000000000000
-      internalID: -3107073767066417224
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_45
-      rect:
-        serializedVersion: 2
-        x: 58
-        y: 219
-        width: 27
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 83e259d6f59a358a0800000000000000
-      internalID: -6317519624945193416
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_46
-      rect:
-        serializedVersion: 2
-        x: 105
-        y: 222
-        width: 29
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3fcbafe845eb75370800000000000000
-      internalID: 8311320907720867059
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_47
-      rect:
-        serializedVersion: 2
-        x: 153
-        y: 225
-        width: 29
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c25142c7d92becb20800000000000000
-      internalID: 3156656778295645484
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_48
-      rect:
-        serializedVersion: 2
-        x: 202
-        y: 226
-        width: 27
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b8f432de50eb61910800000000000000
-      internalID: 1807841233098461067
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_49
-      rect:
-        serializedVersion: 2
-        x: 249
-        y: 225
-        width: 29
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 688573aa89f3068f0800000000000000
-      internalID: -549369229615867770
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_50
-      rect:
-        serializedVersion: 2
-        x: 298
-        y: 226
-        width: 27
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e8a822d159742ec70800000000000000
-      internalID: 8998833711204174478
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_51
-      rect:
-        serializedVersion: 2
-        x: 345
-        y: 225
-        width: 29
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 64defd46469c12a90800000000000000
-      internalID: -7340364484610888378
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_52
-      rect:
-        serializedVersion: 2
-        x: 394
-        y: 226
-        width: 27
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 00de5d67dbca825b0800000000000000
-      internalID: -5392870624033641216
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_53
-      rect:
-        serializedVersion: 2
-        x: 441
-        y: 225
-        width: 29
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c473b890c918366b0800000000000000
-      internalID: -5304253428937312436
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_54
-      rect:
-        serializedVersion: 2
-        x: 490
-        y: 224
-        width: 27
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 62c122e391da76500800000000000000
-      internalID: 389470216719047718
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_55
-      rect:
-        serializedVersion: 2
-        x: 17
-        y: 154
-        width: 25
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c3cc0fecca003caa0800000000000000
-      internalID: -6142064724596962244
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_56
-      rect:
-        serializedVersion: 2
-        x: 66
-        y: 153
-        width: 25
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b611e3c80127ae970800000000000000
-      internalID: 8784959438537494891
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_57
-      rect:
-        serializedVersion: 2
-        x: 105
-        y: 159
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ff321a75a25910d00800000000000000
-      internalID: 937194206561117183
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_58
-      rect:
-        serializedVersion: 2
-        x: 150
-        y: 162
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fcb40768140ffbd50800000000000000
-      internalID: 6755382130298080207
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_59
-      rect:
-        serializedVersion: 2
-        x: 197
-        y: 163
-        width: 24
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f0110c27ff224fa50800000000000000
-      internalID: 6553901838268109071
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_60
-      rect:
-        serializedVersion: 2
-        x: 246
-        y: 162
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1517086e0366b7390800000000000000
-      internalID: -7819543967787093679
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_61
-      rect:
-        serializedVersion: 2
-        x: 293
-        y: 163
-        width: 24
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c4b30d93d8d50fc40800000000000000
-      internalID: 5544034002434800460
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_62
-      rect:
-        serializedVersion: 2
-        x: 342
-        y: 162
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 49d5e595aa5e34b10800000000000000
-      internalID: 1964666382270225812
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_63
-      rect:
-        serializedVersion: 2
-        x: 389
-        y: 163
-        width: 24
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 576919e53cbf5ca00800000000000000
-      internalID: 776303327315072629
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_64
-      rect:
-        serializedVersion: 2
-        x: 438
-        y: 162
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f233f7f8edb2c8ef0800000000000000
-      internalID: -104660456446151889
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_65
-      rect:
-        serializedVersion: 2
-        x: 490
-        y: 159
-        width: 26
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d37a2db775d6b9aa0800000000000000
-      internalID: -6153204243364665539
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_66
-      rect:
-        serializedVersion: 2
-        x: 14
-        y: 93
-        width: 26
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2058315eb1cbb7210800000000000000
-      internalID: 1331864942811514114
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_67
-      rect:
-        serializedVersion: 2
-        x: 63
-        y: 93
-        width: 26
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c5f8e1ea000bfa970800000000000000
-      internalID: 8768420516481371996
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_68
-      rect:
-        serializedVersion: 2
-        x: 100
-        y: 93
-        width: 32
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9573d0ede49892320800000000000000
-      internalID: 2533707237198477145
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_69
-      rect:
-        serializedVersion: 2
-        x: 145
-        y: 93
-        width: 32
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c11af631b3b15c590800000000000000
-      internalID: -7654682051103186660
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_70
+      name: seadra_Shoot_d0_f4
       rect:
         serializedVersion: 2
         x: 192
-        y: 93
-        width: 29
-        height: 25
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ce09da866fb1ec9c0800000000000000
-      internalID: -3905153081751531284
+      spriteID: 1d0ade7e63a92044287469b8d539b77e
+      internalID: -1243350124
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_71
+      name: seadra_Shoot_d0_f5
       rect:
         serializedVersion: 2
-        x: 241
-        y: 93
-        width: 32
-        height: 27
+        x: 240
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4e1588d2e8db60c60800000000000000
-      internalID: 7784117424303395300
+      spriteID: f0df9e733e872bc47b9cac283cadf5d3
+      internalID: 115811816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_72
+      name: seadra_Shoot_d0_f6
       rect:
         serializedVersion: 2
         x: 288
-        y: 93
-        width: 29
-        height: 25
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6936bc945fa0310f0800000000000000
-      internalID: -1147561431428013162
+      spriteID: 40d8c67da4910a840bc6e071b1c77eeb
+      internalID: 1379018949
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_73
+      name: seadra_Shoot_d0_f7
       rect:
         serializedVersion: 2
-        x: 337
-        y: 93
-        width: 32
-        height: 27
+        x: 336
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a539ef6205a808580800000000000000
-      internalID: -8826903192789937318
+      spriteID: 3fa6e3483eeeeae45ae0b70710e6f438
+      internalID: 516611468
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_74
+      name: seadra_Shoot_d0_f8
       rect:
         serializedVersion: 2
         x: 384
-        y: 93
-        width: 29
-        height: 25
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: aa0c56d049f40a8d0800000000000000
-      internalID: -2837180267944886102
+      spriteID: 1f2d803f5ca41fc43918e4ff9c708b0a
+      internalID: -2013503930
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_75
+      name: seadra_Shoot_d0_f9
       rect:
         serializedVersion: 2
-        x: 433
-        y: 93
-        width: 32
-        height: 27
+        x: 432
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b123a1e6f13dbcc10800000000000000
-      internalID: 2074984185278902811
+      spriteID: a6499154870562d4bb28efb7f6dddded
+      internalID: 293248570
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_76
+      name: seadra_Shoot_d0_f10
       rect:
         serializedVersion: 2
-        x: 487
-        y: 93
-        width: 27
-        height: 28
+        x: 480
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4ffe01008823f8290800000000000000
-      internalID: -7886028862804398092
+      spriteID: 07f8bd1609ae8c845a3d8307e10a85ba
+      internalID: 2040674271
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_77
+      name: seadra_Shoot_d1_f0
       rect:
         serializedVersion: 2
-        x: 16
-        y: 32
-        width: 25
-        height: 27
+        x: 0
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd7e1404eb7406ae0800000000000000
-      internalID: -1558166588622772260
+      spriteID: d752aa571d0c6594faf5036bab38eccf
+      internalID: -1951450591
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_78
+      name: seadra_Shoot_d1_f1
       rect:
         serializedVersion: 2
-        x: 65
-        y: 33
-        width: 25
-        height: 27
+        x: 48
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a78f386a92d136d60800000000000000
-      internalID: 7882175837553031290
+      spriteID: b5c4b9e70e482ed4989e4672ac337978
+      internalID: -1122570376
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_79
+      name: seadra_Shoot_d1_f2
       rect:
         serializedVersion: 2
-        x: 105
-        y: 31
-        width: 27
-        height: 26
+        x: 96
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c2388f15f19abaa80800000000000000
-      internalID: -8454477923473652948
+      spriteID: 24058e47ce1bda34bbe223907a990317
+      internalID: 58307814
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_80
+      name: seadra_Shoot_d1_f3
       rect:
         serializedVersion: 2
-        x: 150
-        y: 28
-        width: 27
-        height: 26
+        x: 144
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7216e2b97a84fbb00800000000000000
-      internalID: 846475139669188903
+      spriteID: afc9ddfa75a776149b0d8c44e4d5f502
+      internalID: -800070922
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_81
+      name: seadra_Shoot_d1_f4
       rect:
         serializedVersion: 2
-        x: 197
-        y: 27
-        width: 27
-        height: 23
+        x: 192
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ca6a1670207a2b530800000000000000
-      internalID: 3869338657020290732
+      spriteID: 5b0dfba33cbdc3f4eb99c52db94b2657
+      internalID: -1796731521
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_82
+      name: seadra_Shoot_d1_f5
       rect:
         serializedVersion: 2
-        x: 246
-        y: 28
-        width: 27
-        height: 26
+        x: 240
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4f8e8b93dc65914c0800000000000000
-      internalID: -4316323328421205772
+      spriteID: 906671546cc5695488a1937ade2639b0
+      internalID: -532110210
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_83
+      name: seadra_Shoot_d1_f6
       rect:
         serializedVersion: 2
-        x: 293
-        y: 27
-        width: 27
-        height: 23
+        x: 288
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec13cd9283afe6c80800000000000000
-      internalID: -8327443541834059314
+      spriteID: 9af85d336380bef4fa00881e19ae0d86
+      internalID: -1591253927
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_84
+      name: seadra_Shoot_d1_f7
       rect:
         serializedVersion: 2
-        x: 342
-        y: 28
-        width: 27
-        height: 26
+        x: 336
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5b89b5a56b574ef0800000000000000
-      internalID: -124029972599174305
+      spriteID: ca1380dc8fbac9d4a91f54faf6fb8905
+      internalID: -816519
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_85
+      name: seadra_Shoot_d1_f8
       rect:
         serializedVersion: 2
-        x: 389
-        y: 27
-        width: 27
-        height: 23
+        x: 384
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fac3743611d9a2e20800000000000000
-      internalID: 3326643972772150447
+      spriteID: e510b8f3a61a1b34388a72c6e969090c
+      internalID: -1066539987
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_86
+      name: seadra_Shoot_d1_f9
       rect:
         serializedVersion: 2
-        x: 438
-        y: 28
-        width: 27
-        height: 26
+        x: 432
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5590e643455459610800000000000000
-      internalID: 1627283068323498325
+      spriteID: 942a34655a896774fa58ba89568a9839
+      internalID: -1891481066
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_87
+      name: seadra_Shoot_d1_f10
       rect:
         serializedVersion: 2
-        x: 490
-        y: 27
-        width: 26
-        height: 28
+        x: 480
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 990366066c8786ce0800000000000000
-      internalID: -1411745689764482919
+      spriteID: 5934e23bb841a9943985e93e53873a0c
+      internalID: -1160862472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d2_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2de21fde71b3c474680dbe424401e8cb
+      internalID: -186181673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d2_f1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 320
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcd7161358c204d4d867b6881e8e67b8
+      internalID: 496496732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d2_f2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 320
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c259049416d8d34f80f8055d2e3ad08
+      internalID: -1496795506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d2_f3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 320
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3783d0e724d7977458c78c24ae4d3372
+      internalID: 1227939566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d2_f4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 320
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89fd5585c71faa74ca9b032d7fc31bb7
+      internalID: -1629967473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d2_f5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 320
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6af3c3c41c4ad54aa49cf502ed699da
+      internalID: -1911748011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d2_f6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 320
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a33f27adfae42c146ae10d76988e6853
+      internalID: -1561438694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d2_f7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 320
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef0b4a086d3b8414fbcb470f657b8565
+      internalID: -573438379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d2_f8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 320
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3d0c5a966f46ff42a80e743da6fc3ad
+      internalID: -1570107882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d2_f9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 320
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b25b1b804afbe0c4a875aa1c03abad64
+      internalID: 811465329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d2_f10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 320
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a18f34c67b3231c4f9ec7459d58bad8f
+      internalID: -1346125061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d3_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 293c0860c73ddaa4c8ef9b0e13f6ead5
+      internalID: -2145186981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d3_f1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 256
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a16bbfbd3bad0b478c9a5b05e7bf246
+      internalID: -449763698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d3_f2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 256
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 954d2cc472921dc4c9052657305afe4d
+      internalID: 1549322477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d3_f3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 256
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d37e449daccfadc42b425ae73a5a22bb
+      internalID: -2130875038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d3_f4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 256
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1b3f9f3074d31f49b8620207e99403e
+      internalID: -1249054475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d3_f5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 256
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e487e79bac33364ebfb675ba2d502cb
+      internalID: 2127463897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d3_f6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 256
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7e3bb9b06498d244a4463b961bda2ea
+      internalID: 1931020576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d3_f7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 256
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6105b73a401f9ff419715a87249cf054
+      internalID: 691679013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d3_f8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecd8d56391112b54e8eee987be725872
+      internalID: 1367185570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d3_f9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 256
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e146b8f7aa3706d4e9e545b60960f531
+      internalID: -1097070422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d3_f10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 256
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb65ac16945e9f24fac937311aad68bb
+      internalID: -122415369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d4_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5680446400188fd4a80e6f4badaaa08c
+      internalID: 1424417953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d4_f1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 992ef46fa3f47de488912a5f5c96880a
+      internalID: -1480825222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d4_f2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 900d28bf0f77ec446ab1feee079c78af
+      internalID: -1846468405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d4_f3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac73a765f19dcd44eba017284d0540de
+      internalID: 18114703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d4_f4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0280d64ef94497f479423271fbf3395f
+      internalID: -536649109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d4_f5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b781fe394f2bae4aaefd5ff85b32548
+      internalID: -807139932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d4_f6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcfcb3545f0960e478d5951f88e5d83e
+      internalID: 671053561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d4_f7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 192
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bb6488aa0d0fe3418d2d97fc59e9814
+      internalID: -1731408303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d4_f8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25b332a04c9738445909eddc3e1b509b
+      internalID: 79283908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d4_f9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 192
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2574ffcb2bb94aa4fbd88776b4c32e1f
+      internalID: -690436208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d4_f10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 192
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca0ce768bc4431b40b9e4c635208cc90
+      internalID: -429214118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d5_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6352e6def01336f4aa05ee313eebc7a4
+      internalID: 1524255368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d5_f1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 128
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8b3d67281a9ef441a2dbaef872b0f4b
+      internalID: -1916671878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d5_f2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 128
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e31df2e9f3d879489c135e7f32a1044
+      internalID: 349453011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d5_f3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 128
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 284cfc23ebb08f147ae13b4214c555b3
+      internalID: 2003696918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d5_f4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3016ea9762be6841843344da9e8bd5e
+      internalID: -1239677797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d5_f5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 128
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab939f5363ec5404bb2eb82df807d6a1
+      internalID: 13214604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d5_f6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 128
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28d25cf65415e62428401306b94b34a8
+      internalID: 1038271750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d5_f7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 128
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84e846dfbdf26fe4d816ad2f8b833531
+      internalID: -765289558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d5_f8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffbd63747267e8e4687c5a8406355609
+      internalID: -1479093574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d5_f9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 128
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9945ddca642619843b6b4e0945964874
+      internalID: 56172880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d5_f10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 128
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 565b01ce097e27740b11bbfe7096f4d5
+      internalID: -519099794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d6_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca9ca08e981819a479ee04e7b6b55c93
+      internalID: -1951808507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d6_f1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c84f4fd55105ae54e8b85dd3eaa29996
+      internalID: -877781743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d6_f2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0645cfcfaa29e6459ee356530fb9c65
+      internalID: -1327217767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d6_f3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 64
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ced4d58fe27b4544eb00baa64f6032d9
+      internalID: 1386754032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d6_f4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 178712225cc206f409a27b014ac9d424
+      internalID: 1885934028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d6_f5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 64
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f145db847e2bf6a419674bc0f101cbbc
+      internalID: -1669631506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d6_f6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 64
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9c661ded02f1bd40abd2d6d1d0f1bae
+      internalID: -1583028558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d6_f7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 64
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1770ef9e4f341c540a93ba06d8bf8db3
+      internalID: 2083097116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d6_f8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 64
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9ff406126f4064479b3891725175d84
+      internalID: 806726121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d6_f9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 64
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc0cdeecf2fd41d4b89147ccd7d741b1
+      internalID: 1274761020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d6_f10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 64
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9114afc6e35097c4ab40478609a9e7ab
+      internalID: -2104020015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d7_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e589ee6af32f8b840b885154de8b49af
+      internalID: 941253884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d7_f1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 475b8b3794ccc4f4fad469e9d98b6e35
+      internalID: 1130320179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d7_f2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68fa202a487709f4997e6aa9b1e487f4
+      internalID: 366829316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d7_f3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd43f6b6293244140b358678d0714a56
+      internalID: 2121336339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d7_f4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89e4b137f6b6e42488509a8b90b1dfd7
+      internalID: -237160178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d7_f5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faab7f37ebad4a94495b19a3a4ae1e01
+      internalID: 2122641283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d7_f6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b816c32334ca654e8e642c0291d8454
+      internalID: 405379712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d7_f7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d67e9f17e33c9cb4794d4fc0b9f3c6c8
+      internalID: 829273783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d7_f8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f04aae82fe44bc4a9f547288aaa8d6e
+      internalID: 1436084119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d7_f9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26523be89f31b824d8bff3e78f2d2ff0
+      internalID: 2131098586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seadra_Shoot_d7_f10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12f3d9ef6d337df46bd898b779e25d7e
+      internalID: 1463016930
       vertices: []
       indices: 
       edges: []
@@ -2313,7 +2326,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: aa39abc219e21c0488e147a13ff8df2c
     internalID: 0
     vertices: []
     indices: 
@@ -2323,94 +2336,94 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shoot-Anim_0: -3384586819210364289
-      Shoot-Anim_1: -5801578410851538803
-      Shoot-Anim_10: -2381519067880806184
-      Shoot-Anim_11: -3093633348625514728
-      Shoot-Anim_12: -4272973820352523883
-      Shoot-Anim_13: 956279527475647912
-      Shoot-Anim_14: -5024157266320999329
-      Shoot-Anim_15: 4348823155784810911
-      Shoot-Anim_16: -8328096745056726840
-      Shoot-Anim_17: -7720615435101543419
-      Shoot-Anim_18: 435628763982116093
-      Shoot-Anim_19: 784097534554289888
-      Shoot-Anim_2: 2814634840575591994
-      Shoot-Anim_20: -3517191255773290281
-      Shoot-Anim_21: 6700019984155023460
-      Shoot-Anim_22: 3958307364648208130
-      Shoot-Anim_23: 1938456851098417074
-      Shoot-Anim_24: -8690479145730305734
-      Shoot-Anim_25: -3984332885997131676
-      Shoot-Anim_26: 5260890361149926409
-      Shoot-Anim_27: -574930240285284554
-      Shoot-Anim_28: -8629952454582684458
-      Shoot-Anim_29: -834015776214983811
-      Shoot-Anim_3: 4985456632395234691
-      Shoot-Anim_30: 5179037328297318565
-      Shoot-Anim_31: 2284829026829045803
-      Shoot-Anim_32: -1260880115136083229
-      Shoot-Anim_33: -4301172035161035806
-      Shoot-Anim_34: 1139100989800690940
-      Shoot-Anim_35: 2462425116263458757
-      Shoot-Anim_36: 804744999948457887
-      Shoot-Anim_37: -6069207566992380976
-      Shoot-Anim_38: 3978062953010386585
-      Shoot-Anim_39: -3901028581652890542
-      Shoot-Anim_4: -8246523010642919062
-      Shoot-Anim_40: -926540725540300164
-      Shoot-Anim_41: 5511501198413833589
-      Shoot-Anim_42: 8472079238390235733
-      Shoot-Anim_43: -1917037280687173979
-      Shoot-Anim_44: -3107073767066417224
-      Shoot-Anim_45: -6317519624945193416
-      Shoot-Anim_46: 8311320907720867059
-      Shoot-Anim_47: 3156656778295645484
-      Shoot-Anim_48: 1807841233098461067
-      Shoot-Anim_49: -549369229615867770
-      Shoot-Anim_5: 5190055081072813553
-      Shoot-Anim_50: 8998833711204174478
-      Shoot-Anim_51: -7340364484610888378
-      Shoot-Anim_52: -5392870624033641216
-      Shoot-Anim_53: -5304253428937312436
-      Shoot-Anim_54: 389470216719047718
-      Shoot-Anim_55: -6142064724596962244
-      Shoot-Anim_56: 8784959438537494891
-      Shoot-Anim_57: 937194206561117183
-      Shoot-Anim_58: 6755382130298080207
-      Shoot-Anim_59: 6553901838268109071
-      Shoot-Anim_6: 3684805424997142856
-      Shoot-Anim_60: -7819543967787093679
-      Shoot-Anim_61: 5544034002434800460
-      Shoot-Anim_62: 1964666382270225812
-      Shoot-Anim_63: 776303327315072629
-      Shoot-Anim_64: -104660456446151889
-      Shoot-Anim_65: -6153204243364665539
-      Shoot-Anim_66: 1331864942811514114
-      Shoot-Anim_67: 8768420516481371996
-      Shoot-Anim_68: 2533707237198477145
-      Shoot-Anim_69: -7654682051103186660
-      Shoot-Anim_7: -6558645695815182079
-      Shoot-Anim_70: -3905153081751531284
-      Shoot-Anim_71: 7784117424303395300
-      Shoot-Anim_72: -1147561431428013162
-      Shoot-Anim_73: -8826903192789937318
-      Shoot-Anim_74: -2837180267944886102
-      Shoot-Anim_75: 2074984185278902811
-      Shoot-Anim_76: -7886028862804398092
-      Shoot-Anim_77: -1558166588622772260
-      Shoot-Anim_78: 7882175837553031290
-      Shoot-Anim_79: -8454477923473652948
-      Shoot-Anim_8: -3908728534880072015
-      Shoot-Anim_80: 846475139669188903
-      Shoot-Anim_81: 3869338657020290732
-      Shoot-Anim_82: -4316323328421205772
-      Shoot-Anim_83: -8327443541834059314
-      Shoot-Anim_84: -124029972599174305
-      Shoot-Anim_85: 3326643972772150447
-      Shoot-Anim_86: 1627283068323498325
-      Shoot-Anim_87: -1411745689764482919
-      Shoot-Anim_9: -6241020388797291846
+      seadra_Shoot_d0_f0: -47856099
+      seadra_Shoot_d0_f1: -706985802
+      seadra_Shoot_d0_f10: 2040674271
+      seadra_Shoot_d0_f2: 1770639187
+      seadra_Shoot_d0_f3: -1259161222
+      seadra_Shoot_d0_f4: -1243350124
+      seadra_Shoot_d0_f5: 115811816
+      seadra_Shoot_d0_f6: 1379018949
+      seadra_Shoot_d0_f7: 516611468
+      seadra_Shoot_d0_f8: -2013503930
+      seadra_Shoot_d0_f9: 293248570
+      seadra_Shoot_d1_f0: -1951450591
+      seadra_Shoot_d1_f1: -1122570376
+      seadra_Shoot_d1_f10: -1160862472
+      seadra_Shoot_d1_f2: 58307814
+      seadra_Shoot_d1_f3: -800070922
+      seadra_Shoot_d1_f4: -1796731521
+      seadra_Shoot_d1_f5: -532110210
+      seadra_Shoot_d1_f6: -1591253927
+      seadra_Shoot_d1_f7: -816519
+      seadra_Shoot_d1_f8: -1066539987
+      seadra_Shoot_d1_f9: -1891481066
+      seadra_Shoot_d2_f0: -186181673
+      seadra_Shoot_d2_f1: 496496732
+      seadra_Shoot_d2_f10: -1346125061
+      seadra_Shoot_d2_f2: -1496795506
+      seadra_Shoot_d2_f3: 1227939566
+      seadra_Shoot_d2_f4: -1629967473
+      seadra_Shoot_d2_f5: -1911748011
+      seadra_Shoot_d2_f6: -1561438694
+      seadra_Shoot_d2_f7: -573438379
+      seadra_Shoot_d2_f8: -1570107882
+      seadra_Shoot_d2_f9: 811465329
+      seadra_Shoot_d3_f0: -2145186981
+      seadra_Shoot_d3_f1: -449763698
+      seadra_Shoot_d3_f10: -122415369
+      seadra_Shoot_d3_f2: 1549322477
+      seadra_Shoot_d3_f3: -2130875038
+      seadra_Shoot_d3_f4: -1249054475
+      seadra_Shoot_d3_f5: 2127463897
+      seadra_Shoot_d3_f6: 1931020576
+      seadra_Shoot_d3_f7: 691679013
+      seadra_Shoot_d3_f8: 1367185570
+      seadra_Shoot_d3_f9: -1097070422
+      seadra_Shoot_d4_f0: 1424417953
+      seadra_Shoot_d4_f1: -1480825222
+      seadra_Shoot_d4_f10: -429214118
+      seadra_Shoot_d4_f2: -1846468405
+      seadra_Shoot_d4_f3: 18114703
+      seadra_Shoot_d4_f4: -536649109
+      seadra_Shoot_d4_f5: -807139932
+      seadra_Shoot_d4_f6: 671053561
+      seadra_Shoot_d4_f7: -1731408303
+      seadra_Shoot_d4_f8: 79283908
+      seadra_Shoot_d4_f9: -690436208
+      seadra_Shoot_d5_f0: 1524255368
+      seadra_Shoot_d5_f1: -1916671878
+      seadra_Shoot_d5_f10: -519099794
+      seadra_Shoot_d5_f2: 349453011
+      seadra_Shoot_d5_f3: 2003696918
+      seadra_Shoot_d5_f4: -1239677797
+      seadra_Shoot_d5_f5: 13214604
+      seadra_Shoot_d5_f6: 1038271750
+      seadra_Shoot_d5_f7: -765289558
+      seadra_Shoot_d5_f8: -1479093574
+      seadra_Shoot_d5_f9: 56172880
+      seadra_Shoot_d6_f0: -1951808507
+      seadra_Shoot_d6_f1: -877781743
+      seadra_Shoot_d6_f10: -2104020015
+      seadra_Shoot_d6_f2: -1327217767
+      seadra_Shoot_d6_f3: 1386754032
+      seadra_Shoot_d6_f4: 1885934028
+      seadra_Shoot_d6_f5: -1669631506
+      seadra_Shoot_d6_f6: -1583028558
+      seadra_Shoot_d6_f7: 2083097116
+      seadra_Shoot_d6_f8: 806726121
+      seadra_Shoot_d6_f9: 1274761020
+      seadra_Shoot_d7_f0: 941253884
+      seadra_Shoot_d7_f1: 1130320179
+      seadra_Shoot_d7_f10: 1463016930
+      seadra_Shoot_d7_f2: 366829316
+      seadra_Shoot_d7_f3: 2121336339
+      seadra_Shoot_d7_f4: -237160178
+      seadra_Shoot_d7_f5: 2122641283
+      seadra_Shoot_d7_f6: 405379712
+      seadra_Shoot_d7_f7: 829273783
+      seadra_Shoot_d7_f8: 1436084119
+      seadra_Shoot_d7_f9: 2131098586
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

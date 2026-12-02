@@ -322,7 +322,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -336,7 +336,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -360,7 +360,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -394,2117 +394,2130 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shoot-Anim_0
+      name: aerodactyl_Shoot_d0_f0
       rect:
         serializedVersion: 2
-        x: 13
-        y: 480
-        width: 30
-        height: 23
+        x: 0
+        y: 448
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f7a3f7168388701d0800000000000000
-      internalID: -3384586819210364289
+      spriteID: 97cd8b269e05e274586a62dd6a25250e
+      internalID: -1739298141
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_1
+      name: aerodactyl_Shoot_d0_f1
       rect:
         serializedVersion: 2
-        x: 70
-        y: 478
-        width: 28
-        height: 32
+        x: 56
+        y: 448
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d886e946c27ac7fa0800000000000000
-      internalID: -5801578410851538803
+      spriteID: 5318ed582982bf34488e1a8fcd3ffe96
+      internalID: 1599371579
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_2
+      name: aerodactyl_Shoot_d0_f2
       rect:
         serializedVersion: 2
-        x: 126
-        y: 479
-        width: 28
-        height: 32
+        x: 112
+        y: 448
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a3642f499779f0720800000000000000
-      internalID: 2814634840575591994
+      spriteID: 7a2c1d0cc7f841446b46f74e8b98f4bb
+      internalID: -334962127
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_3
+      name: aerodactyl_Shoot_d0_f3
       rect:
         serializedVersion: 2
-        x: 180
-        y: 478
-        width: 32
-        height: 27
+        x: 168
+        y: 448
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38d7801a466ef2540800000000000000
-      internalID: 4985456632395234691
+      spriteID: 48b0268047c501946b837b26c7bec01f
+      internalID: 1384032642
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_4
+      name: aerodactyl_Shoot_d0_f4
       rect:
         serializedVersion: 2
-        x: 235
-        y: 471
-        width: 34
-        height: 29
+        x: 224
+        y: 448
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a614b8683077e8d80800000000000000
-      internalID: -8246523010642919062
+      spriteID: f3d159c8e4168fe4e8cc30f5492e2900
+      internalID: 152502015
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_5
+      name: aerodactyl_Shoot_d0_f5
       rect:
         serializedVersion: 2
-        x: 291
-        y: 469
-        width: 34
-        height: 29
+        x: 280
+        y: 448
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1f56e002997c60840800000000000000
-      internalID: 5190055081072813553
+      spriteID: 0393d3124b72c56419cf7e78de2a72e7
+      internalID: -1137137332
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_6
+      name: aerodactyl_Shoot_d0_f6
       rect:
         serializedVersion: 2
-        x: 348
-        y: 469
-        width: 34
-        height: 29
+        x: 336
+        y: 448
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8411367d20f032330800000000000000
-      internalID: 3684805424997142856
+      spriteID: 02ad65d901862c44d9f8a8dd58a3de2b
+      internalID: 1749754764
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_7
+      name: aerodactyl_Shoot_d0_f7
       rect:
         serializedVersion: 2
-        x: 403
-        y: 469
-        width: 34
-        height: 29
+        x: 392
+        y: 448
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1099a452d720bf4a0800000000000000
-      internalID: -6558645695815182079
+      spriteID: 3757235e70285ff48b2606b78fb2d4ea
+      internalID: -1157007248
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_8
+      name: aerodactyl_Shoot_d0_f8
       rect:
         serializedVersion: 2
-        x: 460
-        y: 469
-        width: 34
-        height: 29
+        x: 448
+        y: 448
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1be4a0b5b1861c9c0800000000000000
-      internalID: -3908728534880072015
+      spriteID: 670be52a0f369c442ac14eb42f272ff4
+      internalID: 1652511734
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_9
+      name: aerodactyl_Shoot_d0_f9
       rect:
         serializedVersion: 2
-        x: 515
-        y: 469
-        width: 34
-        height: 29
+        x: 504
+        y: 448
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ab264c1d5017369a0800000000000000
-      internalID: -6241020388797291846
+      spriteID: 76bb35dcc888ab5409e4cae892a4f30f
+      internalID: -1574984010
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_10
+      name: aerodactyl_Shoot_d0_f10
       rect:
         serializedVersion: 2
-        x: 572
-        y: 469
-        width: 34
-        height: 29
+        x: 560
+        y: 448
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8d8252d860523fed0800000000000000
-      internalID: -2381519067880806184
+      spriteID: aa3dedafc244beb44a709be099a7fd73
+      internalID: -1402753549
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_11
+      name: aerodactyl_Shoot_d0_f11
       rect:
         serializedVersion: 2
-        x: 628
-        y: 476
-        width: 32
-        height: 27
+        x: 616
+        y: 448
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 81fbfd53cd43115d0800000000000000
-      internalID: -3093633348625514728
+      spriteID: e3e337bc3c3ec2245924efc8e39af73d
+      internalID: 2003504154
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_12
+      name: aerodactyl_Shoot_d1_f0
       rect:
         serializedVersion: 2
-        x: 14
-        y: 414
-        width: 27
-        height: 27
+        x: 0
+        y: 384
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 591185713f853b4c0800000000000000
-      internalID: -4272973820352523883
+      spriteID: 7ac2584e9aaadc14992ba22b7c302592
+      internalID: -831221424
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_13
+      name: aerodactyl_Shoot_d1_f1
       rect:
         serializedVersion: 2
-        x: 68
-        y: 415
-        width: 28
-        height: 33
+        x: 56
+        y: 384
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a51a25e923654d00800000000000000
-      internalID: 956279527475647912
+      spriteID: f5973b83fc2c476459db4f94ae50eb4b
+      internalID: -1719647153
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_14
+      name: aerodactyl_Shoot_d1_f2
       rect:
         serializedVersion: 2
-        x: 123
-        y: 416
-        width: 28
-        height: 33
+        x: 112
+        y: 384
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5c3d3dd59b964ab0800000000000000
-      internalID: -5024157266320999329
+      spriteID: ad9655f08d346da4daab4864c1a30f9a
+      internalID: 1850427327
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_15
+      name: aerodactyl_Shoot_d1_f3
       rect:
         serializedVersion: 2
-        x: 180
-        y: 413
-        width: 30
-        height: 33
+        x: 168
+        y: 384
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f910c8f7e9f1a5c30800000000000000
-      internalID: 4348823155784810911
+      spriteID: 3675b23f0ed94c741817640a24fbe06d
+      internalID: -211462736
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_16
+      name: aerodactyl_Shoot_d1_f4
       rect:
         serializedVersion: 2
-        x: 240
-        y: 408
-        width: 33
-        height: 33
+        x: 224
+        y: 384
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c09ecf6228ac6c80800000000000000
-      internalID: -8328096745056726840
+      spriteID: 11954ea03ac26e84e9d147082f47c57c
+      internalID: -1202870294
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_17
+      name: aerodactyl_Shoot_d1_f5
       rect:
         serializedVersion: 2
-        x: 298
-        y: 406
-        width: 33
-        height: 33
+        x: 280
+        y: 384
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 504ef57da2ddad490800000000000000
-      internalID: -7720615435101543419
+      spriteID: f83cd0917babcd34c8ed1d4ae990e968
+      internalID: -1198541354
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_18
+      name: aerodactyl_Shoot_d1_f6
       rect:
         serializedVersion: 2
-        x: 355
-        y: 407
-        width: 33
-        height: 33
+        x: 336
+        y: 384
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: df4b8138d0aab0600800000000000000
-      internalID: 435628763982116093
+      spriteID: 9a082369c5694214bb3848257296af24
+      internalID: -1877352687
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_19
+      name: aerodactyl_Shoot_d1_f7
       rect:
         serializedVersion: 2
-        x: 410
-        y: 406
-        width: 33
-        height: 33
+        x: 392
+        y: 384
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0e63e58ad8ca1ea00800000000000000
-      internalID: 784097534554289888
+      spriteID: 99aba531eca0087458b6544995a8108d
+      internalID: -1669989157
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_20
+      name: aerodactyl_Shoot_d1_f8
       rect:
         serializedVersion: 2
-        x: 467
-        y: 407
-        width: 33
-        height: 33
+        x: 448
+        y: 384
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7d0e580103d603fc0800000000000000
-      internalID: -3517191255773290281
+      spriteID: beebf8f7953490b4bae09d6e89f9ddcd
+      internalID: -96626423
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_21
+      name: aerodactyl_Shoot_d1_f9
       rect:
         serializedVersion: 2
-        x: 522
-        y: 406
-        width: 33
-        height: 33
+        x: 504
+        y: 384
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 46814976da04bfc50800000000000000
-      internalID: 6700019984155023460
+      spriteID: 23bb483e398435f468b83fb7b1c056dd
+      internalID: -1425176324
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_22
+      name: aerodactyl_Shoot_d1_f10
       rect:
         serializedVersion: 2
-        x: 579
-        y: 407
-        width: 33
-        height: 33
+        x: 560
+        y: 384
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2074bad739bbee630800000000000000
-      internalID: 3958307364648208130
+      spriteID: 2105dc6cf1fefa04993af4138cabb960
+      internalID: -1613543552
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_23
+      name: aerodactyl_Shoot_d1_f11
       rect:
         serializedVersion: 2
-        x: 630
-        y: 411
-        width: 30
-        height: 33
+        x: 616
+        y: 384
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2b7b4265c38c6ea10800000000000000
-      internalID: 1938456851098417074
+      spriteID: ebc370ab7232d8c4f9ac93a38209e572
+      internalID: 1201608002
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_24
+      name: aerodactyl_Shoot_d2_f0
       rect:
         serializedVersion: 2
-        x: 12
-        y: 347
-        width: 33
-        height: 29
+        x: 0
+        y: 320
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a311ec6d247356780800000000000000
-      internalID: -8690479145730305734
+      spriteID: 34e48cb4d0eef0845b376a313a1e5ea9
+      internalID: -1813663416
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_25
+      name: aerodactyl_Shoot_d2_f1
       rect:
         serializedVersion: 2
-        x: 64
-        y: 348
-        width: 32
-        height: 30
+        x: 56
+        y: 320
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 468eb3f995ec4b8c0800000000000000
-      internalID: -3984332885997131676
+      spriteID: f8a2f07c84858ab45a79e0288b5707ba
+      internalID: -1088931942
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_26
+      name: aerodactyl_Shoot_d2_f2
       rect:
         serializedVersion: 2
-        x: 119
-        y: 348
-        width: 32
-        height: 30
+        x: 112
+        y: 320
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 90c2e9af8ef620940800000000000000
-      internalID: 5260890361149926409
+      spriteID: 6f846027ba70c3743bfd6ce063ef9ec8
+      internalID: 844759884
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_27
+      name: aerodactyl_Shoot_d2_f3
       rect:
         serializedVersion: 2
-        x: 180
-        y: 349
-        width: 34
-        height: 32
+        x: 168
+        y: 320
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6376a291eff6508f0800000000000000
-      internalID: -574930240285284554
+      spriteID: 81f5d76c992c09c488e1d3d08856c917
+      internalID: -656814103
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_28
+      name: aerodactyl_Shoot_d2_f4
       rect:
         serializedVersion: 2
-        x: 239
-        y: 350
-        width: 38
-        height: 31
+        x: 224
+        y: 320
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6d4b61c47ff3c3880800000000000000
-      internalID: -8629952454582684458
+      spriteID: 68e35c937b578624782352c4dda46fc4
+      internalID: 992306023
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_29
+      name: aerodactyl_Shoot_d2_f5
       rect:
         serializedVersion: 2
-        x: 297
-        y: 350
-        width: 38
-        height: 31
+        x: 280
+        y: 320
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d7b52a1021bfc64f0800000000000000
-      internalID: -834015776214983811
+      spriteID: 3c131b410e4cc4e4e999c98cb0e4a340
+      internalID: 1628697738
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_30
+      name: aerodactyl_Shoot_d2_f6
       rect:
         serializedVersion: 2
-        x: 353
-        y: 349
-        width: 38
-        height: 31
+        x: 336
+        y: 320
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5a856a7a203afd740800000000000000
-      internalID: 5179037328297318565
+      spriteID: 6b33e416356a63041abded291d6e534a
+      internalID: 1002021209
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_31
+      name: aerodactyl_Shoot_d2_f7
       rect:
         serializedVersion: 2
-        x: 409
-        y: 350
-        width: 38
-        height: 31
+        x: 392
+        y: 320
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b2095a4f4e755bf10800000000000000
-      internalID: 2284829026829045803
+      spriteID: d3d5e247e99f32149b63cb59ead8d13c
+      internalID: -1156990892
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_32
+      name: aerodactyl_Shoot_d2_f8
       rect:
         serializedVersion: 2
-        x: 465
-        y: 349
-        width: 38
-        height: 31
+        x: 448
+        y: 320
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3eac5f83734708ee0800000000000000
-      internalID: -1260880115136083229
+      spriteID: 1846d2b8cf9672b4a8719e202a759203
+      internalID: 1094518249
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_33
+      name: aerodactyl_Shoot_d2_f9
       rect:
         serializedVersion: 2
-        x: 521
-        y: 350
-        width: 38
-        height: 31
+        x: 504
+        y: 320
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2ebe16692da2f44c0800000000000000
-      internalID: -4301172035161035806
+      spriteID: f6ac31deae142c44eb465067822197d9
+      internalID: 1277551911
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_34
+      name: aerodactyl_Shoot_d2_f10
       rect:
         serializedVersion: 2
-        x: 577
-        y: 349
-        width: 38
-        height: 31
+        x: 560
+        y: 320
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cf4bd54a056eecf00800000000000000
-      internalID: 1139100989800690940
+      spriteID: c2b37202b3473b840ae9c8fa4fd7d312
+      internalID: -1579650997
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_35
+      name: aerodactyl_Shoot_d2_f11
       rect:
         serializedVersion: 2
-        x: 630
-        y: 349
-        width: 34
-        height: 32
+        x: 616
+        y: 320
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5c722e4c89a4c2220800000000000000
-      internalID: 2462425116263458757
+      spriteID: ff67c7eea96996c4090a4f678159de07
+      internalID: -702429031
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_36
+      name: aerodactyl_Shoot_d3_f0
       rect:
         serializedVersion: 2
-        x: 13
-        y: 282
-        width: 28
-        height: 30
+        x: 0
+        y: 256
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f9713b050570b2b00800000000000000
-      internalID: 804744999948457887
+      spriteID: a9224968e871ecc4aa03024257aa4291
+      internalID: 1414032443
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_37
+      name: aerodactyl_Shoot_d3_f1
       rect:
         serializedVersion: 2
-        x: 66
-        y: 280
-        width: 31
-        height: 33
+        x: 56
+        y: 256
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0db6e45bfd7d5cba0800000000000000
-      internalID: -6069207566992380976
+      spriteID: 1422249852c0dad428ef6fe2654a9404
+      internalID: 1081438612
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_38
+      name: aerodactyl_Shoot_d3_f2
       rect:
         serializedVersion: 2
-        x: 121
-        y: 279
-        width: 31
-        height: 33
+        x: 112
+        y: 256
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9965358dd2be43730800000000000000
-      internalID: 3978062953010386585
+      spriteID: 948a7b936c9bb97419786c4f78a90e8c
+      internalID: 1981318409
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_39
+      name: aerodactyl_Shoot_d3_f3
       rect:
         serializedVersion: 2
-        x: 179
-        y: 283
-        width: 31
-        height: 32
+        x: 168
+        y: 256
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 25cfeeb6c23ccd9c0800000000000000
-      internalID: -3901028581652890542
+      spriteID: 7d509324b88c60d40aad496c56392067
+      internalID: -371436635
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_40
+      name: aerodactyl_Shoot_d3_f4
       rect:
         serializedVersion: 2
-        x: 239
-        y: 287
-        width: 33
-        height: 32
+        x: 224
+        y: 256
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c7adc308e144423f0800000000000000
-      internalID: -926540725540300164
+      spriteID: 8c68a24f0b0d88847abd269d580d0fb0
+      internalID: -18430826
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_41
+      name: aerodactyl_Shoot_d3_f5
       rect:
         serializedVersion: 2
-        x: 297
-        y: 289
-        width: 33
-        height: 32
+        x: 280
+        y: 256
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 575a8968329cc7c40800000000000000
-      internalID: 5511501198413833589
+      spriteID: 151503f6f009dba44b7532d7c761a499
+      internalID: -2102986438
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_42
+      name: aerodactyl_Shoot_d3_f6
       rect:
         serializedVersion: 2
-        x: 354
-        y: 288
-        width: 33
-        height: 32
+        x: 336
+        y: 256
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 55246392e2fd29570800000000000000
-      internalID: 8472079238390235733
+      spriteID: 778854cdcc8c8c240bccb5e51ce90079
+      internalID: 1511826926
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_43
+      name: aerodactyl_Shoot_d3_f7
       rect:
         serializedVersion: 2
-        x: 409
-        y: 289
-        width: 33
-        height: 32
+        x: 392
+        y: 256
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5aec57700c05565e0800000000000000
-      internalID: -1917037280687173979
+      spriteID: cfdfce3bc5f8da64ba04df0a3710071b
+      internalID: -1278875316
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_44
+      name: aerodactyl_Shoot_d3_f8
       rect:
         serializedVersion: 2
-        x: 466
-        y: 288
-        width: 33
-        height: 32
+        x: 448
+        y: 256
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8b7421feed471e4d0800000000000000
-      internalID: -3107073767066417224
+      spriteID: 08a08163fd6d4d54c82254546cb8a6c9
+      internalID: -65154283
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_45
+      name: aerodactyl_Shoot_d3_f9
       rect:
         serializedVersion: 2
-        x: 521
-        y: 289
-        width: 33
-        height: 32
+        x: 504
+        y: 256
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 83e259d6f59a358a0800000000000000
-      internalID: -6317519624945193416
+      spriteID: ff12db98e7bb3d6458559765800d4ad4
+      internalID: 1936584884
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_46
+      name: aerodactyl_Shoot_d3_f10
       rect:
         serializedVersion: 2
-        x: 578
-        y: 288
-        width: 33
-        height: 32
+        x: 560
+        y: 256
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3fcbafe845eb75370800000000000000
-      internalID: 8311320907720867059
+      spriteID: dfbd40391945d4949abf53fa1aef57fd
+      internalID: -128698196
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_47
+      name: aerodactyl_Shoot_d3_f11
       rect:
         serializedVersion: 2
-        x: 629
-        y: 285
-        width: 31
-        height: 32
+        x: 616
+        y: 256
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c25142c7d92becb20800000000000000
-      internalID: 3156656778295645484
+      spriteID: 5e4081da632661844adbb18dcfad4cc3
+      internalID: 659355327
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_48
+      name: aerodactyl_Shoot_d4_f0
       rect:
         serializedVersion: 2
-        x: 11
-        y: 217
-        width: 34
-        height: 31
+        x: 0
+        y: 192
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8f432de50eb61910800000000000000
-      internalID: 1807841233098461067
+      spriteID: ff3ee24329a29144fa754ad4d020e0ee
+      internalID: -226594985
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_49
+      name: aerodactyl_Shoot_d4_f1
       rect:
         serializedVersion: 2
-        x: 70
-        y: 214
-        width: 28
-        height: 30
+        x: 56
+        y: 192
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 688573aa89f3068f0800000000000000
-      internalID: -549369229615867770
+      spriteID: b7d346766d4cb8f4a8e11b2d65a4371b
+      internalID: 1942594565
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_50
+      name: aerodactyl_Shoot_d4_f2
       rect:
         serializedVersion: 2
-        x: 126
-        y: 213
-        width: 28
-        height: 30
+        x: 112
+        y: 192
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e8a822d159742ec70800000000000000
-      internalID: 8998833711204174478
+      spriteID: dcd34470af883a6459ee4e9cdb47965c
+      internalID: 1235219399
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_51
+      name: aerodactyl_Shoot_d4_f3
       rect:
         serializedVersion: 2
-        x: 179
-        y: 217
-        width: 34
-        height: 32
+        x: 168
+        y: 192
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 64defd46469c12a90800000000000000
-      internalID: -7340364484610888378
+      spriteID: 907a95dc2a47e1040b1eb5832b04d0b7
+      internalID: -811735891
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_52
+      name: aerodactyl_Shoot_d4_f4
       rect:
         serializedVersion: 2
-        x: 235
-        y: 226
-        width: 34
-        height: 27
+        x: 224
+        y: 192
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00de5d67dbca825b0800000000000000
-      internalID: -5392870624033641216
+      spriteID: 7bebfac5c18d3d64ea0c5843a493297e
+      internalID: -1973624117
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_53
+      name: aerodactyl_Shoot_d4_f5
       rect:
         serializedVersion: 2
-        x: 291
-        y: 228
-        width: 34
-        height: 27
+        x: 280
+        y: 192
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c473b890c918366b0800000000000000
-      internalID: -5304253428937312436
+      spriteID: acaa1e744ee5fab46b2f8ddd9fc6b0aa
+      internalID: 805065217
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_54
+      name: aerodactyl_Shoot_d4_f6
       rect:
         serializedVersion: 2
-        x: 348
-        y: 228
-        width: 34
-        height: 27
+        x: 336
+        y: 192
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 62c122e391da76500800000000000000
-      internalID: 389470216719047718
+      spriteID: 0d58de6f4ce98e044a0a025ab6706b20
+      internalID: -1151599349
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_55
+      name: aerodactyl_Shoot_d4_f7
       rect:
         serializedVersion: 2
-        x: 403
-        y: 228
-        width: 34
-        height: 27
+        x: 392
+        y: 192
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c3cc0fecca003caa0800000000000000
-      internalID: -6142064724596962244
+      spriteID: 74f05e3746c161f4280acd13b94f0bfa
+      internalID: 1049562278
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_56
+      name: aerodactyl_Shoot_d4_f8
       rect:
         serializedVersion: 2
-        x: 460
-        y: 228
-        width: 34
-        height: 27
+        x: 448
+        y: 192
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b611e3c80127ae970800000000000000
-      internalID: 8784959438537494891
+      spriteID: b1a4e2be2aee66840b26cbcd57c3b8a2
+      internalID: 1457340064
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_57
+      name: aerodactyl_Shoot_d4_f9
       rect:
         serializedVersion: 2
-        x: 515
-        y: 228
-        width: 34
-        height: 27
+        x: 504
+        y: 192
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ff321a75a25910d00800000000000000
-      internalID: 937194206561117183
+      spriteID: 0b9e1a1532ff20541b6c9bde5ae90711
+      internalID: -1304282005
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_58
+      name: aerodactyl_Shoot_d4_f10
       rect:
         serializedVersion: 2
-        x: 572
-        y: 228
-        width: 34
-        height: 27
+        x: 560
+        y: 192
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fcb40768140ffbd50800000000000000
-      internalID: 6755382130298080207
+      spriteID: c33d67a7ddd309243901d39840990a0d
+      internalID: -5011406
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_59
+      name: aerodactyl_Shoot_d4_f11
       rect:
         serializedVersion: 2
-        x: 627
-        y: 219
-        width: 34
-        height: 32
+        x: 616
+        y: 192
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f0110c27ff224fa50800000000000000
-      internalID: 6553901838268109071
+      spriteID: b98cb5088354d6d4c9afa572bdc7ddc1
+      internalID: -2066183520
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_60
+      name: aerodactyl_Shoot_d5_f0
       rect:
         serializedVersion: 2
-        x: 15
-        y: 154
-        width: 28
-        height: 30
+        x: 0
+        y: 128
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1517086e0366b7390800000000000000
-      internalID: -7819543967787093679
+      spriteID: 0e2eee2a35cae3a44afb180c471f087b
+      internalID: 1753519587
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_61
+      name: aerodactyl_Shoot_d5_f1
       rect:
         serializedVersion: 2
-        x: 71
-        y: 152
-        width: 31
-        height: 33
+        x: 56
+        y: 128
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c4b30d93d8d50fc40800000000000000
-      internalID: 5544034002434800460
+      spriteID: 67bcc04acce7c3f40a2812872435be39
+      internalID: -527588256
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_62
+      name: aerodactyl_Shoot_d5_f2
       rect:
         serializedVersion: 2
-        x: 128
-        y: 151
-        width: 31
-        height: 33
+        x: 112
+        y: 128
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 49d5e595aa5e34b10800000000000000
-      internalID: 1964666382270225812
+      spriteID: e66300878f53b924aac9471bd9d545ff
+      internalID: -1638658671
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_63
+      name: aerodactyl_Shoot_d5_f3
       rect:
         serializedVersion: 2
-        x: 182
-        y: 155
-        width: 31
-        height: 32
+        x: 168
+        y: 128
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 576919e53cbf5ca00800000000000000
-      internalID: 776303327315072629
+      spriteID: da133021efc35ca49837444736db593e
+      internalID: 15967289
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_64
+      name: aerodactyl_Shoot_d5_f4
       rect:
         serializedVersion: 2
-        x: 232
-        y: 159
-        width: 33
-        height: 32
+        x: 224
+        y: 128
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f233f7f8edb2c8ef0800000000000000
-      internalID: -104660456446151889
+      spriteID: 13b98f06198c77541a5f23d2cb069c73
+      internalID: -165545467
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_65
+      name: aerodactyl_Shoot_d5_f5
       rect:
         serializedVersion: 2
-        x: 286
-        y: 161
-        width: 33
-        height: 32
+        x: 280
+        y: 128
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d37a2db775d6b9aa0800000000000000
-      internalID: -6153204243364665539
+      spriteID: b87c871f3dbaec6418c07d3ddfd526d0
+      internalID: 837879092
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_66
+      name: aerodactyl_Shoot_d5_f6
       rect:
         serializedVersion: 2
-        x: 341
-        y: 160
-        width: 33
-        height: 32
+        x: 336
+        y: 128
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2058315eb1cbb7210800000000000000
-      internalID: 1331864942811514114
+      spriteID: e8500512f58d6db40b9ef5ae33372ab7
+      internalID: -1514459758
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_67
+      name: aerodactyl_Shoot_d5_f7
       rect:
         serializedVersion: 2
-        x: 398
-        y: 161
-        width: 33
-        height: 32
+        x: 392
+        y: 128
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5f8e1ea000bfa970800000000000000
-      internalID: 8768420516481371996
+      spriteID: 6dcd36cfe6d922049a647513d9868b62
+      internalID: 37013144
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_68
+      name: aerodactyl_Shoot_d5_f8
       rect:
         serializedVersion: 2
-        x: 453
-        y: 160
-        width: 33
-        height: 32
+        x: 448
+        y: 128
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9573d0ede49892320800000000000000
-      internalID: 2533707237198477145
+      spriteID: 133d214d0d9440b498eeae745b2912e6
+      internalID: -1250719755
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_69
+      name: aerodactyl_Shoot_d5_f9
       rect:
         serializedVersion: 2
-        x: 510
-        y: 161
-        width: 33
-        height: 32
+        x: 504
+        y: 128
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c11af631b3b15c590800000000000000
-      internalID: -7654682051103186660
+      spriteID: ce850741751cddd438cf995aa26b2031
+      internalID: -771260010
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_70
+      name: aerodactyl_Shoot_d5_f10
       rect:
         serializedVersion: 2
-        x: 565
-        y: 160
-        width: 33
-        height: 32
+        x: 560
+        y: 128
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ce09da866fb1ec9c0800000000000000
-      internalID: -3905153081751531284
+      spriteID: dc422fa0eb35ff04eb1e5209f2a98b16
+      internalID: 2056620798
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_71
+      name: aerodactyl_Shoot_d5_f11
       rect:
         serializedVersion: 2
-        x: 628
-        y: 157
-        width: 31
-        height: 32
+        x: 616
+        y: 128
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4e1588d2e8db60c60800000000000000
-      internalID: 7784117424303395300
+      spriteID: 96107e4da3eef8b4c9369095e6da92fa
+      internalID: -1390337827
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_72
+      name: aerodactyl_Shoot_d6_f0
       rect:
         serializedVersion: 2
-        x: 11
-        y: 91
-        width: 33
-        height: 29
+        x: 0
+        y: 64
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6936bc945fa0310f0800000000000000
-      internalID: -1147561431428013162
+      spriteID: ccbfb87451fd3ad448466cb5b1544a14
+      internalID: -502728090
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_73
+      name: aerodactyl_Shoot_d6_f1
       rect:
         serializedVersion: 2
-        x: 72
-        y: 92
-        width: 32
-        height: 30
+        x: 56
+        y: 64
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a539ef6205a808580800000000000000
-      internalID: -8826903192789937318
+      spriteID: fd7d2f2552f7a324783f9f0e03b65691
+      internalID: -1839845867
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_74
+      name: aerodactyl_Shoot_d6_f2
       rect:
         serializedVersion: 2
-        x: 129
-        y: 92
-        width: 32
-        height: 30
+        x: 112
+        y: 64
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: aa0c56d049f40a8d0800000000000000
-      internalID: -2837180267944886102
+      spriteID: 35a07f0131d99bd469f9dbf78963ab91
+      internalID: -1215769534
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_75
+      name: aerodactyl_Shoot_d6_f3
       rect:
         serializedVersion: 2
-        x: 178
-        y: 93
-        width: 34
-        height: 32
+        x: 168
+        y: 64
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b123a1e6f13dbcc10800000000000000
-      internalID: 2074984185278902811
+      spriteID: 2e86f39be9fc466428682e049e561e35
+      internalID: -31885321
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_76
+      name: aerodactyl_Shoot_d6_f4
       rect:
         serializedVersion: 2
-        x: 227
-        y: 94
-        width: 38
-        height: 31
+        x: 224
+        y: 64
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4ffe01008823f8290800000000000000
-      internalID: -7886028862804398092
+      spriteID: 9620f2d10cf58a6498c3ce34ae757f87
+      internalID: 1181438930
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_77
+      name: aerodactyl_Shoot_d6_f5
       rect:
         serializedVersion: 2
-        x: 281
-        y: 94
-        width: 38
-        height: 31
+        x: 280
+        y: 64
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd7e1404eb7406ae0800000000000000
-      internalID: -1558166588622772260
+      spriteID: 9c12c4d2c6f29c44aa29efff893cb3e0
+      internalID: 947106427
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_78
+      name: aerodactyl_Shoot_d6_f6
       rect:
         serializedVersion: 2
-        x: 337
-        y: 93
-        width: 38
-        height: 31
+        x: 336
+        y: 64
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a78f386a92d136d60800000000000000
-      internalID: 7882175837553031290
+      spriteID: 0c31beb5c329d4246ba205e9884bea6e
+      internalID: -2046616646
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_79
+      name: aerodactyl_Shoot_d6_f7
       rect:
         serializedVersion: 2
-        x: 393
-        y: 94
-        width: 38
-        height: 31
+        x: 392
+        y: 64
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c2388f15f19abaa80800000000000000
-      internalID: -8454477923473652948
+      spriteID: de0ff2d3446a6e044bc0847c6e9e7c5c
+      internalID: -81883169
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_80
+      name: aerodactyl_Shoot_d6_f8
       rect:
         serializedVersion: 2
-        x: 449
-        y: 93
-        width: 38
-        height: 31
+        x: 448
+        y: 64
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7216e2b97a84fbb00800000000000000
-      internalID: 846475139669188903
+      spriteID: 7f159969b405fc64daa1e222be55de6e
+      internalID: -410745502
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_81
+      name: aerodactyl_Shoot_d6_f9
       rect:
         serializedVersion: 2
-        x: 505
-        y: 94
-        width: 38
-        height: 31
+        x: 504
+        y: 64
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ca6a1670207a2b530800000000000000
-      internalID: 3869338657020290732
+      spriteID: 0fc1485d68dfba64d8bca881565e5bd2
+      internalID: 586082546
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_82
+      name: aerodactyl_Shoot_d6_f10
       rect:
         serializedVersion: 2
-        x: 561
-        y: 93
-        width: 38
-        height: 31
+        x: 560
+        y: 64
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4f8e8b93dc65914c0800000000000000
-      internalID: -4316323328421205772
+      spriteID: ba53107e6c0dd13449a8f4b81192d4fe
+      internalID: 224612700
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_83
+      name: aerodactyl_Shoot_d6_f11
       rect:
         serializedVersion: 2
-        x: 624
-        y: 93
-        width: 34
-        height: 32
+        x: 616
+        y: 64
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec13cd9283afe6c80800000000000000
-      internalID: -8327443541834059314
+      spriteID: 3bf28ef5c620f5646aa127dbc6aef6c9
+      internalID: 945052713
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_84
+      name: aerodactyl_Shoot_d7_f0
       rect:
         serializedVersion: 2
-        x: 15
-        y: 30
-        width: 27
-        height: 27
+        x: 0
+        y: 0
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5b89b5a56b574ef0800000000000000
-      internalID: -124029972599174305
+      spriteID: c50404045f4e7aa409eb04f2c92a8e1c
+      internalID: -140151923
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_85
+      name: aerodactyl_Shoot_d7_f1
       rect:
         serializedVersion: 2
-        x: 72
-        y: 31
-        width: 28
-        height: 33
+        x: 56
+        y: 0
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fac3743611d9a2e20800000000000000
-      internalID: 3326643972772150447
+      spriteID: 339693877dd7f8542b427fe477aba574
+      internalID: -566785859
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_86
+      name: aerodactyl_Shoot_d7_f2
       rect:
         serializedVersion: 2
-        x: 129
-        y: 32
-        width: 28
-        height: 33
+        x: 112
+        y: 0
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5590e643455459610800000000000000
-      internalID: 1627283068323498325
+      spriteID: f19a29301e1a21d48925e0d4d923aa1f
+      internalID: -672630729
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_87
+      name: aerodactyl_Shoot_d7_f3
       rect:
         serializedVersion: 2
-        x: 182
-        y: 29
-        width: 30
-        height: 33
+        x: 168
+        y: 0
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 990366066c8786ce0800000000000000
-      internalID: -1411745689764482919
+      spriteID: bca7b374f82984343a47cafd4f9b6801
+      internalID: -657702669
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_88
+      name: aerodactyl_Shoot_d7_f4
       rect:
         serializedVersion: 2
-        x: 231
-        y: 24
-        width: 33
-        height: 33
+        x: 224
+        y: 0
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a03c2f0fafaf9ac80800000000000000
-      internalID: -8310835681644330230
+      spriteID: b0c762ee983e9704186f4bc7ada36fc1
+      internalID: -1169188007
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_89
+      name: aerodactyl_Shoot_d7_f5
       rect:
         serializedVersion: 2
-        x: 285
-        y: 22
-        width: 33
-        height: 33
+        x: 280
+        y: 0
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dcb6c100983ca1400800000000000000
-      internalID: 295763718725987277
+      spriteID: 593cdf157bc80f046be3b9bb5eb2bc4c
+      internalID: 1197556765
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_90
+      name: aerodactyl_Shoot_d7_f6
       rect:
         serializedVersion: 2
-        x: 340
-        y: 23
-        width: 33
-        height: 33
+        x: 336
+        y: 0
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3b982da74a4f763b0800000000000000
-      internalID: -5519173831046821453
+      spriteID: 1f5e6fc3bd061df488a3d9f3f1efa8ad
+      internalID: -131526287
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_91
+      name: aerodactyl_Shoot_d7_f7
       rect:
         serializedVersion: 2
-        x: 397
-        y: 22
-        width: 33
-        height: 33
+        x: 392
+        y: 0
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b374681905f372a30800000000000000
-      internalID: 4190387593562965819
+      spriteID: 02f2558242e14e444aeb12d0ee296233
+      internalID: -369501634
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_92
+      name: aerodactyl_Shoot_d7_f8
       rect:
         serializedVersion: 2
-        x: 452
-        y: 23
-        width: 33
-        height: 33
+        x: 448
+        y: 0
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3be06a31e3bc2bee0800000000000000
-      internalID: -1246710679350145357
+      spriteID: 306c375045db5454f88c8ee505d2af15
+      internalID: -1549348312
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_93
+      name: aerodactyl_Shoot_d7_f9
       rect:
         serializedVersion: 2
-        x: 509
-        y: 22
-        width: 33
-        height: 33
+        x: 504
+        y: 0
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: eb96280e884e4ff60800000000000000
-      internalID: 8067324109060729278
+      spriteID: 24109158ebf1a9448a68d32895f87204
+      internalID: 1298559829
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_94
+      name: aerodactyl_Shoot_d7_f10
       rect:
         serializedVersion: 2
-        x: 564
-        y: 23
-        width: 33
-        height: 33
+        x: 560
+        y: 0
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f41fff972d7a7a460800000000000000
-      internalID: 7252950247335260495
+      spriteID: 5ea41fae49f7c0d49948e6d1ed42065f
+      internalID: 150384854
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_95
+      name: aerodactyl_Shoot_d7_f11
       rect:
         serializedVersion: 2
-        x: 628
-        y: 27
-        width: 30
-        height: 33
+        x: 616
+        y: 0
+        width: 56
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6a1f234778874b760800000000000000
-      internalID: 7472730204879909286
+      spriteID: 8daf748434c8dad43ae111aa2e0d7e47
+      internalID: 835126606
       vertices: []
       indices: 
       edges: []
@@ -2513,7 +2526,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 4db65539c92a56d40a1a474e06b273d4
     internalID: 0
     vertices: []
     indices: 
@@ -2523,102 +2536,102 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shoot-Anim_0: -3384586819210364289
-      Shoot-Anim_1: -5801578410851538803
-      Shoot-Anim_10: -2381519067880806184
-      Shoot-Anim_11: -3093633348625514728
-      Shoot-Anim_12: -4272973820352523883
-      Shoot-Anim_13: 956279527475647912
-      Shoot-Anim_14: -5024157266320999329
-      Shoot-Anim_15: 4348823155784810911
-      Shoot-Anim_16: -8328096745056726840
-      Shoot-Anim_17: -7720615435101543419
-      Shoot-Anim_18: 435628763982116093
-      Shoot-Anim_19: 784097534554289888
-      Shoot-Anim_2: 2814634840575591994
-      Shoot-Anim_20: -3517191255773290281
-      Shoot-Anim_21: 6700019984155023460
-      Shoot-Anim_22: 3958307364648208130
-      Shoot-Anim_23: 1938456851098417074
-      Shoot-Anim_24: -8690479145730305734
-      Shoot-Anim_25: -3984332885997131676
-      Shoot-Anim_26: 5260890361149926409
-      Shoot-Anim_27: -574930240285284554
-      Shoot-Anim_28: -8629952454582684458
-      Shoot-Anim_29: -834015776214983811
-      Shoot-Anim_3: 4985456632395234691
-      Shoot-Anim_30: 5179037328297318565
-      Shoot-Anim_31: 2284829026829045803
-      Shoot-Anim_32: -1260880115136083229
-      Shoot-Anim_33: -4301172035161035806
-      Shoot-Anim_34: 1139100989800690940
-      Shoot-Anim_35: 2462425116263458757
-      Shoot-Anim_36: 804744999948457887
-      Shoot-Anim_37: -6069207566992380976
-      Shoot-Anim_38: 3978062953010386585
-      Shoot-Anim_39: -3901028581652890542
-      Shoot-Anim_4: -8246523010642919062
-      Shoot-Anim_40: -926540725540300164
-      Shoot-Anim_41: 5511501198413833589
-      Shoot-Anim_42: 8472079238390235733
-      Shoot-Anim_43: -1917037280687173979
-      Shoot-Anim_44: -3107073767066417224
-      Shoot-Anim_45: -6317519624945193416
-      Shoot-Anim_46: 8311320907720867059
-      Shoot-Anim_47: 3156656778295645484
-      Shoot-Anim_48: 1807841233098461067
-      Shoot-Anim_49: -549369229615867770
-      Shoot-Anim_5: 5190055081072813553
-      Shoot-Anim_50: 8998833711204174478
-      Shoot-Anim_51: -7340364484610888378
-      Shoot-Anim_52: -5392870624033641216
-      Shoot-Anim_53: -5304253428937312436
-      Shoot-Anim_54: 389470216719047718
-      Shoot-Anim_55: -6142064724596962244
-      Shoot-Anim_56: 8784959438537494891
-      Shoot-Anim_57: 937194206561117183
-      Shoot-Anim_58: 6755382130298080207
-      Shoot-Anim_59: 6553901838268109071
-      Shoot-Anim_6: 3684805424997142856
-      Shoot-Anim_60: -7819543967787093679
-      Shoot-Anim_61: 5544034002434800460
-      Shoot-Anim_62: 1964666382270225812
-      Shoot-Anim_63: 776303327315072629
-      Shoot-Anim_64: -104660456446151889
-      Shoot-Anim_65: -6153204243364665539
-      Shoot-Anim_66: 1331864942811514114
-      Shoot-Anim_67: 8768420516481371996
-      Shoot-Anim_68: 2533707237198477145
-      Shoot-Anim_69: -7654682051103186660
-      Shoot-Anim_7: -6558645695815182079
-      Shoot-Anim_70: -3905153081751531284
-      Shoot-Anim_71: 7784117424303395300
-      Shoot-Anim_72: -1147561431428013162
-      Shoot-Anim_73: -8826903192789937318
-      Shoot-Anim_74: -2837180267944886102
-      Shoot-Anim_75: 2074984185278902811
-      Shoot-Anim_76: -7886028862804398092
-      Shoot-Anim_77: -1558166588622772260
-      Shoot-Anim_78: 7882175837553031290
-      Shoot-Anim_79: -8454477923473652948
-      Shoot-Anim_8: -3908728534880072015
-      Shoot-Anim_80: 846475139669188903
-      Shoot-Anim_81: 3869338657020290732
-      Shoot-Anim_82: -4316323328421205772
-      Shoot-Anim_83: -8327443541834059314
-      Shoot-Anim_84: -124029972599174305
-      Shoot-Anim_85: 3326643972772150447
-      Shoot-Anim_86: 1627283068323498325
-      Shoot-Anim_87: -1411745689764482919
-      Shoot-Anim_88: -8310835681644330230
-      Shoot-Anim_89: 295763718725987277
-      Shoot-Anim_9: -6241020388797291846
-      Shoot-Anim_90: -5519173831046821453
-      Shoot-Anim_91: 4190387593562965819
-      Shoot-Anim_92: -1246710679350145357
-      Shoot-Anim_93: 8067324109060729278
-      Shoot-Anim_94: 7252950247335260495
-      Shoot-Anim_95: 7472730204879909286
+      aerodactyl_Shoot_d0_f0: -1739298141
+      aerodactyl_Shoot_d0_f1: 1599371579
+      aerodactyl_Shoot_d0_f10: -1402753549
+      aerodactyl_Shoot_d0_f11: 2003504154
+      aerodactyl_Shoot_d0_f2: -334962127
+      aerodactyl_Shoot_d0_f3: 1384032642
+      aerodactyl_Shoot_d0_f4: 152502015
+      aerodactyl_Shoot_d0_f5: -1137137332
+      aerodactyl_Shoot_d0_f6: 1749754764
+      aerodactyl_Shoot_d0_f7: -1157007248
+      aerodactyl_Shoot_d0_f8: 1652511734
+      aerodactyl_Shoot_d0_f9: -1574984010
+      aerodactyl_Shoot_d1_f0: -831221424
+      aerodactyl_Shoot_d1_f1: -1719647153
+      aerodactyl_Shoot_d1_f10: -1613543552
+      aerodactyl_Shoot_d1_f11: 1201608002
+      aerodactyl_Shoot_d1_f2: 1850427327
+      aerodactyl_Shoot_d1_f3: -211462736
+      aerodactyl_Shoot_d1_f4: -1202870294
+      aerodactyl_Shoot_d1_f5: -1198541354
+      aerodactyl_Shoot_d1_f6: -1877352687
+      aerodactyl_Shoot_d1_f7: -1669989157
+      aerodactyl_Shoot_d1_f8: -96626423
+      aerodactyl_Shoot_d1_f9: -1425176324
+      aerodactyl_Shoot_d2_f0: -1813663416
+      aerodactyl_Shoot_d2_f1: -1088931942
+      aerodactyl_Shoot_d2_f10: -1579650997
+      aerodactyl_Shoot_d2_f11: -702429031
+      aerodactyl_Shoot_d2_f2: 844759884
+      aerodactyl_Shoot_d2_f3: -656814103
+      aerodactyl_Shoot_d2_f4: 992306023
+      aerodactyl_Shoot_d2_f5: 1628697738
+      aerodactyl_Shoot_d2_f6: 1002021209
+      aerodactyl_Shoot_d2_f7: -1156990892
+      aerodactyl_Shoot_d2_f8: 1094518249
+      aerodactyl_Shoot_d2_f9: 1277551911
+      aerodactyl_Shoot_d3_f0: 1414032443
+      aerodactyl_Shoot_d3_f1: 1081438612
+      aerodactyl_Shoot_d3_f10: -128698196
+      aerodactyl_Shoot_d3_f11: 659355327
+      aerodactyl_Shoot_d3_f2: 1981318409
+      aerodactyl_Shoot_d3_f3: -371436635
+      aerodactyl_Shoot_d3_f4: -18430826
+      aerodactyl_Shoot_d3_f5: -2102986438
+      aerodactyl_Shoot_d3_f6: 1511826926
+      aerodactyl_Shoot_d3_f7: -1278875316
+      aerodactyl_Shoot_d3_f8: -65154283
+      aerodactyl_Shoot_d3_f9: 1936584884
+      aerodactyl_Shoot_d4_f0: -226594985
+      aerodactyl_Shoot_d4_f1: 1942594565
+      aerodactyl_Shoot_d4_f10: -5011406
+      aerodactyl_Shoot_d4_f11: -2066183520
+      aerodactyl_Shoot_d4_f2: 1235219399
+      aerodactyl_Shoot_d4_f3: -811735891
+      aerodactyl_Shoot_d4_f4: -1973624117
+      aerodactyl_Shoot_d4_f5: 805065217
+      aerodactyl_Shoot_d4_f6: -1151599349
+      aerodactyl_Shoot_d4_f7: 1049562278
+      aerodactyl_Shoot_d4_f8: 1457340064
+      aerodactyl_Shoot_d4_f9: -1304282005
+      aerodactyl_Shoot_d5_f0: 1753519587
+      aerodactyl_Shoot_d5_f1: -527588256
+      aerodactyl_Shoot_d5_f10: 2056620798
+      aerodactyl_Shoot_d5_f11: -1390337827
+      aerodactyl_Shoot_d5_f2: -1638658671
+      aerodactyl_Shoot_d5_f3: 15967289
+      aerodactyl_Shoot_d5_f4: -165545467
+      aerodactyl_Shoot_d5_f5: 837879092
+      aerodactyl_Shoot_d5_f6: -1514459758
+      aerodactyl_Shoot_d5_f7: 37013144
+      aerodactyl_Shoot_d5_f8: -1250719755
+      aerodactyl_Shoot_d5_f9: -771260010
+      aerodactyl_Shoot_d6_f0: -502728090
+      aerodactyl_Shoot_d6_f1: -1839845867
+      aerodactyl_Shoot_d6_f10: 224612700
+      aerodactyl_Shoot_d6_f11: 945052713
+      aerodactyl_Shoot_d6_f2: -1215769534
+      aerodactyl_Shoot_d6_f3: -31885321
+      aerodactyl_Shoot_d6_f4: 1181438930
+      aerodactyl_Shoot_d6_f5: 947106427
+      aerodactyl_Shoot_d6_f6: -2046616646
+      aerodactyl_Shoot_d6_f7: -81883169
+      aerodactyl_Shoot_d6_f8: -410745502
+      aerodactyl_Shoot_d6_f9: 586082546
+      aerodactyl_Shoot_d7_f0: -140151923
+      aerodactyl_Shoot_d7_f1: -566785859
+      aerodactyl_Shoot_d7_f10: 150384854
+      aerodactyl_Shoot_d7_f11: 835126606
+      aerodactyl_Shoot_d7_f2: -672630729
+      aerodactyl_Shoot_d7_f3: -657702669
+      aerodactyl_Shoot_d7_f4: -1169188007
+      aerodactyl_Shoot_d7_f5: 1197556765
+      aerodactyl_Shoot_d7_f6: -131526287
+      aerodactyl_Shoot_d7_f7: -369501634
+      aerodactyl_Shoot_d7_f8: -1549348312
+      aerodactyl_Shoot_d7_f9: 1298559829
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

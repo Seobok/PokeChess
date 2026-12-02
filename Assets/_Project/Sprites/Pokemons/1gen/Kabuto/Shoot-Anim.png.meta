@@ -298,7 +298,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -312,7 +312,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -336,7 +336,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -370,1941 +370,1954 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shoot-Anim_0
+      name: kabuto_Shoot_d0_f0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 232
-        width: 20
-        height: 18
+        x: 0
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f7a3f7168388701d0800000000000000
-      internalID: -3384586819210364289
+      spriteID: 191c607e543e7c940827f948e9d17ce1
+      internalID: -538128314
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_1
+      name: kabuto_Shoot_d0_f1
       rect:
         serializedVersion: 2
-        x: 38
-        y: 233
-        width: 20
-        height: 18
+        x: 32
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d886e946c27ac7fa0800000000000000
-      internalID: -5801578410851538803
+      spriteID: e076abaac6867d54a914af853eceb47b
+      internalID: 1744874763
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_2
+      name: kabuto_Shoot_d0_f2
       rect:
         serializedVersion: 2
-        x: 70
-        y: 235
-        width: 20
-        height: 18
+        x: 64
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a3642f499779f0720800000000000000
-      internalID: 2814634840575591994
+      spriteID: ac31e16e113c65e4982d4d1dc2338ce6
+      internalID: -1059581430
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_3
+      name: kabuto_Shoot_d0_f3
       rect:
         serializedVersion: 2
-        x: 102
-        y: 235
-        width: 20
-        height: 16
+        x: 96
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38d7801a466ef2540800000000000000
-      internalID: 4985456632395234691
+      spriteID: da56e58ce53da8948a1efc7e52d60c68
+      internalID: 986456450
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_4
+      name: kabuto_Shoot_d0_f4
       rect:
         serializedVersion: 2
-        x: 134
-        y: 236
-        width: 20
-        height: 16
+        x: 128
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a614b8683077e8d80800000000000000
-      internalID: -8246523010642919062
+      spriteID: 1025b5aa4884a9444b3f12004b03f40d
+      internalID: -1881985159
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_5
+      name: kabuto_Shoot_d0_f5
       rect:
         serializedVersion: 2
-        x: 166
-        y: 236
-        width: 20
-        height: 17
+        x: 160
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1f56e002997c60840800000000000000
-      internalID: 5190055081072813553
+      spriteID: 4e4326527fb89d0458fad5494f7a357b
+      internalID: 1054295278
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_6
+      name: kabuto_Shoot_d0_f6
       rect:
         serializedVersion: 2
-        x: 198
-        y: 234
-        width: 20
-        height: 17
+        x: 192
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8411367d20f032330800000000000000
-      internalID: 3684805424997142856
+      spriteID: b7bb83d00267adb49ba20f987568c7a3
+      internalID: 375218805
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_7
+      name: kabuto_Shoot_d0_f7
       rect:
         serializedVersion: 2
-        x: 231
-        y: 234
-        width: 20
-        height: 17
+        x: 224
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1099a452d720bf4a0800000000000000
-      internalID: -6558645695815182079
+      spriteID: 055c01aa85e3e814aa99eb38dfd0b125
+      internalID: -857306137
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_8
+      name: kabuto_Shoot_d0_f8
       rect:
         serializedVersion: 2
-        x: 262
-        y: 234
-        width: 20
-        height: 17
+        x: 256
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1be4a0b5b1861c9c0800000000000000
-      internalID: -3908728534880072015
+      spriteID: 410ece52fbd4e0f49a7e28c57c8c6eaf
+      internalID: -344610407
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_9
+      name: kabuto_Shoot_d0_f9
       rect:
         serializedVersion: 2
-        x: 295
-        y: 234
-        width: 20
-        height: 17
+        x: 288
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ab264c1d5017369a0800000000000000
-      internalID: -6241020388797291846
+      spriteID: c437bf5e9f675524daf4d40888c37659
+      internalID: 1168174292
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_10
+      name: kabuto_Shoot_d0_f10
       rect:
         serializedVersion: 2
-        x: 326
-        y: 234
-        width: 20
-        height: 17
+        x: 320
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8d8252d860523fed0800000000000000
-      internalID: -2381519067880806184
+      spriteID: 82473dcfa5e064748b9941d4d834f1fa
+      internalID: 1231413223
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_11
+      name: kabuto_Shoot_d1_f0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 199
-        width: 23
-        height: 18
+        x: 0
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 81fbfd53cd43115d0800000000000000
-      internalID: -3093633348625514728
+      spriteID: 5bf9ee39b90d55142b92bae0784e279d
+      internalID: 1549701335
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_12
+      name: kabuto_Shoot_d1_f1
       rect:
         serializedVersion: 2
-        x: 37
-        y: 200
-        width: 23
-        height: 18
+        x: 32
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 591185713f853b4c0800000000000000
-      internalID: -4272973820352523883
+      spriteID: c4608287ef2ae8845b528efaf98fb5a4
+      internalID: -1673382948
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_13
+      name: kabuto_Shoot_d1_f2
       rect:
         serializedVersion: 2
-        x: 67
-        y: 202
-        width: 23
-        height: 18
+        x: 64
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a51a25e923654d00800000000000000
-      internalID: 956279527475647912
+      spriteID: d3accf29326a3434abe5ae09771074c4
+      internalID: 441624415
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_14
+      name: kabuto_Shoot_d1_f3
       rect:
         serializedVersion: 2
-        x: 100
-        y: 204
-        width: 20
-        height: 17
+        x: 96
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5c3d3dd59b964ab0800000000000000
-      internalID: -5024157266320999329
+      spriteID: cc031db1bfeee734684188277d7dfba2
+      internalID: -299450866
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_15
+      name: kabuto_Shoot_d1_f4
       rect:
         serializedVersion: 2
-        x: 133
-        y: 204
-        width: 20
-        height: 17
+        x: 128
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f910c8f7e9f1a5c30800000000000000
-      internalID: 4348823155784810911
+      spriteID: 26dedf161ed4ba0408e577a390a7e0c9
+      internalID: -647858854
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_16
+      name: kabuto_Shoot_d1_f5
       rect:
         serializedVersion: 2
-        x: 168
-        y: 204
-        width: 18
-        height: 18
+        x: 160
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c09ecf6228ac6c80800000000000000
-      internalID: -8328096745056726840
+      spriteID: d136235862b9d5b4d80ca2ca321171c9
+      internalID: 564801509
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_17
+      name: kabuto_Shoot_d1_f6
       rect:
         serializedVersion: 2
-        x: 200
-        y: 201
-        width: 18
-        height: 18
+        x: 192
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 504ef57da2ddad490800000000000000
-      internalID: -7720615435101543419
+      spriteID: 5a5709147964c6d4895b9ef13e5d1749
+      internalID: -418431283
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_18
+      name: kabuto_Shoot_d1_f7
       rect:
         serializedVersion: 2
-        x: 233
-        y: 202
-        width: 18
-        height: 18
+        x: 224
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: df4b8138d0aab0600800000000000000
-      internalID: 435628763982116093
+      spriteID: 3226a90e401f66640ae18afdbb9b22ae
+      internalID: -234247776
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_19
+      name: kabuto_Shoot_d1_f8
       rect:
         serializedVersion: 2
-        x: 264
-        y: 201
-        width: 18
-        height: 18
+        x: 256
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0e63e58ad8ca1ea00800000000000000
-      internalID: 784097534554289888
+      spriteID: 6a48a7a10bd22dc44bde2aa0fd04de9f
+      internalID: 1650495637
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_20
+      name: kabuto_Shoot_d1_f9
       rect:
         serializedVersion: 2
-        x: 297
-        y: 202
-        width: 18
-        height: 18
+        x: 288
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7d0e580103d603fc0800000000000000
-      internalID: -3517191255773290281
+      spriteID: b5c0fe3e2ff8f374c94e4a9244db3255
+      internalID: -1532217131
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_21
+      name: kabuto_Shoot_d1_f10
       rect:
         serializedVersion: 2
-        x: 328
-        y: 201
-        width: 18
-        height: 18
+        x: 320
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 46814976da04bfc50800000000000000
-      internalID: 6700019984155023460
+      spriteID: 25e173c5c2bc958429e6ce668339be1a
+      internalID: -2020204268
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_22
+      name: kabuto_Shoot_d2_f0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 168
-        width: 22
-        height: 19
+        x: 0
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2074bad739bbee630800000000000000
-      internalID: 3958307364648208130
+      spriteID: 8aca3480b3e8c5e48bd1159fd82c6622
+      internalID: -1463180178
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_23
+      name: kabuto_Shoot_d2_f1
       rect:
         serializedVersion: 2
-        x: 37
-        y: 168
-        width: 22
-        height: 19
+        x: 32
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2b7b4265c38c6ea10800000000000000
-      internalID: 1938456851098417074
+      spriteID: b494ca07e4c298e4ca7203be13b8b8a7
+      internalID: -2129830116
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_24
+      name: kabuto_Shoot_d2_f2
       rect:
         serializedVersion: 2
-        x: 67
-        y: 168
-        width: 22
-        height: 19
+        x: 64
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a311ec6d247356780800000000000000
-      internalID: -8690479145730305734
+      spriteID: 22b0843c5d007f942b29a54b00e8909f
+      internalID: -1488985123
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_25
+      name: kabuto_Shoot_d2_f3
       rect:
         serializedVersion: 2
-        x: 101
-        y: 169
-        width: 19
-        height: 19
+        x: 96
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 468eb3f995ec4b8c0800000000000000
-      internalID: -3984332885997131676
+      spriteID: 16642bcbec342744cb21ff8fc7f5f478
+      internalID: -1924546365
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_26
+      name: kabuto_Shoot_d2_f4
       rect:
         serializedVersion: 2
-        x: 134
-        y: 170
-        width: 19
-        height: 19
+        x: 128
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 90c2e9af8ef620940800000000000000
-      internalID: 5260890361149926409
+      spriteID: 5ea9be49c5a58cb44945ce7f82e71a7f
+      internalID: 2083592513
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_27
+      name: kabuto_Shoot_d2_f5
       rect:
         serializedVersion: 2
-        x: 169
-        y: 172
-        width: 17
-        height: 20
+        x: 160
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6376a291eff6508f0800000000000000
-      internalID: -574930240285284554
+      spriteID: ca2799842bfc19a44985183bf253f609
+      internalID: 2059715989
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_28
+      name: kabuto_Shoot_d2_f6
       rect:
         serializedVersion: 2
-        x: 202
-        y: 169
-        width: 17
-        height: 20
+        x: 192
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6d4b61c47ff3c3880800000000000000
-      internalID: -8629952454582684458
+      spriteID: e963b361d359cae489aec7f2e764ea59
+      internalID: -1501140155
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_29
+      name: kabuto_Shoot_d2_f7
       rect:
         serializedVersion: 2
-        x: 235
-        y: 169
-        width: 17
-        height: 20
+        x: 224
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d7b52a1021bfc64f0800000000000000
-      internalID: -834015776214983811
+      spriteID: c43a0c179b7a9c44595128fa332cc7ff
+      internalID: 900965527
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_30
+      name: kabuto_Shoot_d2_f8
       rect:
         serializedVersion: 2
-        x: 266
-        y: 169
-        width: 17
-        height: 20
+        x: 256
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5a856a7a203afd740800000000000000
-      internalID: 5179037328297318565
+      spriteID: 83d3bca9aa9416e479a5664ac5782796
+      internalID: 732988261
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_31
+      name: kabuto_Shoot_d2_f9
       rect:
         serializedVersion: 2
-        x: 299
-        y: 169
-        width: 17
-        height: 20
+        x: 288
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b2095a4f4e755bf10800000000000000
-      internalID: 2284829026829045803
+      spriteID: c6e3b128e96d2044ba566fea3c8820df
+      internalID: 51459294
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_32
+      name: kabuto_Shoot_d2_f10
       rect:
         serializedVersion: 2
-        x: 330
-        y: 169
-        width: 17
-        height: 20
+        x: 320
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3eac5f83734708ee0800000000000000
-      internalID: -1260880115136083229
+      spriteID: 1ce9117de77607b459818d751f5ad38c
+      internalID: 2154347
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_33
+      name: kabuto_Shoot_d3_f0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 136
-        width: 21
-        height: 20
+        x: 0
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2ebe16692da2f44c0800000000000000
-      internalID: -4301172035161035806
+      spriteID: cb42d8f552525c74baa5e20bff43c1bc
+      internalID: -905167783
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_34
+      name: kabuto_Shoot_d3_f1
       rect:
         serializedVersion: 2
-        x: 39
-        y: 135
-        width: 21
-        height: 20
+        x: 32
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cf4bd54a056eecf00800000000000000
-      internalID: 1139100989800690940
+      spriteID: 86c2a5b1969666c4a99e22e6c02089de
+      internalID: 1024508871
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_35
+      name: kabuto_Shoot_d3_f2
       rect:
         serializedVersion: 2
-        x: 69
-        y: 133
-        width: 21
-        height: 20
+        x: 64
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5c722e4c89a4c2220800000000000000
-      internalID: 2462425116263458757
+      spriteID: bb7e1df2a6e83974dbb89a717a118bd0
+      internalID: -1793503973
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_36
+      name: kabuto_Shoot_d3_f3
       rect:
         serializedVersion: 2
-        x: 103
-        y: 135
-        width: 18
-        height: 19
+        x: 96
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f9713b050570b2b00800000000000000
-      internalID: 804744999948457887
+      spriteID: 4d644b8c7ade079419dcfd14f067288c
+      internalID: -211155695
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_37
+      name: kabuto_Shoot_d3_f4
       rect:
         serializedVersion: 2
-        x: 136
-        y: 138
-        width: 18
-        height: 19
+        x: 128
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0db6e45bfd7d5cba0800000000000000
-      internalID: -6069207566992380976
+      spriteID: 76108bf2b6964744da1a9611c36bdbdb
+      internalID: 288386725
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_38
+      name: kabuto_Shoot_d3_f5
       rect:
         serializedVersion: 2
-        x: 169
-        y: 141
-        width: 18
-        height: 19
+        x: 160
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9965358dd2be43730800000000000000
-      internalID: 3978062953010386585
+      spriteID: 38e6b488c308509479e5943adce4e2e9
+      internalID: 228284773
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_39
+      name: kabuto_Shoot_d3_f6
       rect:
         serializedVersion: 2
-        x: 201
-        y: 138
-        width: 18
-        height: 19
+        x: 192
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 25cfeeb6c23ccd9c0800000000000000
-      internalID: -3901028581652890542
+      spriteID: f2a1fff400117eb41b97bc5e86336729
+      internalID: 2096794454
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_40
+      name: kabuto_Shoot_d3_f7
       rect:
         serializedVersion: 2
-        x: 234
-        y: 137
-        width: 18
-        height: 19
+        x: 224
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c7adc308e144423f0800000000000000
-      internalID: -926540725540300164
+      spriteID: 32d6437823ba22f4eb23cd2f47a5ea7f
+      internalID: 801966711
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_41
+      name: kabuto_Shoot_d3_f8
       rect:
         serializedVersion: 2
-        x: 265
-        y: 138
-        width: 18
-        height: 19
+        x: 256
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 575a8968329cc7c40800000000000000
-      internalID: 5511501198413833589
+      spriteID: 20a7de9d1f5303e4d8231de8a860edc4
+      internalID: -1976098064
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_42
+      name: kabuto_Shoot_d3_f9
       rect:
         serializedVersion: 2
-        x: 298
-        y: 137
-        width: 18
-        height: 19
+        x: 288
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 55246392e2fd29570800000000000000
-      internalID: 8472079238390235733
+      spriteID: aa678542d9a43b4429f57c66e04b5f9e
+      internalID: -190478813
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_43
+      name: kabuto_Shoot_d3_f10
       rect:
         serializedVersion: 2
-        x: 329
-        y: 138
-        width: 18
-        height: 19
+        x: 320
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5aec57700c05565e0800000000000000
-      internalID: -1917037280687173979
+      spriteID: 50df9b6a7a2524e4ea5b3832a8de5279
+      internalID: -1579429366
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_44
+      name: kabuto_Shoot_d4_f0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 104
-        width: 22
-        height: 18
+        x: 0
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8b7421feed471e4d0800000000000000
-      internalID: -3107073767066417224
+      spriteID: e53158084f9952f49bd1002ad0b3c872
+      internalID: 1430298906
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_45
+      name: kabuto_Shoot_d4_f1
       rect:
         serializedVersion: 2
-        x: 37
-        y: 103
-        width: 22
-        height: 18
+        x: 32
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 83e259d6f59a358a0800000000000000
-      internalID: -6317519624945193416
+      spriteID: f7fefdb780acf6c4680892d3a71c1ff9
+      internalID: 16307615
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_46
+      name: kabuto_Shoot_d4_f2
       rect:
         serializedVersion: 2
-        x: 69
-        y: 101
-        width: 22
-        height: 18
+        x: 64
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3fcbafe845eb75370800000000000000
-      internalID: 8311320907720867059
+      spriteID: 8b7002700b09e9846b4cad197c81fb8a
+      internalID: 1361357473
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_47
+      name: kabuto_Shoot_d4_f3
       rect:
         serializedVersion: 2
-        x: 102
-        y: 102
-        width: 20
-        height: 20
+        x: 96
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c25142c7d92becb20800000000000000
-      internalID: 3156656778295645484
+      spriteID: e52500c709ebc6941b6ad9d07468cb44
+      internalID: -764783388
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_48
+      name: kabuto_Shoot_d4_f4
       rect:
         serializedVersion: 2
-        x: 134
-        y: 106
-        width: 20
-        height: 20
+        x: 128
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8f432de50eb61910800000000000000
-      internalID: 1807841233098461067
+      spriteID: c0933fab640d1e94dbc848833a6ac159
+      internalID: 1880029888
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_49
+      name: kabuto_Shoot_d4_f5
       rect:
         serializedVersion: 2
-        x: 166
-        y: 108
-        width: 20
-        height: 20
+        x: 160
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 688573aa89f3068f0800000000000000
-      internalID: -549369229615867770
+      spriteID: 28b12d5936c212e458bcda5c8b3b7786
+      internalID: 839180952
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_50
+      name: kabuto_Shoot_d4_f6
       rect:
         serializedVersion: 2
-        x: 198
-        y: 105
-        width: 20
-        height: 20
+        x: 192
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e8a822d159742ec70800000000000000
-      internalID: 8998833711204174478
+      spriteID: fb51836d708af124fbea866480677196
+      internalID: -1523341609
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_51
+      name: kabuto_Shoot_d4_f7
       rect:
         serializedVersion: 2
-        x: 231
-        y: 105
-        width: 20
-        height: 20
+        x: 224
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 64defd46469c12a90800000000000000
-      internalID: -7340364484610888378
+      spriteID: d20a6a684d0a15340a2331d69eec0cfb
+      internalID: -220539924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_52
+      name: kabuto_Shoot_d4_f8
       rect:
         serializedVersion: 2
-        x: 262
-        y: 105
-        width: 20
-        height: 20
+        x: 256
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00de5d67dbca825b0800000000000000
-      internalID: -5392870624033641216
+      spriteID: 747ad618fd0acc64caa1d534e960e609
+      internalID: -989501210
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_53
+      name: kabuto_Shoot_d4_f9
       rect:
         serializedVersion: 2
-        x: 295
-        y: 105
-        width: 20
-        height: 20
+        x: 288
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c473b890c918366b0800000000000000
-      internalID: -5304253428937312436
+      spriteID: 703ab4cb8cb677a45b5d3643a3ffc686
+      internalID: -1469890080
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_54
+      name: kabuto_Shoot_d4_f10
       rect:
         serializedVersion: 2
-        x: 326
-        y: 105
-        width: 20
-        height: 20
+        x: 320
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 62c122e391da76500800000000000000
-      internalID: 389470216719047718
+      spriteID: 817dbb85b6c8a4444ad45c595171af5f
+      internalID: -1400906398
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_55
+      name: kabuto_Shoot_d5_f0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 71
-        width: 21
-        height: 20
+        x: 0
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c3cc0fecca003caa0800000000000000
-      internalID: -6142064724596962244
+      spriteID: 96d5c71192f81804ebaa23a9c1efd6ce
+      internalID: 2141613782
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_56
+      name: kabuto_Shoot_d5_f1
       rect:
         serializedVersion: 2
-        x: 36
-        y: 70
-        width: 21
-        height: 20
+        x: 32
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b611e3c80127ae970800000000000000
-      internalID: 8784959438537494891
+      spriteID: ff7bc97dd0032454684dd0c7e54f2a4f
+      internalID: -902281154
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_57
+      name: kabuto_Shoot_d5_f2
       rect:
         serializedVersion: 2
-        x: 70
-        y: 68
-        width: 21
-        height: 20
+        x: 64
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ff321a75a25910d00800000000000000
-      internalID: 937194206561117183
+      spriteID: 53be706743dddee44a9e8a8140cc31ef
+      internalID: -628907355
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_58
+      name: kabuto_Shoot_d5_f3
       rect:
         serializedVersion: 2
-        x: 103
-        y: 71
-        width: 18
-        height: 19
+        x: 96
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fcb40768140ffbd50800000000000000
-      internalID: 6755382130298080207
+      spriteID: 83afd653ed9816e489ab40c1516f8aca
+      internalID: 493154763
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_59
+      name: kabuto_Shoot_d5_f4
       rect:
         serializedVersion: 2
-        x: 134
-        y: 74
-        width: 18
-        height: 19
+        x: 128
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f0110c27ff224fa50800000000000000
-      internalID: 6553901838268109071
+      spriteID: 15d5970507caab242a1503065ab191d0
+      internalID: -1609398006
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_60
+      name: kabuto_Shoot_d5_f5
       rect:
         serializedVersion: 2
-        x: 165
-        y: 77
-        width: 18
-        height: 19
+        x: 160
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1517086e0366b7390800000000000000
-      internalID: -7819543967787093679
+      spriteID: 7ae72ee08ca924941a72bd19bc70a673
+      internalID: -986331147
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_61
+      name: kabuto_Shoot_d5_f6
       rect:
         serializedVersion: 2
-        x: 197
-        y: 74
-        width: 18
-        height: 19
+        x: 192
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c4b30d93d8d50fc40800000000000000
-      internalID: 5544034002434800460
+      spriteID: 8042aac4e04fb9c46bc15a9d996a946d
+      internalID: -266717407
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_62
+      name: kabuto_Shoot_d5_f7
       rect:
         serializedVersion: 2
-        x: 228
-        y: 73
-        width: 18
-        height: 19
+        x: 224
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 49d5e595aa5e34b10800000000000000
-      internalID: 1964666382270225812
+      spriteID: dc0e6b4df856e91488e1eb520f8cb000
+      internalID: 424001950
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_63
+      name: kabuto_Shoot_d5_f8
       rect:
         serializedVersion: 2
-        x: 261
-        y: 74
-        width: 18
-        height: 19
+        x: 256
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 576919e53cbf5ca00800000000000000
-      internalID: 776303327315072629
+      spriteID: 96d34219e954597439e6c7825f8297b8
+      internalID: 670585305
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_64
+      name: kabuto_Shoot_d5_f9
       rect:
         serializedVersion: 2
-        x: 292
-        y: 73
-        width: 18
-        height: 19
+        x: 288
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f233f7f8edb2c8ef0800000000000000
-      internalID: -104660456446151889
+      spriteID: 4f42090a890709547844348cf3d14b47
+      internalID: 1337794928
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_65
+      name: kabuto_Shoot_d5_f10
       rect:
         serializedVersion: 2
-        x: 325
-        y: 74
-        width: 18
-        height: 19
+        x: 320
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d37a2db775d6b9aa0800000000000000
-      internalID: -6153204243364665539
+      spriteID: 5e4b5675acbbfa04792eaeff95e3667e
+      internalID: 2112384193
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_66
+      name: kabuto_Shoot_d6_f0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 39
-        width: 22
-        height: 19
+        x: 0
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2058315eb1cbb7210800000000000000
-      internalID: 1331864942811514114
+      spriteID: 532cd39e6be792f418940e6aae4014cb
+      internalID: -1917953800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_67
+      name: kabuto_Shoot_d6_f1
       rect:
         serializedVersion: 2
-        x: 37
-        y: 39
-        width: 22
-        height: 19
+        x: 32
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5f8e1ea000bfa970800000000000000
-      internalID: 8768420516481371996
+      spriteID: b097cbe36af6fb64a991b763bfd4e85d
+      internalID: 1203964472
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_68
+      name: kabuto_Shoot_d6_f2
       rect:
         serializedVersion: 2
-        x: 71
-        y: 39
-        width: 22
-        height: 19
+        x: 64
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9573d0ede49892320800000000000000
-      internalID: 2533707237198477145
+      spriteID: b7e0d613190c9ce44ab5bd29b66f990e
+      internalID: -180874975
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_69
+      name: kabuto_Shoot_d6_f3
       rect:
         serializedVersion: 2
-        x: 104
-        y: 41
-        width: 19
-        height: 19
+        x: 96
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c11af631b3b15c590800000000000000
-      internalID: -7654682051103186660
+      spriteID: 2dfbc825a67f8da45860484864c13e55
+      internalID: -1958653625
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_70
+      name: kabuto_Shoot_d6_f4
       rect:
         serializedVersion: 2
-        x: 135
-        y: 42
-        width: 19
-        height: 19
+        x: 128
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ce09da866fb1ec9c0800000000000000
-      internalID: -3905153081751531284
+      spriteID: 9297da57582e99a4eb92f0b6a4015428
+      internalID: 627129820
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_71
+      name: kabuto_Shoot_d6_f5
       rect:
         serializedVersion: 2
-        x: 166
-        y: 44
-        width: 17
-        height: 20
+        x: 160
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4e1588d2e8db60c60800000000000000
-      internalID: 7784117424303395300
+      spriteID: 59f1bb0bf4b4b3a47b49b57d5d38c3d8
+      internalID: 1962345192
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_72
+      name: kabuto_Shoot_d6_f6
       rect:
         serializedVersion: 2
-        x: 197
-        y: 41
-        width: 17
-        height: 20
+        x: 192
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6936bc945fa0310f0800000000000000
-      internalID: -1147561431428013162
+      spriteID: 1639c4585948add47beebe2793e74bad
+      internalID: -2075731494
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_73
+      name: kabuto_Shoot_d6_f7
       rect:
         serializedVersion: 2
-        x: 228
-        y: 41
-        width: 17
-        height: 20
+        x: 224
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a539ef6205a808580800000000000000
-      internalID: -8826903192789937318
+      spriteID: 577f67c92d65a064b97afe0b2cacea69
+      internalID: -2129597074
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_74
+      name: kabuto_Shoot_d6_f8
       rect:
         serializedVersion: 2
-        x: 261
-        y: 41
-        width: 17
-        height: 20
+        x: 256
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: aa0c56d049f40a8d0800000000000000
-      internalID: -2837180267944886102
+      spriteID: 75e26b16d99111149b21402869dd1f8d
+      internalID: -894299507
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_75
+      name: kabuto_Shoot_d6_f9
       rect:
         serializedVersion: 2
-        x: 292
-        y: 41
-        width: 17
-        height: 20
+        x: 288
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b123a1e6f13dbcc10800000000000000
-      internalID: 2074984185278902811
+      spriteID: 950a83177357aff46a0c940ec800ce10
+      internalID: -513760080
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_76
+      name: kabuto_Shoot_d6_f10
       rect:
         serializedVersion: 2
-        x: 325
-        y: 41
-        width: 17
-        height: 20
+        x: 320
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4ffe01008823f8290800000000000000
-      internalID: -7886028862804398092
+      spriteID: 8995d7b69a4f29144b97ff409d61d0f5
+      internalID: 1433379468
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_77
+      name: kabuto_Shoot_d7_f0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 6
-        width: 23
-        height: 18
+        x: 0
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd7e1404eb7406ae0800000000000000
-      internalID: -1558166588622772260
+      spriteID: 4a848da4ac8eb80429c7e4c39c43f9e0
+      internalID: -2080496563
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_78
+      name: kabuto_Shoot_d7_f1
       rect:
         serializedVersion: 2
-        x: 36
-        y: 7
-        width: 23
-        height: 18
+        x: 32
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a78f386a92d136d60800000000000000
-      internalID: 7882175837553031290
+      spriteID: 440b9fbfb2c2fd84e815542f89d7a22f
+      internalID: -1924048351
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_79
+      name: kabuto_Shoot_d7_f2
       rect:
         serializedVersion: 2
-        x: 70
-        y: 9
-        width: 23
-        height: 18
+        x: 64
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c2388f15f19abaa80800000000000000
-      internalID: -8454477923473652948
+      spriteID: dc19411cc51fada41b2e174a93bc504e
+      internalID: 822176313
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_80
+      name: kabuto_Shoot_d7_f3
       rect:
         serializedVersion: 2
-        x: 104
-        y: 12
-        width: 20
-        height: 17
+        x: 96
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7216e2b97a84fbb00800000000000000
-      internalID: 846475139669188903
+      spriteID: b288284bfaa926f429f33c685dfec3f6
+      internalID: -1465054529
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_81
+      name: kabuto_Shoot_d7_f4
       rect:
         serializedVersion: 2
-        x: 135
-        y: 12
-        width: 20
-        height: 17
+        x: 128
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ca6a1670207a2b530800000000000000
-      internalID: 3869338657020290732
+      spriteID: 5db663772093766438fd2be187c80210
+      internalID: 1648046044
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_82
+      name: kabuto_Shoot_d7_f5
       rect:
         serializedVersion: 2
-        x: 166
-        y: 12
-        width: 18
-        height: 18
+        x: 160
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4f8e8b93dc65914c0800000000000000
-      internalID: -4316323328421205772
+      spriteID: 18b7614d8bb0aaf47a0b5cb627227548
+      internalID: 1572598892
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_83
+      name: kabuto_Shoot_d7_f6
       rect:
         serializedVersion: 2
-        x: 198
-        y: 9
-        width: 18
-        height: 18
+        x: 192
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec13cd9283afe6c80800000000000000
-      internalID: -8327443541834059314
+      spriteID: 3b6bc43c26877bf48b95cbce8ab716ed
+      internalID: 1525396381
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_84
+      name: kabuto_Shoot_d7_f7
       rect:
         serializedVersion: 2
-        x: 229
-        y: 10
-        width: 18
-        height: 18
+        x: 224
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5b89b5a56b574ef0800000000000000
-      internalID: -124029972599174305
+      spriteID: 5a1aa66adaac9824eb619b13f44da68f
+      internalID: -1675780939
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_85
+      name: kabuto_Shoot_d7_f8
       rect:
         serializedVersion: 2
-        x: 262
-        y: 9
-        width: 18
-        height: 18
+        x: 256
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fac3743611d9a2e20800000000000000
-      internalID: 3326643972772150447
+      spriteID: ecabc6680df94694a9dafb825bd2f4e3
+      internalID: 2120221137
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_86
+      name: kabuto_Shoot_d7_f9
       rect:
         serializedVersion: 2
-        x: 293
-        y: 10
-        width: 18
-        height: 18
+        x: 288
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5590e643455459610800000000000000
-      internalID: 1627283068323498325
+      spriteID: a45477e74130ad044a3aa69556e206c5
+      internalID: 577313623
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_87
+      name: kabuto_Shoot_d7_f10
       rect:
         serializedVersion: 2
-        x: 326
-        y: 9
-        width: 18
-        height: 18
+        x: 320
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 990366066c8786ce0800000000000000
-      internalID: -1411745689764482919
+      spriteID: 28bd8bdc52cfcda4394e8a4914e8b4d1
+      internalID: -1696780703
       vertices: []
       indices: 
       edges: []
@@ -2313,7 +2326,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 6ee28b0a19029a040ab53d6a3e3e9151
     internalID: 0
     vertices: []
     indices: 
@@ -2323,94 +2336,94 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shoot-Anim_0: -3384586819210364289
-      Shoot-Anim_1: -5801578410851538803
-      Shoot-Anim_10: -2381519067880806184
-      Shoot-Anim_11: -3093633348625514728
-      Shoot-Anim_12: -4272973820352523883
-      Shoot-Anim_13: 956279527475647912
-      Shoot-Anim_14: -5024157266320999329
-      Shoot-Anim_15: 4348823155784810911
-      Shoot-Anim_16: -8328096745056726840
-      Shoot-Anim_17: -7720615435101543419
-      Shoot-Anim_18: 435628763982116093
-      Shoot-Anim_19: 784097534554289888
-      Shoot-Anim_2: 2814634840575591994
-      Shoot-Anim_20: -3517191255773290281
-      Shoot-Anim_21: 6700019984155023460
-      Shoot-Anim_22: 3958307364648208130
-      Shoot-Anim_23: 1938456851098417074
-      Shoot-Anim_24: -8690479145730305734
-      Shoot-Anim_25: -3984332885997131676
-      Shoot-Anim_26: 5260890361149926409
-      Shoot-Anim_27: -574930240285284554
-      Shoot-Anim_28: -8629952454582684458
-      Shoot-Anim_29: -834015776214983811
-      Shoot-Anim_3: 4985456632395234691
-      Shoot-Anim_30: 5179037328297318565
-      Shoot-Anim_31: 2284829026829045803
-      Shoot-Anim_32: -1260880115136083229
-      Shoot-Anim_33: -4301172035161035806
-      Shoot-Anim_34: 1139100989800690940
-      Shoot-Anim_35: 2462425116263458757
-      Shoot-Anim_36: 804744999948457887
-      Shoot-Anim_37: -6069207566992380976
-      Shoot-Anim_38: 3978062953010386585
-      Shoot-Anim_39: -3901028581652890542
-      Shoot-Anim_4: -8246523010642919062
-      Shoot-Anim_40: -926540725540300164
-      Shoot-Anim_41: 5511501198413833589
-      Shoot-Anim_42: 8472079238390235733
-      Shoot-Anim_43: -1917037280687173979
-      Shoot-Anim_44: -3107073767066417224
-      Shoot-Anim_45: -6317519624945193416
-      Shoot-Anim_46: 8311320907720867059
-      Shoot-Anim_47: 3156656778295645484
-      Shoot-Anim_48: 1807841233098461067
-      Shoot-Anim_49: -549369229615867770
-      Shoot-Anim_5: 5190055081072813553
-      Shoot-Anim_50: 8998833711204174478
-      Shoot-Anim_51: -7340364484610888378
-      Shoot-Anim_52: -5392870624033641216
-      Shoot-Anim_53: -5304253428937312436
-      Shoot-Anim_54: 389470216719047718
-      Shoot-Anim_55: -6142064724596962244
-      Shoot-Anim_56: 8784959438537494891
-      Shoot-Anim_57: 937194206561117183
-      Shoot-Anim_58: 6755382130298080207
-      Shoot-Anim_59: 6553901838268109071
-      Shoot-Anim_6: 3684805424997142856
-      Shoot-Anim_60: -7819543967787093679
-      Shoot-Anim_61: 5544034002434800460
-      Shoot-Anim_62: 1964666382270225812
-      Shoot-Anim_63: 776303327315072629
-      Shoot-Anim_64: -104660456446151889
-      Shoot-Anim_65: -6153204243364665539
-      Shoot-Anim_66: 1331864942811514114
-      Shoot-Anim_67: 8768420516481371996
-      Shoot-Anim_68: 2533707237198477145
-      Shoot-Anim_69: -7654682051103186660
-      Shoot-Anim_7: -6558645695815182079
-      Shoot-Anim_70: -3905153081751531284
-      Shoot-Anim_71: 7784117424303395300
-      Shoot-Anim_72: -1147561431428013162
-      Shoot-Anim_73: -8826903192789937318
-      Shoot-Anim_74: -2837180267944886102
-      Shoot-Anim_75: 2074984185278902811
-      Shoot-Anim_76: -7886028862804398092
-      Shoot-Anim_77: -1558166588622772260
-      Shoot-Anim_78: 7882175837553031290
-      Shoot-Anim_79: -8454477923473652948
-      Shoot-Anim_8: -3908728534880072015
-      Shoot-Anim_80: 846475139669188903
-      Shoot-Anim_81: 3869338657020290732
-      Shoot-Anim_82: -4316323328421205772
-      Shoot-Anim_83: -8327443541834059314
-      Shoot-Anim_84: -124029972599174305
-      Shoot-Anim_85: 3326643972772150447
-      Shoot-Anim_86: 1627283068323498325
-      Shoot-Anim_87: -1411745689764482919
-      Shoot-Anim_9: -6241020388797291846
+      kabuto_Shoot_d0_f0: -538128314
+      kabuto_Shoot_d0_f1: 1744874763
+      kabuto_Shoot_d0_f10: 1231413223
+      kabuto_Shoot_d0_f2: -1059581430
+      kabuto_Shoot_d0_f3: 986456450
+      kabuto_Shoot_d0_f4: -1881985159
+      kabuto_Shoot_d0_f5: 1054295278
+      kabuto_Shoot_d0_f6: 375218805
+      kabuto_Shoot_d0_f7: -857306137
+      kabuto_Shoot_d0_f8: -344610407
+      kabuto_Shoot_d0_f9: 1168174292
+      kabuto_Shoot_d1_f0: 1549701335
+      kabuto_Shoot_d1_f1: -1673382948
+      kabuto_Shoot_d1_f10: -2020204268
+      kabuto_Shoot_d1_f2: 441624415
+      kabuto_Shoot_d1_f3: -299450866
+      kabuto_Shoot_d1_f4: -647858854
+      kabuto_Shoot_d1_f5: 564801509
+      kabuto_Shoot_d1_f6: -418431283
+      kabuto_Shoot_d1_f7: -234247776
+      kabuto_Shoot_d1_f8: 1650495637
+      kabuto_Shoot_d1_f9: -1532217131
+      kabuto_Shoot_d2_f0: -1463180178
+      kabuto_Shoot_d2_f1: -2129830116
+      kabuto_Shoot_d2_f10: 2154347
+      kabuto_Shoot_d2_f2: -1488985123
+      kabuto_Shoot_d2_f3: -1924546365
+      kabuto_Shoot_d2_f4: 2083592513
+      kabuto_Shoot_d2_f5: 2059715989
+      kabuto_Shoot_d2_f6: -1501140155
+      kabuto_Shoot_d2_f7: 900965527
+      kabuto_Shoot_d2_f8: 732988261
+      kabuto_Shoot_d2_f9: 51459294
+      kabuto_Shoot_d3_f0: -905167783
+      kabuto_Shoot_d3_f1: 1024508871
+      kabuto_Shoot_d3_f10: -1579429366
+      kabuto_Shoot_d3_f2: -1793503973
+      kabuto_Shoot_d3_f3: -211155695
+      kabuto_Shoot_d3_f4: 288386725
+      kabuto_Shoot_d3_f5: 228284773
+      kabuto_Shoot_d3_f6: 2096794454
+      kabuto_Shoot_d3_f7: 801966711
+      kabuto_Shoot_d3_f8: -1976098064
+      kabuto_Shoot_d3_f9: -190478813
+      kabuto_Shoot_d4_f0: 1430298906
+      kabuto_Shoot_d4_f1: 16307615
+      kabuto_Shoot_d4_f10: -1400906398
+      kabuto_Shoot_d4_f2: 1361357473
+      kabuto_Shoot_d4_f3: -764783388
+      kabuto_Shoot_d4_f4: 1880029888
+      kabuto_Shoot_d4_f5: 839180952
+      kabuto_Shoot_d4_f6: -1523341609
+      kabuto_Shoot_d4_f7: -220539924
+      kabuto_Shoot_d4_f8: -989501210
+      kabuto_Shoot_d4_f9: -1469890080
+      kabuto_Shoot_d5_f0: 2141613782
+      kabuto_Shoot_d5_f1: -902281154
+      kabuto_Shoot_d5_f10: 2112384193
+      kabuto_Shoot_d5_f2: -628907355
+      kabuto_Shoot_d5_f3: 493154763
+      kabuto_Shoot_d5_f4: -1609398006
+      kabuto_Shoot_d5_f5: -986331147
+      kabuto_Shoot_d5_f6: -266717407
+      kabuto_Shoot_d5_f7: 424001950
+      kabuto_Shoot_d5_f8: 670585305
+      kabuto_Shoot_d5_f9: 1337794928
+      kabuto_Shoot_d6_f0: -1917953800
+      kabuto_Shoot_d6_f1: 1203964472
+      kabuto_Shoot_d6_f10: 1433379468
+      kabuto_Shoot_d6_f2: -180874975
+      kabuto_Shoot_d6_f3: -1958653625
+      kabuto_Shoot_d6_f4: 627129820
+      kabuto_Shoot_d6_f5: 1962345192
+      kabuto_Shoot_d6_f6: -2075731494
+      kabuto_Shoot_d6_f7: -2129597074
+      kabuto_Shoot_d6_f8: -894299507
+      kabuto_Shoot_d6_f9: -513760080
+      kabuto_Shoot_d7_f0: -2080496563
+      kabuto_Shoot_d7_f1: -1924048351
+      kabuto_Shoot_d7_f10: -1696780703
+      kabuto_Shoot_d7_f2: 822176313
+      kabuto_Shoot_d7_f3: -1465054529
+      kabuto_Shoot_d7_f4: 1648046044
+      kabuto_Shoot_d7_f5: 1572598892
+      kabuto_Shoot_d7_f6: 1525396381
+      kabuto_Shoot_d7_f7: -1675780939
+      kabuto_Shoot_d7_f8: 2120221137
+      kabuto_Shoot_d7_f9: 577313623
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

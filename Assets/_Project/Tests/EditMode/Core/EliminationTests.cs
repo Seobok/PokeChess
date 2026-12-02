@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using NUnit.Framework;
 using PokeChess.Core.Match;
@@ -90,7 +90,7 @@ namespace PokeChess.Core.Tests
         [Test] public void ReleaseOverflowRejectsSurrenderWithoutMutation()
         {
             Setup();Add("p1");var p=m.GetPlayer("p1");typeof(ShopState).GetProperty("Revision").SetValue(p.Shop,long.MaxValue);
-            Assert.Throws<OverflowException>(()=>loop.Surrender("p1",1,MatchPhase.Preparation));Assert.That(p.HP,Is.EqualTo(60));Assert.That(p.IsEliminated,Is.False);Assert.That(p.Units.Count,Is.EqualTo(1));m.Pool.AssertConservation(m);
+            Assert.Throws<OverflowException>(()=>loop.Surrender("p1",1,MatchPhase.Preparation));Assert.That(p.HP,Is.EqualTo(120));Assert.That(p.IsEliminated,Is.False);Assert.That(p.Units.Count,Is.EqualTo(1));m.Pool.AssertConservation(m);
         }
     }
 }

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PokeChess.Client::PokeChess.Client.Data.SkillVisualCatalog
   Entries:
   - Name: StringShotProjectile
+    Disabled: 0
     SkillIds:
     - skill-caterpie
     - skill-caterpie-r1
@@ -82,6 +83,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: StringShotBinding
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-caterpie-r1-s0
@@ -151,6 +153,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SleepPowder
+    Disabled: 0
     SkillIds:
     - skill-butterfree
     - skill-butterfree-r1
@@ -224,6 +227,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: PoisonStingProjectile
+    Disabled: 0
     SkillIds:
     - skill-weedle
     - skill-weedle-r1
@@ -299,6 +303,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: PoisonStingImpact
+    Disabled: 0
     SkillIds:
     - skill-weedle
     - skill-weedle-r1
@@ -376,6 +381,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: TwineedleLeft
+    Disabled: 0
     SkillIds:
     - skill-beedrill
     - skill-beedrill-r1
@@ -443,6 +449,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: TwineedleRight
+    Disabled: 0
     SkillIds:
     - skill-beedrill
     - skill-beedrill-r1
@@ -510,6 +517,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Gust
+    Disabled: 0
     SkillIds:
     - skill-pidgey
     - skill-pidgey-r1
@@ -583,6 +591,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: WingAttack1
+    Disabled: 0
     SkillIds:
     - skill-pidgeotto
     - skill-pidgeotto-r1
@@ -660,6 +669,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: WingAttack2
+    Disabled: 0
     SkillIds:
     - skill-pidgeotto
     - skill-pidgeotto-r1
@@ -735,6 +745,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: WingAttack3
+    Disabled: 0
     SkillIds:
     - skill-pidgeotto
     - skill-pidgeotto-r1
@@ -808,6 +819,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: AgilityAfterimage
+    Disabled: 0
     SkillIds:
     - skill-pidgeot
     - skill-pidgeot-r1
@@ -869,6 +881,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Glare
+    Disabled: 0
     SkillIds:
     - skill-ekans
     - skill-ekans-r1
@@ -946,6 +959,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: AcidProjectile
+    Disabled: 0
     SkillIds:
     - skill-arbok
     - skill-arbok-r1
@@ -1019,6 +1033,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: AcidImpact
+    Disabled: 0
     SkillIds:
     - skill-arbok
     - skill-arbok-r1
@@ -1092,6 +1107,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: AcidDefenseBreak
+    Disabled: 1
     SkillIds: []
     StatusIds:
     - status-arbok-r1-s0
@@ -1163,6 +1179,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: AcidDefenseDown
+    Disabled: 1
     SkillIds: []
     StatusIds:
     - status-arbok-r1-s0
@@ -1230,6 +1247,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SandAttack
+    Disabled: 0
     SkillIds:
     - skill-sandshrew
     - skill-sandshrew-r1
@@ -1303,6 +1321,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Slash
+    Disabled: 0
     SkillIds:
     - skill-sandslash
     - skill-sandslash-r1
@@ -1392,6 +1411,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Spore
+    Disabled: 0
     SkillIds:
     - skill-paras
     - skill-paras-r1
@@ -1465,6 +1485,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DigIn
+    Disabled: 0
     SkillIds:
     - skill-diglett
     - skill-diglett-r1
@@ -1514,7 +1535,7 @@ MonoBehaviour:
     SpriteAfterimage: 0
     DashThroughTarget: 0
     LungeSeconds: 0.16
-    HideUnitSprite: 0
+    HideUnitSprite: 1
     ScaleUnitSprite: 0
     SpriteScaleSteps:
     - 1
@@ -1534,6 +1555,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DigHidden
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-diglett-r1-s0
@@ -1551,7 +1573,7 @@ MonoBehaviour:
     RingIndex: 0
     RingRadius: 0.85
     AlignToDirection: 0
-    DelaySeconds: 0.2
+    DelaySeconds: 0
     AreaDistanceDelaySeconds: 0
     DurationSeconds: 0
     Frames: []
@@ -1594,6 +1616,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DigOut
+    Disabled: 0
     SkillIds:
     - skill-diglett
     - skill-diglett-r1
@@ -1643,7 +1666,7 @@ MonoBehaviour:
     SpriteAfterimage: 0
     DashThroughTarget: 0
     LungeSeconds: 0.16
-    HideUnitSprite: 0
+    HideUnitSprite: 1
     ScaleUnitSprite: 0
     SpriteScaleSteps:
     - 1
@@ -1663,6 +1686,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Earthquake
+    Disabled: 0
     SkillIds:
     - skill-dugtrio
     - skill-dugtrio-r1
@@ -1736,6 +1760,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ConfusionHit
+    Disabled: 0
     SkillIds:
     - skill-psyduck
     - skill-psyduck-r1
@@ -1809,6 +1834,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HydroPump1
+    Disabled: 0
     SkillIds:
     - skill-golduck
     - skill-golduck-r1
@@ -1886,6 +1912,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HydroPump2
+    Disabled: 0
     SkillIds:
     - skill-golduck
     - skill-golduck-r1
@@ -1963,6 +1990,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HydroPump3
+    Disabled: 0
     SkillIds:
     - skill-golduck
     - skill-golduck-r1
@@ -2040,6 +2068,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HydroPump4
+    Disabled: 0
     SkillIds:
     - skill-golduck
     - skill-golduck-r1
@@ -2116,6 +2145,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: KarateChopHit
+    Disabled: 0
     SkillIds:
     - skill-mankey
     - skill-mankey-r1
@@ -2189,6 +2219,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: KarateChopCriticalReady
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-mankey-r1-s0
@@ -2260,6 +2291,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SeismicTossLanding
+    Disabled: 0
     SkillIds:
     - skill-primeape
     - skill-primeape-r1
@@ -2329,6 +2361,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ConstrictBinding
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-tentacruel-r1-s0
@@ -2400,6 +2433,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ConstrictPeriodicDamage
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-tangela-r1-s0
@@ -2472,6 +2506,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SwordsDanceBuff
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-farfetchd-r1-s0
@@ -2543,6 +2578,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SwordsDanceRing1
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-farfetchd-r1-s0
@@ -2614,6 +2650,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SwordsDanceRing2
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-farfetchd-r1-s0
@@ -2685,6 +2722,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SwordsDanceRing3
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-farfetchd-r1-s0
@@ -2756,6 +2794,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SwordsDanceRing4
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-farfetchd-r1-s0
@@ -2827,6 +2866,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SwordsDanceRing5
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-farfetchd-r1-s0
@@ -2898,6 +2938,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SwordsDanceRing6
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-farfetchd-r1-s0
@@ -2969,6 +3010,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Bind
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-onix-r1-s0
@@ -3037,6 +3079,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SelfDestructCore
+    Disabled: 0
     SkillIds:
     - skill-voltorb
     - skill-voltorb-r1
@@ -3110,6 +3153,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SelfDestructOuter
+    Disabled: 0
     SkillIds:
     - skill-voltorb
     - skill-voltorb-r1
@@ -3183,6 +3227,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ExplosionCore
+    Disabled: 0
     SkillIds:
     - skill-electrode
     - skill-electrode-r1
@@ -3260,6 +3305,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ExplosionOuter
+    Disabled: 0
     SkillIds:
     - skill-electrode
     - skill-electrode-r1
@@ -3337,6 +3383,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThunderShock
+    Disabled: 0
     SkillIds:
     - skill-pikachu
     - skill-pikachu-r1
@@ -3398,6 +3445,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Thunderbolt
+    Disabled: 0
     SkillIds:
     - skill-raichu
     - skill-raichu-r1
@@ -3459,6 +3507,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Minimize
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-clefable-r1-s0
@@ -3519,6 +3568,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Sing
+    Disabled: 0
     SkillIds:
     - skill-jigglypuff
     - skill-jigglypuff-r1
@@ -3592,6 +3642,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Absorb
+    Disabled: 0
     SkillIds:
     - skill-oddish
     - skill-oddish-r1
@@ -3669,6 +3720,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: AbsorbHeal
+    Disabled: 0
     SkillIds:
     - skill-oddish
     - skill-oddish-r1
@@ -3745,6 +3797,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: PetalDance
+    Disabled: 0
     SkillIds:
     - skill-vileplume
     - skill-vileplume-r1
@@ -3818,6 +3871,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: PayDayCoin
+    Disabled: 0
     SkillIds:
     - skill-meowth
     - skill-meowth-r1
@@ -3887,6 +3941,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: PayDayGold
+    Disabled: 0
     SkillIds:
     - bounty
     StatusIds: []
@@ -3953,6 +4008,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DoubleSlap1
+    Disabled: 0
     SkillIds:
     - skill-wigglytuff
     - skill-wigglytuff-r1
@@ -4028,6 +4084,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DoubleSlap2
+    Disabled: 0
     SkillIds:
     - skill-wigglytuff
     - skill-wigglytuff-r1
@@ -4103,6 +4160,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DoubleSlap3
+    Disabled: 0
     SkillIds:
     - skill-wigglytuff
     - skill-wigglytuff-r1
@@ -4178,6 +4236,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DoubleSlap4
+    Disabled: 0
     SkillIds:
     - skill-wigglytuff
     - skill-wigglytuff-r1
@@ -4253,6 +4312,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DoubleSlap5
+    Disabled: 0
     SkillIds:
     - skill-wigglytuff
     - skill-wigglytuff-r1
@@ -4328,6 +4388,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Stomp
+    Disabled: 0
     SkillIds:
     - skill-ponyta
     - skill-ponyta-r1
@@ -4399,6 +4460,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: FireSpin
+    Disabled: 0
     SkillIds:
     - skill-rapidash
     - skill-rapidash-r1
@@ -4472,6 +4534,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThunderWave
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-magnemite-r1-s0
@@ -4544,6 +4607,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SonicBoom1
+    Disabled: 0
     SkillIds:
     - skill-magneton
     - skill-magneton-r1
@@ -4621,6 +4685,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SonicBoom2
+    Disabled: 0
     SkillIds:
     - skill-magneton
     - skill-magneton-r1
@@ -4694,6 +4759,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SonicBoom3
+    Disabled: 0
     SkillIds:
     - skill-magneton
     - skill-magneton-r1
@@ -4764,6 +4830,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DrillPeckAfterimage
+    Disabled: 0
     SkillIds:
     - skill-doduo
     - skill-doduo-r1
@@ -4825,6 +4892,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: TriAttackFlight1
+    Disabled: 0
     SkillIds:
     - skill-dodrio
     - skill-dodrio-r1
@@ -4892,6 +4960,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: TriAttackImpact1
+    Disabled: 0
     SkillIds:
     - skill-dodrio
     - skill-dodrio-r1
@@ -4959,6 +5028,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: TriAttackFlight2
+    Disabled: 0
     SkillIds:
     - skill-dodrio
     - skill-dodrio-r1
@@ -5026,6 +5096,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: TriAttackImpact2
+    Disabled: 0
     SkillIds:
     - skill-dodrio
     - skill-dodrio-r1
@@ -5093,6 +5164,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: TriAttackFlight3
+    Disabled: 0
     SkillIds:
     - skill-dodrio
     - skill-dodrio-r1
@@ -5160,6 +5232,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: TriAttackImpact3
+    Disabled: 0
     SkillIds:
     - skill-dodrio
     - skill-dodrio-r1
@@ -5227,6 +5300,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ClampBinding
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-shellder-r1-s0
@@ -5299,6 +5373,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ClampDamage
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-shellder-r1-s0
@@ -5371,6 +5446,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SpikeCannonFlight
+    Disabled: 0
     SkillIds:
     - skill-cloyster
     - skill-cloyster-r1
@@ -5444,6 +5520,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SpikeCannonImpact
+    Disabled: 0
     SkillIds:
     - skill-cloyster
     - skill-cloyster-r1
@@ -5517,6 +5594,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: BoneClub
+    Disabled: 0
     SkillIds:
     - skill-cubone
     - skill-cubone-r1
@@ -5590,6 +5668,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Bonemerang
+    Disabled: 0
     SkillIds:
     - skill-marowak
     - skill-marowak-r1
@@ -5667,6 +5746,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SmogBurst
+    Disabled: 0
     SkillIds:
     - skill-koffing
     - skill-koffing-r1
@@ -5740,6 +5820,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SmogSustain
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-koffing-r1-s0
@@ -5808,6 +5889,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SludgeProjectile
+    Disabled: 0
     SkillIds:
     - skill-weezing
     - skill-weezing-r1
@@ -5881,6 +5963,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SludgeImpact
+    Disabled: 0
     SkillIds:
     - skill-weezing
     - skill-weezing-r1
@@ -5954,6 +6037,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SludgeSpread
+    Disabled: 0
     SkillIds:
     - skill-weezing
     - skill-weezing-r1
@@ -6027,6 +6111,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SludgePoison
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-weezing-r1-s0
@@ -6095,6 +6180,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SmokeScreen
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-horsea-r1-s0
@@ -6190,6 +6276,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: VineWhipImpact
+    Disabled: 0
     SkillIds:
     - skill-bulbasaur
     - skill-bulbasaur-r1
@@ -6263,6 +6350,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: VineWhipBinding
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-bulbasaur-r1-s0
@@ -6347,6 +6435,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: RazorLeafForm
+    Disabled: 0
     SkillIds:
     - skill-ivysaur
     - skill-ivysaur-r1
@@ -6424,6 +6513,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: RazorLeafFlight
+    Disabled: 0
     SkillIds:
     - skill-ivysaur
     - skill-ivysaur-r1
@@ -6493,6 +6583,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SolarBeamCharge
+    Disabled: 0
     SkillIds:
     - skill-venusaur
     - skill-venusaur-r1
@@ -6566,6 +6657,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: EmberProjectile
+    Disabled: 0
     SkillIds:
     - skill-charmander
     - skill-charmander-r1
@@ -6643,6 +6735,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: EmberImpact
+    Disabled: 0
     SkillIds:
     - skill-charmander
     - skill-charmander-r1
@@ -6720,6 +6813,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Flamethrower
+    Disabled: 0
     SkillIds:
     - skill-charizard
     - skill-charizard-r1
@@ -6799,6 +6893,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: WaterGunProjectile
+    Disabled: 0
     SkillIds:
     - skill-squirtle
     - skill-squirtle-r1
@@ -6872,6 +6967,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: WaterGunImpact
+    Disabled: 0
     SkillIds:
     - skill-squirtle
     - skill-squirtle-r1
@@ -6945,6 +7041,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SolarBeamTile1
+    Disabled: 0
     SkillIds:
     - skill-venusaur
     - skill-venusaur-r1
@@ -7020,6 +7117,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SolarBeamTile2
+    Disabled: 0
     SkillIds:
     - skill-venusaur
     - skill-venusaur-r1
@@ -7093,6 +7191,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SolarBeamTile3
+    Disabled: 0
     SkillIds:
     - skill-venusaur
     - skill-venusaur-r1
@@ -7164,6 +7263,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SolarBeamTile4
+    Disabled: 0
     SkillIds:
     - skill-venusaur
     - skill-venusaur-r1
@@ -7233,6 +7333,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SkullBashDefense
+    Disabled: 1
     SkillIds: []
     StatusIds:
     - status-wartortle-r1-s0
@@ -7305,6 +7406,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SkullBashAfterimage
+    Disabled: 0
     SkillIds:
     - skill-wartortle
     - skill-wartortle-r1
@@ -7366,6 +7468,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Hypnosis
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-poliwag-r1-s0
@@ -7441,6 +7544,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Amnesia
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-poliwhirl-r1-s0
@@ -7530,6 +7634,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SubmissionAfterimage
+    Disabled: 0
     SkillIds:
     - skill-poliwrath
     - skill-poliwrath-r1
@@ -7595,6 +7700,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SubmissionImpact
+    Disabled: 0
     SkillIds:
     - skill-poliwrath
     - skill-poliwrath-r1
@@ -7672,6 +7778,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: PsychicEnergy
+    Disabled: 0
     SkillIds:
     - skill-slowbro
     - skill-slowbro-r1
@@ -7753,6 +7860,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: PsychicDefenseBreak
+    Disabled: 1
     SkillIds: []
     StatusIds:
     - status-slowbro-r1-s0
@@ -7827,6 +7935,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HealthCost
+    Disabled: 0
     SkillIds:
     - skill-poliwrath
     - skill-poliwrath-r1
@@ -7904,6 +8013,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HighJumpKickAfterimage
+    Disabled: 0
     SkillIds:
     - skill-hitmonlee
     - skill-hitmonlee-r1
@@ -7965,6 +8075,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HighJumpKickImpact
+    Disabled: 0
     SkillIds:
     - skill-hitmonlee
     - skill-hitmonlee-r1
@@ -8038,6 +8149,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: LightScreen
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-chansey-r1-s0
@@ -8120,6 +8232,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: Barrier
+    Disabled: 0
     SkillIds:
     - skill-mr-mime
     - skill-mr-mime-r1
@@ -8202,6 +8315,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DizzyPunch
+    Disabled: 0
     SkillIds:
     - skill-kangaskhan
     - skill-kangaskhan-r1
@@ -8273,6 +8387,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThunderPunch
+    Disabled: 0
     SkillIds:
     - skill-electabuzz
     - skill-electabuzz-r1
@@ -8346,6 +8461,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: LovelyKissSleep
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-jynx-r1-s0
@@ -8418,6 +8534,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: LovelyKissReturn
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-jynx-r1-s0
@@ -8486,6 +8603,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: LovelyKissHeal
+    Disabled: 0
     SkillIds:
     - skill-jynx
     - skill-jynx-r1
@@ -8561,6 +8679,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HyperBeamCharge
+    Disabled: 0
     SkillIds:
     - skill-aerodactyl
     - skill-aerodactyl-r1
@@ -8638,6 +8757,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HyperBeamRecoil
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-aerodactyl-r1-s0
@@ -8709,6 +8829,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HyperBeam_aerodactyl_1
+    Disabled: 0
     SkillIds:
     - skill-aerodactyl
     - skill-aerodactyl-r1
@@ -8785,6 +8906,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HyperBeam_aerodactyl_2
+    Disabled: 0
     SkillIds:
     - skill-aerodactyl
     - skill-aerodactyl-r1
@@ -8859,6 +8981,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HyperBeam_aerodactyl_3
+    Disabled: 0
     SkillIds:
     - skill-aerodactyl
     - skill-aerodactyl-r1
@@ -8931,6 +9054,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HyperBeam_dragonite_1
+    Disabled: 0
     SkillIds:
     - skill-dragonite
     - skill-dragonite-r1
@@ -9007,6 +9131,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HyperBeam_dragonite_2
+    Disabled: 0
     SkillIds:
     - skill-dragonite
     - skill-dragonite-r1
@@ -9081,6 +9206,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HyperBeam_dragonite_3
+    Disabled: 0
     SkillIds:
     - skill-dragonite
     - skill-dragonite-r1
@@ -9153,6 +9279,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HyperBeam_dragonite_4
+    Disabled: 0
     SkillIds:
     - skill-dragonite
     - skill-dragonite-r1
@@ -9222,6 +9349,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DoubleKickFirst
+    Disabled: 0
     SkillIds:
     - skill-nidorina
     - skill-nidorina-r1
@@ -9288,6 +9416,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DoubleKickSecond
+    Disabled: 0
     SkillIds:
     - skill-nidorina
     - skill-nidorina-r1
@@ -9355,6 +9484,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: BodySlamLanding
+    Disabled: 0
     SkillIds:
     - skill-nidoqueen
     - skill-nidoqueen-r1
@@ -9428,6 +9558,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: BodySlamNeighbors
+    Disabled: 0
     SkillIds:
     - skill-nidoqueen
     - skill-nidoqueen-r1
@@ -9496,6 +9627,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: BodySlamShield
+    Disabled: 0
     SkillIds:
     - skill-nidoqueen
     - skill-nidoqueen-r1
@@ -9579,6 +9711,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HornAttack
+    Disabled: 0
     SkillIds:
     - skill-nidoran-m
     - skill-nidoran-m-r1
@@ -9652,6 +9785,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HornDrillNormal
+    Disabled: 0
     SkillIds:
     - skill-nidorino
     - skill-nidorino-r1
@@ -9725,6 +9859,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: HornDrillFinisher
+    Disabled: 0
     SkillIds:
     - skill-nidorino
     - skill-nidorino-r1
@@ -9798,6 +9933,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThrashBuff
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-nidoking-r1-s0
@@ -9874,6 +10010,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThrashImpact
+    Disabled: 0
     SkillIds:
     - skill-nidoking
     - skill-nidoking-r1
@@ -9943,6 +10080,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThrashSplash0
+    Disabled: 0
     SkillIds:
     - skill-nidoking
     - skill-nidoking-r1
@@ -10012,6 +10150,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThrashSplash1
+    Disabled: 0
     SkillIds:
     - skill-nidoking
     - skill-nidoking-r1
@@ -10081,6 +10220,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThrashSplash2
+    Disabled: 0
     SkillIds:
     - skill-nidoking
     - skill-nidoking-r1
@@ -10150,6 +10290,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThrashSplash3
+    Disabled: 0
     SkillIds:
     - skill-nidoking
     - skill-nidoking-r1
@@ -10219,6 +10360,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThrashSplash4
+    Disabled: 0
     SkillIds:
     - skill-nidoking
     - skill-nidoking-r1
@@ -10294,6 +10436,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThrashSplash5
+    Disabled: 0
     SkillIds:
     - skill-nidoking
     - skill-nidoking-r1
@@ -10363,6 +10506,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: FireBlast
+    Disabled: 0
     SkillIds:
     - skill-arcanine
     - skill-arcanine-r1
@@ -10436,6 +10580,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DreamEaterHit
+    Disabled: 0
     SkillIds:
     - skill-gengar
     - skill-gengar-r1
@@ -10509,6 +10654,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DreamEaterAsleepHit
+    Disabled: 0
     SkillIds:
     - skill-gengar
     - skill-gengar-r1
@@ -10582,6 +10728,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: GuillotineNormal
+    Disabled: 0
     SkillIds:
     - skill-pinsir
     - skill-pinsir-r1
@@ -10655,6 +10802,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: GuillotineExecute
+    Disabled: 0
     SkillIds:
     - skill-pinsir
     - skill-pinsir-r1
@@ -10728,6 +10876,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SlamMain
+    Disabled: 0
     SkillIds:
     - skill-dratini
     - skill-dratini-r1
@@ -10799,6 +10948,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SlamRear
+    Disabled: 0
     SkillIds:
     - skill-dratini
     - skill-dratini-r1
@@ -10868,6 +11018,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: TeleportFocus
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-abra-r1-s0
@@ -10944,6 +11095,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: TeleportDepart
+    Disabled: 0
     SkillIds:
     - skill-abra
     - skill-abra-r1
@@ -11015,6 +11167,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: TeleportArrive
+    Disabled: 0
     SkillIds:
     - skill-abra
     - skill-abra-r1
@@ -11086,6 +11239,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: TeleportMana
+    Disabled: 0
     SkillIds:
     - skill-abra
     - skill-abra-r1
@@ -11155,6 +11309,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: PsybeamCast
+    Disabled: 0
     SkillIds:
     - skill-kadabra
     - skill-kadabra-r1
@@ -11224,6 +11379,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: PsybeamFlight
+    Disabled: 0
     SkillIds:
     - skill-kadabra
     - skill-kadabra-r1
@@ -11293,6 +11449,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: PsybeamImpact
+    Disabled: 0
     SkillIds:
     - skill-kadabra
     - skill-kadabra-r1
@@ -11364,6 +11521,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: LowKick
+    Disabled: 0
     SkillIds:
     - skill-machoke
     - skill-machoke-r1
@@ -11437,6 +11595,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: RockThrowFlight
+    Disabled: 0
     SkillIds:
     - skill-geodude
     - skill-geodude-r1
@@ -11506,6 +11665,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: RockThrowImpact
+    Disabled: 0
     SkillIds:
     - skill-geodude
     - skill-geodude-r1
@@ -11579,6 +11739,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ConfuseRayFocus
+    Disabled: 0
     SkillIds:
     - skill-gastly
     - skill-gastly-r1
@@ -11648,6 +11809,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ConfuseRayFlight
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-gastly-r1-s0
@@ -11716,6 +11878,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ConfuseRayImpact
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-gastly-r1-s0
@@ -11784,6 +11947,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DreamEaterReturn
+    Disabled: 0
     SkillIds:
     - skill-gengar
     - skill-gengar-r1
@@ -11853,6 +12017,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: DreamEaterHeal
+    Disabled: 0
     SkillIds:
     - skill-gengar
     - skill-gengar-r1
@@ -11922,6 +12087,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SurfWave
+    Disabled: 0
     SkillIds:
     - skill-dragonair
     - skill-dragonair-r1
@@ -11995,6 +12161,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SurfHit
+    Disabled: 0
     SkillIds:
     - skill-dragonair
     - skill-dragonair-r1
@@ -12063,6 +12230,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SurfAttackSpeedDown
+    Disabled: 1
     SkillIds: []
     StatusIds:
     - status-dragonair-r1-s0
@@ -12131,6 +12299,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: IceBeamCharge
+    Disabled: 0
     SkillIds:
     - skill-lapras
     - skill-lapras-r1
@@ -12200,6 +12369,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: IceBeamLine
+    Disabled: 0
     SkillIds:
     - skill-lapras
     - skill-lapras-r1
@@ -12261,6 +12431,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: IceBeamImpact
+    Disabled: 0
     SkillIds:
     - skill-lapras
     - skill-lapras-r1
@@ -12330,6 +12501,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: RestHealing
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-snorlax-r1-s0
@@ -12398,6 +12570,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: BlizzardImpact
+    Disabled: 0
     SkillIds:
     - skill-articuno
     - skill-articuno-r1
@@ -12467,6 +12640,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: BlizzardMapSnow
+    Disabled: 0
     SkillIds:
     - skill-articuno-r3
     StatusIds: []
@@ -12533,6 +12707,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThunderStrike
+    Disabled: 0
     SkillIds:
     - skill-zapdos
     - skill-zapdos-r1
@@ -12594,6 +12769,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: ThunderImpact
+    Disabled: 0
     SkillIds:
     - skill-zapdos
     - skill-zapdos-r1
@@ -12663,6 +12839,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SkyAttackTakeoff
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-moltres-r1-s1
@@ -12711,7 +12888,7 @@ MonoBehaviour:
     SpriteAfterimage: 0
     DashThroughTarget: 0
     LungeSeconds: 0.16
-    HideUnitSprite: 0
+    HideUnitSprite: 1
     ScaleUnitSprite: 0
     SpriteScaleSteps:
     - 1
@@ -12731,6 +12908,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SkyAttackHidden
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-moltres-r1-s1
@@ -12791,6 +12969,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SkyAttackDive
+    Disabled: 0
     SkillIds:
     - skill-moltres
     - skill-moltres-r1
@@ -12840,7 +13019,7 @@ MonoBehaviour:
     SpriteAfterimage: 0
     DashThroughTarget: 0
     LungeSeconds: 0.16
-    HideUnitSprite: 0
+    HideUnitSprite: 1
     ScaleUnitSprite: 0
     SpriteScaleSteps:
     - 1
@@ -12860,6 +13039,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SkyAttackImpact
+    Disabled: 0
     SkillIds:
     - skill-moltres-r1
     - skill-moltres-r2
@@ -12927,6 +13107,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SkyAttackImpact3
+    Disabled: 0
     SkillIds:
     - skill-moltres-r3
     StatusIds: []
@@ -12993,6 +13174,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SkyAttackArea3
+    Disabled: 0
     SkillIds:
     - skill-moltres-r3
     StatusIds: []
@@ -13059,6 +13241,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: SkyAttackResidual
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-moltres-r1-s0
@@ -13127,6 +13310,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: PsychicArea
+    Disabled: 0
     SkillIds:
     - skill-mewtwo
     - skill-mewtwo-r1
@@ -13196,6 +13380,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: MetronomeCast
+    Disabled: 0
     SkillIds:
     - skill-mew-r1-choice0
     - skill-mew-r2-choice0
@@ -13270,6 +13455,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: MetronomeDamage
+    Disabled: 0
     SkillIds:
     - skill-mew-r1-choice0
     - skill-mew-r2-choice0
@@ -13338,6 +13524,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: MetronomeHeal
+    Disabled: 0
     SkillIds:
     - skill-mew-r1-choice1
     - skill-mew-r2-choice1
@@ -13406,6 +13593,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: MetronomeStun
+    Disabled: 0
     SkillIds: []
     StatusIds:
     - status-mew-r1-choice2-s0
@@ -13474,6 +13662,7 @@ MonoBehaviour:
     TrailCopies: 4
     FadeSeconds: 0.28
   - Name: MetronomeField3
+    Disabled: 0
     SkillIds:
     - skill-mew-r3-choice0
     - skill-mew-r3-choice1

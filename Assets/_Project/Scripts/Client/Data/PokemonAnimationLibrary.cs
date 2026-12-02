@@ -31,8 +31,21 @@ namespace PokeChess.Client.Data
         }
         // Align the authored hit pose with the simulation's effect tick, preserving both phases.
         public double ActionTime(double elapsed,double effect,double end)
+            =>ActionTime(elapsed,effect,end,HitFrame);
+        public double FrameTime(int frame)
         {
-            double hit=HitFrame>=0?HitSeconds:DurationSeconds*.5;
+            double time=0;for(int i=0;i<Math.Min(FrameCount,Math.Max(0,frame));i++)time+=Durations[i]/60d;
+            return time;
+        }
+        public double LoopRangeTime(double elapsed,int first,int last)
+        {
+            first=Math.Max(0,Math.Min(FrameCount-1,first));last=Math.Max(first,Math.Min(FrameCount-1,last));
+            double start=FrameTime(first),length=FrameTime(last+1)-start;
+            return start+Math.Max(0,elapsed)%Math.Max(.000001,length);
+        }
+        public double ActionTime(double elapsed,double effect,double end,int hitFrame)
+        {
+            double hit=hitFrame>=0?FrameTime(Math.Min(FrameCount-1,hitFrame)):DurationSeconds*.5;
             if(elapsed<effect && effect>0)return Math.Max(0,elapsed/effect*hit);
             return hit+Math.Max(0,Math.Min(1,(elapsed-effect)/Math.Max(.000001,end-effect)))*(DurationSeconds-hit);
         }

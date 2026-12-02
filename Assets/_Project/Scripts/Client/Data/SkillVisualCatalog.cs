@@ -11,6 +11,7 @@ namespace PokeChess.Client.Data
     public sealed class SkillVisualEntry
     {
         public string Name;
+        public bool Disabled;
         public string[] SkillIds=Array.Empty<string>();
         public string[] StatusIds=Array.Empty<string>();
         public SkillVisualTrigger Trigger;
@@ -60,7 +61,7 @@ namespace PokeChess.Client.Data
         public int TrailCopies=4;
         public float FadeSeconds=.28f;
         public bool Matches(SkillVisualTrigger trigger,string skill,string status,int step,int iteration)
-            =>Trigger==trigger && (StepIndex<0||StepIndex==step) && (Iteration<0||Iteration==iteration) &&
+            =>!Disabled && Trigger==trigger && (StepIndex<0||StepIndex==step) && (Iteration<0||Iteration==iteration) &&
                 (StatusIds.Length>0?Array.IndexOf(StatusIds,status)>=0:Array.IndexOf(SkillIds,skill)>=0);
     }
 

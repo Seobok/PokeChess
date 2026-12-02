@@ -346,7 +346,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -360,7 +360,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -384,7 +384,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -418,2293 +418,2306 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shoot-Anim_0
+      name: porygon_Shoot_d0_f0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 355
-        width: 20
-        height: 23
+        x: 0
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f7a3f7168388701d0800000000000000
-      internalID: -3384586819210364289
+      spriteID: 93feaee20e00bf44ea2e74cd776bdd70
+      internalID: 781689812
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_1
+      name: porygon_Shoot_d0_f1
       rect:
         serializedVersion: 2
-        x: 50
-        y: 357
-        width: 20
-        height: 27
+        x: 40
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d886e946c27ac7fa0800000000000000
-      internalID: -5801578410851538803
+      spriteID: ac1cab7ded4dc4e4ab6ffa1cd34f77bf
+      internalID: 1204222563
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_2
-      rect:
-        serializedVersion: 2
-        x: 90
-        y: 358
-        width: 20
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a3642f499779f0720800000000000000
-      internalID: 2814634840575591994
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_3
-      rect:
-        serializedVersion: 2
-        x: 130
-        y: 351
-        width: 20
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 38d7801a466ef2540800000000000000
-      internalID: 4985456632395234691
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_4
-      rect:
-        serializedVersion: 2
-        x: 170
-        y: 347
-        width: 20
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a614b8683077e8d80800000000000000
-      internalID: -8246523010642919062
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_5
-      rect:
-        serializedVersion: 2
-        x: 210
-        y: 346
-        width: 20
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1f56e002997c60840800000000000000
-      internalID: 5190055081072813553
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_6
-      rect:
-        serializedVersion: 2
-        x: 251
-        y: 346
-        width: 20
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8411367d20f032330800000000000000
-      internalID: 3684805424997142856
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_7
-      rect:
-        serializedVersion: 2
-        x: 290
-        y: 346
-        width: 20
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1099a452d720bf4a0800000000000000
-      internalID: -6558645695815182079
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_8
-      rect:
-        serializedVersion: 2
-        x: 331
-        y: 346
-        width: 20
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1be4a0b5b1861c9c0800000000000000
-      internalID: -3908728534880072015
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_9
-      rect:
-        serializedVersion: 2
-        x: 370
-        y: 346
-        width: 20
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ab264c1d5017369a0800000000000000
-      internalID: -6241020388797291846
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_10
-      rect:
-        serializedVersion: 2
-        x: 411
-        y: 346
-        width: 20
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8d8252d860523fed0800000000000000
-      internalID: -2381519067880806184
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_11
-      rect:
-        serializedVersion: 2
-        x: 450
-        y: 346
-        width: 20
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 81fbfd53cd43115d0800000000000000
-      internalID: -3093633348625514728
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_12
-      rect:
-        serializedVersion: 2
-        x: 490
-        y: 351
-        width: 20
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 591185713f853b4c0800000000000000
-      internalID: -4272973820352523883
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_13
-      rect:
-        serializedVersion: 2
-        x: 8
-        y: 305
-        width: 22
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8a51a25e923654d00800000000000000
-      internalID: 956279527475647912
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_14
-      rect:
-        serializedVersion: 2
-        x: 42
-        y: 305
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f5c3d3dd59b964ab0800000000000000
-      internalID: -5024157266320999329
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_15
-      rect:
-        serializedVersion: 2
-        x: 81
-        y: 306
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f910c8f7e9f1a5c30800000000000000
-      internalID: 4348823155784810911
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_16
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 304
-        width: 24
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8c09ecf6228ac6c80800000000000000
-      internalID: -8328096745056726840
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_17
-      rect:
-        serializedVersion: 2
-        x: 172
-        y: 300
-        width: 24
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 504ef57da2ddad490800000000000000
-      internalID: -7720615435101543419
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_18
-      rect:
-        serializedVersion: 2
-        x: 213
-        y: 299
-        width: 24
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: df4b8138d0aab0600800000000000000
-      internalID: 435628763982116093
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_19
-      rect:
-        serializedVersion: 2
-        x: 254
-        y: 300
-        width: 24
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0e63e58ad8ca1ea00800000000000000
-      internalID: 784097534554289888
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_20
-      rect:
-        serializedVersion: 2
-        x: 293
-        y: 299
-        width: 24
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7d0e580103d603fc0800000000000000
-      internalID: -3517191255773290281
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_21
-      rect:
-        serializedVersion: 2
-        x: 334
-        y: 300
-        width: 24
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 46814976da04bfc50800000000000000
-      internalID: 6700019984155023460
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_22
-      rect:
-        serializedVersion: 2
-        x: 373
-        y: 299
-        width: 24
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2074bad739bbee630800000000000000
-      internalID: 3958307364648208130
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_23
-      rect:
-        serializedVersion: 2
-        x: 414
-        y: 300
-        width: 24
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2b7b4265c38c6ea10800000000000000
-      internalID: 1938456851098417074
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_24
-      rect:
-        serializedVersion: 2
-        x: 453
-        y: 299
-        width: 24
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a311ec6d247356780800000000000000
-      internalID: -8690479145730305734
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_25
-      rect:
-        serializedVersion: 2
-        x: 492
-        y: 301
-        width: 22
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 468eb3f995ec4b8c0800000000000000
-      internalID: -3984332885997131676
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_26
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 256
-        width: 27
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 90c2e9af8ef620940800000000000000
-      internalID: 5260890361149926409
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_27
-      rect:
-        serializedVersion: 2
-        x: 41
-        y: 254
-        width: 24
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6376a291eff6508f0800000000000000
-      internalID: -574930240285284554
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_28
+      name: porygon_Shoot_d0_f2
       rect:
         serializedVersion: 2
         x: 80
-        y: 254
-        width: 24
-        height: 26
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6d4b61c47ff3c3880800000000000000
-      internalID: -8629952454582684458
+      spriteID: f9c7fa057aaddd143a763000f97b894f
+      internalID: -1207002556
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_29
+      name: porygon_Shoot_d0_f3
       rect:
         serializedVersion: 2
-        x: 128
-        y: 255
-        width: 28
-        height: 23
+        x: 120
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d7b52a1021bfc64f0800000000000000
-      internalID: -834015776214983811
+      spriteID: ceb5cc496d8c7224babd09363c678362
+      internalID: 180165814
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_30
+      name: porygon_Shoot_d0_f4
       rect:
         serializedVersion: 2
-        x: 172
-        y: 255
-        width: 28
-        height: 23
+        x: 160
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5a856a7a203afd740800000000000000
-      internalID: 5179037328297318565
+      spriteID: a0f7bc5215f8e864c84d66d339238ea3
+      internalID: -126892180
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_31
-      rect:
-        serializedVersion: 2
-        x: 213
-        y: 255
-        width: 28
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b2095a4f4e755bf10800000000000000
-      internalID: 2284829026829045803
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_32
-      rect:
-        serializedVersion: 2
-        x: 253
-        y: 256
-        width: 28
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3eac5f83734708ee0800000000000000
-      internalID: -1260880115136083229
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_33
-      rect:
-        serializedVersion: 2
-        x: 293
-        y: 255
-        width: 28
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2ebe16692da2f44c0800000000000000
-      internalID: -4301172035161035806
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_34
-      rect:
-        serializedVersion: 2
-        x: 333
-        y: 256
-        width: 28
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cf4bd54a056eecf00800000000000000
-      internalID: 1139100989800690940
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_35
-      rect:
-        serializedVersion: 2
-        x: 373
-        y: 255
-        width: 28
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5c722e4c89a4c2220800000000000000
-      internalID: 2462425116263458757
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_36
-      rect:
-        serializedVersion: 2
-        x: 413
-        y: 256
-        width: 28
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f9713b050570b2b00800000000000000
-      internalID: 804744999948457887
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_37
-      rect:
-        serializedVersion: 2
-        x: 453
-        y: 255
-        width: 28
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0db6e45bfd7d5cba0800000000000000
-      internalID: -6069207566992380976
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_38
-      rect:
-        serializedVersion: 2
-        x: 488
-        y: 256
-        width: 27
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9965358dd2be43730800000000000000
-      internalID: 3978062953010386585
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_39
-      rect:
-        serializedVersion: 2
-        x: 5
-        y: 206
-        width: 24
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 25cfeeb6c23ccd9c0800000000000000
-      internalID: -3901028581652890542
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_40
-      rect:
-        serializedVersion: 2
-        x: 45
-        y: 201
-        width: 23
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c7adc308e144423f0800000000000000
-      internalID: -926540725540300164
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_41
-      rect:
-        serializedVersion: 2
-        x: 84
-        y: 200
-        width: 23
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 575a8968329cc7c40800000000000000
-      internalID: 5511501198413833589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_42
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 206
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 55246392e2fd29570800000000000000
-      internalID: 8472079238390235733
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_43
-      rect:
-        serializedVersion: 2
-        x: 172
-        y: 210
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5aec57700c05565e0800000000000000
-      internalID: -1917037280687173979
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_44
-      rect:
-        serializedVersion: 2
-        x: 213
-        y: 211
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8b7421feed471e4d0800000000000000
-      internalID: -3107073767066417224
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_45
-      rect:
-        serializedVersion: 2
-        x: 254
-        y: 210
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 83e259d6f59a358a0800000000000000
-      internalID: -6317519624945193416
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_46
-      rect:
-        serializedVersion: 2
-        x: 293
-        y: 211
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3fcbafe845eb75370800000000000000
-      internalID: 8311320907720867059
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_47
-      rect:
-        serializedVersion: 2
-        x: 334
-        y: 210
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c25142c7d92becb20800000000000000
-      internalID: 3156656778295645484
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_48
-      rect:
-        serializedVersion: 2
-        x: 373
-        y: 211
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b8f432de50eb61910800000000000000
-      internalID: 1807841233098461067
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_49
-      rect:
-        serializedVersion: 2
-        x: 414
-        y: 210
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 688573aa89f3068f0800000000000000
-      internalID: -549369229615867770
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_50
-      rect:
-        serializedVersion: 2
-        x: 453
-        y: 211
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e8a822d159742ec70800000000000000
-      internalID: 8998833711204174478
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_51
-      rect:
-        serializedVersion: 2
-        x: 489
-        y: 210
-        width: 24
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 64defd46469c12a90800000000000000
-      internalID: -7340364484610888378
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_52
-      rect:
-        serializedVersion: 2
-        x: 10
-        y: 159
-        width: 20
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 00de5d67dbca825b0800000000000000
-      internalID: -5392870624033641216
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_53
-      rect:
-        serializedVersion: 2
-        x: 50
-        y: 153
-        width: 20
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c473b890c918366b0800000000000000
-      internalID: -5304253428937312436
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_54
-      rect:
-        serializedVersion: 2
-        x: 90
-        y: 152
-        width: 20
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 62c122e391da76500800000000000000
-      internalID: 389470216719047718
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_55
-      rect:
-        serializedVersion: 2
-        x: 130
-        y: 159
-        width: 20
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c3cc0fecca003caa0800000000000000
-      internalID: -6142064724596962244
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_56
-      rect:
-        serializedVersion: 2
-        x: 170
-        y: 163
-        width: 20
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b611e3c80127ae970800000000000000
-      internalID: 8784959438537494891
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_57
-      rect:
-        serializedVersion: 2
-        x: 210
-        y: 164
-        width: 20
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ff321a75a25910d00800000000000000
-      internalID: 937194206561117183
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_58
-      rect:
-        serializedVersion: 2
-        x: 251
-        y: 164
-        width: 20
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fcb40768140ffbd50800000000000000
-      internalID: 6755382130298080207
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_59
-      rect:
-        serializedVersion: 2
-        x: 290
-        y: 164
-        width: 20
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f0110c27ff224fa50800000000000000
-      internalID: 6553901838268109071
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_60
-      rect:
-        serializedVersion: 2
-        x: 331
-        y: 164
-        width: 20
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1517086e0366b7390800000000000000
-      internalID: -7819543967787093679
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_61
-      rect:
-        serializedVersion: 2
-        x: 370
-        y: 164
-        width: 20
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c4b30d93d8d50fc40800000000000000
-      internalID: 5544034002434800460
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_62
-      rect:
-        serializedVersion: 2
-        x: 411
-        y: 164
-        width: 20
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 49d5e595aa5e34b10800000000000000
-      internalID: 1964666382270225812
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_63
-      rect:
-        serializedVersion: 2
-        x: 450
-        y: 164
-        width: 20
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 576919e53cbf5ca00800000000000000
-      internalID: 776303327315072629
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_64
-      rect:
-        serializedVersion: 2
-        x: 490
-        y: 163
-        width: 20
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f233f7f8edb2c8ef0800000000000000
-      internalID: -104660456446151889
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_65
-      rect:
-        serializedVersion: 2
-        x: 12
-        y: 110
-        width: 24
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d37a2db775d6b9aa0800000000000000
-      internalID: -6153204243364665539
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_66
-      rect:
-        serializedVersion: 2
-        x: 53
-        y: 105
-        width: 23
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2058315eb1cbb7210800000000000000
-      internalID: 1331864942811514114
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_67
-      rect:
-        serializedVersion: 2
-        x: 94
-        y: 104
-        width: 23
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c5f8e1ea000bfa970800000000000000
-      internalID: 8768420516481371996
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_68
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 110
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9573d0ede49892320800000000000000
-      internalID: 2533707237198477145
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_69
-      rect:
-        serializedVersion: 2
-        x: 164
-        y: 114
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c11af631b3b15c590800000000000000
-      internalID: -7654682051103186660
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_70
-      rect:
-        serializedVersion: 2
-        x: 203
-        y: 115
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ce09da866fb1ec9c0800000000000000
-      internalID: -3905153081751531284
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_71
-      rect:
-        serializedVersion: 2
-        x: 242
-        y: 114
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4e1588d2e8db60c60800000000000000
-      internalID: 7784117424303395300
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_72
-      rect:
-        serializedVersion: 2
-        x: 283
-        y: 115
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6936bc945fa0310f0800000000000000
-      internalID: -1147561431428013162
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_73
-      rect:
-        serializedVersion: 2
-        x: 322
-        y: 114
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a539ef6205a808580800000000000000
-      internalID: -8826903192789937318
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_74
-      rect:
-        serializedVersion: 2
-        x: 363
-        y: 115
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: aa0c56d049f40a8d0800000000000000
-      internalID: -2837180267944886102
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_75
-      rect:
-        serializedVersion: 2
-        x: 402
-        y: 114
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b123a1e6f13dbcc10800000000000000
-      internalID: 2074984185278902811
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_76
-      rect:
-        serializedVersion: 2
-        x: 443
-        y: 115
-        width: 25
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4ffe01008823f8290800000000000000
-      internalID: -7886028862804398092
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_77
-      rect:
-        serializedVersion: 2
-        x: 488
-        y: 114
-        width: 24
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cd7e1404eb7406ae0800000000000000
-      internalID: -1558166588622772260
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_78
-      rect:
-        serializedVersion: 2
-        x: 10
-        y: 63
-        width: 27
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a78f386a92d136d60800000000000000
-      internalID: 7882175837553031290
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_79
-      rect:
-        serializedVersion: 2
-        x: 56
-        y: 61
-        width: 24
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c2388f15f19abaa80800000000000000
-      internalID: -8454477923473652948
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_80
-      rect:
-        serializedVersion: 2
-        x: 97
-        y: 61
-        width: 24
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7216e2b97a84fbb00800000000000000
-      internalID: 846475139669188903
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_81
-      rect:
-        serializedVersion: 2
-        x: 125
-        y: 62
-        width: 28
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ca6a1670207a2b530800000000000000
-      internalID: 3869338657020290732
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_82
-      rect:
-        serializedVersion: 2
-        x: 161
-        y: 62
-        width: 28
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4f8e8b93dc65914c0800000000000000
-      internalID: -4316323328421205772
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_83
+      name: porygon_Shoot_d0_f5
       rect:
         serializedVersion: 2
         x: 200
-        y: 62
-        width: 28
-        height: 23
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec13cd9283afe6c80800000000000000
-      internalID: -8327443541834059314
+      spriteID: d421a4abfb3bc134a85c443e9ec764e0
+      internalID: -753365331
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_84
+      name: porygon_Shoot_d0_f6
       rect:
         serializedVersion: 2
         x: 240
-        y: 63
-        width: 28
-        height: 23
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5b89b5a56b574ef0800000000000000
-      internalID: -124029972599174305
+      spriteID: 6f38d5d134fae4048a55a7013c3a9e5c
+      internalID: 1396736062
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_85
+      name: porygon_Shoot_d0_f7
       rect:
         serializedVersion: 2
         x: 280
-        y: 62
-        width: 28
-        height: 23
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fac3743611d9a2e20800000000000000
-      internalID: 3326643972772150447
+      spriteID: 3b8a9c13b79a25446906b7bfbfa9ffa2
+      internalID: 2011397017
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_86
+      name: porygon_Shoot_d0_f8
       rect:
         serializedVersion: 2
         x: 320
-        y: 63
-        width: 28
-        height: 23
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5590e643455459610800000000000000
-      internalID: 1627283068323498325
+      spriteID: 0bb12727afa839546b61820808913ce8
+      internalID: 1916249892
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_87
+      name: porygon_Shoot_d0_f9
       rect:
         serializedVersion: 2
         x: 360
-        y: 62
-        width: 28
-        height: 23
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 990366066c8786ce0800000000000000
-      internalID: -1411745689764482919
+      spriteID: 7e8eaa036fab77842ab09efa283dd7b8
+      internalID: 983918029
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_88
+      name: porygon_Shoot_d0_f10
       rect:
         serializedVersion: 2
         x: 400
-        y: 63
-        width: 28
-        height: 23
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a03c2f0fafaf9ac80800000000000000
-      internalID: -8310835681644330230
+      spriteID: d36f4c98d5c9fc842809c2f8f646925a
+      internalID: -481079919
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_89
+      name: porygon_Shoot_d0_f11
       rect:
         serializedVersion: 2
         x: 440
-        y: 62
-        width: 28
-        height: 23
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dcb6c100983ca1400800000000000000
-      internalID: 295763718725987277
+      spriteID: 87561c3c7ad4c6f4a9cde495bd4d50fd
+      internalID: -1725494066
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_90
+      name: porygon_Shoot_d0_f12
       rect:
         serializedVersion: 2
-        x: 486
-        y: 63
-        width: 27
-        height: 21
+        x: 480
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3b982da74a4f763b0800000000000000
-      internalID: -5519173831046821453
+      spriteID: be88e4adcf629df4883a57183cbf3333
+      internalID: -1266908880
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_91
+      name: porygon_Shoot_d1_f0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 17
-        width: 22
-        height: 23
+        x: 0
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b374681905f372a30800000000000000
-      internalID: 4190387593562965819
+      spriteID: 9b3f6547de0db7f42bf7aa9548a3275c
+      internalID: -670955882
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_92
+      name: porygon_Shoot_d1_f1
       rect:
         serializedVersion: 2
-        x: 53
-        y: 17
-        width: 25
-        height: 28
+        x: 40
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3be06a31e3bc2bee0800000000000000
-      internalID: -1246710679350145357
+      spriteID: f2dcfc34e3b057f40915e6b9e362297b
+      internalID: -1248451925
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_93
+      name: porygon_Shoot_d1_f2
       rect:
         serializedVersion: 2
-        x: 94
-        y: 18
-        width: 25
-        height: 28
+        x: 80
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: eb96280e884e4ff60800000000000000
-      internalID: 8067324109060729278
+      spriteID: e50cb4f9fd2959441843771bfc7c5279
+      internalID: -729970245
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_94
+      name: porygon_Shoot_d1_f3
       rect:
         serializedVersion: 2
-        x: 128
-        y: 16
-        width: 24
-        height: 24
+        x: 120
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f41fff972d7a7a460800000000000000
-      internalID: 7252950247335260495
+      spriteID: 46c7407f19f94454fb3dbd117645a6bb
+      internalID: -1728385407
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_95
+      name: porygon_Shoot_d1_f4
       rect:
         serializedVersion: 2
-        x: 164
-        y: 12
-        width: 24
-        height: 24
+        x: 160
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6a1f234778874b760800000000000000
-      internalID: 7472730204879909286
+      spriteID: 40cfdb6b6511e464c83704deb1203150
+      internalID: -17211931
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_96
+      name: porygon_Shoot_d1_f5
       rect:
         serializedVersion: 2
-        x: 203
-        y: 11
-        width: 24
-        height: 24
+        x: 200
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f76c130236eb07990800000000000000
-      internalID: -7390197655563811201
+      spriteID: 475cde07ca337b24fa7118b9f472c8f3
+      internalID: 1509057684
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_97
+      name: porygon_Shoot_d1_f6
       rect:
         serializedVersion: 2
-        x: 242
-        y: 12
-        width: 24
-        height: 24
+        x: 240
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7c61ffdff780b13a0800000000000000
-      internalID: -6693747075340888377
+      spriteID: a33871853296fd54aa21055ace3628f1
+      internalID: -1053177561
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_98
+      name: porygon_Shoot_d1_f7
       rect:
         serializedVersion: 2
-        x: 283
-        y: 11
-        width: 24
-        height: 24
+        x: 280
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 61e00b11291a28970800000000000000
-      internalID: 8755738274295713302
+      spriteID: 087049f472303544ebdd37155765373e
+      internalID: 370085492
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_99
+      name: porygon_Shoot_d1_f8
       rect:
         serializedVersion: 2
-        x: 322
-        y: 12
-        width: 24
-        height: 24
+        x: 320
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c212826c35044a150800000000000000
-      internalID: 5882897741803692332
+      spriteID: 7a24e43f931cc1c45a86423ebf56ac33
+      internalID: -577386488
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_100
+      name: porygon_Shoot_d1_f9
       rect:
         serializedVersion: 2
-        x: 363
-        y: 11
-        width: 24
-        height: 24
+        x: 360
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 92b7773ab096ab520800000000000000
-      internalID: 2718600823779588905
+      spriteID: 2ad9c0e01196ef941ab746045cf0c692
+      internalID: 1278368371
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_101
+      name: porygon_Shoot_d1_f10
       rect:
         serializedVersion: 2
-        x: 402
-        y: 12
-        width: 24
-        height: 24
+        x: 400
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 26e4c76f53b2d4910800000000000000
-      internalID: 1823160934923521634
+      spriteID: e36e440c598c5a44b8b084e16fedd552
+      internalID: 1312550298
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_102
+      name: porygon_Shoot_d1_f11
       rect:
         serializedVersion: 2
-        x: 443
-        y: 11
-        width: 24
-        height: 24
+        x: 440
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 64106ecf7eaafc8c0800000000000000
-      internalID: -3976772032587759290
+      spriteID: 159f3ac5f29958046bfa7b8cb58795d2
+      internalID: -654813225
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_103
+      name: porygon_Shoot_d1_f12
       rect:
         serializedVersion: 2
-        x: 486
-        y: 13
-        width: 22
-        height: 23
+        x: 480
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ed611a4c5668ca460800000000000000
-      internalID: 7254320871435736798
+      spriteID: 431edb08146bdb54fa3c26582a97f903
+      internalID: -61693804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cece23b2341208640b4814da19286671
+      internalID: -1214149194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17a9b242ba3e39c4e88a18c4294c5366
+      internalID: 814161474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f2
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6b64476fe16f3542a7fa7eba02964f1
+      internalID: 1245633328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f693c086b7b6aea44aa71c07c98c78de
+      internalID: 638574000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f4
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c535325197a565419112d9273ad3d0d
+      internalID: 922515371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d594bebbf6c6044dae5e32a9b1b8dc5
+      internalID: 686813385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f6
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5b17c5f98786eb47bd10ac2c74ef486
+      internalID: -521592419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f7
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5fe3de78c4b03140baa8d10425fd2e3
+      internalID: -2044415219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f8
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 939a3d9fbb0151c4f80a33768c641874
+      internalID: 1526420093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f9
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fa60e06109c84045bac2723239cd7db
+      internalID: -1464788222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef66a86ce945ede438196844c87616dc
+      internalID: 1269786579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f11
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2a349d20cc5c684bb684bbfd6eee15d
+      internalID: 1088052181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d2_f12
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 240
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fd710d4b3a091940b5ab17417d4f967
+      internalID: -17523718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7acfd79517282e4ea20c1d8a25410dc
+      internalID: 531586319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4136e840e3f695847867d71d197b0f46
+      internalID: -1659274528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f2
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 598bd32322a3d6f4aa8a4b319aaec693
+      internalID: 2090375088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d265a35f430b434bb64cc722987c330
+      internalID: 725283511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f4
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b50d673b2ffbf7e45bc5ca119d04ba7f
+      internalID: -1491530027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c23486b5a91ab844583c0eb9a93d3dfd
+      internalID: 1975189493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f6
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d928b631b41bb9646a22b7d2e665050b
+      internalID: -43297454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f7
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bd3125654062d84bacc19f8d10a463e
+      internalID: -29313773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f8
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6838d498aab1c3a4abac026a843eb3aa
+      internalID: -231620450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f9
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16b4114c1ad770c4283d935165010bc0
+      internalID: 480559888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eede8097f0a4994478f93687af60cbd4
+      internalID: -917381728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f11
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40d949bff6a427d438a76d177a7b0903
+      internalID: 1864454731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d3_f12
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 192
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c26feda94b870e84594683a47d2b2d06
+      internalID: -2137992434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bc4babf0c1e7cf47b832ad9cb51c339
+      internalID: -1475343327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f87eef8edef0dd498b4d12e2abd1122
+      internalID: 343506225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f2
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3adef8a690637c349b12a5e3e3563b6d
+      internalID: -1265424067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 232a7abaa3ea6bf4a9a90842c531e8c5
+      internalID: 1693205566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f4
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fe22219e2d99e949bc986036df6f0f8
+      internalID: 1165113503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 812126ca19e58e342b553404fe27a325
+      internalID: -54267372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f6
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54127906a3b6b5240b2800c20264a62f
+      internalID: -428968157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f7
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7f61143df6e0564abfb6493922cea0e
+      internalID: -229018958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f8
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44b64332d684f2a439dccdbdf9886495
+      internalID: 1287359681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f9
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac092f44d2859bf45bdda5091787c3aa
+      internalID: 145790191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bd21c91a1e8d0c44bbf2ca4b5b378d2
+      internalID: 1101101389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f11
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a01b9b807a3fd0848843c54f19ce56ca
+      internalID: 900746692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d4_f12
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 144
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45d76fbd302258f4e81135a8fbf93b51
+      internalID: -1658216786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9a89b370649a85408e466abcc07be93
+      internalID: -1031238630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92fbe67b4f73791409eef57663b84af2
+      internalID: -1078679953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f2
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a9a712d393130a449d2d1aae3581a63
+      internalID: 1177369262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21ea2e8f78414964db81eb8be2b64f98
+      internalID: 1789831690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f4
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 363151f346b9cd64586ba155a863b672
+      internalID: 147912720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac5eaa01829d6574196a1f0ad893edb9
+      internalID: 1611839578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f6
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ae0986e929e07043833c0276f99c100
+      internalID: -1026880504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f7
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a63b8afd08ab87418b783c200da0a4a
+      internalID: -1217457996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f8
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c619d2a7b68f924f9e2ffb3849dca43
+      internalID: -528083124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f9
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58c5d3e9a2379e549ae484c9331f3c8c
+      internalID: -1056718403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbb67c495afce1c4693eedb9eed8b1ed
+      internalID: 1952635068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f11
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb7a0a8e898dc1549aa83ea7ed97b62a
+      internalID: -995656041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d5_f12
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 96
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3752d0ad37090764499b3dc076468c0a
+      internalID: -1936983513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80aed0249a349b6488299ea60cebfc99
+      internalID: -725851839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 681b79fb875840e4aa22d5e06735e71c
+      internalID: -1685766670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f2
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13cec48ff88fa8045b53f3cb296cdc9b
+      internalID: 310010977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eff649e707ecc242b61e312460a35a9
+      internalID: -1508687201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f4
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30e3efb1a386f804a8eaccc66313c738
+      internalID: 1938640609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8afd075dc21ba6940bf0693369cbb8a7
+      internalID: -200862718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f6
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3721adb9e947c7498cbfdba549f782b
+      internalID: -634638182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f7
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f4245b6c8a3de044b1ec5b100f1cd8e
+      internalID: 1912995593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f8
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b6d0a87e6b4b004183a425d27d37373
+      internalID: -839737000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f9
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62530dc6c6582704aa70e98a02fdcc1b
+      internalID: -1687249584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa4060f75176b1741b6ac4ba4c2748ed
+      internalID: -1312270090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f11
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f35461793eeceb448a3a7f20105e1e3c
+      internalID: -327181991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d6_f12
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 48
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3608522943e334c46ae050c4e15f2c15
+      internalID: -1421302557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42091cf5d90899c4fa44555b88a45b55
+      internalID: 1859591258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d46ddc346db7044291f6aa23b0dd6fc
+      internalID: -1654577963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f2
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d27aa409903afd47beba1814a82c4b5
+      internalID: -1986762606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a449cede00fb4504f9e7a8d55bfe6995
+      internalID: -1294757452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f4
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df0fe57288f4848498c99bcb78150284
+      internalID: 1291734275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d934fba389e77cc46bc5fdaadfa1cc49
+      internalID: 1151243234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f6
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4d181f44ca972c448d5ffae0aecf3b5
+      internalID: -70833876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f7
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51f092bd12f282a4f83629978d65c31e
+      internalID: -955592405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f8
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05aeb06c305b2ab4e9ffb3bdebf8dbdb
+      internalID: -1782886421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f9
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e597fe3692f3cf14ab4e25709403fef1
+      internalID: -2037351028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f10
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 276ba921331bba943a93cd6352286e8c
+      internalID: 1394821611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f11
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fff43e4d1d1d9d46a69c56e7b957e2b
+      internalID: 1249171235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: porygon_Shoot_d7_f12
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f382ea2bb9a895d4b9145919aa42890e
+      internalID: 1714107229
       vertices: []
       indices: 
       edges: []
@@ -2713,7 +2726,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 7562b3b34218ea54b8ba057af86604da
     internalID: 0
     vertices: []
     indices: 
@@ -2723,110 +2736,110 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shoot-Anim_0: -3384586819210364289
-      Shoot-Anim_1: -5801578410851538803
-      Shoot-Anim_10: -2381519067880806184
-      Shoot-Anim_100: 2718600823779588905
-      Shoot-Anim_101: 1823160934923521634
-      Shoot-Anim_102: -3976772032587759290
-      Shoot-Anim_103: 7254320871435736798
-      Shoot-Anim_11: -3093633348625514728
-      Shoot-Anim_12: -4272973820352523883
-      Shoot-Anim_13: 956279527475647912
-      Shoot-Anim_14: -5024157266320999329
-      Shoot-Anim_15: 4348823155784810911
-      Shoot-Anim_16: -8328096745056726840
-      Shoot-Anim_17: -7720615435101543419
-      Shoot-Anim_18: 435628763982116093
-      Shoot-Anim_19: 784097534554289888
-      Shoot-Anim_2: 2814634840575591994
-      Shoot-Anim_20: -3517191255773290281
-      Shoot-Anim_21: 6700019984155023460
-      Shoot-Anim_22: 3958307364648208130
-      Shoot-Anim_23: 1938456851098417074
-      Shoot-Anim_24: -8690479145730305734
-      Shoot-Anim_25: -3984332885997131676
-      Shoot-Anim_26: 5260890361149926409
-      Shoot-Anim_27: -574930240285284554
-      Shoot-Anim_28: -8629952454582684458
-      Shoot-Anim_29: -834015776214983811
-      Shoot-Anim_3: 4985456632395234691
-      Shoot-Anim_30: 5179037328297318565
-      Shoot-Anim_31: 2284829026829045803
-      Shoot-Anim_32: -1260880115136083229
-      Shoot-Anim_33: -4301172035161035806
-      Shoot-Anim_34: 1139100989800690940
-      Shoot-Anim_35: 2462425116263458757
-      Shoot-Anim_36: 804744999948457887
-      Shoot-Anim_37: -6069207566992380976
-      Shoot-Anim_38: 3978062953010386585
-      Shoot-Anim_39: -3901028581652890542
-      Shoot-Anim_4: -8246523010642919062
-      Shoot-Anim_40: -926540725540300164
-      Shoot-Anim_41: 5511501198413833589
-      Shoot-Anim_42: 8472079238390235733
-      Shoot-Anim_43: -1917037280687173979
-      Shoot-Anim_44: -3107073767066417224
-      Shoot-Anim_45: -6317519624945193416
-      Shoot-Anim_46: 8311320907720867059
-      Shoot-Anim_47: 3156656778295645484
-      Shoot-Anim_48: 1807841233098461067
-      Shoot-Anim_49: -549369229615867770
-      Shoot-Anim_5: 5190055081072813553
-      Shoot-Anim_50: 8998833711204174478
-      Shoot-Anim_51: -7340364484610888378
-      Shoot-Anim_52: -5392870624033641216
-      Shoot-Anim_53: -5304253428937312436
-      Shoot-Anim_54: 389470216719047718
-      Shoot-Anim_55: -6142064724596962244
-      Shoot-Anim_56: 8784959438537494891
-      Shoot-Anim_57: 937194206561117183
-      Shoot-Anim_58: 6755382130298080207
-      Shoot-Anim_59: 6553901838268109071
-      Shoot-Anim_6: 3684805424997142856
-      Shoot-Anim_60: -7819543967787093679
-      Shoot-Anim_61: 5544034002434800460
-      Shoot-Anim_62: 1964666382270225812
-      Shoot-Anim_63: 776303327315072629
-      Shoot-Anim_64: -104660456446151889
-      Shoot-Anim_65: -6153204243364665539
-      Shoot-Anim_66: 1331864942811514114
-      Shoot-Anim_67: 8768420516481371996
-      Shoot-Anim_68: 2533707237198477145
-      Shoot-Anim_69: -7654682051103186660
-      Shoot-Anim_7: -6558645695815182079
-      Shoot-Anim_70: -3905153081751531284
-      Shoot-Anim_71: 7784117424303395300
-      Shoot-Anim_72: -1147561431428013162
-      Shoot-Anim_73: -8826903192789937318
-      Shoot-Anim_74: -2837180267944886102
-      Shoot-Anim_75: 2074984185278902811
-      Shoot-Anim_76: -7886028862804398092
-      Shoot-Anim_77: -1558166588622772260
-      Shoot-Anim_78: 7882175837553031290
-      Shoot-Anim_79: -8454477923473652948
-      Shoot-Anim_8: -3908728534880072015
-      Shoot-Anim_80: 846475139669188903
-      Shoot-Anim_81: 3869338657020290732
-      Shoot-Anim_82: -4316323328421205772
-      Shoot-Anim_83: -8327443541834059314
-      Shoot-Anim_84: -124029972599174305
-      Shoot-Anim_85: 3326643972772150447
-      Shoot-Anim_86: 1627283068323498325
-      Shoot-Anim_87: -1411745689764482919
-      Shoot-Anim_88: -8310835681644330230
-      Shoot-Anim_89: 295763718725987277
-      Shoot-Anim_9: -6241020388797291846
-      Shoot-Anim_90: -5519173831046821453
-      Shoot-Anim_91: 4190387593562965819
-      Shoot-Anim_92: -1246710679350145357
-      Shoot-Anim_93: 8067324109060729278
-      Shoot-Anim_94: 7252950247335260495
-      Shoot-Anim_95: 7472730204879909286
-      Shoot-Anim_96: -7390197655563811201
-      Shoot-Anim_97: -6693747075340888377
-      Shoot-Anim_98: 8755738274295713302
-      Shoot-Anim_99: 5882897741803692332
+      porygon_Shoot_d0_f0: 781689812
+      porygon_Shoot_d0_f1: 1204222563
+      porygon_Shoot_d0_f10: -481079919
+      porygon_Shoot_d0_f11: -1725494066
+      porygon_Shoot_d0_f12: -1266908880
+      porygon_Shoot_d0_f2: -1207002556
+      porygon_Shoot_d0_f3: 180165814
+      porygon_Shoot_d0_f4: -126892180
+      porygon_Shoot_d0_f5: -753365331
+      porygon_Shoot_d0_f6: 1396736062
+      porygon_Shoot_d0_f7: 2011397017
+      porygon_Shoot_d0_f8: 1916249892
+      porygon_Shoot_d0_f9: 983918029
+      porygon_Shoot_d1_f0: -670955882
+      porygon_Shoot_d1_f1: -1248451925
+      porygon_Shoot_d1_f10: 1312550298
+      porygon_Shoot_d1_f11: -654813225
+      porygon_Shoot_d1_f12: -61693804
+      porygon_Shoot_d1_f2: -729970245
+      porygon_Shoot_d1_f3: -1728385407
+      porygon_Shoot_d1_f4: -17211931
+      porygon_Shoot_d1_f5: 1509057684
+      porygon_Shoot_d1_f6: -1053177561
+      porygon_Shoot_d1_f7: 370085492
+      porygon_Shoot_d1_f8: -577386488
+      porygon_Shoot_d1_f9: 1278368371
+      porygon_Shoot_d2_f0: -1214149194
+      porygon_Shoot_d2_f1: 814161474
+      porygon_Shoot_d2_f10: 1269786579
+      porygon_Shoot_d2_f11: 1088052181
+      porygon_Shoot_d2_f12: -17523718
+      porygon_Shoot_d2_f2: 1245633328
+      porygon_Shoot_d2_f3: 638574000
+      porygon_Shoot_d2_f4: 922515371
+      porygon_Shoot_d2_f5: 686813385
+      porygon_Shoot_d2_f6: -521592419
+      porygon_Shoot_d2_f7: -2044415219
+      porygon_Shoot_d2_f8: 1526420093
+      porygon_Shoot_d2_f9: -1464788222
+      porygon_Shoot_d3_f0: 531586319
+      porygon_Shoot_d3_f1: -1659274528
+      porygon_Shoot_d3_f10: -917381728
+      porygon_Shoot_d3_f11: 1864454731
+      porygon_Shoot_d3_f12: -2137992434
+      porygon_Shoot_d3_f2: 2090375088
+      porygon_Shoot_d3_f3: 725283511
+      porygon_Shoot_d3_f4: -1491530027
+      porygon_Shoot_d3_f5: 1975189493
+      porygon_Shoot_d3_f6: -43297454
+      porygon_Shoot_d3_f7: -29313773
+      porygon_Shoot_d3_f8: -231620450
+      porygon_Shoot_d3_f9: 480559888
+      porygon_Shoot_d4_f0: -1475343327
+      porygon_Shoot_d4_f1: 343506225
+      porygon_Shoot_d4_f10: 1101101389
+      porygon_Shoot_d4_f11: 900746692
+      porygon_Shoot_d4_f12: -1658216786
+      porygon_Shoot_d4_f2: -1265424067
+      porygon_Shoot_d4_f3: 1693205566
+      porygon_Shoot_d4_f4: 1165113503
+      porygon_Shoot_d4_f5: -54267372
+      porygon_Shoot_d4_f6: -428968157
+      porygon_Shoot_d4_f7: -229018958
+      porygon_Shoot_d4_f8: 1287359681
+      porygon_Shoot_d4_f9: 145790191
+      porygon_Shoot_d5_f0: -1031238630
+      porygon_Shoot_d5_f1: -1078679953
+      porygon_Shoot_d5_f10: 1952635068
+      porygon_Shoot_d5_f11: -995656041
+      porygon_Shoot_d5_f12: -1936983513
+      porygon_Shoot_d5_f2: 1177369262
+      porygon_Shoot_d5_f3: 1789831690
+      porygon_Shoot_d5_f4: 147912720
+      porygon_Shoot_d5_f5: 1611839578
+      porygon_Shoot_d5_f6: -1026880504
+      porygon_Shoot_d5_f7: -1217457996
+      porygon_Shoot_d5_f8: -528083124
+      porygon_Shoot_d5_f9: -1056718403
+      porygon_Shoot_d6_f0: -725851839
+      porygon_Shoot_d6_f1: -1685766670
+      porygon_Shoot_d6_f10: -1312270090
+      porygon_Shoot_d6_f11: -327181991
+      porygon_Shoot_d6_f12: -1421302557
+      porygon_Shoot_d6_f2: 310010977
+      porygon_Shoot_d6_f3: -1508687201
+      porygon_Shoot_d6_f4: 1938640609
+      porygon_Shoot_d6_f5: -200862718
+      porygon_Shoot_d6_f6: -634638182
+      porygon_Shoot_d6_f7: 1912995593
+      porygon_Shoot_d6_f8: -839737000
+      porygon_Shoot_d6_f9: -1687249584
+      porygon_Shoot_d7_f0: 1859591258
+      porygon_Shoot_d7_f1: -1654577963
+      porygon_Shoot_d7_f10: 1394821611
+      porygon_Shoot_d7_f11: 1249171235
+      porygon_Shoot_d7_f12: 1714107229
+      porygon_Shoot_d7_f2: -1986762606
+      porygon_Shoot_d7_f3: -1294757452
+      porygon_Shoot_d7_f4: 1291734275
+      porygon_Shoot_d7_f5: 1151243234
+      porygon_Shoot_d7_f6: -70833876
+      porygon_Shoot_d7_f7: -955592405
+      porygon_Shoot_d7_f8: -1782886421
+      porygon_Shoot_d7_f9: -2037351028
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

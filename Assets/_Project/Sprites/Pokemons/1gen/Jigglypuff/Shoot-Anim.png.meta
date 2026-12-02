@@ -322,7 +322,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -336,7 +336,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -360,7 +360,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -394,2117 +394,2130 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shoot-Anim_0
+      name: jigglypuff_Shoot_d0_f0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 295
-        width: 19
-        height: 19
+        x: 0
+        y: 280
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f7a3f7168388701d0800000000000000
-      internalID: -3384586819210364289
+      spriteID: 1898cd0801a9a2944affb75131ee35c1
+      internalID: -1135122902
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_1
+      name: jigglypuff_Shoot_d0_f1
       rect:
         serializedVersion: 2
-        x: 39
-        y: 296
-        width: 19
-        height: 22
+        x: 32
+        y: 280
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d886e946c27ac7fa0800000000000000
-      internalID: -5801578410851538803
+      spriteID: ca41f3354730c1c4992dae905fdf3f0b
+      internalID: 618022536
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_2
+      name: jigglypuff_Shoot_d0_f2
       rect:
         serializedVersion: 2
-        x: 71
-        y: 297
-        width: 19
-        height: 22
+        x: 64
+        y: 280
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a3642f499779f0720800000000000000
-      internalID: 2814634840575591994
+      spriteID: 29def5ac96a27f848ae9747e07c0418d
+      internalID: -1293314509
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_3
+      name: jigglypuff_Shoot_d0_f3
       rect:
         serializedVersion: 2
-        x: 103
-        y: 296
-        width: 19
-        height: 20
+        x: 96
+        y: 280
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38d7801a466ef2540800000000000000
-      internalID: 4985456632395234691
+      spriteID: b89787ae0dd61ec4ba551b80022626ba
+      internalID: -841940040
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_4
+      name: jigglypuff_Shoot_d0_f4
       rect:
         serializedVersion: 2
-        x: 135
-        y: 293
-        width: 19
-        height: 20
+        x: 128
+        y: 280
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a614b8683077e8d80800000000000000
-      internalID: -8246523010642919062
+      spriteID: 1b8aac90506140f458dbc8cf749fa3b5
+      internalID: -1044899010
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_5
+      name: jigglypuff_Shoot_d0_f5
       rect:
         serializedVersion: 2
-        x: 167
-        y: 290
-        width: 19
-        height: 21
+        x: 160
+        y: 280
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1f56e002997c60840800000000000000
-      internalID: 5190055081072813553
+      spriteID: f92a0df8408f3d140a0c61dce2e5b66d
+      internalID: 995745697
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_6
+      name: jigglypuff_Shoot_d0_f6
       rect:
         serializedVersion: 2
-        x: 198
-        y: 290
-        width: 19
-        height: 21
+        x: 192
+        y: 280
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8411367d20f032330800000000000000
-      internalID: 3684805424997142856
+      spriteID: 41d448bbeeaf86445b9bc01c22cb2c8d
+      internalID: 472814537
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_7
+      name: jigglypuff_Shoot_d0_f7
       rect:
         serializedVersion: 2
-        x: 231
-        y: 290
-        width: 19
-        height: 21
+        x: 224
+        y: 280
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1099a452d720bf4a0800000000000000
-      internalID: -6558645695815182079
+      spriteID: dcbed17ce1d9baf48a10c7aece9d6750
+      internalID: 619842603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_8
+      name: jigglypuff_Shoot_d0_f8
       rect:
         serializedVersion: 2
-        x: 262
-        y: 290
-        width: 19
-        height: 21
+        x: 256
+        y: 280
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1be4a0b5b1861c9c0800000000000000
-      internalID: -3908728534880072015
+      spriteID: 967754dde8a0995409080a44bc13a2d2
+      internalID: 1586361352
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_9
+      name: jigglypuff_Shoot_d0_f9
       rect:
         serializedVersion: 2
-        x: 295
-        y: 290
-        width: 19
-        height: 21
+        x: 288
+        y: 280
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ab264c1d5017369a0800000000000000
-      internalID: -6241020388797291846
+      spriteID: ee44cfce144e0af4ab45ed1fcef9c6f4
+      internalID: 1001916273
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_10
+      name: jigglypuff_Shoot_d0_f10
       rect:
         serializedVersion: 2
-        x: 326
-        y: 290
-        width: 19
-        height: 21
+        x: 320
+        y: 280
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8d8252d860523fed0800000000000000
-      internalID: -2381519067880806184
+      spriteID: 48ba200c828b1194fb035406ceda92ab
+      internalID: 18539867
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_11
+      name: jigglypuff_Shoot_d0_f11
       rect:
         serializedVersion: 2
-        x: 359
-        y: 292
-        width: 19
-        height: 20
+        x: 352
+        y: 280
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 81fbfd53cd43115d0800000000000000
-      internalID: -3093633348625514728
+      spriteID: 03370b8f5366e3042bdb3b92ccd4c347
+      internalID: 615602523
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_12
+      name: jigglypuff_Shoot_d1_f0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 254
-        width: 19
-        height: 20
+        x: 0
+        y: 240
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 591185713f853b4c0800000000000000
-      internalID: -4272973820352523883
+      spriteID: e482c41a419c9c8469d057ab094478c7
+      internalID: 245708652
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_13
+      name: jigglypuff_Shoot_d1_f1
       rect:
         serializedVersion: 2
-        x: 35
-        y: 257
-        width: 19
-        height: 22
+        x: 32
+        y: 240
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a51a25e923654d00800000000000000
-      internalID: 956279527475647912
+      spriteID: f0c0b1edcdb032b418185127338648ff
+      internalID: 1618900697
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_14
+      name: jigglypuff_Shoot_d1_f2
       rect:
         serializedVersion: 2
-        x: 66
-        y: 258
-        width: 19
-        height: 22
+        x: 64
+        y: 240
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5c3d3dd59b964ab0800000000000000
-      internalID: -5024157266320999329
+      spriteID: b55988a59a26eed48b20d2ba2c23f5ae
+      internalID: -201830132
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_15
+      name: jigglypuff_Shoot_d1_f3
       rect:
         serializedVersion: 2
-        x: 100
-        y: 255
-        width: 19
-        height: 22
+        x: 96
+        y: 240
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f910c8f7e9f1a5c30800000000000000
-      internalID: 4348823155784810911
+      spriteID: c64ab88350bb08c4095959ec4a652428
+      internalID: -13779307
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_16
+      name: jigglypuff_Shoot_d1_f4
       rect:
         serializedVersion: 2
-        x: 135
-        y: 252
-        width: 19
-        height: 22
+        x: 128
+        y: 240
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c09ecf6228ac6c80800000000000000
-      internalID: -8328096745056726840
+      spriteID: 7b64a0e44741da348a0bf7f6e0513c1e
+      internalID: -1087719343
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_17
+      name: jigglypuff_Shoot_d1_f5
       rect:
         serializedVersion: 2
-        x: 170
-        y: 249
-        width: 20
-        height: 24
+        x: 160
+        y: 240
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 504ef57da2ddad490800000000000000
-      internalID: -7720615435101543419
+      spriteID: f07331f55611d0f4987db65e6d4b4abb
+      internalID: -548038291
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_18
+      name: jigglypuff_Shoot_d1_f6
       rect:
         serializedVersion: 2
-        x: 201
-        y: 248
-        width: 20
-        height: 24
+        x: 192
+        y: 240
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: df4b8138d0aab0600800000000000000
-      internalID: 435628763982116093
+      spriteID: 309b2f4a3a2723a468a3ba3f14316e66
+      internalID: 869233739
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_19
+      name: jigglypuff_Shoot_d1_f7
       rect:
         serializedVersion: 2
-        x: 234
-        y: 249
-        width: 20
-        height: 24
+        x: 224
+        y: 240
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0e63e58ad8ca1ea00800000000000000
-      internalID: 784097534554289888
+      spriteID: 011b5081635739d4f88198e466ca6584
+      internalID: -1062145205
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_20
+      name: jigglypuff_Shoot_d1_f8
       rect:
         serializedVersion: 2
-        x: 265
-        y: 248
-        width: 20
-        height: 24
+        x: 256
+        y: 240
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7d0e580103d603fc0800000000000000
-      internalID: -3517191255773290281
+      spriteID: 8f4953b801e3b614bba42ad02f9f0d99
+      internalID: -1685893307
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_21
+      name: jigglypuff_Shoot_d1_f9
       rect:
         serializedVersion: 2
-        x: 298
-        y: 249
-        width: 20
-        height: 24
+        x: 288
+        y: 240
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 46814976da04bfc50800000000000000
-      internalID: 6700019984155023460
+      spriteID: f20518850d5da50469ba7ef27105ddf1
+      internalID: 656551706
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_22
+      name: jigglypuff_Shoot_d1_f10
       rect:
         serializedVersion: 2
-        x: 329
-        y: 248
-        width: 20
-        height: 24
+        x: 320
+        y: 240
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2074bad739bbee630800000000000000
-      internalID: 3958307364648208130
+      spriteID: 8147e5dee7b0b4c40839f69f6fa495ae
+      internalID: -937759680
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_23
+      name: jigglypuff_Shoot_d1_f11
       rect:
         serializedVersion: 2
-        x: 360
-        y: 251
-        width: 19
-        height: 22
+        x: 352
+        y: 240
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2b7b4265c38c6ea10800000000000000
-      internalID: 1938456851098417074
+      spriteID: 2507f6e7e9ccc8e47bd8bc84953db06c
+      internalID: 696912302
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_24
+      name: jigglypuff_Shoot_d2_f0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 212
-        width: 21
-        height: 21
+        x: 0
+        y: 200
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a311ec6d247356780800000000000000
-      internalID: -8690479145730305734
+      spriteID: 363b4e2e187d2da48868f33a491fcb63
+      internalID: 558365850
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_25
+      name: jigglypuff_Shoot_d2_f1
       rect:
         serializedVersion: 2
-        x: 36
-        y: 213
-        width: 20
-        height: 23
+        x: 32
+        y: 200
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 468eb3f995ec4b8c0800000000000000
-      internalID: -3984332885997131676
+      spriteID: 54d3d5ac4ad66f342b53f7fdd9fc7e14
+      internalID: 420258346
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_26
+      name: jigglypuff_Shoot_d2_f2
       rect:
         serializedVersion: 2
-        x: 67
-        y: 214
-        width: 20
-        height: 23
+        x: 64
+        y: 200
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 90c2e9af8ef620940800000000000000
-      internalID: 5260890361149926409
+      spriteID: 880ea48f9e964744a9047ca70652bd8f
+      internalID: 71706315
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_27
+      name: jigglypuff_Shoot_d2_f3
       rect:
         serializedVersion: 2
-        x: 100
-        y: 212
-        width: 21
-        height: 22
+        x: 96
+        y: 200
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6376a291eff6508f0800000000000000
-      internalID: -574930240285284554
+      spriteID: 76de8df16e2300b499770e781904a1ff
+      internalID: -920499791
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_28
+      name: jigglypuff_Shoot_d2_f4
       rect:
         serializedVersion: 2
-        x: 135
-        y: 212
-        width: 21
-        height: 22
+        x: 128
+        y: 200
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6d4b61c47ff3c3880800000000000000
-      internalID: -8629952454582684458
+      spriteID: eced33aefa4876644bd3ad63a0a2fc0d
+      internalID: 1713996279
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_29
+      name: jigglypuff_Shoot_d2_f5
       rect:
         serializedVersion: 2
-        x: 170
-        y: 212
-        width: 21
-        height: 23
+        x: 160
+        y: 200
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d7b52a1021bfc64f0800000000000000
-      internalID: -834015776214983811
+      spriteID: 31d4f5b0838890b46949b89698766a8d
+      internalID: -1193667816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_30
+      name: jigglypuff_Shoot_d2_f6
       rect:
         serializedVersion: 2
-        x: 202
-        y: 213
-        width: 21
-        height: 23
+        x: 192
+        y: 200
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5a856a7a203afd740800000000000000
-      internalID: 5179037328297318565
+      spriteID: 0ed2ecf5bbfc74147b6d19de16b14dee
+      internalID: -1753130647
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_31
+      name: jigglypuff_Shoot_d2_f7
       rect:
         serializedVersion: 2
-        x: 234
-        y: 212
-        width: 21
-        height: 23
+        x: 224
+        y: 200
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b2095a4f4e755bf10800000000000000
-      internalID: 2284829026829045803
+      spriteID: 5407536c177212249bdf7e8b9c846c78
+      internalID: 1299958076
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_32
+      name: jigglypuff_Shoot_d2_f8
       rect:
         serializedVersion: 2
-        x: 266
-        y: 213
-        width: 21
-        height: 23
+        x: 256
+        y: 200
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3eac5f83734708ee0800000000000000
-      internalID: -1260880115136083229
+      spriteID: 6a2241e8d95c1e5418cf3149244677ce
+      internalID: 1928289052
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_33
+      name: jigglypuff_Shoot_d2_f9
       rect:
         serializedVersion: 2
-        x: 298
-        y: 212
-        width: 21
-        height: 23
+        x: 288
+        y: 200
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2ebe16692da2f44c0800000000000000
-      internalID: -4301172035161035806
+      spriteID: 0b717af927fdab44fa7df0556f6ae5e2
+      internalID: 188248775
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_34
+      name: jigglypuff_Shoot_d2_f10
       rect:
         serializedVersion: 2
-        x: 330
-        y: 213
-        width: 21
-        height: 23
+        x: 320
+        y: 200
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cf4bd54a056eecf00800000000000000
-      internalID: 1139100989800690940
+      spriteID: 553be481203761041bb60b5b9a688322
+      internalID: 713022567
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_35
+      name: jigglypuff_Shoot_d2_f11
       rect:
         serializedVersion: 2
-        x: 360
-        y: 212
-        width: 21
-        height: 22
+        x: 352
+        y: 200
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5c722e4c89a4c2220800000000000000
-      internalID: 2462425116263458757
+      spriteID: e32003f81180ef043acc933f25adea8b
+      internalID: -580828006
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_36
+      name: jigglypuff_Shoot_d3_f0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 170
-        width: 19
-        height: 22
+        x: 0
+        y: 160
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f9713b050570b2b00800000000000000
-      internalID: 804744999948457887
+      spriteID: 412b266848ad1e14dbbbfed0bd8b50a3
+      internalID: -1508379582
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_37
+      name: jigglypuff_Shoot_d3_f1
       rect:
         serializedVersion: 2
-        x: 36
-        y: 169
-        width: 19
-        height: 23
+        x: 32
+        y: 160
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0db6e45bfd7d5cba0800000000000000
-      internalID: -6069207566992380976
+      spriteID: 9bf2c59cfebd14a47aa943c093f62803
+      internalID: -164276392
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_38
+      name: jigglypuff_Shoot_d3_f2
       rect:
         serializedVersion: 2
-        x: 67
-        y: 168
-        width: 19
-        height: 23
+        x: 64
+        y: 160
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9965358dd2be43730800000000000000
-      internalID: 3978062953010386585
+      spriteID: 83fcb70672a44644983854c7b476a3ed
+      internalID: -1325533191
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_39
+      name: jigglypuff_Shoot_d3_f3
       rect:
         serializedVersion: 2
-        x: 100
-        y: 170
-        width: 19
-        height: 21
+        x: 96
+        y: 160
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 25cfeeb6c23ccd9c0800000000000000
-      internalID: -3901028581652890542
+      spriteID: cd5366432af66d2478765060743a69a5
+      internalID: -402599110
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_40
+      name: jigglypuff_Shoot_d3_f4
       rect:
         serializedVersion: 2
-        x: 135
-        y: 173
-        width: 19
-        height: 21
+        x: 128
+        y: 160
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c7adc308e144423f0800000000000000
-      internalID: -926540725540300164
+      spriteID: 58ac4054b51e4db4fb204029133359c4
+      internalID: 2147195320
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_41
+      name: jigglypuff_Shoot_d3_f5
       rect:
         serializedVersion: 2
-        x: 170
-        y: 176
-        width: 20
-        height: 23
+        x: 160
+        y: 160
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 575a8968329cc7c40800000000000000
-      internalID: 5511501198413833589
+      spriteID: 44ed0a17d719d10489b100902f0cb569
+      internalID: -40865285
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_42
+      name: jigglypuff_Shoot_d3_f6
       rect:
         serializedVersion: 2
-        x: 201
-        y: 177
-        width: 20
-        height: 23
+        x: 192
+        y: 160
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 55246392e2fd29570800000000000000
-      internalID: 8472079238390235733
+      spriteID: fe2b6a0ab1f03b645b42d95594908abf
+      internalID: 1384871616
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_43
+      name: jigglypuff_Shoot_d3_f7
       rect:
         serializedVersion: 2
-        x: 234
-        y: 176
-        width: 20
-        height: 23
+        x: 224
+        y: 160
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5aec57700c05565e0800000000000000
-      internalID: -1917037280687173979
+      spriteID: 80dc0662fed945d49a9ac49b7c5bb3a7
+      internalID: -28650867
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_44
+      name: jigglypuff_Shoot_d3_f8
       rect:
         serializedVersion: 2
-        x: 265
-        y: 177
-        width: 20
-        height: 23
+        x: 256
+        y: 160
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8b7421feed471e4d0800000000000000
-      internalID: -3107073767066417224
+      spriteID: 03656c01da52ced47976912a90eefd50
+      internalID: 378081631
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_45
+      name: jigglypuff_Shoot_d3_f9
       rect:
         serializedVersion: 2
-        x: 298
-        y: 176
-        width: 20
-        height: 23
+        x: 288
+        y: 160
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 83e259d6f59a358a0800000000000000
-      internalID: -6317519624945193416
+      spriteID: c50fd0682b2d7874a9b4c083d9405fea
+      internalID: 1606098161
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_46
+      name: jigglypuff_Shoot_d3_f10
       rect:
         serializedVersion: 2
-        x: 329
-        y: 177
-        width: 20
-        height: 23
+        x: 320
+        y: 160
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3fcbafe845eb75370800000000000000
-      internalID: 8311320907720867059
+      spriteID: 664f08b598afa2343968ccad13acff8a
+      internalID: -475412615
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_47
+      name: jigglypuff_Shoot_d3_f11
       rect:
         serializedVersion: 2
-        x: 360
-        y: 174
-        width: 19
-        height: 21
+        x: 352
+        y: 160
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c25142c7d92becb20800000000000000
-      internalID: 3156656778295645484
+      spriteID: 72613daad2a9b7d4782affad6ec1a4c4
+      internalID: -1374906525
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_48
+      name: jigglypuff_Shoot_d4_f0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 131
-        width: 19
-        height: 18
+        x: 0
+        y: 120
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8f432de50eb61910800000000000000
-      internalID: 1807841233098461067
+      spriteID: 8971de398b8ecb0408fe49bcf6cb541e
+      internalID: 280791023
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_49
+      name: jigglypuff_Shoot_d4_f1
       rect:
         serializedVersion: 2
-        x: 39
-        y: 129
-        width: 19
-        height: 22
+        x: 32
+        y: 120
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 688573aa89f3068f0800000000000000
-      internalID: -549369229615867770
+      spriteID: 6fba92b76f15c7d48a67aba7a013cf1c
+      internalID: 1598991690
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_50
+      name: jigglypuff_Shoot_d4_f2
       rect:
         serializedVersion: 2
-        x: 71
-        y: 128
-        width: 19
-        height: 22
+        x: 64
+        y: 120
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e8a822d159742ec70800000000000000
-      internalID: 8998833711204174478
+      spriteID: a72ef5aa391807d428e16ca56fb7bfab
+      internalID: 934127125
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_51
+      name: jigglypuff_Shoot_d4_f3
       rect:
         serializedVersion: 2
-        x: 103
-        y: 131
-        width: 19
-        height: 20
+        x: 96
+        y: 120
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 64defd46469c12a90800000000000000
-      internalID: -7340364484610888378
+      spriteID: 5950717312df42d4b8bd68704f35f3fd
+      internalID: 570365643
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_52
+      name: jigglypuff_Shoot_d4_f4
       rect:
         serializedVersion: 2
-        x: 135
-        y: 134
-        width: 19
-        height: 20
+        x: 128
+        y: 120
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00de5d67dbca825b0800000000000000
-      internalID: -5392870624033641216
+      spriteID: 7e9380546dde50f48a7dfc608408b9fa
+      internalID: 131249509
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_53
+      name: jigglypuff_Shoot_d4_f5
       rect:
         serializedVersion: 2
-        x: 166
-        y: 138
-        width: 21
-        height: 21
+        x: 160
+        y: 120
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c473b890c918366b0800000000000000
-      internalID: -5304253428937312436
+      spriteID: 2d05d342242883e4ebd2a9a838aec393
+      internalID: -1450261635
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_54
+      name: jigglypuff_Shoot_d4_f6
       rect:
         serializedVersion: 2
-        x: 197
-        y: 138
-        width: 21
-        height: 21
+        x: 192
+        y: 120
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 62c122e391da76500800000000000000
-      internalID: 389470216719047718
+      spriteID: 35cec9983f22b9f4493562be42af61e3
+      internalID: -705667772
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_55
+      name: jigglypuff_Shoot_d4_f7
       rect:
         serializedVersion: 2
-        x: 230
-        y: 138
-        width: 21
-        height: 21
+        x: 224
+        y: 120
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c3cc0fecca003caa0800000000000000
-      internalID: -6142064724596962244
+      spriteID: d2d30a8f9c2d1c14493ed018dc0f4e29
+      internalID: -158783415
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_56
+      name: jigglypuff_Shoot_d4_f8
       rect:
         serializedVersion: 2
-        x: 261
-        y: 138
-        width: 21
-        height: 21
+        x: 256
+        y: 120
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b611e3c80127ae970800000000000000
-      internalID: 8784959438537494891
+      spriteID: d2a46cdca2d1d554987e3075265e243e
+      internalID: 1302349908
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_57
+      name: jigglypuff_Shoot_d4_f9
       rect:
         serializedVersion: 2
-        x: 294
-        y: 138
-        width: 21
-        height: 21
+        x: 288
+        y: 120
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ff321a75a25910d00800000000000000
-      internalID: 937194206561117183
+      spriteID: 8033ac7224123af4688823939f80fa6d
+      internalID: 215236013
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_58
+      name: jigglypuff_Shoot_d4_f10
       rect:
         serializedVersion: 2
-        x: 325
-        y: 138
-        width: 21
-        height: 21
+        x: 320
+        y: 120
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fcb40768140ffbd50800000000000000
-      internalID: 6755382130298080207
+      spriteID: 37a5d72ca96f9b1448a558f79b3f38be
+      internalID: 195187120
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_59
+      name: jigglypuff_Shoot_d4_f11
       rect:
         serializedVersion: 2
-        x: 359
-        y: 135
-        width: 19
-        height: 20
+        x: 352
+        y: 120
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f0110c27ff224fa50800000000000000
-      internalID: 6553901838268109071
+      spriteID: 09b1b9a41d606d045882000e0b3c0de9
+      internalID: 1268447576
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_60
+      name: jigglypuff_Shoot_d5_f0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 90
-        width: 19
-        height: 22
+        x: 0
+        y: 80
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1517086e0366b7390800000000000000
-      internalID: -7819543967787093679
+      spriteID: 983c7af17d16e77439003786983358f8
+      internalID: 539466908
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_61
+      name: jigglypuff_Shoot_d5_f1
       rect:
         serializedVersion: 2
-        x: 42
-        y: 89
-        width: 19
-        height: 23
+        x: 32
+        y: 80
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c4b30d93d8d50fc40800000000000000
-      internalID: 5544034002434800460
+      spriteID: 104db41b350e9204588d4915dee52c0f
+      internalID: -776354422
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_62
+      name: jigglypuff_Shoot_d5_f2
       rect:
         serializedVersion: 2
-        x: 75
-        y: 88
-        width: 19
-        height: 23
+        x: 64
+        y: 80
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 49d5e595aa5e34b10800000000000000
-      internalID: 1964666382270225812
+      spriteID: c7236dcf1dc4d254ca0fa14f99092543
+      internalID: 1710118856
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_63
+      name: jigglypuff_Shoot_d5_f3
       rect:
         serializedVersion: 2
-        x: 106
-        y: 90
-        width: 19
-        height: 21
+        x: 96
+        y: 80
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 576919e53cbf5ca00800000000000000
-      internalID: 776303327315072629
+      spriteID: 298e4ba205438654bb9e02342bd535dd
+      internalID: -126029177
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_64
+      name: jigglypuff_Shoot_d5_f4
       rect:
         serializedVersion: 2
-        x: 135
-        y: 93
-        width: 19
-        height: 21
+        x: 128
+        y: 80
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f233f7f8edb2c8ef0800000000000000
-      internalID: -104660456446151889
+      spriteID: ba34868e1b6e7504a8a3516bd2fc1573
+      internalID: -354508495
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_65
+      name: jigglypuff_Shoot_d5_f5
       rect:
         serializedVersion: 2
-        x: 163
-        y: 96
-        width: 20
-        height: 23
+        x: 160
+        y: 80
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d37a2db775d6b9aa0800000000000000
-      internalID: -6153204243364665539
+      spriteID: ab1f46f0f9e394b4d9613640f99c36c9
+      internalID: 1218459291
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_66
+      name: jigglypuff_Shoot_d5_f6
       rect:
         serializedVersion: 2
-        x: 196
-        y: 97
-        width: 20
-        height: 23
+        x: 192
+        y: 80
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2058315eb1cbb7210800000000000000
-      internalID: 1331864942811514114
+      spriteID: 50848f9e7e3be7b4697ee29fdd6c4922
+      internalID: 1373585861
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_67
+      name: jigglypuff_Shoot_d5_f7
       rect:
         serializedVersion: 2
-        x: 227
-        y: 96
-        width: 20
-        height: 23
+        x: 224
+        y: 80
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5f8e1ea000bfa970800000000000000
-      internalID: 8768420516481371996
+      spriteID: cd67422a1b6cbeb4dba6bd4787a2a02f
+      internalID: 97120140
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_68
+      name: jigglypuff_Shoot_d5_f8
       rect:
         serializedVersion: 2
-        x: 260
-        y: 97
-        width: 20
-        height: 23
+        x: 256
+        y: 80
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9573d0ede49892320800000000000000
-      internalID: 2533707237198477145
+      spriteID: db4aa3d71b7dd7349bf7b6f3d0ee571c
+      internalID: -675757328
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_69
+      name: jigglypuff_Shoot_d5_f9
       rect:
         serializedVersion: 2
-        x: 291
-        y: 96
-        width: 20
-        height: 23
+        x: 288
+        y: 80
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c11af631b3b15c590800000000000000
-      internalID: -7654682051103186660
+      spriteID: 33c5f0a4ff533e34e93978dd021b27dd
+      internalID: 227592830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_70
+      name: jigglypuff_Shoot_d5_f10
       rect:
         serializedVersion: 2
-        x: 324
-        y: 97
-        width: 20
-        height: 23
+        x: 320
+        y: 80
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ce09da866fb1ec9c0800000000000000
-      internalID: -3905153081751531284
+      spriteID: ae863dca46ea7524199ac5be1cbbfe51
+      internalID: -1360574830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_71
+      name: jigglypuff_Shoot_d5_f11
       rect:
         serializedVersion: 2
-        x: 358
-        y: 94
-        width: 19
-        height: 21
+        x: 352
+        y: 80
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4e1588d2e8db60c60800000000000000
-      internalID: 7784117424303395300
+      spriteID: d636c39e2e6d9e4418f039086304cd8e
+      internalID: -1970781664
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_72
+      name: jigglypuff_Shoot_d6_f0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 52
-        width: 21
-        height: 21
+        x: 0
+        y: 40
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6936bc945fa0310f0800000000000000
-      internalID: -1147561431428013162
+      spriteID: afb881bdc4441644e981d0aea6769e61
+      internalID: -320714126
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_73
+      name: jigglypuff_Shoot_d6_f1
       rect:
         serializedVersion: 2
-        x: 41
-        y: 53
-        width: 20
-        height: 23
+        x: 32
+        y: 40
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a539ef6205a808580800000000000000
-      internalID: -8826903192789937318
+      spriteID: d65ccaed966e4394db620727846adcc1
+      internalID: -1698707343
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_74
+      name: jigglypuff_Shoot_d6_f2
       rect:
         serializedVersion: 2
-        x: 74
-        y: 54
-        width: 20
-        height: 23
+        x: 64
+        y: 40
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: aa0c56d049f40a8d0800000000000000
-      internalID: -2837180267944886102
+      spriteID: 3cdae1fb28902c740a3988fb4f3a8818
+      internalID: -932578823
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_75
+      name: jigglypuff_Shoot_d6_f3
       rect:
         serializedVersion: 2
-        x: 104
-        y: 52
-        width: 21
-        height: 22
+        x: 96
+        y: 40
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b123a1e6f13dbcc10800000000000000
-      internalID: 2074984185278902811
+      spriteID: e35994c90afc8a14a87f857c19da9329
+      internalID: -2005356827
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_76
+      name: jigglypuff_Shoot_d6_f4
       rect:
         serializedVersion: 2
-        x: 133
-        y: 52
-        width: 21
-        height: 22
+        x: 128
+        y: 40
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4ffe01008823f8290800000000000000
-      internalID: -7886028862804398092
+      spriteID: 63a2a36d9ac19454e884ada796515101
+      internalID: 47332360
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_77
+      name: jigglypuff_Shoot_d6_f5
       rect:
         serializedVersion: 2
-        x: 162
-        y: 52
-        width: 21
-        height: 23
+        x: 160
+        y: 40
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd7e1404eb7406ae0800000000000000
-      internalID: -1558166588622772260
+      spriteID: 75d77d011bd4bf9448649e2c79664502
+      internalID: -1584242807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_78
+      name: jigglypuff_Shoot_d6_f6
       rect:
         serializedVersion: 2
-        x: 194
-        y: 53
-        width: 21
-        height: 23
+        x: 192
+        y: 40
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a78f386a92d136d60800000000000000
-      internalID: 7882175837553031290
+      spriteID: 11b48e6fd86d478468e77043a04e3c47
+      internalID: 1630328084
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_79
+      name: jigglypuff_Shoot_d6_f7
       rect:
         serializedVersion: 2
-        x: 226
-        y: 52
-        width: 21
-        height: 23
+        x: 224
+        y: 40
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c2388f15f19abaa80800000000000000
-      internalID: -8454477923473652948
+      spriteID: 1b0db1e9890197a4ea0be2a3ff5ba69e
+      internalID: 1573069628
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_80
+      name: jigglypuff_Shoot_d6_f8
       rect:
         serializedVersion: 2
-        x: 258
-        y: 53
-        width: 21
-        height: 23
+        x: 256
+        y: 40
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7216e2b97a84fbb00800000000000000
-      internalID: 846475139669188903
+      spriteID: e99de6f797b5fef4a974bbb02b69a45e
+      internalID: 166753895
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_81
+      name: jigglypuff_Shoot_d6_f9
       rect:
         serializedVersion: 2
-        x: 290
-        y: 52
-        width: 21
-        height: 23
+        x: 288
+        y: 40
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ca6a1670207a2b530800000000000000
-      internalID: 3869338657020290732
+      spriteID: 610fd84f89de351448901a2e57f05832
+      internalID: 1681034935
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_82
+      name: jigglypuff_Shoot_d6_f10
       rect:
         serializedVersion: 2
-        x: 322
-        y: 53
-        width: 21
-        height: 23
+        x: 320
+        y: 40
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4f8e8b93dc65914c0800000000000000
-      internalID: -4316323328421205772
+      spriteID: 77202ad3ce6b2c64f95aac91169138d3
+      internalID: 781536437
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_83
+      name: jigglypuff_Shoot_d6_f11
       rect:
         serializedVersion: 2
-        x: 356
-        y: 52
-        width: 21
-        height: 22
+        x: 352
+        y: 40
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec13cd9283afe6c80800000000000000
-      internalID: -8327443541834059314
+      spriteID: 75ebc3904d38df94fb89c7f0edc92632
+      internalID: -657382846
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_84
+      name: jigglypuff_Shoot_d7_f0
       rect:
         serializedVersion: 2
-        x: 9
-        y: 14
-        width: 19
-        height: 20
+        x: 0
+        y: 0
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5b89b5a56b574ef0800000000000000
-      internalID: -124029972599174305
+      spriteID: ffce0b3e84884de4c8aa2cdc847836f6
+      internalID: -1325032545
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_85
+      name: jigglypuff_Shoot_d7_f1
       rect:
         serializedVersion: 2
-        x: 42
-        y: 17
-        width: 19
-        height: 22
+        x: 32
+        y: 0
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fac3743611d9a2e20800000000000000
-      internalID: 3326643972772150447
+      spriteID: 2dd5bc251659e4b40aab5c7cb777665a
+      internalID: -1425386408
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_86
+      name: jigglypuff_Shoot_d7_f2
       rect:
         serializedVersion: 2
-        x: 75
-        y: 18
-        width: 19
-        height: 22
+        x: 64
+        y: 0
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5590e643455459610800000000000000
-      internalID: 1627283068323498325
+      spriteID: d442f636d6e028b459f2838af1150f81
+      internalID: -292073294
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_87
+      name: jigglypuff_Shoot_d7_f3
       rect:
         serializedVersion: 2
-        x: 106
-        y: 15
-        width: 19
-        height: 22
+        x: 96
+        y: 0
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 990366066c8786ce0800000000000000
-      internalID: -1411745689764482919
+      spriteID: 66f8079247ca6534fa531d64007e0876
+      internalID: -484389735
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_88
+      name: jigglypuff_Shoot_d7_f4
       rect:
         serializedVersion: 2
-        x: 135
-        y: 12
-        width: 19
-        height: 22
+        x: 128
+        y: 0
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a03c2f0fafaf9ac80800000000000000
-      internalID: -8310835681644330230
+      spriteID: 87875a3ce2d4b1a4c8c4720d349bf671
+      internalID: -1446291767
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_89
+      name: jigglypuff_Shoot_d7_f5
       rect:
         serializedVersion: 2
-        x: 163
-        y: 9
-        width: 20
-        height: 24
+        x: 160
+        y: 0
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dcb6c100983ca1400800000000000000
-      internalID: 295763718725987277
+      spriteID: f019f77e0d9e8f649904a8a169f49ea4
+      internalID: -2101749504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_90
+      name: jigglypuff_Shoot_d7_f6
       rect:
         serializedVersion: 2
-        x: 196
-        y: 8
-        width: 20
-        height: 24
+        x: 192
+        y: 0
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3b982da74a4f763b0800000000000000
-      internalID: -5519173831046821453
+      spriteID: 9e42d708915de0e4c94da120b3283798
+      internalID: 195836539
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_91
+      name: jigglypuff_Shoot_d7_f7
       rect:
         serializedVersion: 2
-        x: 227
-        y: 9
-        width: 20
-        height: 24
+        x: 224
+        y: 0
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b374681905f372a30800000000000000
-      internalID: 4190387593562965819
+      spriteID: 0c7bd4293917d094f8c9a7bc41d2ef6c
+      internalID: 923968204
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_92
+      name: jigglypuff_Shoot_d7_f8
       rect:
         serializedVersion: 2
-        x: 260
-        y: 8
-        width: 20
-        height: 24
+        x: 256
+        y: 0
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3be06a31e3bc2bee0800000000000000
-      internalID: -1246710679350145357
+      spriteID: bc30e208811027d4abbbe95d85099626
+      internalID: -1255148987
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_93
+      name: jigglypuff_Shoot_d7_f9
       rect:
         serializedVersion: 2
-        x: 291
-        y: 9
-        width: 20
-        height: 24
+        x: 288
+        y: 0
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: eb96280e884e4ff60800000000000000
-      internalID: 8067324109060729278
+      spriteID: b663f0e2b164ec64e894e8f0b2542d26
+      internalID: -1280142903
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_94
+      name: jigglypuff_Shoot_d7_f10
       rect:
         serializedVersion: 2
-        x: 324
-        y: 8
-        width: 20
-        height: 24
+        x: 320
+        y: 0
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f41fff972d7a7a460800000000000000
-      internalID: 7252950247335260495
+      spriteID: c1ed3e0e7d0be9d40b5ce9a680c6c795
+      internalID: 2016986507
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_95
+      name: jigglypuff_Shoot_d7_f11
       rect:
         serializedVersion: 2
-        x: 358
-        y: 11
-        width: 19
-        height: 22
+        x: 352
+        y: 0
+        width: 32
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6a1f234778874b760800000000000000
-      internalID: 7472730204879909286
+      spriteID: a175ada6b5604bd4992f934e0fba1bb1
+      internalID: 1653180556
       vertices: []
       indices: 
       edges: []
@@ -2513,7 +2526,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 46ff2caab184e5148a5c7a7e38e3f6b9
     internalID: 0
     vertices: []
     indices: 
@@ -2523,102 +2536,102 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shoot-Anim_0: -3384586819210364289
-      Shoot-Anim_1: -5801578410851538803
-      Shoot-Anim_10: -2381519067880806184
-      Shoot-Anim_11: -3093633348625514728
-      Shoot-Anim_12: -4272973820352523883
-      Shoot-Anim_13: 956279527475647912
-      Shoot-Anim_14: -5024157266320999329
-      Shoot-Anim_15: 4348823155784810911
-      Shoot-Anim_16: -8328096745056726840
-      Shoot-Anim_17: -7720615435101543419
-      Shoot-Anim_18: 435628763982116093
-      Shoot-Anim_19: 784097534554289888
-      Shoot-Anim_2: 2814634840575591994
-      Shoot-Anim_20: -3517191255773290281
-      Shoot-Anim_21: 6700019984155023460
-      Shoot-Anim_22: 3958307364648208130
-      Shoot-Anim_23: 1938456851098417074
-      Shoot-Anim_24: -8690479145730305734
-      Shoot-Anim_25: -3984332885997131676
-      Shoot-Anim_26: 5260890361149926409
-      Shoot-Anim_27: -574930240285284554
-      Shoot-Anim_28: -8629952454582684458
-      Shoot-Anim_29: -834015776214983811
-      Shoot-Anim_3: 4985456632395234691
-      Shoot-Anim_30: 5179037328297318565
-      Shoot-Anim_31: 2284829026829045803
-      Shoot-Anim_32: -1260880115136083229
-      Shoot-Anim_33: -4301172035161035806
-      Shoot-Anim_34: 1139100989800690940
-      Shoot-Anim_35: 2462425116263458757
-      Shoot-Anim_36: 804744999948457887
-      Shoot-Anim_37: -6069207566992380976
-      Shoot-Anim_38: 3978062953010386585
-      Shoot-Anim_39: -3901028581652890542
-      Shoot-Anim_4: -8246523010642919062
-      Shoot-Anim_40: -926540725540300164
-      Shoot-Anim_41: 5511501198413833589
-      Shoot-Anim_42: 8472079238390235733
-      Shoot-Anim_43: -1917037280687173979
-      Shoot-Anim_44: -3107073767066417224
-      Shoot-Anim_45: -6317519624945193416
-      Shoot-Anim_46: 8311320907720867059
-      Shoot-Anim_47: 3156656778295645484
-      Shoot-Anim_48: 1807841233098461067
-      Shoot-Anim_49: -549369229615867770
-      Shoot-Anim_5: 5190055081072813553
-      Shoot-Anim_50: 8998833711204174478
-      Shoot-Anim_51: -7340364484610888378
-      Shoot-Anim_52: -5392870624033641216
-      Shoot-Anim_53: -5304253428937312436
-      Shoot-Anim_54: 389470216719047718
-      Shoot-Anim_55: -6142064724596962244
-      Shoot-Anim_56: 8784959438537494891
-      Shoot-Anim_57: 937194206561117183
-      Shoot-Anim_58: 6755382130298080207
-      Shoot-Anim_59: 6553901838268109071
-      Shoot-Anim_6: 3684805424997142856
-      Shoot-Anim_60: -7819543967787093679
-      Shoot-Anim_61: 5544034002434800460
-      Shoot-Anim_62: 1964666382270225812
-      Shoot-Anim_63: 776303327315072629
-      Shoot-Anim_64: -104660456446151889
-      Shoot-Anim_65: -6153204243364665539
-      Shoot-Anim_66: 1331864942811514114
-      Shoot-Anim_67: 8768420516481371996
-      Shoot-Anim_68: 2533707237198477145
-      Shoot-Anim_69: -7654682051103186660
-      Shoot-Anim_7: -6558645695815182079
-      Shoot-Anim_70: -3905153081751531284
-      Shoot-Anim_71: 7784117424303395300
-      Shoot-Anim_72: -1147561431428013162
-      Shoot-Anim_73: -8826903192789937318
-      Shoot-Anim_74: -2837180267944886102
-      Shoot-Anim_75: 2074984185278902811
-      Shoot-Anim_76: -7886028862804398092
-      Shoot-Anim_77: -1558166588622772260
-      Shoot-Anim_78: 7882175837553031290
-      Shoot-Anim_79: -8454477923473652948
-      Shoot-Anim_8: -3908728534880072015
-      Shoot-Anim_80: 846475139669188903
-      Shoot-Anim_81: 3869338657020290732
-      Shoot-Anim_82: -4316323328421205772
-      Shoot-Anim_83: -8327443541834059314
-      Shoot-Anim_84: -124029972599174305
-      Shoot-Anim_85: 3326643972772150447
-      Shoot-Anim_86: 1627283068323498325
-      Shoot-Anim_87: -1411745689764482919
-      Shoot-Anim_88: -8310835681644330230
-      Shoot-Anim_89: 295763718725987277
-      Shoot-Anim_9: -6241020388797291846
-      Shoot-Anim_90: -5519173831046821453
-      Shoot-Anim_91: 4190387593562965819
-      Shoot-Anim_92: -1246710679350145357
-      Shoot-Anim_93: 8067324109060729278
-      Shoot-Anim_94: 7252950247335260495
-      Shoot-Anim_95: 7472730204879909286
+      jigglypuff_Shoot_d0_f0: -1135122902
+      jigglypuff_Shoot_d0_f1: 618022536
+      jigglypuff_Shoot_d0_f10: 18539867
+      jigglypuff_Shoot_d0_f11: 615602523
+      jigglypuff_Shoot_d0_f2: -1293314509
+      jigglypuff_Shoot_d0_f3: -841940040
+      jigglypuff_Shoot_d0_f4: -1044899010
+      jigglypuff_Shoot_d0_f5: 995745697
+      jigglypuff_Shoot_d0_f6: 472814537
+      jigglypuff_Shoot_d0_f7: 619842603
+      jigglypuff_Shoot_d0_f8: 1586361352
+      jigglypuff_Shoot_d0_f9: 1001916273
+      jigglypuff_Shoot_d1_f0: 245708652
+      jigglypuff_Shoot_d1_f1: 1618900697
+      jigglypuff_Shoot_d1_f10: -937759680
+      jigglypuff_Shoot_d1_f11: 696912302
+      jigglypuff_Shoot_d1_f2: -201830132
+      jigglypuff_Shoot_d1_f3: -13779307
+      jigglypuff_Shoot_d1_f4: -1087719343
+      jigglypuff_Shoot_d1_f5: -548038291
+      jigglypuff_Shoot_d1_f6: 869233739
+      jigglypuff_Shoot_d1_f7: -1062145205
+      jigglypuff_Shoot_d1_f8: -1685893307
+      jigglypuff_Shoot_d1_f9: 656551706
+      jigglypuff_Shoot_d2_f0: 558365850
+      jigglypuff_Shoot_d2_f1: 420258346
+      jigglypuff_Shoot_d2_f10: 713022567
+      jigglypuff_Shoot_d2_f11: -580828006
+      jigglypuff_Shoot_d2_f2: 71706315
+      jigglypuff_Shoot_d2_f3: -920499791
+      jigglypuff_Shoot_d2_f4: 1713996279
+      jigglypuff_Shoot_d2_f5: -1193667816
+      jigglypuff_Shoot_d2_f6: -1753130647
+      jigglypuff_Shoot_d2_f7: 1299958076
+      jigglypuff_Shoot_d2_f8: 1928289052
+      jigglypuff_Shoot_d2_f9: 188248775
+      jigglypuff_Shoot_d3_f0: -1508379582
+      jigglypuff_Shoot_d3_f1: -164276392
+      jigglypuff_Shoot_d3_f10: -475412615
+      jigglypuff_Shoot_d3_f11: -1374906525
+      jigglypuff_Shoot_d3_f2: -1325533191
+      jigglypuff_Shoot_d3_f3: -402599110
+      jigglypuff_Shoot_d3_f4: 2147195320
+      jigglypuff_Shoot_d3_f5: -40865285
+      jigglypuff_Shoot_d3_f6: 1384871616
+      jigglypuff_Shoot_d3_f7: -28650867
+      jigglypuff_Shoot_d3_f8: 378081631
+      jigglypuff_Shoot_d3_f9: 1606098161
+      jigglypuff_Shoot_d4_f0: 280791023
+      jigglypuff_Shoot_d4_f1: 1598991690
+      jigglypuff_Shoot_d4_f10: 195187120
+      jigglypuff_Shoot_d4_f11: 1268447576
+      jigglypuff_Shoot_d4_f2: 934127125
+      jigglypuff_Shoot_d4_f3: 570365643
+      jigglypuff_Shoot_d4_f4: 131249509
+      jigglypuff_Shoot_d4_f5: -1450261635
+      jigglypuff_Shoot_d4_f6: -705667772
+      jigglypuff_Shoot_d4_f7: -158783415
+      jigglypuff_Shoot_d4_f8: 1302349908
+      jigglypuff_Shoot_d4_f9: 215236013
+      jigglypuff_Shoot_d5_f0: 539466908
+      jigglypuff_Shoot_d5_f1: -776354422
+      jigglypuff_Shoot_d5_f10: -1360574830
+      jigglypuff_Shoot_d5_f11: -1970781664
+      jigglypuff_Shoot_d5_f2: 1710118856
+      jigglypuff_Shoot_d5_f3: -126029177
+      jigglypuff_Shoot_d5_f4: -354508495
+      jigglypuff_Shoot_d5_f5: 1218459291
+      jigglypuff_Shoot_d5_f6: 1373585861
+      jigglypuff_Shoot_d5_f7: 97120140
+      jigglypuff_Shoot_d5_f8: -675757328
+      jigglypuff_Shoot_d5_f9: 227592830
+      jigglypuff_Shoot_d6_f0: -320714126
+      jigglypuff_Shoot_d6_f1: -1698707343
+      jigglypuff_Shoot_d6_f10: 781536437
+      jigglypuff_Shoot_d6_f11: -657382846
+      jigglypuff_Shoot_d6_f2: -932578823
+      jigglypuff_Shoot_d6_f3: -2005356827
+      jigglypuff_Shoot_d6_f4: 47332360
+      jigglypuff_Shoot_d6_f5: -1584242807
+      jigglypuff_Shoot_d6_f6: 1630328084
+      jigglypuff_Shoot_d6_f7: 1573069628
+      jigglypuff_Shoot_d6_f8: 166753895
+      jigglypuff_Shoot_d6_f9: 1681034935
+      jigglypuff_Shoot_d7_f0: -1325032545
+      jigglypuff_Shoot_d7_f1: -1425386408
+      jigglypuff_Shoot_d7_f10: 2016986507
+      jigglypuff_Shoot_d7_f11: 1653180556
+      jigglypuff_Shoot_d7_f2: -292073294
+      jigglypuff_Shoot_d7_f3: -484389735
+      jigglypuff_Shoot_d7_f4: -1446291767
+      jigglypuff_Shoot_d7_f5: -2101749504
+      jigglypuff_Shoot_d7_f6: 195836539
+      jigglypuff_Shoot_d7_f7: 923968204
+      jigglypuff_Shoot_d7_f8: -1255148987
+      jigglypuff_Shoot_d7_f9: -1280142903
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

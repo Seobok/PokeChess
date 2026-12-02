@@ -322,7 +322,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -336,7 +336,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -360,7 +360,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -394,2117 +394,2130 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shoot-Anim_0
+      name: dragonite_Shoot_d0_f0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 475
-        width: 27
-        height: 32
+        x: 0
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f7a3f7168388701d0800000000000000
-      internalID: -3384586819210364289
+      spriteID: a2b0a8d92528d2544afad70247be7277
+      internalID: -168141712
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_1
+      name: dragonite_Shoot_d0_f1
       rect:
         serializedVersion: 2
-        x: 57
-        y: 476
-        width: 29
-        height: 32
+        x: 48
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d886e946c27ac7fa0800000000000000
-      internalID: -5801578410851538803
+      spriteID: 01788e2d956ae614e88281bb22b317e6
+      internalID: -75852515
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_2
+      name: dragonite_Shoot_d0_f2
       rect:
         serializedVersion: 2
-        x: 106
-        y: 477
-        width: 27
-        height: 34
+        x: 96
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a3642f499779f0720800000000000000
-      internalID: 2814634840575591994
+      spriteID: 3758415f9ddf94348b75f4e5b4ec78db
+      internalID: 1034130301
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_3
+      name: dragonite_Shoot_d0_f3
       rect:
         serializedVersion: 2
-        x: 153
-        y: 471
-        width: 29
-        height: 29
+        x: 144
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38d7801a466ef2540800000000000000
-      internalID: 4985456632395234691
+      spriteID: 2bf08718b8efc6241b02ac4503c1a4f9
+      internalID: -253009732
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_4
+      name: dragonite_Shoot_d0_f4
       rect:
         serializedVersion: 2
-        x: 201
-        y: 468
-        width: 29
-        height: 29
+        x: 192
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a614b8683077e8d80800000000000000
-      internalID: -8246523010642919062
+      spriteID: 52a53b370212c414eb847ae22703dbda
+      internalID: -1573300187
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_5
+      name: dragonite_Shoot_d0_f5
       rect:
         serializedVersion: 2
-        x: 250
-        y: 468
-        width: 29
-        height: 29
+        x: 240
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1f56e002997c60840800000000000000
-      internalID: 5190055081072813553
+      spriteID: b4abbea9c96d0394ea7a67bf3acc9d04
+      internalID: -2057801242
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_6
+      name: dragonite_Shoot_d0_f6
       rect:
         serializedVersion: 2
-        x: 297
-        y: 468
-        width: 29
-        height: 29
+        x: 288
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8411367d20f032330800000000000000
-      internalID: 3684805424997142856
+      spriteID: c9fe9787317741e439ce8fc8f0fa17bf
+      internalID: 368340591
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_7
+      name: dragonite_Shoot_d0_f7
       rect:
         serializedVersion: 2
-        x: 346
-        y: 468
-        width: 29
-        height: 29
+        x: 336
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1099a452d720bf4a0800000000000000
-      internalID: -6558645695815182079
+      spriteID: f66a70fb2db69e244937755bb25d267a
+      internalID: -1431283266
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_8
+      name: dragonite_Shoot_d0_f8
       rect:
         serializedVersion: 2
-        x: 393
-        y: 468
-        width: 29
-        height: 29
+        x: 384
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1be4a0b5b1861c9c0800000000000000
-      internalID: -3908728534880072015
+      spriteID: 67567486f9eacd040b578dcce28d3c59
+      internalID: -839576425
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_9
+      name: dragonite_Shoot_d0_f9
       rect:
         serializedVersion: 2
-        x: 442
-        y: 468
-        width: 29
-        height: 29
+        x: 432
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ab264c1d5017369a0800000000000000
-      internalID: -6241020388797291846
+      spriteID: 40c16b04584db7b4ea2328e681b16a56
+      internalID: 856508975
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_10
+      name: dragonite_Shoot_d0_f10
       rect:
         serializedVersion: 2
-        x: 489
-        y: 468
-        width: 29
-        height: 29
+        x: 480
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8d8252d860523fed0800000000000000
-      internalID: -2381519067880806184
+      spriteID: e8d6271d7de84824389c00b788fbe66e
+      internalID: -1833239778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_11
+      name: dragonite_Shoot_d0_f11
       rect:
         serializedVersion: 2
-        x: 538
-        y: 471
-        width: 27
-        height: 34
+        x: 528
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 81fbfd53cd43115d0800000000000000
-      internalID: -3093633348625514728
+      spriteID: 33739de56ee9f3244a5fd2de2a46f16e
+      internalID: 743487079
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_12
+      name: dragonite_Shoot_d1_f0
       rect:
         serializedVersion: 2
-        x: 9
-        y: 411
-        width: 25
-        height: 33
+        x: 0
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 591185713f853b4c0800000000000000
-      internalID: -4272973820352523883
+      spriteID: 3f3e8823edd92364ab2836c0603e705c
+      internalID: -496379771
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_13
+      name: dragonite_Shoot_d1_f1
       rect:
         serializedVersion: 2
-        x: 52
-        y: 410
-        width: 29
-        height: 35
+        x: 48
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a51a25e923654d00800000000000000
-      internalID: 956279527475647912
+      spriteID: 962101d9104cc394da2bee216e77b1cc
+      internalID: -899183821
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_14
+      name: dragonite_Shoot_d1_f2
       rect:
         serializedVersion: 2
-        x: 101
-        y: 411
-        width: 25
-        height: 37
+        x: 96
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5c3d3dd59b964ab0800000000000000
-      internalID: -5024157266320999329
+      spriteID: ad742b1e0c4880545b428e90006bee94
+      internalID: 222781459
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_15
+      name: dragonite_Shoot_d1_f3
       rect:
         serializedVersion: 2
-        x: 153
-        y: 405
-        width: 33
-        height: 32
+        x: 144
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f910c8f7e9f1a5c30800000000000000
-      internalID: 4348823155784810911
+      spriteID: ebf23c5e6288a23419550118422e8a22
+      internalID: -793638279
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_16
+      name: dragonite_Shoot_d1_f4
       rect:
         serializedVersion: 2
-        x: 204
-        y: 402
-        width: 33
-        height: 32
+        x: 192
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c09ecf6228ac6c80800000000000000
-      internalID: -8328096745056726840
+      spriteID: 2cdb35211bde1c74085a3e3673f37a2a
+      internalID: 1352313620
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_17
+      name: dragonite_Shoot_d1_f5
       rect:
         serializedVersion: 2
-        x: 253
-        y: 403
-        width: 33
-        height: 32
+        x: 240
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 504ef57da2ddad490800000000000000
-      internalID: -7720615435101543419
+      spriteID: 96b62a90b8423b943ba19c70e6027e3c
+      internalID: 1470696735
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_18
+      name: dragonite_Shoot_d1_f6
       rect:
         serializedVersion: 2
-        x: 300
-        y: 402
-        width: 33
-        height: 32
+        x: 288
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: df4b8138d0aab0600800000000000000
-      internalID: 435628763982116093
+      spriteID: 9c4f4e58a3669a14198250a48a929901
+      internalID: 1558195330
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_19
+      name: dragonite_Shoot_d1_f7
       rect:
         serializedVersion: 2
-        x: 349
-        y: 403
-        width: 33
-        height: 32
+        x: 336
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0e63e58ad8ca1ea00800000000000000
-      internalID: 784097534554289888
+      spriteID: 27f7f52e4470d6a499aef22ebc4f96e1
+      internalID: -1563437656
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_20
+      name: dragonite_Shoot_d1_f8
       rect:
         serializedVersion: 2
-        x: 396
-        y: 402
-        width: 33
-        height: 32
+        x: 384
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7d0e580103d603fc0800000000000000
-      internalID: -3517191255773290281
+      spriteID: f86f4457b9c638a46b29bf027eeb0330
+      internalID: 1544270481
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_21
+      name: dragonite_Shoot_d1_f9
       rect:
         serializedVersion: 2
-        x: 445
-        y: 403
-        width: 33
-        height: 32
+        x: 432
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 46814976da04bfc50800000000000000
-      internalID: 6700019984155023460
+      spriteID: 559a71461511ee24c886afee30d5fc64
+      internalID: 149263519
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_22
+      name: dragonite_Shoot_d1_f10
       rect:
         serializedVersion: 2
-        x: 492
-        y: 402
-        width: 33
-        height: 32
+        x: 480
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2074bad739bbee630800000000000000
-      internalID: 3958307364648208130
+      spriteID: 546c6e52dc6bb6d45ad5ced70a2c31ff
+      internalID: 456310405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_23
+      name: dragonite_Shoot_d1_f11
       rect:
         serializedVersion: 2
-        x: 539
-        y: 405
-        width: 25
-        height: 37
+        x: 528
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2b7b4265c38c6ea10800000000000000
-      internalID: 1938456851098417074
+      spriteID: d31317675ee7bd54d878f48cc3e7e486
+      internalID: 1862264689
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_24
+      name: dragonite_Shoot_d2_f0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 344
-        width: 28
-        height: 35
+        x: 0
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a311ec6d247356780800000000000000
-      internalID: -8690479145730305734
+      spriteID: 9c8c59e74606f5b4f9677db15b513532
+      internalID: 462013231
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_25
+      name: dragonite_Shoot_d2_f1
       rect:
         serializedVersion: 2
-        x: 50
-        y: 344
-        width: 30
-        height: 35
+        x: 48
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 468eb3f995ec4b8c0800000000000000
-      internalID: -3984332885997131676
+      spriteID: a444588fc3dcbf8458da92e81f30e714
+      internalID: 829532534
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_26
+      name: dragonite_Shoot_d2_f2
       rect:
         serializedVersion: 2
-        x: 97
-        y: 344
-        width: 29
-        height: 37
+        x: 96
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 90c2e9af8ef620940800000000000000
-      internalID: 5260890361149926409
+      spriteID: 10f3f94a3e535c949b7a6075d3827ceb
+      internalID: 1011298526
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_27
+      name: dragonite_Shoot_d2_f3
       rect:
         serializedVersion: 2
-        x: 154
-        y: 344
-        width: 34
-        height: 32
+        x: 144
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6376a291eff6508f0800000000000000
-      internalID: -574930240285284554
+      spriteID: 5e72c4d42d828d0428b5c0733b8d4c1b
+      internalID: -1402792862
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_28
+      name: dragonite_Shoot_d2_f4
       rect:
         serializedVersion: 2
-        x: 205
-        y: 344
-        width: 34
-        height: 32
+        x: 192
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6d4b61c47ff3c3880800000000000000
-      internalID: -8629952454582684458
+      spriteID: 5cc42748260f60a469bfe2e9ee9f1398
+      internalID: -1151810765
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_29
+      name: dragonite_Shoot_d2_f5
       rect:
         serializedVersion: 2
-        x: 253
-        y: 345
-        width: 34
-        height: 32
+        x: 240
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d7b52a1021bfc64f0800000000000000
-      internalID: -834015776214983811
+      spriteID: d4130228e5de38041b45608f923d3b39
+      internalID: -2064831845
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_30
+      name: dragonite_Shoot_d2_f6
       rect:
         serializedVersion: 2
-        x: 301
-        y: 344
-        width: 34
-        height: 32
+        x: 288
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5a856a7a203afd740800000000000000
-      internalID: 5179037328297318565
+      spriteID: c70682e8c239a7a458892f1cd406389d
+      internalID: -85666836
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_31
+      name: dragonite_Shoot_d2_f7
       rect:
         serializedVersion: 2
-        x: 349
-        y: 345
-        width: 34
-        height: 32
+        x: 336
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b2095a4f4e755bf10800000000000000
-      internalID: 2284829026829045803
+      spriteID: 632da830b1ddcf44eb734da37bd0c2bc
+      internalID: 1896486628
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_32
+      name: dragonite_Shoot_d2_f8
       rect:
         serializedVersion: 2
-        x: 397
-        y: 344
-        width: 34
-        height: 32
+        x: 384
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3eac5f83734708ee0800000000000000
-      internalID: -1260880115136083229
+      spriteID: 7b9005c0443f9ce409de4c5b54e47ca4
+      internalID: 1124547570
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_33
+      name: dragonite_Shoot_d2_f9
       rect:
         serializedVersion: 2
-        x: 445
-        y: 345
-        width: 34
-        height: 32
+        x: 432
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2ebe16692da2f44c0800000000000000
-      internalID: -4301172035161035806
+      spriteID: 1ed4dae9500e7f742adf705f448342af
+      internalID: 1390538022
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_34
+      name: dragonite_Shoot_d2_f10
       rect:
         serializedVersion: 2
-        x: 493
-        y: 344
-        width: 34
-        height: 32
+        x: 480
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cf4bd54a056eecf00800000000000000
-      internalID: 1139100989800690940
+      spriteID: fced5e3119c4a2c48812eac680241d77
+      internalID: 802221170
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_35
+      name: dragonite_Shoot_d2_f11
       rect:
         serializedVersion: 2
-        x: 535
-        y: 344
-        width: 29
-        height: 37
+        x: 528
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5c722e4c89a4c2220800000000000000
-      internalID: 2462425116263458757
+      spriteID: ffe8d654051a931449093f3b936bf883
+      internalID: 465543950
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_36
+      name: dragonite_Shoot_d3_f0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 278
-        width: 28
-        height: 34
+        x: 0
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f9713b050570b2b00800000000000000
-      internalID: 804744999948457887
+      spriteID: f5c1b42135bc28b4c87acc7421725437
+      internalID: -425941234
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_37
+      name: dragonite_Shoot_d3_f1
       rect:
         serializedVersion: 2
-        x: 53
-        y: 278
-        width: 27
-        height: 33
+        x: 48
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0db6e45bfd7d5cba0800000000000000
-      internalID: -6069207566992380976
+      spriteID: cfcc130ca6b34b4408def06cd1d6be59
+      internalID: 40111371
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_38
+      name: dragonite_Shoot_d3_f2
       rect:
         serializedVersion: 2
-        x: 98
-        y: 277
-        width: 27
-        height: 35
+        x: 96
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9965358dd2be43730800000000000000
-      internalID: 3978062953010386585
+      spriteID: fafaa4ee7d0b03b4a9fba31576fd3151
+      internalID: 786482113
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_39
+      name: dragonite_Shoot_d3_f3
       rect:
         serializedVersion: 2
-        x: 155
-        y: 283
-        width: 29
-        height: 33
+        x: 144
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 25cfeeb6c23ccd9c0800000000000000
-      internalID: -3901028581652890542
+      spriteID: fc396753211c6244ab5979d14708f2f5
+      internalID: 1872922703
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_40
+      name: dragonite_Shoot_d3_f4
       rect:
         serializedVersion: 2
-        x: 206
-        y: 286
-        width: 29
-        height: 33
+        x: 192
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c7adc308e144423f0800000000000000
-      internalID: -926540725540300164
+      spriteID: a0049e2345804ee4d9ae0b80470f80fe
+      internalID: -989826157
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_41
+      name: dragonite_Shoot_d3_f5
       rect:
         serializedVersion: 2
-        x: 255
-        y: 285
-        width: 29
-        height: 33
+        x: 240
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 575a8968329cc7c40800000000000000
-      internalID: 5511501198413833589
+      spriteID: 13504b04aa7ef2946ba27b75cfed6c27
+      internalID: -328679995
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_42
+      name: dragonite_Shoot_d3_f6
       rect:
         serializedVersion: 2
-        x: 302
-        y: 286
-        width: 29
-        height: 33
+        x: 288
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 55246392e2fd29570800000000000000
-      internalID: 8472079238390235733
+      spriteID: 8e13256eaa9034142ba61578c1dd1b6b
+      internalID: 1477733556
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_43
+      name: dragonite_Shoot_d3_f7
       rect:
         serializedVersion: 2
-        x: 351
-        y: 285
-        width: 29
-        height: 33
+        x: 336
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5aec57700c05565e0800000000000000
-      internalID: -1917037280687173979
+      spriteID: c5a31ed89a987a5459bc24c8a1c5e2fb
+      internalID: 1479006
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_44
+      name: dragonite_Shoot_d3_f8
       rect:
         serializedVersion: 2
-        x: 398
-        y: 286
-        width: 29
-        height: 33
+        x: 384
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8b7421feed471e4d0800000000000000
-      internalID: -3107073767066417224
+      spriteID: db2c9dad1206276479629bdcb0086527
+      internalID: -724370040
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_45
+      name: dragonite_Shoot_d3_f9
       rect:
         serializedVersion: 2
-        x: 447
-        y: 285
-        width: 29
-        height: 33
+        x: 432
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 83e259d6f59a358a0800000000000000
-      internalID: -6317519624945193416
+      spriteID: 8413ce1bb526000449bd2ab336b3de07
+      internalID: 2140693380
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_46
+      name: dragonite_Shoot_d3_f10
       rect:
         serializedVersion: 2
-        x: 494
-        y: 286
-        width: 29
-        height: 33
+        x: 480
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3fcbafe845eb75370800000000000000
-      internalID: 8311320907720867059
+      spriteID: 6b49c67df3c8aff4ca45b8ff478d0658
+      internalID: 1421917785
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_47
+      name: dragonite_Shoot_d3_f11
       rect:
         serializedVersion: 2
-        x: 536
-        y: 283
-        width: 27
-        height: 35
+        x: 528
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c25142c7d92becb20800000000000000
-      internalID: 3156656778295645484
+      spriteID: 574f953b6f402da418801465ee48310a
+      internalID: -1604343556
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_48
+      name: dragonite_Shoot_d4_f0
       rect:
         serializedVersion: 2
-        x: 11
-        y: 213
-        width: 25
-        height: 33
+        x: 0
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8f432de50eb61910800000000000000
-      internalID: 1807841233098461067
+      spriteID: 30c75736b197d2b439c24bf450d3c029
+      internalID: -971929322
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_49
+      name: dragonite_Shoot_d4_f1
       rect:
         serializedVersion: 2
-        x: 55
-        y: 212
-        width: 33
-        height: 33
+        x: 48
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 688573aa89f3068f0800000000000000
-      internalID: -549369229615867770
+      spriteID: 4a2b513297141c7468df0a8f8629aee2
+      internalID: -1241036821
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_50
+      name: dragonite_Shoot_d4_f2
       rect:
         serializedVersion: 2
-        x: 105
-        y: 212
-        width: 29
-        height: 34
+        x: 96
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e8a822d159742ec70800000000000000
-      internalID: 8998833711204174478
+      spriteID: 6f2a856a3941ec84f89f009b6fff601e
+      internalID: -688393288
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_51
+      name: dragonite_Shoot_d4_f3
       rect:
         serializedVersion: 2
-        x: 153
-        y: 221
-        width: 29
-        height: 30
+        x: 144
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 64defd46469c12a90800000000000000
-      internalID: -7340364484610888378
+      spriteID: 83baedb69c2b3774fb8cfb3a84078181
+      internalID: 407623474
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_52
+      name: dragonite_Shoot_d4_f4
       rect:
         serializedVersion: 2
-        x: 201
-        y: 224
-        width: 29
-        height: 30
+        x: 192
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00de5d67dbca825b0800000000000000
-      internalID: -5392870624033641216
+      spriteID: aff1d87eb0062744abcc6a8e8d1dba4d
+      internalID: -1825082741
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_53
+      name: dragonite_Shoot_d4_f5
       rect:
         serializedVersion: 2
-        x: 250
-        y: 224
-        width: 29
-        height: 30
+        x: 240
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c473b890c918366b0800000000000000
-      internalID: -5304253428937312436
+      spriteID: d2b93368579051f4499092c01663c7ad
+      internalID: -744558503
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_54
+      name: dragonite_Shoot_d4_f6
       rect:
         serializedVersion: 2
-        x: 297
-        y: 224
-        width: 29
-        height: 30
+        x: 288
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 62c122e391da76500800000000000000
-      internalID: 389470216719047718
+      spriteID: 91906a1fff3cc33419a952f4ad2db681
+      internalID: 1253489245
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_55
+      name: dragonite_Shoot_d4_f7
       rect:
         serializedVersion: 2
-        x: 346
-        y: 224
-        width: 29
-        height: 30
+        x: 336
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c3cc0fecca003caa0800000000000000
-      internalID: -6142064724596962244
+      spriteID: a9b9255206f2f5e4fa8891154066f9d5
+      internalID: 1447799781
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_56
+      name: dragonite_Shoot_d4_f8
       rect:
         serializedVersion: 2
-        x: 393
-        y: 224
-        width: 29
-        height: 30
+        x: 384
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b611e3c80127ae970800000000000000
-      internalID: 8784959438537494891
+      spriteID: 8317a49274e09ab46af315e9b9bbb944
+      internalID: -384902742
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_57
+      name: dragonite_Shoot_d4_f9
       rect:
         serializedVersion: 2
-        x: 442
-        y: 224
-        width: 29
-        height: 30
+        x: 432
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ff321a75a25910d00800000000000000
-      internalID: 937194206561117183
+      spriteID: 5261aecf2fda7a84593b183953e296a6
+      internalID: 1494526927
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_58
+      name: dragonite_Shoot_d4_f10
       rect:
         serializedVersion: 2
-        x: 489
-        y: 224
-        width: 29
-        height: 30
+        x: 480
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fcb40768140ffbd50800000000000000
-      internalID: 6755382130298080207
+      spriteID: aeebd88c892fe38439f308ff652a24f3
+      internalID: -354040837
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_59
+      name: dragonite_Shoot_d4_f11
       rect:
         serializedVersion: 2
-        x: 537
-        y: 218
-        width: 29
-        height: 34
+        x: 528
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f0110c27ff224fa50800000000000000
-      internalID: 6553901838268109071
+      spriteID: ca0b486620fa690499bba2881c9c2fa3
+      internalID: -1205734286
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_60
+      name: dragonite_Shoot_d5_f0
       rect:
         serializedVersion: 2
-        x: 15
-        y: 150
-        width: 28
-        height: 34
+        x: 0
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1517086e0366b7390800000000000000
-      internalID: -7819543967787093679
+      spriteID: e627f90585a0ee64297580b70a3ead87
+      internalID: -86751180
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_61
+      name: dragonite_Shoot_d5_f1
       rect:
         serializedVersion: 2
-        x: 64
-        y: 150
-        width: 27
-        height: 33
+        x: 48
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c4b30d93d8d50fc40800000000000000
-      internalID: 5544034002434800460
+      spriteID: 8ac39453db75d45409f2d64aa3a028f7
+      internalID: -462530153
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_62
+      name: dragonite_Shoot_d5_f2
       rect:
         serializedVersion: 2
-        x: 115
-        y: 149
-        width: 27
-        height: 35
+        x: 96
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 49d5e595aa5e34b10800000000000000
-      internalID: 1964666382270225812
+      spriteID: 97d72e419ef9e174cb6647ee535678a6
+      internalID: -1122669611
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_63
+      name: dragonite_Shoot_d5_f3
       rect:
         serializedVersion: 2
-        x: 152
-        y: 155
-        width: 29
-        height: 33
+        x: 144
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 576919e53cbf5ca00800000000000000
-      internalID: 776303327315072629
+      spriteID: 3c713241df5638e45b655bee6bcf6cd7
+      internalID: -1181800691
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_64
+      name: dragonite_Shoot_d5_f4
       rect:
         serializedVersion: 2
-        x: 197
-        y: 158
-        width: 29
-        height: 33
+        x: 192
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f233f7f8edb2c8ef0800000000000000
-      internalID: -104660456446151889
+      spriteID: b1ed4b2f90974464c804aadee0cc65c7
+      internalID: 1686886436
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_65
+      name: dragonite_Shoot_d5_f5
       rect:
         serializedVersion: 2
-        x: 244
-        y: 157
-        width: 29
-        height: 33
+        x: 240
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d37a2db775d6b9aa0800000000000000
-      internalID: -6153204243364665539
+      spriteID: 5fa659d9aab0dd147867699ef1e471ab
+      internalID: 526494375
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_66
+      name: dragonite_Shoot_d5_f6
       rect:
         serializedVersion: 2
-        x: 293
-        y: 158
-        width: 29
-        height: 33
+        x: 288
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2058315eb1cbb7210800000000000000
-      internalID: 1331864942811514114
+      spriteID: b2fc3d3b0f264db4db1854137b26b3c3
+      internalID: 1800427169
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_67
+      name: dragonite_Shoot_d5_f7
       rect:
         serializedVersion: 2
-        x: 340
-        y: 157
-        width: 29
-        height: 33
+        x: 336
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5f8e1ea000bfa970800000000000000
-      internalID: 8768420516481371996
+      spriteID: a00aba9e9a61ebc4d9d01d0eb0f0474d
+      internalID: -23601023
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_68
+      name: dragonite_Shoot_d5_f8
       rect:
         serializedVersion: 2
-        x: 389
-        y: 158
-        width: 29
-        height: 33
+        x: 384
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9573d0ede49892320800000000000000
-      internalID: 2533707237198477145
+      spriteID: 5a6d54c9f6814a8489a68e78db4c860e
+      internalID: 621911147
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_69
+      name: dragonite_Shoot_d5_f9
       rect:
         serializedVersion: 2
-        x: 436
-        y: 157
-        width: 29
-        height: 33
+        x: 432
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c11af631b3b15c590800000000000000
-      internalID: -7654682051103186660
+      spriteID: 15dd234cd5eec514aa0af58dbbb3e209
+      internalID: 1973979865
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_70
+      name: dragonite_Shoot_d5_f10
       rect:
         serializedVersion: 2
-        x: 485
-        y: 158
-        width: 29
-        height: 33
+        x: 480
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ce09da866fb1ec9c0800000000000000
-      internalID: -3905153081751531284
+      spriteID: 87c8ec31565add54c89368f549769888
+      internalID: 840685381
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_71
+      name: dragonite_Shoot_d5_f11
       rect:
         serializedVersion: 2
-        x: 541
-        y: 155
-        width: 27
-        height: 35
+        x: 528
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4e1588d2e8db60c60800000000000000
-      internalID: 7784117424303395300
+      spriteID: 288ca35751e5e8b468bec6ca0d255d6b
+      internalID: 1864812753
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_72
+      name: dragonite_Shoot_d6_f0
       rect:
         serializedVersion: 2
-        x: 15
-        y: 88
-        width: 28
-        height: 35
+        x: 0
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6936bc945fa0310f0800000000000000
-      internalID: -1147561431428013162
+      spriteID: d0e483ff7fb97fc4f935b930824b1b3d
+      internalID: -1579169107
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_73
+      name: dragonite_Shoot_d6_f1
       rect:
         serializedVersion: 2
-        x: 64
-        y: 88
-        width: 30
-        height: 35
+        x: 48
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a539ef6205a808580800000000000000
-      internalID: -8826903192789937318
+      spriteID: 879ed98a3678d6c45be00a23d0e889c9
+      internalID: 1719736719
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_74
+      name: dragonite_Shoot_d6_f2
       rect:
         serializedVersion: 2
-        x: 114
-        y: 88
-        width: 29
-        height: 37
+        x: 96
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: aa0c56d049f40a8d0800000000000000
-      internalID: -2837180267944886102
+      spriteID: f8b2152002ea10849a8eace240de11d6
+      internalID: -1646478638
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_75
+      name: dragonite_Shoot_d6_f3
       rect:
         serializedVersion: 2
-        x: 148
-        y: 88
-        width: 34
-        height: 32
+        x: 144
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b123a1e6f13dbcc10800000000000000
-      internalID: 2074984185278902811
+      spriteID: a1f8766e23a9c9a46a9effbceb559308
+      internalID: 1761218864
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_76
+      name: dragonite_Shoot_d6_f4
       rect:
         serializedVersion: 2
-        x: 193
-        y: 88
-        width: 34
-        height: 32
+        x: 192
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4ffe01008823f8290800000000000000
-      internalID: -7886028862804398092
+      spriteID: f43eb17affbe72c4eb681289e6ee13d5
+      internalID: -939907804
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_77
+      name: dragonite_Shoot_d6_f5
       rect:
         serializedVersion: 2
-        x: 241
-        y: 89
-        width: 34
-        height: 32
+        x: 240
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd7e1404eb7406ae0800000000000000
-      internalID: -1558166588622772260
+      spriteID: d79a43079ac3f8340bb22ff1ea83b9c9
+      internalID: 1824484526
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_78
+      name: dragonite_Shoot_d6_f6
       rect:
         serializedVersion: 2
-        x: 289
-        y: 88
-        width: 34
-        height: 32
+        x: 288
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a78f386a92d136d60800000000000000
-      internalID: 7882175837553031290
+      spriteID: 6bd97d3b6cc6f3d47b1f77ed55e39759
+      internalID: 2090556598
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_79
+      name: dragonite_Shoot_d6_f7
       rect:
         serializedVersion: 2
-        x: 337
-        y: 89
-        width: 34
-        height: 32
+        x: 336
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c2388f15f19abaa80800000000000000
-      internalID: -8454477923473652948
+      spriteID: 7402ce058882acf4687c0ff389628c05
+      internalID: -1642206299
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_80
+      name: dragonite_Shoot_d6_f8
       rect:
         serializedVersion: 2
-        x: 385
-        y: 88
-        width: 34
-        height: 32
+        x: 384
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7216e2b97a84fbb00800000000000000
-      internalID: 846475139669188903
+      spriteID: 94bf51c347491604482a29b2fee0a049
+      internalID: -1954132518
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_81
+      name: dragonite_Shoot_d6_f9
       rect:
         serializedVersion: 2
-        x: 433
-        y: 89
-        width: 34
-        height: 32
+        x: 432
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ca6a1670207a2b530800000000000000
-      internalID: 3869338657020290732
+      spriteID: a909dd3c647cc904c9b7417ad773942d
+      internalID: -151628475
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_82
+      name: dragonite_Shoot_d6_f10
       rect:
         serializedVersion: 2
-        x: 481
-        y: 88
-        width: 34
-        height: 32
+        x: 480
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4f8e8b93dc65914c0800000000000000
-      internalID: -4316323328421205772
+      spriteID: 975c02f901b200f4a99ba66af85c9368
+      internalID: 1781051680
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_83
+      name: dragonite_Shoot_d6_f11
       rect:
         serializedVersion: 2
-        x: 540
-        y: 88
-        width: 29
-        height: 37
+        x: 528
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec13cd9283afe6c80800000000000000
-      internalID: -8327443541834059314
+      spriteID: 6b68b9424098b6f4db851a01f157844b
+      internalID: -496175716
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_84
+      name: dragonite_Shoot_d7_f0
       rect:
         serializedVersion: 2
-        x: 14
-        y: 27
-        width: 25
-        height: 33
+        x: 0
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5b89b5a56b574ef0800000000000000
-      internalID: -124029972599174305
+      spriteID: 31dca3f22394b404c80ec23fa460ffdb
+      internalID: 1129879267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_85
+      name: dragonite_Shoot_d7_f1
       rect:
         serializedVersion: 2
-        x: 63
-        y: 26
-        width: 29
-        height: 35
+        x: 48
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fac3743611d9a2e20800000000000000
-      internalID: 3326643972772150447
+      spriteID: d265704d589444942a5b64c08aad9be6
+      internalID: -1564612658
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_86
+      name: dragonite_Shoot_d7_f2
       rect:
         serializedVersion: 2
-        x: 114
-        y: 27
-        width: 25
-        height: 37
+        x: 96
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5590e643455459610800000000000000
-      internalID: 1627283068323498325
+      spriteID: 3771db6ffc9909a479d2cec615d7fcd2
+      internalID: -1287131214
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_87
+      name: dragonite_Shoot_d7_f3
       rect:
         serializedVersion: 2
-        x: 150
-        y: 21
-        width: 33
-        height: 32
+        x: 144
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 990366066c8786ce0800000000000000
-      internalID: -1411745689764482919
+      spriteID: 7fd136db7647f2543bec916e62051459
+      internalID: 266779173
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_88
+      name: dragonite_Shoot_d7_f4
       rect:
         serializedVersion: 2
-        x: 195
-        y: 18
-        width: 33
-        height: 32
+        x: 192
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a03c2f0fafaf9ac80800000000000000
-      internalID: -8310835681644330230
+      spriteID: 59ead09c1337f834eaf5ca46fddd82d5
+      internalID: 987197545
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_89
+      name: dragonite_Shoot_d7_f5
       rect:
         serializedVersion: 2
-        x: 242
-        y: 19
-        width: 33
-        height: 32
+        x: 240
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dcb6c100983ca1400800000000000000
-      internalID: 295763718725987277
+      spriteID: 97f8cfd9dab0cfe478633ded0d185a8e
+      internalID: -1936703373
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_90
+      name: dragonite_Shoot_d7_f6
       rect:
         serializedVersion: 2
-        x: 291
-        y: 18
-        width: 33
-        height: 32
+        x: 288
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3b982da74a4f763b0800000000000000
-      internalID: -5519173831046821453
+      spriteID: 5cb2a14bcd3d5064b87ba1ef0ca1858e
+      internalID: -1996292406
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_91
+      name: dragonite_Shoot_d7_f7
       rect:
         serializedVersion: 2
-        x: 338
-        y: 19
-        width: 33
-        height: 32
+        x: 336
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b374681905f372a30800000000000000
-      internalID: 4190387593562965819
+      spriteID: e33230af9d0ad0b4499c38035c008ce5
+      internalID: 1055640062
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_92
+      name: dragonite_Shoot_d7_f8
       rect:
         serializedVersion: 2
-        x: 387
-        y: 18
-        width: 33
-        height: 32
+        x: 384
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3be06a31e3bc2bee0800000000000000
-      internalID: -1246710679350145357
+      spriteID: 82694c7e21dd3e74ca795c5a014fc5ba
+      internalID: 741324790
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_93
+      name: dragonite_Shoot_d7_f9
       rect:
         serializedVersion: 2
-        x: 434
-        y: 19
-        width: 33
-        height: 32
+        x: 432
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: eb96280e884e4ff60800000000000000
-      internalID: 8067324109060729278
+      spriteID: 84b8319573318f940a08bc9245778f3e
+      internalID: 30717251
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_94
+      name: dragonite_Shoot_d7_f10
       rect:
         serializedVersion: 2
-        x: 483
-        y: 18
-        width: 33
-        height: 32
+        x: 480
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f41fff972d7a7a460800000000000000
-      internalID: 7252950247335260495
+      spriteID: 62dcb1959a4787d458e526a54ad981c5
+      internalID: -220901982
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_95
+      name: dragonite_Shoot_d7_f11
       rect:
         serializedVersion: 2
-        x: 540
-        y: 21
-        width: 25
-        height: 37
+        x: 528
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6a1f234778874b760800000000000000
-      internalID: 7472730204879909286
+      spriteID: a550a42a3fd72d24fac6d8f598429d04
+      internalID: 1666759507
       vertices: []
       indices: 
       edges: []
@@ -2513,7 +2526,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: c9c7c3da4236120488263144e899fe99
     internalID: 0
     vertices: []
     indices: 
@@ -2523,102 +2536,102 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shoot-Anim_0: -3384586819210364289
-      Shoot-Anim_1: -5801578410851538803
-      Shoot-Anim_10: -2381519067880806184
-      Shoot-Anim_11: -3093633348625514728
-      Shoot-Anim_12: -4272973820352523883
-      Shoot-Anim_13: 956279527475647912
-      Shoot-Anim_14: -5024157266320999329
-      Shoot-Anim_15: 4348823155784810911
-      Shoot-Anim_16: -8328096745056726840
-      Shoot-Anim_17: -7720615435101543419
-      Shoot-Anim_18: 435628763982116093
-      Shoot-Anim_19: 784097534554289888
-      Shoot-Anim_2: 2814634840575591994
-      Shoot-Anim_20: -3517191255773290281
-      Shoot-Anim_21: 6700019984155023460
-      Shoot-Anim_22: 3958307364648208130
-      Shoot-Anim_23: 1938456851098417074
-      Shoot-Anim_24: -8690479145730305734
-      Shoot-Anim_25: -3984332885997131676
-      Shoot-Anim_26: 5260890361149926409
-      Shoot-Anim_27: -574930240285284554
-      Shoot-Anim_28: -8629952454582684458
-      Shoot-Anim_29: -834015776214983811
-      Shoot-Anim_3: 4985456632395234691
-      Shoot-Anim_30: 5179037328297318565
-      Shoot-Anim_31: 2284829026829045803
-      Shoot-Anim_32: -1260880115136083229
-      Shoot-Anim_33: -4301172035161035806
-      Shoot-Anim_34: 1139100989800690940
-      Shoot-Anim_35: 2462425116263458757
-      Shoot-Anim_36: 804744999948457887
-      Shoot-Anim_37: -6069207566992380976
-      Shoot-Anim_38: 3978062953010386585
-      Shoot-Anim_39: -3901028581652890542
-      Shoot-Anim_4: -8246523010642919062
-      Shoot-Anim_40: -926540725540300164
-      Shoot-Anim_41: 5511501198413833589
-      Shoot-Anim_42: 8472079238390235733
-      Shoot-Anim_43: -1917037280687173979
-      Shoot-Anim_44: -3107073767066417224
-      Shoot-Anim_45: -6317519624945193416
-      Shoot-Anim_46: 8311320907720867059
-      Shoot-Anim_47: 3156656778295645484
-      Shoot-Anim_48: 1807841233098461067
-      Shoot-Anim_49: -549369229615867770
-      Shoot-Anim_5: 5190055081072813553
-      Shoot-Anim_50: 8998833711204174478
-      Shoot-Anim_51: -7340364484610888378
-      Shoot-Anim_52: -5392870624033641216
-      Shoot-Anim_53: -5304253428937312436
-      Shoot-Anim_54: 389470216719047718
-      Shoot-Anim_55: -6142064724596962244
-      Shoot-Anim_56: 8784959438537494891
-      Shoot-Anim_57: 937194206561117183
-      Shoot-Anim_58: 6755382130298080207
-      Shoot-Anim_59: 6553901838268109071
-      Shoot-Anim_6: 3684805424997142856
-      Shoot-Anim_60: -7819543967787093679
-      Shoot-Anim_61: 5544034002434800460
-      Shoot-Anim_62: 1964666382270225812
-      Shoot-Anim_63: 776303327315072629
-      Shoot-Anim_64: -104660456446151889
-      Shoot-Anim_65: -6153204243364665539
-      Shoot-Anim_66: 1331864942811514114
-      Shoot-Anim_67: 8768420516481371996
-      Shoot-Anim_68: 2533707237198477145
-      Shoot-Anim_69: -7654682051103186660
-      Shoot-Anim_7: -6558645695815182079
-      Shoot-Anim_70: -3905153081751531284
-      Shoot-Anim_71: 7784117424303395300
-      Shoot-Anim_72: -1147561431428013162
-      Shoot-Anim_73: -8826903192789937318
-      Shoot-Anim_74: -2837180267944886102
-      Shoot-Anim_75: 2074984185278902811
-      Shoot-Anim_76: -7886028862804398092
-      Shoot-Anim_77: -1558166588622772260
-      Shoot-Anim_78: 7882175837553031290
-      Shoot-Anim_79: -8454477923473652948
-      Shoot-Anim_8: -3908728534880072015
-      Shoot-Anim_80: 846475139669188903
-      Shoot-Anim_81: 3869338657020290732
-      Shoot-Anim_82: -4316323328421205772
-      Shoot-Anim_83: -8327443541834059314
-      Shoot-Anim_84: -124029972599174305
-      Shoot-Anim_85: 3326643972772150447
-      Shoot-Anim_86: 1627283068323498325
-      Shoot-Anim_87: -1411745689764482919
-      Shoot-Anim_88: -8310835681644330230
-      Shoot-Anim_89: 295763718725987277
-      Shoot-Anim_9: -6241020388797291846
-      Shoot-Anim_90: -5519173831046821453
-      Shoot-Anim_91: 4190387593562965819
-      Shoot-Anim_92: -1246710679350145357
-      Shoot-Anim_93: 8067324109060729278
-      Shoot-Anim_94: 7252950247335260495
-      Shoot-Anim_95: 7472730204879909286
+      dragonite_Shoot_d0_f0: -168141712
+      dragonite_Shoot_d0_f1: -75852515
+      dragonite_Shoot_d0_f10: -1833239778
+      dragonite_Shoot_d0_f11: 743487079
+      dragonite_Shoot_d0_f2: 1034130301
+      dragonite_Shoot_d0_f3: -253009732
+      dragonite_Shoot_d0_f4: -1573300187
+      dragonite_Shoot_d0_f5: -2057801242
+      dragonite_Shoot_d0_f6: 368340591
+      dragonite_Shoot_d0_f7: -1431283266
+      dragonite_Shoot_d0_f8: -839576425
+      dragonite_Shoot_d0_f9: 856508975
+      dragonite_Shoot_d1_f0: -496379771
+      dragonite_Shoot_d1_f1: -899183821
+      dragonite_Shoot_d1_f10: 456310405
+      dragonite_Shoot_d1_f11: 1862264689
+      dragonite_Shoot_d1_f2: 222781459
+      dragonite_Shoot_d1_f3: -793638279
+      dragonite_Shoot_d1_f4: 1352313620
+      dragonite_Shoot_d1_f5: 1470696735
+      dragonite_Shoot_d1_f6: 1558195330
+      dragonite_Shoot_d1_f7: -1563437656
+      dragonite_Shoot_d1_f8: 1544270481
+      dragonite_Shoot_d1_f9: 149263519
+      dragonite_Shoot_d2_f0: 462013231
+      dragonite_Shoot_d2_f1: 829532534
+      dragonite_Shoot_d2_f10: 802221170
+      dragonite_Shoot_d2_f11: 465543950
+      dragonite_Shoot_d2_f2: 1011298526
+      dragonite_Shoot_d2_f3: -1402792862
+      dragonite_Shoot_d2_f4: -1151810765
+      dragonite_Shoot_d2_f5: -2064831845
+      dragonite_Shoot_d2_f6: -85666836
+      dragonite_Shoot_d2_f7: 1896486628
+      dragonite_Shoot_d2_f8: 1124547570
+      dragonite_Shoot_d2_f9: 1390538022
+      dragonite_Shoot_d3_f0: -425941234
+      dragonite_Shoot_d3_f1: 40111371
+      dragonite_Shoot_d3_f10: 1421917785
+      dragonite_Shoot_d3_f11: -1604343556
+      dragonite_Shoot_d3_f2: 786482113
+      dragonite_Shoot_d3_f3: 1872922703
+      dragonite_Shoot_d3_f4: -989826157
+      dragonite_Shoot_d3_f5: -328679995
+      dragonite_Shoot_d3_f6: 1477733556
+      dragonite_Shoot_d3_f7: 1479006
+      dragonite_Shoot_d3_f8: -724370040
+      dragonite_Shoot_d3_f9: 2140693380
+      dragonite_Shoot_d4_f0: -971929322
+      dragonite_Shoot_d4_f1: -1241036821
+      dragonite_Shoot_d4_f10: -354040837
+      dragonite_Shoot_d4_f11: -1205734286
+      dragonite_Shoot_d4_f2: -688393288
+      dragonite_Shoot_d4_f3: 407623474
+      dragonite_Shoot_d4_f4: -1825082741
+      dragonite_Shoot_d4_f5: -744558503
+      dragonite_Shoot_d4_f6: 1253489245
+      dragonite_Shoot_d4_f7: 1447799781
+      dragonite_Shoot_d4_f8: -384902742
+      dragonite_Shoot_d4_f9: 1494526927
+      dragonite_Shoot_d5_f0: -86751180
+      dragonite_Shoot_d5_f1: -462530153
+      dragonite_Shoot_d5_f10: 840685381
+      dragonite_Shoot_d5_f11: 1864812753
+      dragonite_Shoot_d5_f2: -1122669611
+      dragonite_Shoot_d5_f3: -1181800691
+      dragonite_Shoot_d5_f4: 1686886436
+      dragonite_Shoot_d5_f5: 526494375
+      dragonite_Shoot_d5_f6: 1800427169
+      dragonite_Shoot_d5_f7: -23601023
+      dragonite_Shoot_d5_f8: 621911147
+      dragonite_Shoot_d5_f9: 1973979865
+      dragonite_Shoot_d6_f0: -1579169107
+      dragonite_Shoot_d6_f1: 1719736719
+      dragonite_Shoot_d6_f10: 1781051680
+      dragonite_Shoot_d6_f11: -496175716
+      dragonite_Shoot_d6_f2: -1646478638
+      dragonite_Shoot_d6_f3: 1761218864
+      dragonite_Shoot_d6_f4: -939907804
+      dragonite_Shoot_d6_f5: 1824484526
+      dragonite_Shoot_d6_f6: 2090556598
+      dragonite_Shoot_d6_f7: -1642206299
+      dragonite_Shoot_d6_f8: -1954132518
+      dragonite_Shoot_d6_f9: -151628475
+      dragonite_Shoot_d7_f0: 1129879267
+      dragonite_Shoot_d7_f1: -1564612658
+      dragonite_Shoot_d7_f10: -220901982
+      dragonite_Shoot_d7_f11: 1666759507
+      dragonite_Shoot_d7_f2: -1287131214
+      dragonite_Shoot_d7_f3: 266779173
+      dragonite_Shoot_d7_f4: 987197545
+      dragonite_Shoot_d7_f5: -1936703373
+      dragonite_Shoot_d7_f6: -1996292406
+      dragonite_Shoot_d7_f7: 1055640062
+      dragonite_Shoot_d7_f8: 741324790
+      dragonite_Shoot_d7_f9: 30717251
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

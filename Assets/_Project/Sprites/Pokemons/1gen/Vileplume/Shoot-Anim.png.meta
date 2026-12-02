@@ -274,7 +274,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -288,7 +288,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -312,7 +312,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -346,1765 +346,1778 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shoot-Anim_0
+      name: vileplume_Shoot_d0_f0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 354
-        width: 29
-        height: 23
+        x: 0
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f7a3f7168388701d0800000000000000
-      internalID: -3384586819210364289
+      spriteID: a929ed0529961df4795109db7df2c9fb
+      internalID: 1409716668
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_1
+      name: vileplume_Shoot_d0_f1
       rect:
         serializedVersion: 2
-        x: 45
-        y: 356
-        width: 29
-        height: 23
+        x: 40
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d886e946c27ac7fa0800000000000000
-      internalID: -5801578410851538803
+      spriteID: 606bb0daf5ed47941a3440ac5ad0c4ba
+      internalID: 447414121
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_2
-      rect:
-        serializedVersion: 2
-        x: 87
-        y: 356
-        width: 25
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a3642f499779f0720800000000000000
-      internalID: 2814634840575591994
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_3
-      rect:
-        serializedVersion: 2
-        x: 127
-        y: 353
-        width: 25
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 38d7801a466ef2540800000000000000
-      internalID: 4985456632395234691
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_4
-      rect:
-        serializedVersion: 2
-        x: 166
-        y: 346
-        width: 29
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a614b8683077e8d80800000000000000
-      internalID: -8246523010642919062
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_5
-      rect:
-        serializedVersion: 2
-        x: 205
-        y: 346
-        width: 29
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1f56e002997c60840800000000000000
-      internalID: 5190055081072813553
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_6
-      rect:
-        serializedVersion: 2
-        x: 246
-        y: 346
-        width: 29
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8411367d20f032330800000000000000
-      internalID: 3684805424997142856
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_7
-      rect:
-        serializedVersion: 2
-        x: 285
-        y: 346
-        width: 29
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1099a452d720bf4a0800000000000000
-      internalID: -6558645695815182079
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_8
-      rect:
-        serializedVersion: 2
-        x: 326
-        y: 346
-        width: 29
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1be4a0b5b1861c9c0800000000000000
-      internalID: -3908728534880072015
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_9
-      rect:
-        serializedVersion: 2
-        x: 365
-        y: 351
-        width: 29
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ab264c1d5017369a0800000000000000
-      internalID: -6241020388797291846
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_10
-      rect:
-        serializedVersion: 2
-        x: 5
-        y: 305
-        width: 27
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8d8252d860523fed0800000000000000
-      internalID: -2381519067880806184
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_11
-      rect:
-        serializedVersion: 2
-        x: 43
-        y: 307
-        width: 27
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 81fbfd53cd43115d0800000000000000
-      internalID: -3093633348625514728
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_12
+      name: vileplume_Shoot_d0_f2
       rect:
         serializedVersion: 2
         x: 80
-        y: 307
-        width: 26
-        height: 27
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 591185713f853b4c0800000000000000
-      internalID: -4272973820352523883
+      spriteID: fedcd8386cf5e994b939ea486e4e25fd
+      internalID: 2102961172
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_13
+      name: vileplume_Shoot_d0_f3
       rect:
         serializedVersion: 2
-        x: 123
-        y: 304
-        width: 26
-        height: 27
+        x: 120
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a51a25e923654d00800000000000000
-      internalID: 956279527475647912
+      spriteID: 7bdb0c4547d8fbe4c913743cfd65afcc
+      internalID: -1398649412
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_14
+      name: vileplume_Shoot_d0_f4
       rect:
         serializedVersion: 2
-        x: 172
-        y: 300
-        width: 26
-        height: 24
+        x: 160
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5c3d3dd59b964ab0800000000000000
-      internalID: -5024157266320999329
+      spriteID: c964e4e3f54238447b69ffa6a77a4943
+      internalID: 1607257306
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_15
+      name: vileplume_Shoot_d0_f5
       rect:
         serializedVersion: 2
-        x: 211
-        y: 299
-        width: 26
-        height: 24
+        x: 200
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f910c8f7e9f1a5c30800000000000000
-      internalID: 4348823155784810911
+      spriteID: 22cfca7cdabeda344bbf82f965ee587d
+      internalID: -1698632891
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_16
+      name: vileplume_Shoot_d0_f6
       rect:
         serializedVersion: 2
-        x: 252
-        y: 300
-        width: 26
-        height: 24
+        x: 240
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c09ecf6228ac6c80800000000000000
-      internalID: -8328096745056726840
+      spriteID: 31de3e396e9869e439010be8910210be
+      internalID: -670199825
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_17
+      name: vileplume_Shoot_d0_f7
       rect:
         serializedVersion: 2
-        x: 291
-        y: 299
-        width: 26
-        height: 24
+        x: 280
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 504ef57da2ddad490800000000000000
-      internalID: -7720615435101543419
+      spriteID: d930b41077bb2f0479253c919a270f6b
+      internalID: -1243385468
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_18
+      name: vileplume_Shoot_d0_f8
       rect:
         serializedVersion: 2
-        x: 332
-        y: 300
-        width: 26
-        height: 24
+        x: 320
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: df4b8138d0aab0600800000000000000
-      internalID: 435628763982116093
+      spriteID: 328b7b810ca13d349808327754ae5671
+      internalID: 180124911
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_19
+      name: vileplume_Shoot_d0_f9
       rect:
         serializedVersion: 2
-        x: 368
-        y: 302
-        width: 27
-        height: 25
+        x: 360
+        y: 336
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0e63e58ad8ca1ea00800000000000000
-      internalID: 784097534554289888
+      spriteID: 60edc2e286434564e8c1d2eb3ab402c1
+      internalID: -1489306045
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_20
+      name: vileplume_Shoot_d1_f0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 256
-        width: 28
-        height: 25
+        x: 0
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7d0e580103d603fc0800000000000000
-      internalID: -3517191255773290281
+      spriteID: 60b8b8d12ef36aa459b57c3fc12b0546
+      internalID: 1399437193
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_21
+      name: vileplume_Shoot_d1_f1
       rect:
         serializedVersion: 2
-        x: 43
-        y: 256
-        width: 28
-        height: 25
+        x: 40
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 46814976da04bfc50800000000000000
-      internalID: 6700019984155023460
+      spriteID: 7ea7cc69b688d5d4dab818b1695c068e
+      internalID: 746980751
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_22
+      name: vileplume_Shoot_d1_f2
       rect:
         serializedVersion: 2
-        x: 79
-        y: 256
-        width: 25
-        height: 28
+        x: 80
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2074bad739bbee630800000000000000
-      internalID: 3958307364648208130
+      spriteID: b0e5680ebf2eb0e49b9cb114c69c4e15
+      internalID: -1085171243
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_23
+      name: vileplume_Shoot_d1_f3
       rect:
         serializedVersion: 2
-        x: 122
-        y: 256
-        width: 25
-        height: 28
+        x: 120
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2b7b4265c38c6ea10800000000000000
-      internalID: 1938456851098417074
+      spriteID: 21182fb4175da534babb894646ee2995
+      internalID: -1927337472
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_24
+      name: vileplume_Shoot_d1_f4
       rect:
         serializedVersion: 2
-        x: 175
-        y: 256
-        width: 22
-        height: 24
+        x: 160
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a311ec6d247356780800000000000000
-      internalID: -8690479145730305734
+      spriteID: 2757df568e4d9224bbc0d2744cda119f
+      internalID: 743127881
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_25
+      name: vileplume_Shoot_d1_f5
       rect:
         serializedVersion: 2
-        x: 215
-        y: 255
-        width: 22
-        height: 24
+        x: 200
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 468eb3f995ec4b8c0800000000000000
-      internalID: -3984332885997131676
+      spriteID: 8194f2b395e427540bfaacf5c753ecf7
+      internalID: 1277211333
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_26
+      name: vileplume_Shoot_d1_f6
       rect:
         serializedVersion: 2
-        x: 255
-        y: 256
-        width: 22
-        height: 24
+        x: 240
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 90c2e9af8ef620940800000000000000
-      internalID: 5260890361149926409
+      spriteID: 7b66f4fa2c2f61f408c415197bd28b51
+      internalID: 137812166
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_27
+      name: vileplume_Shoot_d1_f7
       rect:
         serializedVersion: 2
-        x: 295
-        y: 255
-        width: 22
-        height: 24
+        x: 280
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6376a291eff6508f0800000000000000
-      internalID: -574930240285284554
+      spriteID: 0f2dec33e71841148a1ec93184d0b8b2
+      internalID: -1255113074
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_28
+      name: vileplume_Shoot_d1_f8
       rect:
         serializedVersion: 2
-        x: 335
-        y: 256
-        width: 22
-        height: 24
+        x: 320
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6d4b61c47ff3c3880800000000000000
-      internalID: -8629952454582684458
+      spriteID: bcbb8f06f2eb130449ebd8505fc4bb9f
+      internalID: 564768401
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_29
+      name: vileplume_Shoot_d1_f9
       rect:
         serializedVersion: 2
-        x: 368
-        y: 256
-        width: 28
-        height: 25
+        x: 360
+        y: 288
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d7b52a1021bfc64f0800000000000000
-      internalID: -834015776214983811
+      spriteID: f7b6978fefad9ee4a889bc99208aa1d9
+      internalID: 1967231429
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_30
+      name: vileplume_Shoot_d2_f0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 208
-        width: 25
-        height: 23
+        x: 0
+        y: 240
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5a856a7a203afd740800000000000000
-      internalID: 5179037328297318565
+      spriteID: cc9ed65e40dee4c4eb26401b920dee7e
+      internalID: 1203413287
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_31
+      name: vileplume_Shoot_d2_f1
       rect:
         serializedVersion: 2
-        x: 44
-        y: 206
-        width: 25
-        height: 23
+        x: 40
+        y: 240
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b2095a4f4e755bf10800000000000000
-      internalID: 2284829026829045803
+      spriteID: 543a81036e7ff4d449d129aaeb3733fc
+      internalID: 1160884957
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_32
+      name: vileplume_Shoot_d2_f2
       rect:
         serializedVersion: 2
-        x: 83
-        y: 206
-        width: 23
-        height: 25
+        x: 80
+        y: 240
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3eac5f83734708ee0800000000000000
-      internalID: -1260880115136083229
+      spriteID: 49f691dc9478a9a42959d626380485ee
+      internalID: 477204284
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_33
+      name: vileplume_Shoot_d2_f3
       rect:
         serializedVersion: 2
-        x: 126
-        y: 209
-        width: 23
-        height: 25
+        x: 120
+        y: 240
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2ebe16692da2f44c0800000000000000
-      internalID: -4301172035161035806
+      spriteID: 49ef6ce26a41e6e49bb873e40630f81c
+      internalID: -1091361849
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_34
+      name: vileplume_Shoot_d2_f4
       rect:
         serializedVersion: 2
-        x: 172
-        y: 213
-        width: 25
-        height: 23
+        x: 160
+        y: 240
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cf4bd54a056eecf00800000000000000
-      internalID: 1139100989800690940
+      spriteID: 8d323dc9d38f49e42947b1b831c8748b
+      internalID: -187457692
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_35
+      name: vileplume_Shoot_d2_f5
       rect:
         serializedVersion: 2
-        x: 211
-        y: 214
-        width: 25
-        height: 23
+        x: 200
+        y: 240
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5c722e4c89a4c2220800000000000000
-      internalID: 2462425116263458757
+      spriteID: e6638b1e94bde774fbbb74ca64084f13
+      internalID: 1228633658
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_36
+      name: vileplume_Shoot_d2_f6
       rect:
         serializedVersion: 2
-        x: 252
-        y: 213
-        width: 25
-        height: 23
+        x: 240
+        y: 240
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f9713b050570b2b00800000000000000
-      internalID: 804744999948457887
+      spriteID: d54a55b57e5a8fc4c840737e4467e8cc
+      internalID: 797708294
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_37
+      name: vileplume_Shoot_d2_f7
       rect:
         serializedVersion: 2
-        x: 291
-        y: 214
-        width: 25
-        height: 23
+        x: 280
+        y: 240
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0db6e45bfd7d5cba0800000000000000
-      internalID: -6069207566992380976
+      spriteID: 7d78a8c5871f0d748bedd7cccfb754bb
+      internalID: -978684161
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_38
+      name: vileplume_Shoot_d2_f8
       rect:
         serializedVersion: 2
-        x: 332
-        y: 213
-        width: 25
-        height: 23
+        x: 320
+        y: 240
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9965358dd2be43730800000000000000
-      internalID: 3978062953010386585
+      spriteID: 87d3ed3a3d6d6ef4b89d63de4be69c99
+      internalID: 1102237120
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_39
+      name: vileplume_Shoot_d2_f9
       rect:
         serializedVersion: 2
-        x: 369
-        y: 211
-        width: 25
-        height: 23
+        x: 360
+        y: 240
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 25cfeeb6c23ccd9c0800000000000000
-      internalID: -3901028581652890542
+      spriteID: 34ecb7a00f46d454b9f9be9872ef5329
+      internalID: 1779862359
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_40
+      name: vileplume_Shoot_d3_f0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 161
-        width: 29
-        height: 23
+        x: 0
+        y: 192
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c7adc308e144423f0800000000000000
-      internalID: -926540725540300164
+      spriteID: 43efba376058d6747a843f41665f276f
+      internalID: 1905979423
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_41
+      name: vileplume_Shoot_d3_f1
       rect:
         serializedVersion: 2
-        x: 45
-        y: 159
-        width: 29
-        height: 23
+        x: 40
+        y: 192
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 575a8968329cc7c40800000000000000
-      internalID: 5511501198413833589
+      spriteID: 280a5a6ec2767f94fb22c13ed11df724
+      internalID: 1810580240
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_42
+      name: vileplume_Shoot_d3_f2
       rect:
         serializedVersion: 2
-        x: 86
-        y: 160
-        width: 27
-        height: 26
+        x: 80
+        y: 192
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 55246392e2fd29570800000000000000
-      internalID: 8472079238390235733
+      spriteID: 70108de5adb9a0f4c962da4fb23c266e
+      internalID: 401922678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_43
+      name: vileplume_Shoot_d3_f3
       rect:
         serializedVersion: 2
-        x: 126
-        y: 163
-        width: 27
-        height: 26
+        x: 120
+        y: 192
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5aec57700c05565e0800000000000000
-      internalID: -1917037280687173979
+      spriteID: a968f3379d163164db3f085b49284ffd
+      internalID: 917765022
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_44
+      name: vileplume_Shoot_d3_f4
       rect:
         serializedVersion: 2
-        x: 166
-        y: 167
-        width: 27
-        height: 22
+        x: 160
+        y: 192
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8b7421feed471e4d0800000000000000
-      internalID: -3107073767066417224
+      spriteID: 04de0af38d8727542b037b66f958427a
+      internalID: -1939871971
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_45
+      name: vileplume_Shoot_d3_f5
       rect:
         serializedVersion: 2
-        x: 207
-        y: 167
-        width: 27
-        height: 22
+        x: 200
+        y: 192
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 83e259d6f59a358a0800000000000000
-      internalID: -6317519624945193416
+      spriteID: bfe39cd748f2b534494667c23d72fd77
+      internalID: -309590724
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_46
+      name: vileplume_Shoot_d3_f6
       rect:
         serializedVersion: 2
-        x: 246
-        y: 167
-        width: 27
-        height: 22
+        x: 240
+        y: 192
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3fcbafe845eb75370800000000000000
-      internalID: 8311320907720867059
+      spriteID: f5f15c6897ede1646b02df8a206fcc82
+      internalID: -1110410106
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_47
+      name: vileplume_Shoot_d3_f7
       rect:
         serializedVersion: 2
-        x: 287
-        y: 167
-        width: 27
-        height: 22
+        x: 280
+        y: 192
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c25142c7d92becb20800000000000000
-      internalID: 3156656778295645484
+      spriteID: 30bcaeea1d8142246bd4658eaac45f9c
+      internalID: -1782392062
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_48
+      name: vileplume_Shoot_d3_f8
       rect:
         serializedVersion: 2
-        x: 326
-        y: 167
-        width: 27
-        height: 22
+        x: 320
+        y: 192
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8f432de50eb61910800000000000000
-      internalID: 1807841233098461067
+      spriteID: 9536d6af74a4f7b4d96c9c825df662fd
+      internalID: 138376270
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_49
+      name: vileplume_Shoot_d3_f9
       rect:
         serializedVersion: 2
-        x: 365
-        y: 164
-        width: 29
-        height: 23
+        x: 360
+        y: 192
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 688573aa89f3068f0800000000000000
-      internalID: -549369229615867770
+      spriteID: 0edcb46b3422fea4196b40d1eab8f5d3
+      internalID: -120160656
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_50
+      name: vileplume_Shoot_d4_f0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 112
-        width: 25
-        height: 23
+        x: 0
+        y: 144
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e8a822d159742ec70800000000000000
-      internalID: 8998833711204174478
+      spriteID: 50c754a8755084c43b68ba6d53af2ce2
+      internalID: -956760068
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_51
+      name: vileplume_Shoot_d4_f1
       rect:
         serializedVersion: 2
-        x: 50
-        y: 110
-        width: 25
-        height: 23
+        x: 40
+        y: 144
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 64defd46469c12a90800000000000000
-      internalID: -7340364484610888378
+      spriteID: f80e06180ad74aa4b9461ec4bce7b248
+      internalID: 704395943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_52
+      name: vileplume_Shoot_d4_f2
       rect:
         serializedVersion: 2
-        x: 93
-        y: 110
-        width: 23
-        height: 25
+        x: 80
+        y: 144
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00de5d67dbca825b0800000000000000
-      internalID: -5392870624033641216
+      spriteID: 76b0f4000158f944cae44dfa7e272530
+      internalID: -1977730112
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_53
+      name: vileplume_Shoot_d4_f3
       rect:
         serializedVersion: 2
-        x: 130
-        y: 113
-        width: 23
-        height: 25
+        x: 120
+        y: 144
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c473b890c918366b0800000000000000
-      internalID: -5304253428937312436
+      spriteID: 2b093d4a66161be49aea514ffb2c69bf
+      internalID: 372087534
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_54
+      name: vileplume_Shoot_d4_f4
       rect:
         serializedVersion: 2
-        x: 162
-        y: 117
-        width: 25
-        height: 23
+        x: 160
+        y: 144
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 62c122e391da76500800000000000000
-      internalID: 389470216719047718
+      spriteID: d7c342761d269f24daa2d8bee40f362a
+      internalID: -776092977
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_55
+      name: vileplume_Shoot_d4_f5
       rect:
         serializedVersion: 2
-        x: 203
-        y: 118
-        width: 25
-        height: 23
+        x: 200
+        y: 144
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c3cc0fecca003caa0800000000000000
-      internalID: -6142064724596962244
+      spriteID: 728ea98afd0432b41a8af3cf4951f73b
+      internalID: 1197250661
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_56
+      name: vileplume_Shoot_d4_f6
       rect:
         serializedVersion: 2
-        x: 242
-        y: 117
-        width: 25
-        height: 23
+        x: 240
+        y: 144
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b611e3c80127ae970800000000000000
-      internalID: 8784959438537494891
+      spriteID: a38b9bb702694c44e9f0acd79d6afb8a
+      internalID: -990775939
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_57
+      name: vileplume_Shoot_d4_f7
       rect:
         serializedVersion: 2
-        x: 283
-        y: 118
-        width: 25
-        height: 23
+        x: 280
+        y: 144
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ff321a75a25910d00800000000000000
-      internalID: 937194206561117183
+      spriteID: 8abdea454bc95ac48b037e4c12970531
+      internalID: 1297927685
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_58
+      name: vileplume_Shoot_d4_f8
       rect:
         serializedVersion: 2
-        x: 322
-        y: 117
-        width: 25
-        height: 23
+        x: 320
+        y: 144
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fcb40768140ffbd50800000000000000
-      internalID: 6755382130298080207
+      spriteID: ed3acce072e98b243a040e4145e0dc55
+      internalID: 1901479970
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_59
+      name: vileplume_Shoot_d4_f9
       rect:
         serializedVersion: 2
-        x: 365
-        y: 115
-        width: 25
-        height: 23
+        x: 360
+        y: 144
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f0110c27ff224fa50800000000000000
-      internalID: 6553901838268109071
+      spriteID: bf757bc260aa69f469a4b949123d2198
+      internalID: 768199670
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_60
+      name: vileplume_Shoot_d5_f0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 64
-        width: 28
-        height: 25
+        x: 0
+        y: 96
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1517086e0366b7390800000000000000
-      internalID: -7819543967787093679
+      spriteID: af22586df2ee1594b80d2559cda1ebb1
+      internalID: -551079018
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_61
+      name: vileplume_Shoot_d5_f1
       rect:
         serializedVersion: 2
-        x: 48
-        y: 64
-        width: 28
-        height: 25
+        x: 40
+        y: 96
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c4b30d93d8d50fc40800000000000000
-      internalID: 5544034002434800460
+      spriteID: fd35dc8291077de49b08acafbe43c5e3
+      internalID: 1491795668
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_62
+      name: vileplume_Shoot_d5_f2
       rect:
         serializedVersion: 2
-        x: 95
-        y: 64
-        width: 25
-        height: 28
+        x: 80
+        y: 96
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 49d5e595aa5e34b10800000000000000
-      internalID: 1964666382270225812
+      spriteID: aa8f9280ed74cbf4e9052ddad0794b92
+      internalID: 1057266343
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_63
+      name: vileplume_Shoot_d5_f3
       rect:
         serializedVersion: 2
-        x: 132
-        y: 64
-        width: 25
-        height: 28
+        x: 120
+        y: 96
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 576919e53cbf5ca00800000000000000
-      internalID: 776303327315072629
+      spriteID: 4d6ba049b1ad4d14f95e3c72db010bd8
+      internalID: -1508260511
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_64
+      name: vileplume_Shoot_d5_f4
       rect:
         serializedVersion: 2
-        x: 162
-        y: 64
-        width: 22
-        height: 24
+        x: 160
+        y: 96
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f233f7f8edb2c8ef0800000000000000
-      internalID: -104660456446151889
+      spriteID: b81fa0f3a0b06d1438e1bdfaf3b15c92
+      internalID: 2074150117
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_65
+      name: vileplume_Shoot_d5_f5
       rect:
         serializedVersion: 2
-        x: 202
-        y: 63
-        width: 22
-        height: 24
+        x: 200
+        y: 96
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d37a2db775d6b9aa0800000000000000
-      internalID: -6153204243364665539
+      spriteID: 2a2c51c07dd16724bbf697eaf89def62
+      internalID: 1452293125
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_66
+      name: vileplume_Shoot_d5_f6
       rect:
         serializedVersion: 2
-        x: 242
-        y: 64
-        width: 22
-        height: 24
+        x: 240
+        y: 96
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2058315eb1cbb7210800000000000000
-      internalID: 1331864942811514114
+      spriteID: 3c7f633087c376743b640536daa877c3
+      internalID: 1304381837
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_67
+      name: vileplume_Shoot_d5_f7
       rect:
         serializedVersion: 2
-        x: 282
-        y: 63
-        width: 22
-        height: 24
+        x: 280
+        y: 96
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5f8e1ea000bfa970800000000000000
-      internalID: 8768420516481371996
+      spriteID: ad1b6a2c61706734188dc83c1de36ea9
+      internalID: 1434560608
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_68
+      name: vileplume_Shoot_d5_f8
       rect:
         serializedVersion: 2
-        x: 322
-        y: 64
-        width: 22
-        height: 24
+        x: 320
+        y: 96
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9573d0ede49892320800000000000000
-      internalID: 2533707237198477145
+      spriteID: 30879f38de6d4914e855adc76e87d51c
+      internalID: -1931863494
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_69
+      name: vileplume_Shoot_d5_f9
       rect:
         serializedVersion: 2
-        x: 363
-        y: 64
-        width: 28
-        height: 25
+        x: 360
+        y: 96
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c11af631b3b15c590800000000000000
-      internalID: -7654682051103186660
+      spriteID: 44be7f026531bd94aa31131d8c6388a2
+      internalID: 447667736
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_70
+      name: vileplume_Shoot_d6_f0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 17
-        width: 27
-        height: 25
+        x: 0
+        y: 48
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ce09da866fb1ec9c0800000000000000
-      internalID: -3905153081751531284
+      spriteID: 3336e7b9ac5dcb64ab3f8b084a4cb6be
+      internalID: 707952131
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_71
+      name: vileplume_Shoot_d6_f1
       rect:
         serializedVersion: 2
-        x: 49
-        y: 19
-        width: 27
-        height: 25
+        x: 40
+        y: 48
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4e1588d2e8db60c60800000000000000
-      internalID: 7784117424303395300
+      spriteID: c781d56bfd10d24459e8f9d9b465ac99
+      internalID: -367316047
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_72
+      name: vileplume_Shoot_d6_f2
       rect:
         serializedVersion: 2
-        x: 93
-        y: 19
-        width: 26
-        height: 27
+        x: 80
+        y: 48
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6936bc945fa0310f0800000000000000
-      internalID: -1147561431428013162
+      spriteID: 8976b1835d81e95408135a2e2ce5fab6
+      internalID: 435053751
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_73
+      name: vileplume_Shoot_d6_f3
       rect:
         serializedVersion: 2
-        x: 130
-        y: 16
-        width: 26
-        height: 27
+        x: 120
+        y: 48
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a539ef6205a808580800000000000000
-      internalID: -8826903192789937318
+      spriteID: 68a4a94fe10f778449372e442498ff16
+      internalID: 1698937718
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_74
+      name: vileplume_Shoot_d6_f4
       rect:
         serializedVersion: 2
-        x: 161
-        y: 12
-        width: 26
-        height: 24
+        x: 160
+        y: 48
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: aa0c56d049f40a8d0800000000000000
-      internalID: -2837180267944886102
+      spriteID: 95924a05fe7b6224e99e66c31defede1
+      internalID: -1792974435
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_75
+      name: vileplume_Shoot_d6_f5
       rect:
         serializedVersion: 2
-        x: 202
-        y: 11
-        width: 26
-        height: 24
+        x: 200
+        y: 48
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b123a1e6f13dbcc10800000000000000
-      internalID: 2074984185278902811
+      spriteID: 544d424bc4908824eabbe1554e424216
+      internalID: -2102960513
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_76
+      name: vileplume_Shoot_d6_f6
       rect:
         serializedVersion: 2
-        x: 241
-        y: 12
-        width: 26
-        height: 24
+        x: 240
+        y: 48
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4ffe01008823f8290800000000000000
-      internalID: -7886028862804398092
+      spriteID: 500beb0ebda389c499f11a66818386fd
+      internalID: 1345308887
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_77
+      name: vileplume_Shoot_d6_f7
       rect:
         serializedVersion: 2
-        x: 282
-        y: 11
-        width: 26
-        height: 24
+        x: 280
+        y: 48
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd7e1404eb7406ae0800000000000000
-      internalID: -1558166588622772260
+      spriteID: 6f78b1f054565f849a7db1f29e4cfa49
+      internalID: -902310345
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_78
+      name: vileplume_Shoot_d6_f8
       rect:
         serializedVersion: 2
-        x: 321
-        y: 12
-        width: 26
-        height: 24
+        x: 320
+        y: 48
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a78f386a92d136d60800000000000000
-      internalID: 7882175837553031290
+      spriteID: 90ca8875ffedfca4ab7990ebf5782339
+      internalID: -138045305
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_79
+      name: vileplume_Shoot_d6_f9
       rect:
         serializedVersion: 2
-        x: 364
-        y: 14
-        width: 27
-        height: 25
+        x: 360
+        y: 48
+        width: 40
+        height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c2388f15f19abaa80800000000000000
-      internalID: -8454477923473652948
+      spriteID: 087989c506a1aa1439aa84a7058bc315
+      internalID: -315367289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vileplume_Shoot_d7_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f18e61047337d55448ca3de54834ff63
+      internalID: -2047894124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vileplume_Shoot_d7_f1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4569fea335dd9734984ba7548bb60c1d
+      internalID: -1977796862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vileplume_Shoot_d7_f2
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 451156218909e264483e7bfc5c0ccae9
+      internalID: 1031226189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vileplume_Shoot_d7_f3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a43010159b7edb4e925de977dc254a4
+      internalID: 924896997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vileplume_Shoot_d7_f4
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2db23e1007806824881fff5d5a726d52
+      internalID: -1182484873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vileplume_Shoot_d7_f5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 070c569bd0397dc4ba100cacd17b17b7
+      internalID: -433446633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vileplume_Shoot_d7_f6
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fcedd7012ee8904e915d7a4f57a410a
+      internalID: 1765008608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vileplume_Shoot_d7_f7
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9fd0208d963a164bb004f351feeff7e
+      internalID: -919201217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vileplume_Shoot_d7_f8
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf2eadbd48aefb04c9e39ec7b3578aec
+      internalID: 999801020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vileplume_Shoot_d7_f9
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9140cc14d939f634d88620af0b862afe
+      internalID: -1934744511
       vertices: []
       indices: 
       edges: []
@@ -2113,7 +2126,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 2bdbcceae7cf42140adcf172cf7dfc25
     internalID: 0
     vertices: []
     indices: 
@@ -2123,86 +2136,86 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shoot-Anim_0: -3384586819210364289
-      Shoot-Anim_1: -5801578410851538803
-      Shoot-Anim_10: -2381519067880806184
-      Shoot-Anim_11: -3093633348625514728
-      Shoot-Anim_12: -4272973820352523883
-      Shoot-Anim_13: 956279527475647912
-      Shoot-Anim_14: -5024157266320999329
-      Shoot-Anim_15: 4348823155784810911
-      Shoot-Anim_16: -8328096745056726840
-      Shoot-Anim_17: -7720615435101543419
-      Shoot-Anim_18: 435628763982116093
-      Shoot-Anim_19: 784097534554289888
-      Shoot-Anim_2: 2814634840575591994
-      Shoot-Anim_20: -3517191255773290281
-      Shoot-Anim_21: 6700019984155023460
-      Shoot-Anim_22: 3958307364648208130
-      Shoot-Anim_23: 1938456851098417074
-      Shoot-Anim_24: -8690479145730305734
-      Shoot-Anim_25: -3984332885997131676
-      Shoot-Anim_26: 5260890361149926409
-      Shoot-Anim_27: -574930240285284554
-      Shoot-Anim_28: -8629952454582684458
-      Shoot-Anim_29: -834015776214983811
-      Shoot-Anim_3: 4985456632395234691
-      Shoot-Anim_30: 5179037328297318565
-      Shoot-Anim_31: 2284829026829045803
-      Shoot-Anim_32: -1260880115136083229
-      Shoot-Anim_33: -4301172035161035806
-      Shoot-Anim_34: 1139100989800690940
-      Shoot-Anim_35: 2462425116263458757
-      Shoot-Anim_36: 804744999948457887
-      Shoot-Anim_37: -6069207566992380976
-      Shoot-Anim_38: 3978062953010386585
-      Shoot-Anim_39: -3901028581652890542
-      Shoot-Anim_4: -8246523010642919062
-      Shoot-Anim_40: -926540725540300164
-      Shoot-Anim_41: 5511501198413833589
-      Shoot-Anim_42: 8472079238390235733
-      Shoot-Anim_43: -1917037280687173979
-      Shoot-Anim_44: -3107073767066417224
-      Shoot-Anim_45: -6317519624945193416
-      Shoot-Anim_46: 8311320907720867059
-      Shoot-Anim_47: 3156656778295645484
-      Shoot-Anim_48: 1807841233098461067
-      Shoot-Anim_49: -549369229615867770
-      Shoot-Anim_5: 5190055081072813553
-      Shoot-Anim_50: 8998833711204174478
-      Shoot-Anim_51: -7340364484610888378
-      Shoot-Anim_52: -5392870624033641216
-      Shoot-Anim_53: -5304253428937312436
-      Shoot-Anim_54: 389470216719047718
-      Shoot-Anim_55: -6142064724596962244
-      Shoot-Anim_56: 8784959438537494891
-      Shoot-Anim_57: 937194206561117183
-      Shoot-Anim_58: 6755382130298080207
-      Shoot-Anim_59: 6553901838268109071
-      Shoot-Anim_6: 3684805424997142856
-      Shoot-Anim_60: -7819543967787093679
-      Shoot-Anim_61: 5544034002434800460
-      Shoot-Anim_62: 1964666382270225812
-      Shoot-Anim_63: 776303327315072629
-      Shoot-Anim_64: -104660456446151889
-      Shoot-Anim_65: -6153204243364665539
-      Shoot-Anim_66: 1331864942811514114
-      Shoot-Anim_67: 8768420516481371996
-      Shoot-Anim_68: 2533707237198477145
-      Shoot-Anim_69: -7654682051103186660
-      Shoot-Anim_7: -6558645695815182079
-      Shoot-Anim_70: -3905153081751531284
-      Shoot-Anim_71: 7784117424303395300
-      Shoot-Anim_72: -1147561431428013162
-      Shoot-Anim_73: -8826903192789937318
-      Shoot-Anim_74: -2837180267944886102
-      Shoot-Anim_75: 2074984185278902811
-      Shoot-Anim_76: -7886028862804398092
-      Shoot-Anim_77: -1558166588622772260
-      Shoot-Anim_78: 7882175837553031290
-      Shoot-Anim_79: -8454477923473652948
-      Shoot-Anim_8: -3908728534880072015
-      Shoot-Anim_9: -6241020388797291846
+      vileplume_Shoot_d0_f0: 1409716668
+      vileplume_Shoot_d0_f1: 447414121
+      vileplume_Shoot_d0_f2: 2102961172
+      vileplume_Shoot_d0_f3: -1398649412
+      vileplume_Shoot_d0_f4: 1607257306
+      vileplume_Shoot_d0_f5: -1698632891
+      vileplume_Shoot_d0_f6: -670199825
+      vileplume_Shoot_d0_f7: -1243385468
+      vileplume_Shoot_d0_f8: 180124911
+      vileplume_Shoot_d0_f9: -1489306045
+      vileplume_Shoot_d1_f0: 1399437193
+      vileplume_Shoot_d1_f1: 746980751
+      vileplume_Shoot_d1_f2: -1085171243
+      vileplume_Shoot_d1_f3: -1927337472
+      vileplume_Shoot_d1_f4: 743127881
+      vileplume_Shoot_d1_f5: 1277211333
+      vileplume_Shoot_d1_f6: 137812166
+      vileplume_Shoot_d1_f7: -1255113074
+      vileplume_Shoot_d1_f8: 564768401
+      vileplume_Shoot_d1_f9: 1967231429
+      vileplume_Shoot_d2_f0: 1203413287
+      vileplume_Shoot_d2_f1: 1160884957
+      vileplume_Shoot_d2_f2: 477204284
+      vileplume_Shoot_d2_f3: -1091361849
+      vileplume_Shoot_d2_f4: -187457692
+      vileplume_Shoot_d2_f5: 1228633658
+      vileplume_Shoot_d2_f6: 797708294
+      vileplume_Shoot_d2_f7: -978684161
+      vileplume_Shoot_d2_f8: 1102237120
+      vileplume_Shoot_d2_f9: 1779862359
+      vileplume_Shoot_d3_f0: 1905979423
+      vileplume_Shoot_d3_f1: 1810580240
+      vileplume_Shoot_d3_f2: 401922678
+      vileplume_Shoot_d3_f3: 917765022
+      vileplume_Shoot_d3_f4: -1939871971
+      vileplume_Shoot_d3_f5: -309590724
+      vileplume_Shoot_d3_f6: -1110410106
+      vileplume_Shoot_d3_f7: -1782392062
+      vileplume_Shoot_d3_f8: 138376270
+      vileplume_Shoot_d3_f9: -120160656
+      vileplume_Shoot_d4_f0: -956760068
+      vileplume_Shoot_d4_f1: 704395943
+      vileplume_Shoot_d4_f2: -1977730112
+      vileplume_Shoot_d4_f3: 372087534
+      vileplume_Shoot_d4_f4: -776092977
+      vileplume_Shoot_d4_f5: 1197250661
+      vileplume_Shoot_d4_f6: -990775939
+      vileplume_Shoot_d4_f7: 1297927685
+      vileplume_Shoot_d4_f8: 1901479970
+      vileplume_Shoot_d4_f9: 768199670
+      vileplume_Shoot_d5_f0: -551079018
+      vileplume_Shoot_d5_f1: 1491795668
+      vileplume_Shoot_d5_f2: 1057266343
+      vileplume_Shoot_d5_f3: -1508260511
+      vileplume_Shoot_d5_f4: 2074150117
+      vileplume_Shoot_d5_f5: 1452293125
+      vileplume_Shoot_d5_f6: 1304381837
+      vileplume_Shoot_d5_f7: 1434560608
+      vileplume_Shoot_d5_f8: -1931863494
+      vileplume_Shoot_d5_f9: 447667736
+      vileplume_Shoot_d6_f0: 707952131
+      vileplume_Shoot_d6_f1: -367316047
+      vileplume_Shoot_d6_f2: 435053751
+      vileplume_Shoot_d6_f3: 1698937718
+      vileplume_Shoot_d6_f4: -1792974435
+      vileplume_Shoot_d6_f5: -2102960513
+      vileplume_Shoot_d6_f6: 1345308887
+      vileplume_Shoot_d6_f7: -902310345
+      vileplume_Shoot_d6_f8: -138045305
+      vileplume_Shoot_d6_f9: -315367289
+      vileplume_Shoot_d7_f0: -2047894124
+      vileplume_Shoot_d7_f1: -1977796862
+      vileplume_Shoot_d7_f2: 1031226189
+      vileplume_Shoot_d7_f3: 924896997
+      vileplume_Shoot_d7_f4: -1182484873
+      vileplume_Shoot_d7_f5: -433446633
+      vileplume_Shoot_d7_f6: 1765008608
+      vileplume_Shoot_d7_f7: -919201217
+      vileplume_Shoot_d7_f8: 999801020
+      vileplume_Shoot_d7_f9: -1934744511
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

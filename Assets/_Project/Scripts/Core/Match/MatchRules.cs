@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace PokeChess.Core.Match
 {
@@ -14,7 +14,7 @@ namespace PokeChess.Core.Match
         public int BenchCapacity { get; }
         public bool EnableWildRounds { get; }
 
-        public MatchRules(int startingHP = 60, int startingGold = 5, int startingXP = 0,
+        public MatchRules(int startingHP = 120, int startingGold = 5, int startingXP = 0,
             int startingLevel = 1, int maxLevel = 10, int boardWidth = 7,
             int boardHeight = 4, int benchCapacity = 9, bool enableWildRounds = false)
         {

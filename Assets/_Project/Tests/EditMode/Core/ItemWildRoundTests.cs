@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using NUnit.Framework;
 using PokeChess.Core.Battle;
@@ -470,7 +470,7 @@ namespace PokeChess.Core.Tests
             for(int round=1;round<=3;round++){
                 f.rounds.StartCombat(round);for(int tick=0;tick<1400&&f.match.Phase==MatchPhase.Combat;tick++)f.rounds.Step();
                 foreach(var p in f.match.Players){
-                    Assert.That(p.HP,Is.EqualTo(60));
+                    Assert.That(p.HP,Is.EqualTo(120));
                     Assert.That(p.LastItemRewardRound, Is.EqualTo(round));
                     Assert.That(p.ItemInventory.Count, Is.EqualTo(round < 3 ? round : 4));
                     Assert.That(p.ItemInventory.All(ItemCatalog.IsComponent), Is.True);

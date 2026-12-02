@@ -44,6 +44,7 @@ namespace PokeChess.Client.UI
             venomHud?.Tick(Time.unscaledTimeAsDouble);
             adversityHud?.Tick(Time.unscaledTimeAsDouble);
             if(Keyboard.current?.escapeKey.wasPressedThisFrame==true){CancelEarthRockDrag();CancelNatureGuardianDrag();CancelItemDrag();HideItemHint();HideUnitInfoHint();}
+            UpdateMatchHotkeys();
             if(IsOnlineMatch){UpdateOnlineMatch();UpdateTablePresentation();return;}
             var keyboard=Keyboard.current;
             if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame) CancelDrag("Drag cancelled.");

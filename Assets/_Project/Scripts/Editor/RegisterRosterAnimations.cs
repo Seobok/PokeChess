@@ -19,17 +19,26 @@ namespace PokeChess.Editor
         }
         public static void RegisterNatureGuardians()=>Register(new[]{"exeggcute","exeggutor"});
         public static void RegisterWildBoss()=>Register(new[]{"gyarados"});
-        private static void Register(IEnumerable<string> ids)
+        public static void RegisterStrikeAnimations(IEnumerable<string> animationIds)=>Register(animationIds,new[]{"Strike"});
+        public static void RegisterMotion(string animationId,string motion)=>Register(new[]{animationId},new[]{motion});
+        public static void RegisterReviewedSkillMotions()
+        {
+            Register(new[]{"cloyster"},new[]{"Shoot"});
+            Register(new[]{"snorlax"},new[]{"Stomp"});
+        }
+        private static void Register(IEnumerable<string> ids,string[] requested=null)
         {
             var library=PokemonAnimationLibrary.Load();var animations=library.Animations.ToList();
             var folders=Directory.GetDirectories("Assets/_Project/Sprites/Pokemons/1gen").ToDictionary(p=>Key(Path.GetFileName(p)));
             var factories=new SpriteDataProviderFactories();factories.Init();
-            foreach(var id in ids.Distinct().Where(id=>!animations.Any(a=>a.PokemonId==id))) {
+            foreach(var id in ids.Distinct().Where(id=>requested==null?!animations.Any(a=>a.PokemonId==id):
+                requested.Any(n=>!animations.Any(a=>a.PokemonId==id&&a.Name==n)))) {
                 if(!folders.TryGetValue(Key(id),out var folder))throw new InvalidOperationException("No source art: "+id);
                 var nodes=XDocument.Load(Path.Combine(folder,"AnimData.xml")).Root.Element("Anims").Elements("Anim").ToDictionary(n=>(string)n.Element("Name"));
-                var wanted=new HashSet<string>(new[]{"Idle","Walk","Attack","Hurt","Charge"}.Where(nodes.ContainsKey));
+                var wanted=new HashSet<string>((requested??new[]{"Idle","Walk","Attack","Hurt","Charge"}).Where(nodes.ContainsKey));
                 foreach(var name in wanted.ToArray()){var current=name;var seen=new HashSet<string>();while(nodes[current].Element("CopyOf")!=null){if(!seen.Add(current))throw new Exception("Cyclic motion alias");current=(string)nodes[current].Element("CopyOf");wanted.Add(current);}}
                 foreach(var name in wanted.Where(n=>nodes[n].Element("CopyOf")==null).OrderBy(n=>n,StringComparer.Ordinal)) {
+                    if(animations.Any(a=>a.PokemonId==id&&a.Name==name))continue;
                     var node=nodes[name];int width=(int)node.Element("FrameWidth"),height=(int)node.Element("FrameHeight");
                     var durations=node.Element("Durations").Elements("Duration").Select(n=>(int)n).ToArray();
                     var path=Path.Combine(folder,name+"-Anim.png").Replace('\\','/');var importer=(TextureImporter)AssetImporter.GetAtPath(path);

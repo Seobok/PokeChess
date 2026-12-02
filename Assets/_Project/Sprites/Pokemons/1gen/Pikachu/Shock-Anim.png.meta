@@ -463,7 +463,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -477,7 +477,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -501,7 +501,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -535,3151 +535,2306 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shock-Anim_0
+      name: pikachu_Shock_d0_f0
       rect:
         serializedVersion: 2
-        x: 14
-        y: 474
-        width: 19
-        height: 26
+        x: 0
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a99946c865c3bb470800000000000000
-      internalID: 8411383071464790426
+      spriteID: e374a0a7afce0de4d8e9cec1f2926f86
+      internalID: 471619202
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_1
+      name: pikachu_Shock_d0_f1
       rect:
         serializedVersion: 2
-        x: 54
-        y: 474
-        width: 37
-        height: 32
+        x: 48
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 772b38761ac58d540800000000000000
-      internalID: 5032874431882703479
+      spriteID: 897409f2f8c30a049b884ae8cc2831b7
+      internalID: -672860026
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_2
+      name: pikachu_Shock_d0_f2
       rect:
         serializedVersion: 2
-        x: 111
-        y: 474
-        width: 17
-        height: 28
+        x: 96
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d06cd01994b3ee820800000000000000
-      internalID: 2949359993126503949
+      spriteID: 4ca6ff583bcf1494094997161747e17d
+      internalID: 1993714430
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_3
+      name: pikachu_Shock_d0_f3
       rect:
         serializedVersion: 2
-        x: 146
-        y: 474
-        width: 14
-        height: 19
+        x: 144
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c2e791dc870062de0800000000000000
-      internalID: -1358397718768550356
+      spriteID: ae9062247cd83dd458e61a45231823e0
+      internalID: -1845720154
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_4
+      name: pikachu_Shock_d0_f4
       rect:
         serializedVersion: 2
-        x: 149
-        y: 474
-        width: 39
-        height: 36
+        x: 192
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7eed478519d4d6410800000000000000
-      internalID: 1471917939869671143
+      spriteID: eda15dce78d62964b82fdf84a7db590a
+      internalID: 12872308
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_5
+      name: pikachu_Shock_d0_f5
       rect:
         serializedVersion: 2
-        x: 198
-        y: 474
-        width: 37
-        height: 32
+        x: 240
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fad3ce2aab4cf6dd0800000000000000
-      internalID: -2490555763036242513
+      spriteID: 343f3312514ddce49ac79217cd78792c
+      internalID: -1665055013
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_6
+      name: pikachu_Shock_d0_f6
       rect:
         serializedVersion: 2
-        x: 255
-        y: 474
-        width: 17
-        height: 28
+        x: 288
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6b76091c27ea52770800000000000000
-      internalID: 8585460072548689846
+      spriteID: 1faf75bd0f974a4468da8b10c85c3e51
+      internalID: -1693120721
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_7
+      name: pikachu_Shock_d0_f7
       rect:
         serializedVersion: 2
-        x: 290
-        y: 474
-        width: 14
-        height: 19
+        x: 336
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c32e716fe68ce1cd0800000000000000
-      internalID: -2585408757163367876
+      spriteID: e715fdc8e4c04bb4cb5e6a82208171d7
+      internalID: 306016806
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_8
+      name: pikachu_Shock_d0_f8
       rect:
         serializedVersion: 2
-        x: 293
-        y: 474
-        width: 39
-        height: 36
+        x: 384
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 74a77d78d7bc62030800000000000000
-      internalID: 3469684302945942087
+      spriteID: bee99f18bd621b1439697e36604016e1
+      internalID: -1569193779
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_9
+      name: pikachu_Shock_d0_f9
       rect:
         serializedVersion: 2
-        x: 342
-        y: 474
-        width: 37
-        height: 32
+        x: 432
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e316c56596fc40450800000000000000
-      internalID: 6054191850420199742
+      spriteID: fc14bd838c6a8db4ebe4f1dbf41b1fb8
+      internalID: -696812942
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_10
+      name: pikachu_Shock_d0_f10
       rect:
         serializedVersion: 2
-        x: 399
-        y: 474
-        width: 17
-        height: 28
+        x: 480
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: db2dad1001ff69280800000000000000
-      internalID: -9036755158056643907
+      spriteID: c29844804cc43004087e97501647a283
+      internalID: 330544985
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_11
+      name: pikachu_Shock_d0_f11
       rect:
         serializedVersion: 2
-        x: 434
-        y: 474
-        width: 14
-        height: 19
+        x: 528
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8d0b54c7a2e7c2390800000000000000
-      internalID: -7841754130220207912
+      spriteID: 8e51e1a7d2fa0684e97814b010a5593c
+      internalID: -1800960206
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_12
+      name: pikachu_Shock_d0_f12
       rect:
         serializedVersion: 2
-        x: 437
-        y: 474
-        width: 39
-        height: 36
+        x: 576
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 353f96f452f275080800000000000000
-      internalID: -9198831876588309677
+      spriteID: 6504a8d3eb243c744a2afca641248bf0
+      internalID: -1302629920
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_13
+      name: pikachu_Shock_d1_f0
       rect:
         serializedVersion: 2
-        x: 495
-        y: 474
-        width: 17
-        height: 28
+        x: 0
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 23561326e907ab3f0800000000000000
-      internalID: -884270551270333134
+      spriteID: a57077ebf4b944143958722cff5f048f
+      internalID: 788895453
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_14
+      name: pikachu_Shock_d1_f1
       rect:
         serializedVersion: 2
-        x: 543
-        y: 474
-        width: 18
-        height: 28
+        x: 48
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 75232cc0cf8097cc0800000000000000
-      internalID: -3712926539151429033
+      spriteID: 6acf484a2106f7a4a8a6763d7e749eb8
+      internalID: 1503788521
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_15
+      name: pikachu_Shock_d1_f2
       rect:
         serializedVersion: 2
-        x: 591
-        y: 474
-        width: 17
-        height: 28
+        x: 96
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d1f7d1edc1fbd23a0800000000000000
-      internalID: -6688479740868853987
+      spriteID: c88f2641a5cc1e84a82c51e083076f45
+      internalID: 1986828
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_16
+      name: pikachu_Shock_d1_f3
       rect:
         serializedVersion: 2
-        x: 7
-        y: 408
-        width: 27
-        height: 28
+        x: 144
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f1b71f7437f50b970800000000000000
-      internalID: 8768613423223241503
+      spriteID: 94b94bcced6e8264699963f39d92752d
+      internalID: 1381314812
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_17
+      name: pikachu_Shock_d1_f4
       rect:
         serializedVersion: 2
-        x: 52
-        y: 408
-        width: 37
-        height: 35
+        x: 192
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7f23a39c7d4f58c50800000000000000
-      internalID: 6667004031023067895
+      spriteID: 972d3b4a27fd4e940ae09f6cb15ef027
+      internalID: -2046209324
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_18
+      name: pikachu_Shock_d1_f5
       rect:
         serializedVersion: 2
-        x: 106
-        y: 408
-        width: 24
-        height: 29
+        x: 240
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6db55459f18f6d730800000000000000
-      internalID: 4023676131634142166
+      spriteID: 1bd921d472af25242851651bd75ae56f
+      internalID: -2087619411
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_19
+      name: pikachu_Shock_d1_f6
       rect:
         serializedVersion: 2
-        x: 148
-        y: 408
-        width: 41
-        height: 39
+        x: 288
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 958bf01b62f630e60800000000000000
-      internalID: 7927301981072242777
+      spriteID: b9c788b420c7d024084f6a3ce4d239e3
+      internalID: 755425195
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_20
+      name: pikachu_Shock_d1_f7
       rect:
         serializedVersion: 2
-        x: 196
-        y: 408
-        width: 37
-        height: 35
+        x: 336
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c91e60cffad991910800000000000000
-      internalID: 1808650104539111836
+      spriteID: cca1e06acd16ee84ea6d3cc266be7001
+      internalID: -1766289104
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_21
+      name: pikachu_Shock_d1_f8
       rect:
         serializedVersion: 2
-        x: 250
-        y: 408
-        width: 24
-        height: 29
+        x: 384
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7b386d84050c77e10800000000000000
-      internalID: 2195434794418340791
+      spriteID: cee21b4d64a36d84fb13c61f98556e30
+      internalID: 968193120
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_22
+      name: pikachu_Shock_d1_f9
       rect:
         serializedVersion: 2
-        x: 292
-        y: 408
-        width: 41
-        height: 39
+        x: 432
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e454de0c93ef6dba0800000000000000
-      internalID: -6064380324204427954
+      spriteID: 81f9a5af8e3dbd640aef60d8d1f71eee
+      internalID: 1666724461
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_23
+      name: pikachu_Shock_d1_f10
       rect:
         serializedVersion: 2
-        x: 340
-        y: 408
-        width: 37
-        height: 35
+        x: 480
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3f5ebcaaf762e7510800000000000000
-      internalID: 1548717651630220787
+      spriteID: f47e26b1e5152324daafe205e3f0c084
+      internalID: -44113862
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_24
+      name: pikachu_Shock_d1_f11
       rect:
         serializedVersion: 2
-        x: 394
-        y: 408
-        width: 24
-        height: 29
+        x: 528
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3b9816922dc7752a0800000000000000
-      internalID: -6748788274512164429
+      spriteID: 8ba9eddffeeab874998471b849c5f63e
+      internalID: -1072970818
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_25
+      name: pikachu_Shock_d1_f12
       rect:
         serializedVersion: 2
-        x: 436
-        y: 408
-        width: 41
-        height: 39
+        x: 576
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c156e58600acb1c80800000000000000
-      internalID: -8350858980928625380
+      spriteID: ab02859fa9d35da4ebe953bee28d37a3
+      internalID: 1773446352
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_26
+      name: pikachu_Shock_d2_f0
       rect:
         serializedVersion: 2
-        x: 490
-        y: 408
-        width: 24
-        height: 29
+        x: 0
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0da0f74deec0a7610800000000000000
-      internalID: 1619621235899960016
+      spriteID: db0dc2f96fb104a469e52ba0c112756a
+      internalID: 495276333
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_27
+      name: pikachu_Shock_d2_f1
       rect:
         serializedVersion: 2
-        x: 538
-        y: 408
-        width: 24
-        height: 29
+        x: 48
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8532b0c4b87728a60800000000000000
-      internalID: 7674828155152704344
+      spriteID: 0a80db617d8b1e54894e436efcaab52c
+      internalID: 971796536
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_28
+      name: pikachu_Shock_d2_f2
       rect:
         serializedVersion: 2
-        x: 586
-        y: 408
-        width: 24
-        height: 29
+        x: 96
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 53b13ba80e4684870800000000000000
-      internalID: 8667288398436965173
+      spriteID: 52e7c3c33c9c64e4b8b502169f0ebc92
+      internalID: -2140615548
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_29
+      name: pikachu_Shock_d2_f3
       rect:
         serializedVersion: 2
-        x: 5
-        y: 345
-        width: 30
-        height: 25
+        x: 144
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9780ffd3f576fdbe0800000000000000
-      internalID: -1450326896230332295
+      spriteID: 43e285846e5aaa14683e0a41bdd265ef
+      internalID: 1952859895
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_30
+      name: pikachu_Shock_d2_f4
       rect:
         serializedVersion: 2
-        x: 53
-        y: 345
-        width: 29
-        height: 32
+        x: 192
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 85e2f65033cf22510800000000000000
-      internalID: 1523056920069353048
+      spriteID: e3ff98ac812172044ab9b8cb686e0512
+      internalID: 441278748
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_31
+      name: pikachu_Shock_d2_f5
       rect:
         serializedVersion: 2
-        x: 71
-        y: 365
-        width: 15
-        height: 13
+        x: 240
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5105a15c2f66e93b0800000000000000
-      internalID: -5503848501725212651
+      spriteID: 6f0631567584ef9418a568bfff8b4eb2
+      internalID: -218654213
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_32
+      name: pikachu_Shock_d2_f6
       rect:
         serializedVersion: 2
-        x: 80
-        y: 348
-        width: 10
-        height: 17
+        x: 288
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cfab2c1e7597859b0800000000000000
-      internalID: -5091185960385594628
+      spriteID: 919f07eb81d05534a94a6ab9989df9c3
+      internalID: 17215438
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_33
+      name: pikachu_Shock_d2_f7
       rect:
         serializedVersion: 2
-        x: 106
-        y: 345
-        width: 24
-        height: 27
+        x: 336
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f446c39862802f340800000000000000
-      internalID: 4895984706509366351
+      spriteID: 8b99a1b5ace9c834fb0c0e4c821f2d81
+      internalID: -176156295
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_34
+      name: pikachu_Shock_d2_f8
       rect:
         serializedVersion: 2
-        x: 146
-        y: 345
-        width: 32
-        height: 35
+        x: 384
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 472000738bc2e8c20800000000000000
-      internalID: 3210552754070094452
+      spriteID: ddff21079f803a8439de8d23a1de00c3
+      internalID: -1729794771
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_35
+      name: pikachu_Shock_d2_f9
       rect:
         serializedVersion: 2
-        x: 165
-        y: 362
-        width: 20
-        height: 19
+        x: 432
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 33f938ce752565b10800000000000000
-      internalID: 1969852424604852019
+      spriteID: e0c390a7b0e2ade4b8d2adbdb1f19b3d
+      internalID: -1346044815
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_36
+      name: pikachu_Shock_d2_f10
       rect:
         serializedVersion: 2
-        x: 197
-        y: 345
-        width: 29
-        height: 32
+        x: 480
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5709b296011159c50800000000000000
-      internalID: 6671257185200869493
+      spriteID: 1c7e6af9f55c5d54dbceb46fa3fc4146
+      internalID: 771093457
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_37
+      name: pikachu_Shock_d2_f11
       rect:
         serializedVersion: 2
-        x: 215
-        y: 365
-        width: 15
-        height: 13
+        x: 528
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a5c8daabe3efa3560800000000000000
-      internalID: 7294422091853302874
+      spriteID: 3321e69bd083f104081fbf7fcb961e77
+      internalID: -586756074
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_38
+      name: pikachu_Shock_d2_f12
       rect:
         serializedVersion: 2
-        x: 224
-        y: 348
-        width: 10
-        height: 17
+        x: 576
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9ef5d782be16bcb40800000000000000
-      internalID: 5461566635741372393
+      spriteID: 2e88c5aec049d4f4c8425b9527ef648a
+      internalID: 1400560312
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_39
+      name: pikachu_Shock_d3_f0
       rect:
         serializedVersion: 2
-        x: 250
-        y: 345
-        width: 24
-        height: 27
+        x: 0
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 17d11cd2bd2957500800000000000000
-      internalID: 393382012527910257
+      spriteID: 622156d2c72ef644684c139ebd780e04
+      internalID: 11441703
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_40
+      name: pikachu_Shock_d3_f1
       rect:
         serializedVersion: 2
-        x: 290
-        y: 345
-        width: 32
-        height: 35
+        x: 48
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 34c063f4073063a70800000000000000
-      internalID: 8806229902269746243
+      spriteID: 648558a1101b7bd48acda8ae1418d8bd
+      internalID: 1478291118
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_41
+      name: pikachu_Shock_d3_f2
       rect:
         serializedVersion: 2
-        x: 309
-        y: 362
-        width: 20
-        height: 19
+        x: 96
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 03b329a988692db40800000000000000
-      internalID: 5463594811406826288
+      spriteID: f043217bba781974abaf0581de7c90c7
+      internalID: 679993895
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_42
+      name: pikachu_Shock_d3_f3
       rect:
         serializedVersion: 2
-        x: 341
-        y: 345
-        width: 29
-        height: 32
+        x: 144
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b1527f54097115440800000000000000
-      internalID: 4922741776109217051
+      spriteID: e3680e90371a8a343b764c5add4fb45a
+      internalID: 1930833959
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_43
+      name: pikachu_Shock_d3_f4
       rect:
         serializedVersion: 2
-        x: 359
-        y: 365
-        width: 15
-        height: 13
+        x: 192
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cfc1a40f8f2de7380800000000000000
-      internalID: -8971501441050338052
+      spriteID: c1dfda87c71773e428fcb8edb79e8a05
+      internalID: -649567151
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_44
+      name: pikachu_Shock_d3_f5
       rect:
         serializedVersion: 2
-        x: 368
-        y: 348
-        width: 10
-        height: 17
+        x: 240
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 51cdf85c8bea49140800000000000000
-      internalID: 4725594017630247957
+      spriteID: 373a346272d2ad8458461275c7668728
+      internalID: -802945715
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_45
+      name: pikachu_Shock_d3_f6
       rect:
         serializedVersion: 2
-        x: 394
-        y: 345
-        width: 24
-        height: 27
+        x: 288
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d9225ec531b1a7160800000000000000
-      internalID: 7023956338814558877
+      spriteID: 143a10bc15d76204eb983fa4b73bb559
+      internalID: -655671727
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_46
+      name: pikachu_Shock_d3_f7
       rect:
         serializedVersion: 2
-        x: 434
-        y: 345
-        width: 32
-        height: 35
+        x: 336
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ea289913bc03f8730800000000000000
-      internalID: 4003472243024298670
+      spriteID: 949c2dd4297cfc841a330a669f8bcdd4
+      internalID: 687804267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_47
+      name: pikachu_Shock_d3_f8
       rect:
         serializedVersion: 2
-        x: 453
-        y: 362
-        width: 20
-        height: 19
+        x: 384
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3e1f02d08c64d8a60800000000000000
-      internalID: 7677870764764230115
+      spriteID: d8eef8c1b7b3e554c9cf2b16140dd45f
+      internalID: -1024865281
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_48
+      name: pikachu_Shock_d3_f9
       rect:
         serializedVersion: 2
-        x: 490
-        y: 345
-        width: 24
-        height: 27
+        x: 432
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 89c7a74e08de9ca30800000000000000
-      internalID: 4236178062363491480
+      spriteID: f777c167053d7bd40b738934217c674a
+      internalID: 1312312473
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_49
+      name: pikachu_Shock_d3_f10
       rect:
         serializedVersion: 2
-        x: 538
-        y: 345
-        width: 24
-        height: 27
+        x: 480
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4cef2c96593aea9c0800000000000000
-      internalID: -3914011164018540860
+      spriteID: 0272859ccce4e0842ba4182f67c7a2ea
+      internalID: -224570880
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_50
+      name: pikachu_Shock_d3_f11
       rect:
         serializedVersion: 2
-        x: 586
-        y: 345
-        width: 24
-        height: 27
+        x: 528
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d8c437a092594bf30800000000000000
-      internalID: 4590457923698904205
+      spriteID: 018cabfd344210e45a123346ca224ac8
+      internalID: -1260945530
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_51
+      name: pikachu_Shock_d3_f12
       rect:
         serializedVersion: 2
-        x: 174
-        y: 345
-        width: 14
-        height: 19
+        x: 576
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8bb15fe12177f4ee0800000000000000
-      internalID: -1274669249810064456
+      spriteID: b6a55a26deb060b45bebcb78e3a1bca4
+      internalID: -2088200611
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_52
+      name: pikachu_Shock_d4_f0
       rect:
         serializedVersion: 2
-        x: 318
-        y: 345
-        width: 14
-        height: 19
+        x: 0
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a0c2731bea9c41aa0800000000000000
-      internalID: -6191101835592913910
+      spriteID: 162f340a2c356b9448154672aca06ce3
+      internalID: 1513389041
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_53
+      name: pikachu_Shock_d4_f1
       rect:
         serializedVersion: 2
-        x: 462
-        y: 345
-        width: 14
-        height: 19
+        x: 48
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: edae2963fb2caac40800000000000000
-      internalID: 5524442019433474782
+      spriteID: f5d6747a307ef124891fac2f349147bc
+      internalID: 1758072235
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_54
+      name: pikachu_Shock_d4_f2
       rect:
         serializedVersion: 2
-        x: 6
-        y: 281
-        width: 29
-        height: 24
+        x: 96
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 45f9b617edd217b30800000000000000
-      internalID: 4283255154014920532
+      spriteID: 719f11554b853304cafe6cda120f0cb0
+      internalID: -1469433070
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_55
+      name: pikachu_Shock_d4_f3
       rect:
         serializedVersion: 2
-        x: 52
-        y: 281
-        width: 37
-        height: 33
+        x: 144
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: af5af24619d959230800000000000000
-      internalID: 3644992721202947578
+      spriteID: d65fd6f61a2287c498a51f46dee50af2
+      internalID: 913772896
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_56
+      name: pikachu_Shock_d4_f4
       rect:
         serializedVersion: 2
-        x: 55
-        y: 302
-        width: 15
-        height: 13
+        x: 192
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7d01d9128676fdcc0800000000000000
-      internalID: -3684112273227575081
+      spriteID: 094ff844eaf26ba458d6cfdca05316b7
+      internalID: 30135437
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_57
+      name: pikachu_Shock_d4_f5
       rect:
         serializedVersion: 2
-        x: 106
-        y: 281
-        width: 24
-        height: 28
+        x: 240
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 913cfa6d63f3ccf40800000000000000
-      internalID: 5750040329007907609
+      spriteID: 6b337b2fa4e69fa4fb6349db57ff60f8
+      internalID: 1377436266
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_58
+      name: pikachu_Shock_d4_f6
       rect:
         serializedVersion: 2
-        x: 146
-        y: 281
-        width: 41
-        height: 38
+        x: 288
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 265086457d24387d0800000000000000
-      internalID: -2917414641004444318
+      spriteID: a6414a51ae8653145a8cc302e49c850f
+      internalID: -1005010905
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_59
+      name: pikachu_Shock_d4_f7
       rect:
         serializedVersion: 2
-        x: 196
-        y: 281
-        width: 37
-        height: 33
+        x: 336
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2e303a6930633e7b0800000000000000
-      internalID: -5196250156015352862
+      spriteID: 9433c351ec06f07459f1ff1ecd8fb5ca
+      internalID: -1997420162
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_60
+      name: pikachu_Shock_d4_f8
       rect:
         serializedVersion: 2
-        x: 199
-        y: 302
-        width: 15
-        height: 13
+        x: 384
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4d9886fac76fa7680800000000000000
-      internalID: -8756415510089266732
+      spriteID: 0ab4320bb6f77da44a47a2ec9f61d3da
+      internalID: 250172054
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_61
+      name: pikachu_Shock_d4_f9
       rect:
         serializedVersion: 2
-        x: 250
-        y: 281
-        width: 24
-        height: 28
+        x: 432
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d8221910f8a78e190800000000000000
-      internalID: -7932955988987927923
+      spriteID: 0989aa4305a010742a4e1eda75345de5
+      internalID: -1190512787
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_62
+      name: pikachu_Shock_d4_f10
       rect:
         serializedVersion: 2
-        x: 290
-        y: 281
-        width: 41
-        height: 38
+        x: 480
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5ce4158c07d593bc0800000000000000
-      internalID: -3802905671359181115
+      spriteID: 26abc1e1cf949304da269d736c645021
+      internalID: -502314559
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_63
+      name: pikachu_Shock_d4_f11
       rect:
         serializedVersion: 2
-        x: 340
-        y: 281
-        width: 37
-        height: 33
+        x: 528
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e96b0973c60cbf240800000000000000
-      internalID: 4826662996678850206
+      spriteID: 3d9d2b62ddabf3e4c8c6d65ac3d4ab26
+      internalID: -1006005334
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_64
+      name: pikachu_Shock_d4_f12
       rect:
         serializedVersion: 2
-        x: 343
-        y: 302
-        width: 15
-        height: 13
+        x: 576
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9795cf8590c9a95a0800000000000000
-      internalID: -6513722347076429447
+      spriteID: f7032f9cb2e175a4baed8db80effe734
+      internalID: -2105759401
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_65
+      name: pikachu_Shock_d5_f0
       rect:
         serializedVersion: 2
-        x: 394
-        y: 281
-        width: 24
-        height: 28
+        x: 0
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5503215976ede4b0800000000000000
-      internalID: -5409414168675416737
+      spriteID: b3201100cd295ca468d7e13d99dc4435
+      internalID: 211151700
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_66
+      name: pikachu_Shock_d5_f1
       rect:
         serializedVersion: 2
-        x: 434
-        y: 281
-        width: 41
-        height: 38
+        x: 48
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5a90d6e8eedc6f530800000000000000
-      internalID: 3888521752756423077
+      spriteID: 6acda1470601aca468340cd1d3a42a25
+      internalID: -1853515443
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_67
+      name: pikachu_Shock_d5_f2
       rect:
         serializedVersion: 2
-        x: 490
-        y: 281
-        width: 24
-        height: 28
+        x: 96
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: de346ec391e2f7eb0800000000000000
-      internalID: -4720003198530206739
+      spriteID: cd58e455347bfb84c9760583ceeb5056
+      internalID: -1822592801
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_68
+      name: pikachu_Shock_d5_f3
       rect:
         serializedVersion: 2
-        x: 538
-        y: 281
-        width: 24
-        height: 28
+        x: 144
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a388adebb673158d0800000000000000
-      internalID: -2859443352500533190
+      spriteID: 1de1115272240cb4e9fd6b4545762fdd
+      internalID: -330773976
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_69
+      name: pikachu_Shock_d5_f4
       rect:
         serializedVersion: 2
-        x: 586
-        y: 281
-        width: 24
-        height: 28
+        x: 192
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2fcd895734c855120800000000000000
-      internalID: 2401980197635677426
+      spriteID: 19117063bfa53dd408f1b358c7243ed8
+      internalID: -821440790
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_70
+      name: pikachu_Shock_d5_f5
       rect:
         serializedVersion: 2
-        x: 10
-        y: 216
-        width: 24
-        height: 25
+        x: 240
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9eac094042d1b0f60800000000000000
-      internalID: 8001521203486444265
+      spriteID: b108fa70a71bef948b9ed427e6edf779
+      internalID: -788853141
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_71
+      name: pikachu_Shock_d5_f6
       rect:
         serializedVersion: 2
-        x: 53
-        y: 217
-        width: 37
-        height: 33
+        x: 288
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 01ef3761fc0a343c0800000000000000
-      internalID: -4376477601578615280
+      spriteID: 9d86230f06e9528448661ae8f14e63e6
+      internalID: -98398466
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_72
+      name: pikachu_Shock_d5_f7
       rect:
         serializedVersion: 2
-        x: 108
-        y: 217
-        width: 20
-        height: 27
+        x: 336
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1e4fa2f4465ce0680800000000000000
-      internalID: -8786868788337642271
+      spriteID: f5713f646e7204b47a58ca8e63c28799
+      internalID: -990726616
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_73
+      name: pikachu_Shock_d5_f8
       rect:
         serializedVersion: 2
-        x: 146
-        y: 217
-        width: 14
-        height: 19
+        x: 384
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5459da2c3c2262130800000000000000
-      internalID: 3541556381153596741
+      spriteID: 07e4b1e43e9a03643855c6bd667f1d50
+      internalID: 1358613698
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_74
+      name: pikachu_Shock_d5_f9
       rect:
         serializedVersion: 2
-        x: 149
-        y: 217
-        width: 39
-        height: 36
+        x: 432
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b06a11739203ca220800000000000000
-      internalID: 2498424846859478539
+      spriteID: 3e48b141f5be7e54eaadbd9475b5ac2d
+      internalID: -669506679
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_75
+      name: pikachu_Shock_d5_f10
       rect:
         serializedVersion: 2
-        x: 197
-        y: 217
-        width: 37
-        height: 33
+        x: 480
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f8a0beddc93b32220800000000000000
-      internalID: 2460007307793861263
+      spriteID: 080053ba4fa833340ad6abfa76295c25
+      internalID: 1581609235
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_76
+      name: pikachu_Shock_d5_f11
       rect:
         serializedVersion: 2
-        x: 252
-        y: 217
-        width: 20
-        height: 27
+        x: 528
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: aec759413da70c0d0800000000000000
-      internalID: -3404586271290065686
+      spriteID: d6ca5de63fb98be418980ba55a61b63c
+      internalID: 1070971314
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_77
+      name: pikachu_Shock_d5_f12
       rect:
         serializedVersion: 2
-        x: 290
-        y: 217
-        width: 14
-        height: 19
+        x: 576
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 722e0323a0211f220800000000000000
-      internalID: 2517813501677855271
+      spriteID: 4dba8f5724e1b504faca9f379d7cac81
+      internalID: -1480377932
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_78
+      name: pikachu_Shock_d6_f0
       rect:
         serializedVersion: 2
-        x: 293
-        y: 217
-        width: 39
-        height: 36
+        x: 0
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 54c45f182f9509860800000000000000
-      internalID: 7534621074688134213
+      spriteID: 35428e60f152baf45822647628825a17
+      internalID: 1400615851
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_79
+      name: pikachu_Shock_d6_f1
       rect:
         serializedVersion: 2
-        x: 341
-        y: 217
-        width: 37
-        height: 33
+        x: 48
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: eda9dae6b8fab6f10800000000000000
-      internalID: 2264096251075992286
+      spriteID: e361098d9cdea114ebd2a9b03d701b21
+      internalID: 2038802218
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_80
+      name: pikachu_Shock_d6_f2
       rect:
         serializedVersion: 2
-        x: 396
-        y: 217
-        width: 20
-        height: 27
+        x: 96
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b99f50bfb888b3c40800000000000000
-      internalID: 5493134305301756315
+      spriteID: 5ce28fbe1f6cbf5479aa99f3b738d044
+      internalID: 1794526976
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_81
+      name: pikachu_Shock_d6_f3
       rect:
         serializedVersion: 2
-        x: 434
-        y: 217
-        width: 14
-        height: 19
+        x: 144
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5c727ac9e1fb8ad70800000000000000
-      internalID: 9054697189026506693
+      spriteID: fe5af2b644351214ea830df72a17f5e2
+      internalID: -1159471949
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_82
+      name: pikachu_Shock_d6_f4
       rect:
         serializedVersion: 2
-        x: 437
-        y: 217
-        width: 39
-        height: 36
+        x: 192
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1d028f1601b4ab6d0800000000000000
-      internalID: -2973982070189580079
+      spriteID: 0c8015b1cb63a4f45ad01a1c9614365a
+      internalID: -1298733508
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_83
+      name: pikachu_Shock_d6_f5
       rect:
         serializedVersion: 2
-        x: 492
-        y: 217
-        width: 20
-        height: 27
+        x: 240
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f8af679eac2cbd400800000000000000
-      internalID: 350087572807416463
+      spriteID: 99c5743438824a849ba9562962aff2f2
+      internalID: -1395537939
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_84
+      name: pikachu_Shock_d6_f6
       rect:
         serializedVersion: 2
-        x: 540
-        y: 217
-        width: 20
-        height: 27
+        x: 288
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a24833563ca2be110800000000000000
-      internalID: 1291172736876643370
+      spriteID: d3554a05e8a093e4eb32ff2f73a43abd
+      internalID: -1356115546
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_85
+      name: pikachu_Shock_d6_f7
       rect:
         serializedVersion: 2
-        x: 588
-        y: 217
-        width: 20
-        height: 27
+        x: 336
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b1b0e0347e8686ab0800000000000000
-      internalID: -5014642842605319397
+      spriteID: dafaa445c0eaa6a439cb25201a249932
+      internalID: -1765976885
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_86
+      name: pikachu_Shock_d6_f8
       rect:
         serializedVersion: 2
-        x: 13
-        y: 153
-        width: 29
-        height: 24
+        x: 384
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cc9a5dd4e28708470800000000000000
-      internalID: 8394841845688281548
+      spriteID: 1ba1f4236a968874d9376135ee12693d
+      internalID: 656173044
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_87
+      name: pikachu_Shock_d6_f9
       rect:
         serializedVersion: 2
-        x: 55
-        y: 153
-        width: 37
-        height: 33
+        x: 432
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c22db80f665911260800000000000000
-      internalID: 7066593559675916844
+      spriteID: 6dd6950b1dc0ae34e98e0e7acb1e9acd
+      internalID: -220205051
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_88
+      name: pikachu_Shock_d6_f10
       rect:
         serializedVersion: 2
-        x: 74
-        y: 174
-        width: 15
-        height: 13
+        x: 480
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 037e344e3c0f33290800000000000000
-      internalID: -7911715396220885200
+      spriteID: 97c7d3ffdca679744845719e4c203e49
+      internalID: -1456529256
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_89
+      name: pikachu_Shock_d6_f11
       rect:
         serializedVersion: 2
-        x: 110
-        y: 153
-        width: 24
-        height: 28
+        x: 528
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 12a7458a6a6014340800000000000000
-      internalID: 4846161986885810721
+      spriteID: e37938c4ad341364c913ad99d3949e1e
+      internalID: -741784019
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_90
+      name: pikachu_Shock_d6_f12
       rect:
         serializedVersion: 2
-        x: 148
-        y: 153
-        width: 41
-        height: 38
+        x: 576
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 71a40c4700ccfaad0800000000000000
-      internalID: -2688706150186071529
+      spriteID: 8fb0d739180744a45a6a82e4919c82d9
+      internalID: -1437036807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_91
+      name: pikachu_Shock_d7_f0
       rect:
         serializedVersion: 2
-        x: 199
-        y: 153
-        width: 37
-        height: 33
+        x: 0
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 18bcc30aec5140c20800000000000000
-      internalID: 3171684014771456897
+      spriteID: 80e056d573032ad49929c9ef9828552f
+      internalID: -1495056693
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_92
+      name: pikachu_Shock_d7_f1
       rect:
         serializedVersion: 2
-        x: 218
-        y: 174
-        width: 15
-        height: 13
+        x: 48
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b0c0d05be7db9cd30800000000000000
-      internalID: 4452298058533506059
+      spriteID: 93b7886b5ce38534c9b4000ad5642387
+      internalID: -537298991
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_93
+      name: pikachu_Shock_d7_f2
       rect:
         serializedVersion: 2
-        x: 254
-        y: 153
-        width: 24
-        height: 28
+        x: 96
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ea6dbe09a788b5be0800000000000000
-      internalID: -1487445191917054290
+      spriteID: 8eef4d8f60b100441b34e72867e3b3a8
+      internalID: 585057517
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_94
+      name: pikachu_Shock_d7_f3
       rect:
         serializedVersion: 2
-        x: 292
-        y: 153
-        width: 41
-        height: 38
+        x: 144
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 018f398e7600976d0800000000000000
-      internalID: -2992360031127341040
+      spriteID: 6acbbd21358d40c4fbbc82e80e077aff
+      internalID: 1812708878
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_95
+      name: pikachu_Shock_d7_f4
       rect:
         serializedVersion: 2
-        x: 343
-        y: 153
-        width: 37
-        height: 33
+        x: 192
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 343fa7f05c10bc6e0800000000000000
-      internalID: -1816356078833962173
+      spriteID: 677ad74a42c57af48a9bf2844f284daf
+      internalID: 1397594246
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_96
+      name: pikachu_Shock_d7_f5
       rect:
         serializedVersion: 2
-        x: 362
-        y: 174
-        width: 15
-        height: 13
+        x: 240
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c035151e7dadc98b0800000000000000
-      internalID: -5143996053630921972
+      spriteID: 3a55de90d73da47408e0cbb51a1f36f0
+      internalID: -622850325
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_97
+      name: pikachu_Shock_d7_f6
       rect:
         serializedVersion: 2
-        x: 398
-        y: 153
-        width: 24
-        height: 28
+        x: 288
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 22bc6808c2a31f3b0800000000000000
-      internalID: -5480535308723893470
+      spriteID: 5e79099078679cd40ab77304a0492cb8
+      internalID: -1276564100
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_98
+      name: pikachu_Shock_d7_f7
       rect:
         serializedVersion: 2
-        x: 436
-        y: 153
-        width: 41
-        height: 38
+        x: 336
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d903313ad97032f80800000000000000
-      internalID: -8132648128473780067
+      spriteID: 64e248c876d533c42ac25329a6a9d02c
+      internalID: -982805151
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_99
+      name: pikachu_Shock_d7_f8
       rect:
         serializedVersion: 2
-        x: 494
-        y: 153
-        width: 24
-        height: 28
+        x: 384
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7f565f2b890febbe0800000000000000
-      internalID: -1459464690593339913
+      spriteID: daa60f537d100834baff165eba74ee74
+      internalID: -611057438
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_100
+      name: pikachu_Shock_d7_f9
       rect:
         serializedVersion: 2
-        x: 542
-        y: 153
-        width: 24
-        height: 28
+        x: 432
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b1db2be0c58ffbf40800000000000000
-      internalID: 5746584723815316763
+      spriteID: 48a8ec7e268d1564ea4b9a614afb3e5d
+      internalID: 2146162964
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_101
+      name: pikachu_Shock_d7_f10
       rect:
         serializedVersion: 2
-        x: 590
-        y: 153
-        width: 24
-        height: 28
+        x: 480
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d606a2cc63b8d90d0800000000000000
-      internalID: -3414419875007143827
+      spriteID: f37a6ed1f78cd5941b2fe00566243382
+      internalID: -1954956305
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_102
+      name: pikachu_Shock_d7_f11
       rect:
         serializedVersion: 2
-        x: 13
-        y: 89
-        width: 30
-        height: 25
+        x: 528
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c501e9d01c6da1ba0800000000000000
-      internalID: -6117341019183902628
+      spriteID: a904424422db1834bbeedd09ba52a6ae
+      internalID: -1542439644
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shock-Anim_103
+      name: pikachu_Shock_d7_f12
       rect:
         serializedVersion: 2
-        x: 54
-        y: 92
-        width: 10
-        height: 17
+        x: 576
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7cb378fc6040bdff0800000000000000
-      internalID: -10410146840233017
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_104
-      rect:
-        serializedVersion: 2
-        x: 58
-        y: 109
-        width: 15
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6a344f9aa53cb7a00800000000000000
-      internalID: 755412156680520614
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_105
-      rect:
-        serializedVersion: 2
-        x: 62
-        y: 89
-        width: 29
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e8a3a43d85ee0c6a0800000000000000
-      internalID: -6430878202615678322
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_106
-      rect:
-        serializedVersion: 2
-        x: 110
-        y: 89
-        width: 24
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 00b287fac63fd98b0800000000000000
-      internalID: -5143687551261332736
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_107
-      rect:
-        serializedVersion: 2
-        x: 149
-        y: 104
-        width: 18
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f8fdca1dccaa04240800000000000000
-      internalID: 4774003401680543631
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_108
-      rect:
-        serializedVersion: 2
-        x: 158
-        y: 89
-        width: 30
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d407b4d6755e05460800000000000000
-      internalID: 7228529565588222029
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_109
-      rect:
-        serializedVersion: 2
-        x: 198
-        y: 92
-        width: 10
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3d347aa5adf5d3180800000000000000
-      internalID: -9134039077809077293
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_110
-      rect:
-        serializedVersion: 2
-        x: 202
-        y: 109
-        width: 15
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 393a0dd1b53f18770800000000000000
-      internalID: 8611431535176885139
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_111
-      rect:
-        serializedVersion: 2
-        x: 206
-        y: 89
-        width: 29
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2643bbfae1937adc0800000000000000
-      internalID: -3627868170863561630
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_112
-      rect:
-        serializedVersion: 2
-        x: 254
-        y: 89
-        width: 24
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 85e41abb535a65840800000000000000
-      internalID: 5212535268927688280
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_113
-      rect:
-        serializedVersion: 2
-        x: 293
-        y: 104
-        width: 18
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f00fefeefabeccc00800000000000000
-      internalID: 922371164565598223
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_114
-      rect:
-        serializedVersion: 2
-        x: 302
-        y: 89
-        width: 30
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3856a645ad3c32a80800000000000000
-      internalID: -8492729129804077693
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_115
-      rect:
-        serializedVersion: 2
-        x: 342
-        y: 92
-        width: 10
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ce6296c41720d9bd0800000000000000
-      internalID: -2621936722423240980
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_116
-      rect:
-        serializedVersion: 2
-        x: 346
-        y: 109
-        width: 15
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d46615cbcc46aa540800000000000000
-      internalID: 5019935565153396301
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_117
-      rect:
-        serializedVersion: 2
-        x: 350
-        y: 89
-        width: 29
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 99ef1df5c61e3b470800000000000000
-      internalID: 8409312784811163289
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_118
-      rect:
-        serializedVersion: 2
-        x: 398
-        y: 89
-        width: 24
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 84379eacc46aa95f0800000000000000
-      internalID: -749103539251743928
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_119
-      rect:
-        serializedVersion: 2
-        x: 437
-        y: 104
-        width: 18
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a0057962d4b61bba0800000000000000
-      internalID: -6074956443241983990
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_120
-      rect:
-        serializedVersion: 2
-        x: 446
-        y: 89
-        width: 30
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: faabb92d8e6b65660800000000000000
-      internalID: 7374282550947855023
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_121
-      rect:
-        serializedVersion: 2
-        x: 494
-        y: 89
-        width: 24
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d75baf9a63b634470800000000000000
-      internalID: 8377657614363440509
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_122
-      rect:
-        serializedVersion: 2
-        x: 542
-        y: 89
-        width: 24
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c6f185bb5beebd340800000000000000
-      internalID: 4889764284740411244
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_123
-      rect:
-        serializedVersion: 2
-        x: 590
-        y: 89
-        width: 24
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0997ec11f44b3ab90800000000000000
-      internalID: -7231738324932724336
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_124
-      rect:
-        serializedVersion: 2
-        x: 149
-        y: 89
-        width: 13
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2eecb6c37e6b45ca0800000000000000
-      internalID: -6028992896874852638
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_125
-      rect:
-        serializedVersion: 2
-        x: 177
-        y: 89
-        width: 14
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a4b4f8edd9de365c0800000000000000
-      internalID: -4223270763243812022
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_126
-      rect:
-        serializedVersion: 2
-        x: 293
-        y: 89
-        width: 13
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f29a136a167e069a0800000000000000
-      internalID: -6241734676949391057
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_127
-      rect:
-        serializedVersion: 2
-        x: 321
-        y: 89
-        width: 14
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3cccf52ed5bdefbd0800000000000000
-      internalID: -2594395139042456381
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_128
-      rect:
-        serializedVersion: 2
-        x: 437
-        y: 89
-        width: 13
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 80f3d7338075ab730800000000000000
-      internalID: 4015617710489419528
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_129
-      rect:
-        serializedVersion: 2
-        x: 465
-        y: 89
-        width: 14
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c9d8650daf1312f90800000000000000
-      internalID: -6980242994140639844
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_130
-      rect:
-        serializedVersion: 2
-        x: 14
-        y: 24
-        width: 27
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9101e077c42c5cba0800000000000000
-      internalID: -6069231289141161959
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_131
-      rect:
-        serializedVersion: 2
-        x: 55
-        y: 24
-        width: 37
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9f57ffb622e5e57d0800000000000000
-      internalID: -2927799205810440711
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_132
-      rect:
-        serializedVersion: 2
-        x: 110
-        y: 24
-        width: 24
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3c7276e5144c5ec10800000000000000
-      internalID: 2082286187764459459
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_133
-      rect:
-        serializedVersion: 2
-        x: 148
-        y: 24
-        width: 41
-        height: 39
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 30914be3710d92ae0800000000000000
-      internalID: -1573497796534462205
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_134
-      rect:
-        serializedVersion: 2
-        x: 199
-        y: 24
-        width: 37
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 76af53f7ea34dedd0800000000000000
-      internalID: -2455231805109437849
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_135
-      rect:
-        serializedVersion: 2
-        x: 254
-        y: 24
-        width: 24
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 93b016f72070a2020800000000000000
-      internalID: 2317672665543936825
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_136
-      rect:
-        serializedVersion: 2
-        x: 292
-        y: 24
-        width: 41
-        height: 39
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 417e71196079d6300800000000000000
-      internalID: 247019609035106068
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_137
-      rect:
-        serializedVersion: 2
-        x: 343
-        y: 24
-        width: 37
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 38b064c7a47dea5f0800000000000000
-      internalID: -743420173557036157
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_138
-      rect:
-        serializedVersion: 2
-        x: 398
-        y: 24
-        width: 24
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 79e8a243e5bb70300800000000000000
-      internalID: 218349120227282583
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_139
-      rect:
-        serializedVersion: 2
-        x: 436
-        y: 24
-        width: 41
-        height: 39
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f707d88f3c04019f0800000000000000
-      internalID: -499828348205305729
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_140
-      rect:
-        serializedVersion: 2
-        x: 494
-        y: 24
-        width: 24
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0595814413ff073b0800000000000000
-      internalID: -5516628956467930800
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_141
-      rect:
-        serializedVersion: 2
-        x: 542
-        y: 24
-        width: 24
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: aac8a04c039310130800000000000000
-      internalID: 3531166464445418666
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shock-Anim_142
-      rect:
-        serializedVersion: 2
-        x: 590
-        y: 24
-        width: 24
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b82bf629c8ffee7b0800000000000000
-      internalID: -5192932341094305141
+      spriteID: c18df1b5b441f2547906dabb0a1dc712
+      internalID: -1801291428
       vertices: []
       indices: 
       edges: []
@@ -3688,7 +2843,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: ebe2dbef30799174bb74c84752ab1970
     internalID: 0
     vertices: []
     indices: 
@@ -3698,149 +2853,110 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shock-Anim_0: 8411383071464790426
-      Shock-Anim_1: 5032874431882703479
-      Shock-Anim_10: -9036755158056643907
-      Shock-Anim_100: 5746584723815316763
-      Shock-Anim_101: -3414419875007143827
-      Shock-Anim_102: -6117341019183902628
-      Shock-Anim_103: -10410146840233017
-      Shock-Anim_104: 755412156680520614
-      Shock-Anim_105: -6430878202615678322
-      Shock-Anim_106: -5143687551261332736
-      Shock-Anim_107: 4774003401680543631
-      Shock-Anim_108: 7228529565588222029
-      Shock-Anim_109: -9134039077809077293
-      Shock-Anim_11: -7841754130220207912
-      Shock-Anim_110: 8611431535176885139
-      Shock-Anim_111: -3627868170863561630
-      Shock-Anim_112: 5212535268927688280
-      Shock-Anim_113: 922371164565598223
-      Shock-Anim_114: -8492729129804077693
-      Shock-Anim_115: -2621936722423240980
-      Shock-Anim_116: 5019935565153396301
-      Shock-Anim_117: 8409312784811163289
-      Shock-Anim_118: -749103539251743928
-      Shock-Anim_119: -6074956443241983990
-      Shock-Anim_12: -9198831876588309677
-      Shock-Anim_120: 7374282550947855023
-      Shock-Anim_121: 8377657614363440509
-      Shock-Anim_122: 4889764284740411244
-      Shock-Anim_123: -7231738324932724336
-      Shock-Anim_124: -6028992896874852638
-      Shock-Anim_125: -4223270763243812022
-      Shock-Anim_126: -6241734676949391057
-      Shock-Anim_127: -2594395139042456381
-      Shock-Anim_128: 4015617710489419528
-      Shock-Anim_129: -6980242994140639844
-      Shock-Anim_13: -884270551270333134
-      Shock-Anim_130: -6069231289141161959
-      Shock-Anim_131: -2927799205810440711
-      Shock-Anim_132: 2082286187764459459
-      Shock-Anim_133: -1573497796534462205
-      Shock-Anim_134: -2455231805109437849
-      Shock-Anim_135: 2317672665543936825
-      Shock-Anim_136: 247019609035106068
-      Shock-Anim_137: -743420173557036157
-      Shock-Anim_138: 218349120227282583
-      Shock-Anim_139: -499828348205305729
-      Shock-Anim_14: -3712926539151429033
-      Shock-Anim_140: -5516628956467930800
-      Shock-Anim_141: 3531166464445418666
-      Shock-Anim_142: -5192932341094305141
-      Shock-Anim_15: -6688479740868853987
-      Shock-Anim_16: 8768613423223241503
-      Shock-Anim_17: 6667004031023067895
-      Shock-Anim_18: 4023676131634142166
-      Shock-Anim_19: 7927301981072242777
-      Shock-Anim_2: 2949359993126503949
-      Shock-Anim_20: 1808650104539111836
-      Shock-Anim_21: 2195434794418340791
-      Shock-Anim_22: -6064380324204427954
-      Shock-Anim_23: 1548717651630220787
-      Shock-Anim_24: -6748788274512164429
-      Shock-Anim_25: -8350858980928625380
-      Shock-Anim_26: 1619621235899960016
-      Shock-Anim_27: 7674828155152704344
-      Shock-Anim_28: 8667288398436965173
-      Shock-Anim_29: -1450326896230332295
-      Shock-Anim_3: -1358397718768550356
-      Shock-Anim_30: 1523056920069353048
-      Shock-Anim_31: -5503848501725212651
-      Shock-Anim_32: -5091185960385594628
-      Shock-Anim_33: 4895984706509366351
-      Shock-Anim_34: 3210552754070094452
-      Shock-Anim_35: 1969852424604852019
-      Shock-Anim_36: 6671257185200869493
-      Shock-Anim_37: 7294422091853302874
-      Shock-Anim_38: 5461566635741372393
-      Shock-Anim_39: 393382012527910257
-      Shock-Anim_4: 1471917939869671143
-      Shock-Anim_40: 8806229902269746243
-      Shock-Anim_41: 5463594811406826288
-      Shock-Anim_42: 4922741776109217051
-      Shock-Anim_43: -8971501441050338052
-      Shock-Anim_44: 4725594017630247957
-      Shock-Anim_45: 7023956338814558877
-      Shock-Anim_46: 4003472243024298670
-      Shock-Anim_47: 7677870764764230115
-      Shock-Anim_48: 4236178062363491480
-      Shock-Anim_49: -3914011164018540860
-      Shock-Anim_5: -2490555763036242513
-      Shock-Anim_50: 4590457923698904205
-      Shock-Anim_51: -1274669249810064456
-      Shock-Anim_52: -6191101835592913910
-      Shock-Anim_53: 5524442019433474782
-      Shock-Anim_54: 4283255154014920532
-      Shock-Anim_55: 3644992721202947578
-      Shock-Anim_56: -3684112273227575081
-      Shock-Anim_57: 5750040329007907609
-      Shock-Anim_58: -2917414641004444318
-      Shock-Anim_59: -5196250156015352862
-      Shock-Anim_6: 8585460072548689846
-      Shock-Anim_60: -8756415510089266732
-      Shock-Anim_61: -7932955988987927923
-      Shock-Anim_62: -3802905671359181115
-      Shock-Anim_63: 4826662996678850206
-      Shock-Anim_64: -6513722347076429447
-      Shock-Anim_65: -5409414168675416737
-      Shock-Anim_66: 3888521752756423077
-      Shock-Anim_67: -4720003198530206739
-      Shock-Anim_68: -2859443352500533190
-      Shock-Anim_69: 2401980197635677426
-      Shock-Anim_7: -2585408757163367876
-      Shock-Anim_70: 8001521203486444265
-      Shock-Anim_71: -4376477601578615280
-      Shock-Anim_72: -8786868788337642271
-      Shock-Anim_73: 3541556381153596741
-      Shock-Anim_74: 2498424846859478539
-      Shock-Anim_75: 2460007307793861263
-      Shock-Anim_76: -3404586271290065686
-      Shock-Anim_77: 2517813501677855271
-      Shock-Anim_78: 7534621074688134213
-      Shock-Anim_79: 2264096251075992286
-      Shock-Anim_8: 3469684302945942087
-      Shock-Anim_80: 5493134305301756315
-      Shock-Anim_81: 9054697189026506693
-      Shock-Anim_82: -2973982070189580079
-      Shock-Anim_83: 350087572807416463
-      Shock-Anim_84: 1291172736876643370
-      Shock-Anim_85: -5014642842605319397
-      Shock-Anim_86: 8394841845688281548
-      Shock-Anim_87: 7066593559675916844
-      Shock-Anim_88: -7911715396220885200
-      Shock-Anim_89: 4846161986885810721
-      Shock-Anim_9: 6054191850420199742
-      Shock-Anim_90: -2688706150186071529
-      Shock-Anim_91: 3171684014771456897
-      Shock-Anim_92: 4452298058533506059
-      Shock-Anim_93: -1487445191917054290
-      Shock-Anim_94: -2992360031127341040
-      Shock-Anim_95: -1816356078833962173
-      Shock-Anim_96: -5143996053630921972
-      Shock-Anim_97: -5480535308723893470
-      Shock-Anim_98: -8132648128473780067
-      Shock-Anim_99: -1459464690593339913
+      pikachu_Shock_d0_f0: 471619202
+      pikachu_Shock_d0_f1: -672860026
+      pikachu_Shock_d0_f10: 330544985
+      pikachu_Shock_d0_f11: -1800960206
+      pikachu_Shock_d0_f12: -1302629920
+      pikachu_Shock_d0_f2: 1993714430
+      pikachu_Shock_d0_f3: -1845720154
+      pikachu_Shock_d0_f4: 12872308
+      pikachu_Shock_d0_f5: -1665055013
+      pikachu_Shock_d0_f6: -1693120721
+      pikachu_Shock_d0_f7: 306016806
+      pikachu_Shock_d0_f8: -1569193779
+      pikachu_Shock_d0_f9: -696812942
+      pikachu_Shock_d1_f0: 788895453
+      pikachu_Shock_d1_f1: 1503788521
+      pikachu_Shock_d1_f10: -44113862
+      pikachu_Shock_d1_f11: -1072970818
+      pikachu_Shock_d1_f12: 1773446352
+      pikachu_Shock_d1_f2: 1986828
+      pikachu_Shock_d1_f3: 1381314812
+      pikachu_Shock_d1_f4: -2046209324
+      pikachu_Shock_d1_f5: -2087619411
+      pikachu_Shock_d1_f6: 755425195
+      pikachu_Shock_d1_f7: -1766289104
+      pikachu_Shock_d1_f8: 968193120
+      pikachu_Shock_d1_f9: 1666724461
+      pikachu_Shock_d2_f0: 495276333
+      pikachu_Shock_d2_f1: 971796536
+      pikachu_Shock_d2_f10: 771093457
+      pikachu_Shock_d2_f11: -586756074
+      pikachu_Shock_d2_f12: 1400560312
+      pikachu_Shock_d2_f2: -2140615548
+      pikachu_Shock_d2_f3: 1952859895
+      pikachu_Shock_d2_f4: 441278748
+      pikachu_Shock_d2_f5: -218654213
+      pikachu_Shock_d2_f6: 17215438
+      pikachu_Shock_d2_f7: -176156295
+      pikachu_Shock_d2_f8: -1729794771
+      pikachu_Shock_d2_f9: -1346044815
+      pikachu_Shock_d3_f0: 11441703
+      pikachu_Shock_d3_f1: 1478291118
+      pikachu_Shock_d3_f10: -224570880
+      pikachu_Shock_d3_f11: -1260945530
+      pikachu_Shock_d3_f12: -2088200611
+      pikachu_Shock_d3_f2: 679993895
+      pikachu_Shock_d3_f3: 1930833959
+      pikachu_Shock_d3_f4: -649567151
+      pikachu_Shock_d3_f5: -802945715
+      pikachu_Shock_d3_f6: -655671727
+      pikachu_Shock_d3_f7: 687804267
+      pikachu_Shock_d3_f8: -1024865281
+      pikachu_Shock_d3_f9: 1312312473
+      pikachu_Shock_d4_f0: 1513389041
+      pikachu_Shock_d4_f1: 1758072235
+      pikachu_Shock_d4_f10: -502314559
+      pikachu_Shock_d4_f11: -1006005334
+      pikachu_Shock_d4_f12: -2105759401
+      pikachu_Shock_d4_f2: -1469433070
+      pikachu_Shock_d4_f3: 913772896
+      pikachu_Shock_d4_f4: 30135437
+      pikachu_Shock_d4_f5: 1377436266
+      pikachu_Shock_d4_f6: -1005010905
+      pikachu_Shock_d4_f7: -1997420162
+      pikachu_Shock_d4_f8: 250172054
+      pikachu_Shock_d4_f9: -1190512787
+      pikachu_Shock_d5_f0: 211151700
+      pikachu_Shock_d5_f1: -1853515443
+      pikachu_Shock_d5_f10: 1581609235
+      pikachu_Shock_d5_f11: 1070971314
+      pikachu_Shock_d5_f12: -1480377932
+      pikachu_Shock_d5_f2: -1822592801
+      pikachu_Shock_d5_f3: -330773976
+      pikachu_Shock_d5_f4: -821440790
+      pikachu_Shock_d5_f5: -788853141
+      pikachu_Shock_d5_f6: -98398466
+      pikachu_Shock_d5_f7: -990726616
+      pikachu_Shock_d5_f8: 1358613698
+      pikachu_Shock_d5_f9: -669506679
+      pikachu_Shock_d6_f0: 1400615851
+      pikachu_Shock_d6_f1: 2038802218
+      pikachu_Shock_d6_f10: -1456529256
+      pikachu_Shock_d6_f11: -741784019
+      pikachu_Shock_d6_f12: -1437036807
+      pikachu_Shock_d6_f2: 1794526976
+      pikachu_Shock_d6_f3: -1159471949
+      pikachu_Shock_d6_f4: -1298733508
+      pikachu_Shock_d6_f5: -1395537939
+      pikachu_Shock_d6_f6: -1356115546
+      pikachu_Shock_d6_f7: -1765976885
+      pikachu_Shock_d6_f8: 656173044
+      pikachu_Shock_d6_f9: -220205051
+      pikachu_Shock_d7_f0: -1495056693
+      pikachu_Shock_d7_f1: -537298991
+      pikachu_Shock_d7_f10: -1954956305
+      pikachu_Shock_d7_f11: -1542439644
+      pikachu_Shock_d7_f12: -1801291428
+      pikachu_Shock_d7_f2: 585057517
+      pikachu_Shock_d7_f3: 1812708878
+      pikachu_Shock_d7_f4: 1397594246
+      pikachu_Shock_d7_f5: -622850325
+      pikachu_Shock_d7_f6: -1276564100
+      pikachu_Shock_d7_f7: -982805151
+      pikachu_Shock_d7_f8: -611057438
+      pikachu_Shock_d7_f9: 2146162964
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

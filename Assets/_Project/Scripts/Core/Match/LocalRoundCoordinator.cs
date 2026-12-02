@@ -120,6 +120,7 @@ namespace PokeChess.Core.Match
     {
         private readonly PokemonCatalog catalog;
         internal string[] BoardTraits(UnitInstance unit,PlayerState player)=>SynergyPreparation.Traits(unit,catalog,player);
+        internal BoardPosition[] BoardRocks(PlayerState player) => SynergyPreparation.PreparationRocks(player, catalog);
         private readonly SkillCatalog skills;
         private readonly StatusCatalog statuses;
         private readonly EconomySystem economy=new EconomySystem();

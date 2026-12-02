@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -41,6 +41,7 @@ namespace PokeChess.Client.UI
             var body = root.Find("RoomPanel");
             panel = body.gameObject;
             UiPrefab.Bind(body, "Local play", StartLocalMatch);
+            UiPrefab.Bind(body, "Quit game", QuitGame);
             BindBrowser(body.Find("Browse"));
             var waiting = body.Find("Lobby");
             lobby = waiting.gameObject;
@@ -63,6 +64,15 @@ namespace PokeChess.Client.UI
             BindOnlineCommandUI(body.Find("OnlineMatch"));
             feedback = UiPrefab.Get<UnityEngine.UI.Text>(body, "Feedback");
             panel.SetActive(FindFirstObjectByType<PlacementSandboxView>() == null);
+        }
+
+        private static void QuitGame()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
 
         public void StartLocalMatch()

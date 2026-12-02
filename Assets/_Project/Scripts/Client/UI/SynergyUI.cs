@@ -195,6 +195,17 @@ namespace PokeChess.Client.UI
             RenderSynergies(counts, Match.Phase != MatchPhase.Finished);
         }
         private string LocalSynergyFlash(UnitCombatState unit) => synergyFlashes.TryGetValue(unit.UnitInstanceId, out var flash) && flash.until > Time.unscaledTime ? flash.text : "";
+        internal static BoardPosition[] OnlinePreparationRockTiles(PublicMatchState state, string watching, int tier)
+        {
+            if (state.phase != MatchPhase.Preparation || tier == 0) return Array.Empty<BoardPosition>();
+            var player = state.players.FirstOrDefault(p => p.id == watching);
+            if (player == null || player.eliminated) return Array.Empty<BoardPosition>();
+            return (player.rockTiles ?? Array.Empty<CombatCellView>())
+                .Where(tile => tile != null && tile.column >= 0 && tile.column < 7 && tile.row >= 0 && tile.row < 4 &&
+                    !(player.board ?? Array.Empty<PublicBoardUnit>()).Any(unit => unit.column == tile.column && unit.row == tile.row))
+                .Select(tile => new BoardPosition(tile.column, tile.row)).Distinct().Take(tier >= 4 ? 2 : 1).ToArray();
+        }
+
         private void RenderOnlineSynergies(PublicMatchState pub)
         {
             synergyDemoButton.gameObject.SetActive(false);
@@ -216,10 +227,7 @@ namespace PokeChess.Client.UI
                 counts = SynergySystem.CountAssignments((player?.board ?? Array.Empty<PublicBoardUnit>()).Select(u => new KeyValuePair<string,IReadOnlyList<string>>(u.definitionId,u.synergyIds??SynergyTraits.ForPokemon(u.definitionId))));
             }
             int earthTier=counts.First(c=>c.TraitId==SynergyTraits.Earth).Tier;
-            var preview=pub.phase==MatchPhase.Preparation&&earthTier>0&&progress!=null&&onlineService.WatchingPlayerId==progress.playerId
-                ?(progress.rockTiles??Array.Empty<CombatCellView>()).Where(p=>!progress.units.Any(u=>u.placement==PlacementKind.Board&&u.column==p.column&&u.row==p.row)).Take(earthTier>=4?2:1).Select(p=>new BoardPosition(p.column,p.row))
-                :Enumerable.Empty<BoardPosition>();
-            preview = preview.ToArray();
+            var preview = OnlinePreparationRockTiles(pub, onlineService.WatchingPlayerId, earthTier);
             RenderEarthPreparation(preview, earthTier);
             var guardian = pub.phase == MatchPhase.Preparation && progress != null &&
                 onlineService.WatchingPlayerId == progress.playerId ? progress.guardianTile : null;

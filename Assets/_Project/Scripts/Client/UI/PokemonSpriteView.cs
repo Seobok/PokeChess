@@ -13,6 +13,7 @@ namespace PokeChess.Client.UI
         private UnityEngine.UI.Image image;
         private StatusSpriteView statusView;
         private PokemonAnimationLibrary library;
+        private SkillCatalog motionSkills;
         private Material hardenMaterial;
         private Material originalMaterial;
         private string pokemon;
@@ -42,7 +43,7 @@ namespace PokeChess.Client.UI
             UnitInstanceId=instanceId;
             SetWildScale(instanceId);
             SetSkillLungeOffset(Vector2.zero);SetSkillScale(1);skillHidden=false;drawnAlpha=1;
-            pokemon=id;library=PokemonAnimationLibrary.Load();
+            pokemon=id;library=PokemonAnimationLibrary.Load();motionSkills=null;
             animationPokemon=library?.Find(id,"Idle")!=null ? id : (id=="exeggcute"||id=="exeggutor"?"tangela":PokeChess.Content.GameContent.BaseForm(id));
             // Use a fixed envelope of the idle frames rather than the currently drawn action frame.
             var idle = library?.Find(animationPokemon, "Idle");
@@ -89,6 +90,7 @@ namespace PokeChess.Client.UI
                 long end=cast?.EndTick??action.EndTick;
                 time=anim.ActionTime((tick-start)/(double)battle.TickRate,
                     (effect-start)/(double)battle.TickRate,(end-start)/(double)battle.TickRate);
+                if(cast!=null)time=ReviewedSkillTime(anim,cast.Definition,tick,start,effect,end,battle.TickRate);
             }
             if (actionFinished && unit.IsAlive) name = "Idle";
             bool loop=name=="Idle"||name=="Walk";
@@ -103,6 +105,9 @@ namespace PokeChess.Client.UI
             // Hurt never replaces an attack/cast: the synchronized effect pose keeps priority.
             else if(name=="Idle" && tick-hurtStart<battle.TickRate/6d)
             {name="Hurt";time=(tick-hurtStart)/(double)battle.TickRate;loop=false;}
+            var rest=unit.IsAlive&&battle.Result==BattleResult.InProgress?battle.StatusEffects.Active.FirstOrDefault(s=>
+                s.TargetId==unit.UnitInstanceId&&s.Definition.Behavior==StatusBehavior.RestSleep&&s.StartTick<=tick&&s.ExpireTick>tick):null;
+            if(rest!=null&&TryRestPose((tick-rest.StartTick)/battle.TickRate,ref name,ref time))loop=false;
             SetHardened(unit.IsAlive && unit.ActionState!=CombatActionState.Casting &&
                 battle.StatusEffects.Active.Any(s=>s.TargetId==unit.UnitInstanceId &&
                     s.StartTick<=tick && s.ExpireTick>tick && IsHarden(s.Definition.Id)));
@@ -125,6 +130,8 @@ namespace PokeChess.Client.UI
             if(previousAction!=unit.action){idleStart=(long)tick;previousAction=unit.action;}
             double seconds=(tick-unit.startTick)/tickRate;var animation=library?.Find(animationPokemon,name);
             if(animation!=null&&(unit.action==CombatActionState.Attacking||unit.action==CombatActionState.Casting))seconds=animation.ActionTime(seconds,(unit.effectTick-unit.startTick)/(double)tickRate,(unit.endTick-unit.startTick)/(double)tickRate);
+            if(animation!=null&&unit.action==CombatActionState.Casting)
+                seconds=ReviewedSkillTime(animation,null,tick,unit.startTick,unit.effectTick,unit.endTick,tickRate,unit.skillId);
             bool actionFinished = battleComplete && tick >= unit.endTick;
             if (actionFinished && unit.hp > 0) name = "Idle";
             if(name=="Idle")seconds=(tick-(actionFinished ? unit.endTick : idleStart))/tickRate;
@@ -134,6 +141,9 @@ namespace PokeChess.Client.UI
             float alpha = stealthed ? AssassinBattleVisuals.StealthAlpha : 1;
             if(unit.hp<=0){if(deathStart<0)deathStart=(long)tick;name="Hurt";seconds=(tick-deathStart)/tickRate;alpha=Mathf.Clamp01(1-(float)seconds/.45f);}
             else if(name=="Idle"&&tick-hurtStart<tickRate/6d){name="Hurt";seconds=(tick-hurtStart)/tickRate;}
+            var rest=unit.hp>0&&unit.onBoard&&!battleComplete?unit.statusDetails?.FirstOrDefault(s=>
+                s.behavior==(int)StatusBehavior.RestSleep&&s.startTick<=tick&&s.endTick>tick):null;
+            if(rest!=null)TryRestPose((tick-rest.startTick)/tickRate,ref name,ref seconds);
             bool hardened=unit.statusDetails!=null
                 ?unit.statusDetails.Any(s=>s.startTick<=tick && s.endTick>tick && IsHarden(s.definition))
                 :(unit.statuses??Array.Empty<string>()).Any(IsHarden);
@@ -178,6 +188,25 @@ namespace PokeChess.Client.UI
             =>PokeChess.Content.GameContent.FindPokemon(pokemon)?.Visual?.Attack ?? "Attack";
         private string SkillAnimation()
             =>PokeChess.Content.GameContent.FindPokemon(pokemon)?.Visual?.Skill ?? "Charge";
+        private double ReviewedSkillTime(PokemonSpriteAnimation animation,SkillDefinition skill,double tick,
+            long start,long effect,long end,int rate,string skillId=null)
+        {
+            var visual=PokeChess.Content.GameContent.FindPokemon(pokemon)?.Visual;
+            if(visual==null)
+                return animation.ActionTime((tick-start)/rate,(effect-start)/(double)rate,(end-start)/(double)rate);
+            if(skill==null&&(visual.SkillRepeatFromFrame>=0||visual.SkillHitFrames.Length>1)) {
+                if(motionSkills==null)motionSkills=PokeChess.Content.GameContent.CreateSkills();
+                motionSkills.TryGet(skillId??"",out skill);
+            }
+            return SkillMotionTiming.Sample(animation,visual,skill,tick,start,effect,end,rate);
+        }
+        private bool TryRestPose(double elapsed,ref string name,ref double seconds)
+        {
+            var visual=PokeChess.Content.GameContent.FindPokemon(pokemon)?.Visual;
+            if(visual==null||string.IsNullOrEmpty(visual.RestAnimation)||visual.RestLoopFromFrame<0||visual.RestLoopToFrame<visual.RestLoopFromFrame)return false;
+            var animation=library?.Find(animationPokemon,visual.RestAnimation);if(animation==null)return false;
+            name=visual.RestAnimation;seconds=animation.LoopRangeTime(elapsed,visual.RestLoopFromFrame,visual.RestLoopToFrame);return true;
+        }
         public void SetSkillLungeOffset(Vector2 value)
         {
             if(image!=null)image.rectTransform.anchoredPosition+=value-SkillLungeOffset;

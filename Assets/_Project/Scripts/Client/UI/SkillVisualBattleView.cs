@@ -679,10 +679,13 @@ namespace PokeChess.Client.UI
             foreach(var actor in GetComponentsInChildren<PokemonSpriteView>())
             {
                 var unit=Find(actor.UnitInstanceId);
-                bool hidden=catalog!=null&&unit!=null&&unit.Alive&&catalog.Entries.Any(entry=>entry.HideUnitSprite&&
+                bool hidden=catalog!=null&&unit!=null&&unit.Alive&&(catalog.Entries.Any(entry=>entry.HideUnitSprite&&
                     entry.Trigger==SkillVisualTrigger.StatusActive&&unit.Statuses.Any(status=>
                         status.startTick+Math.Max(0,entry.DelaySeconds)*rate<=lastTick&&status.endTick>lastTick&&
-                        entry.Matches(entry.Trigger,null,status.definition,-1,0)));
+                        entry.Matches(entry.Trigger,null,status.definition,-1,0)))||
+                    visuals.Any(v=>v.Entry.HideUnitSprite&&!v.Continuous&&v.Unit==actor.UnitInstanceId&&
+                        v.Start<=lastTick&&lastTick<v.End&&v.Entry.Frames.Length>0&&
+                        (lastTick-v.Start)/Math.Max(1,rate)<v.Entry.Frames.Length/Math.Max(.001f,v.Entry.FramesPerSecond)));
                 actor.SetSkillHidden(hidden);
                 float scale=1;
                 if(catalog!=null&&unit!=null&&unit.Alive)

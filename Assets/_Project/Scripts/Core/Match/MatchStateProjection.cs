@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using PokeChess.Core.Pokemon;
 
@@ -8,9 +8,17 @@ namespace PokeChess.Core.Match
     {
         public string id,definitionId;public int rank,column,row,evolutionStage;public string[] items,synergyIds;
     }
+    [Serializable] public sealed class PublicBenchUnit
+    {
+        public string id,definitionId;
+        public int rank,bench,evolutionStage;
+        public string[] items;
+    }
     [Serializable] public sealed class PublicPlayer
     {
         public string id,eliminationReason;public int hp,maxHP,level,placement,eliminationRound;public bool eliminated,disconnected;public double reconnectDeadline;public PublicBoardUnit[] board;
+        public PublicBenchUnit[] bench = Array.Empty<PublicBenchUnit>();
+        public CombatCellView[] rockTiles = Array.Empty<CombatCellView>();
     }
     [Serializable] public sealed class PublicRoundResult
     {
@@ -51,6 +59,11 @@ namespace PokeChess.Core.Match
                 winnerPlayerId=match.FinalResult?.WinnerPlayerId,
                 players=match.Players.Select(p=>new PublicPlayer{id=p.PlayerId,hp=p.HP,maxHP=p.Rules.StartingHP,level=p.Level,eliminated=p.IsEliminated,
                     placement=match.FinalResult?.Standings.FirstOrDefault(r=>r.PlayerId==p.PlayerId)?.Placement??p.FinalPlacement??0,eliminationReason=p.Elimination?.Reason.ToString(),eliminationRound=p.Elimination?.Round??0,
+                    rockTiles=match.Phase==MatchPhase.Preparation&&!p.IsEliminated
+                        ?rounds.BoardRocks(p).Select(tile=>new CombatCellView{column=tile.Column,row=tile.Row}).ToArray():Array.Empty<CombatCellView>(),
+                    bench=p.Units.Where(u=>u.Placement.Kind==PlacementKind.Bench).OrderBy(u=>u.Placement.BenchSlot.Value)
+                        .Select(u=>new PublicBenchUnit{id=u.InstanceId,definitionId=u.DefinitionId,rank=(int)u.Rank,
+                            bench=u.Placement.BenchSlot.Value,evolutionStage=u.EvolutionStage,items=u.ItemInstanceIds.ToArray()}).ToArray(),
                     board=p.Units.Where(u=>u.Placement.Kind==PlacementKind.Board).Select(u=>new PublicBoardUnit{id=u.InstanceId,definitionId=u.DefinitionId,
                         rank=(int)u.Rank,evolutionStage=u.EvolutionStage,column=u.Placement.Position.Value.Column,row=u.Placement.Position.Value.Row,items=u.ItemInstanceIds.ToArray(),synergyIds=rounds.BoardTraits(u,p)}).ToArray()}).ToArray(),
                 results=rounds.LastResult?.PlayerResults.Values.Select(r=>new PublicRoundResult{playerId=r.PlayerId,opponentId=r.OpponentId,outcome=r.Outcome.ToString(),shadow=r.IsShadow,opponentSurvivors=r.OpponentSurvivors}).ToArray()??Array.Empty<PublicRoundResult>()};
@@ -65,7 +78,7 @@ namespace PokeChess.Core.Match
         {
             var p=snapshot?.publicState;var o=snapshot?.ownerState;
             if(snapshot?.protocol!=2||p==null||o==null||p.matchId!=matchId||o.matchId!=matchId||o.playerId!=playerId||p.revision!=o.revision||p.round!=o.round||p.phase!=o.phase||
-                p.players==null||p.players.Length<2||p.players.Length>8||p.players.Any(v=>v==null||string.IsNullOrEmpty(v.id)||v.board==null||v.board.Length>28||v.board.Any(u=>u==null||string.IsNullOrEmpty(u.id)||string.IsNullOrEmpty(u.definitionId)||u.items==null||u.column<0||u.column>=7||u.row<0||u.row>=4))||
+                p.players==null||p.players.Length<2||p.players.Length>8||p.players.Any(v=>v==null||string.IsNullOrEmpty(v.id)||(v.rockTiles!=null&&(v.rockTiles.Length>2||v.rockTiles.Any(tile=>tile==null||tile.column<0||tile.column>=7||tile.row<0||tile.row>=4)))||(v.bench!=null&&(v.bench.Length>9||v.bench.Any(u=>u==null||string.IsNullOrEmpty(u.id)||string.IsNullOrEmpty(u.definitionId)||u.items==null||u.bench<0||u.bench>=9)||v.bench.Select(u=>u.bench).Distinct().Count()!=v.bench.Length))||v.board==null||v.board.Length>28||v.board.Any(u=>u==null||string.IsNullOrEmpty(u.id)||string.IsNullOrEmpty(u.definitionId)||u.items==null||u.column<0||u.column>=7||u.row<0||u.row>=4))||
                 p.players.Select(v=>v.id).Distinct().Count()!=p.players.Length||!p.players.Any(v=>v.id==playerId)||p.results==null||o.shop==null||o.shop.Length!=5||o.shop.Any(s=>s==null)||o.units==null||o.inventory==null||o.nextSequence<1||p.revision<0)return false;
             if(Public!=null&&(p.revision<Public.revision||o.nextSequence<Owner.nextSequence))return false;
             Public=p;Owner=o;return true;

@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "id": "charizard",
+      "name": "리자몽",
+      "status": "선택완료",
+      "chosen": "Shoot",
+      "event": "투사체 발사",
+      "notes": "Shoot이 좋아 보여. 발사 순간은 2프레임이야.",
+      "hitFrames": {
+        "Charge": 5,
+        "Shoot": 2,
+        "Walk": -1,
+        "Attack": 5,
+        "Strike": 4,
+        "SpAttack": 2,
+        "Hurt": -1,
+        "Idle": -1,
+        "Swing": 5,
+        "Double": -1
+      },
+      "cast": 0.4,
+      "post": 0.4
+    },
+    {
+      "id": "cloyster",
+      "name": "파르셀",
+      "status": "선택완료",
+      "chosen": "Shoot",
+      "event": "투사체 발사",
+      "notes": "파르셀은 Shoot의 6번 프레임이 발사 순간 같고, 반복해서 실행해도 괜찮을것 같아. 단, 6번 프레임을 반복 실행하려면  0~2번이 Idle -> Shoot 사이의 연결동작이라 3번 이후 부터 반복실행하면 좋을것 같아.",
+      "hitFrames": {
+        "Charge": 5,
+        "Attack": 3,
+        "Shoot": 6,
+        "Walk": -1,
+        "Strike": 3,
+        "Withdraw": 2,
+        "Hurt": -1,
+        "Idle": -1,
+        "Swing": 5,
+        "Double": -1
+      },
+      "cast": 0.4,
+      "post": 0.4
+    },
+    {
+      "id": "wigglytuff",
+      "name": "푸크린",
+      "status": "후보검토",
+      "chosen": "Charge",
+      "event": "반복 타격",
+      "notes": "양손으로 공격하는 애니메이션이 애매해. 현상 유지로 해도 많이 어색하지는 않을것 같아.",
+      "hitFrames": {
+        "Charge": 5,
+        "Attack": 3,
+        "Double": -1,
+        "Walk": -1,
+        "Slam": 5,
+        "Shoot": 2,
+        "Withdraw": 2,
+        "Hurt": -1,
+        "Idle": -1,
+        "Swing": 5
+      },
+      "cast": 0.4,
+      "post": 0.4
+    },
+    {
+      "id": "diglett",
+      "name": "디그다",
+      "status": "선택완료",
+      "chosen": "",
+      "event": "이동 도착",
+      "notes": "디그다는 땅으로 들어가는 애니메이션, 나오는 애니메이션이 따로 없어. 스프라이트 투명화 -> 디그 인 -> 디그 아웃 -> 스프라이트 보이게 순서로 해줘.",
+      "hitFrames": {
+        "Charge": 5,
+        "Walk": -1,
+        "Attack": 2,
+        "Strike": 2,
+        "Shoot": 5,
+        "Hurt": -1,
+        "Idle": -1,
+        "Swing": 5,
+        "Double": -1
+      },
+      "cast": 0,
+      "post": 0.4
+    },
+    {
+      "id": "moltres",
+      "name": "파이어",
+      "status": "선택완료",
+      "chosen": "",
+      "event": "이동 도착",
+      "notes": "파이어도 스킬의 애니메이션은 존재하지 않아. 스프라이트 투명화 -> 테이크 오프 -> 다이브 -> 스프라이트 보이게 순서로 해줘.",
+      "hitFrames": {
+        "Charge": 5,
+        "Attack": 6,
+        "Walk": -1,
+        "Strike": 5,
+        "Shoot": 6,
+        "Hurt": -1,
+        "Idle": -1,
+        "Swing": 5,
+        "Double": -1
+      },
+      "cast": 0,
+      "post": 0.4
+    },
+    {
+      "id": "snorlax",
+      "name": "잠만보",
+      "status": "선택완료",
+      "chosen": "Stomp",
+      "event": "상태 진입·종료",
+      "notes": "자고 있는 애니메이션이 없어서 stomp 애니메이션을 사용해도 될것같아. 자고 있는 프레임은 7~10 프레임을 사용해줘. 반복사용해도 안 어색할것 같아.",
+      "hitFrames": {
+        "Charge": 5,
+        "Walk": -1,
+        "Attack": 3,
+        "Stomp": 4,
+        "Shoot": 2,
+        "Hurt": -1,
+        "Idle": -1,
+        "Swing": 5,
+        "Double": -1
+      },
+      "cast": 0,
+      "post": 0
+    }
+  ]
+}

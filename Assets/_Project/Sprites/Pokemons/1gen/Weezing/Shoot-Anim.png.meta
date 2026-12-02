@@ -409,7 +409,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -423,7 +423,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -447,7 +447,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -481,2755 +481,2306 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shoot-Anim_0
+      name: weezing_Shoot_d0_f0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 473
-        width: 34
-        height: 31
+        x: 0
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f7a3f7168388701d0800000000000000
-      internalID: -3384586819210364289
+      spriteID: 3ba019c5f7353ff4e99f13629e8ee276
+      internalID: -1478010953
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_1
+      name: weezing_Shoot_d0_f1
       rect:
         serializedVersion: 2
-        x: 11
-        y: 499
-        width: 6
-        height: 6
+        x: 48
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d886e946c27ac7fa0800000000000000
-      internalID: -5801578410851538803
+      spriteID: 57bf3b2834024a149ab647c3a2898e1f
+      internalID: -454627219
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_2
+      name: weezing_Shoot_d0_f2
       rect:
         serializedVersion: 2
-        x: 20
-        y: 500
-        width: 9
-        height: 7
+        x: 96
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a3642f499779f0720800000000000000
-      internalID: 2814634840575591994
+      spriteID: 57c9266702b75534285fc818220efb88
+      internalID: -637304271
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_3
+      name: weezing_Shoot_d0_f3
       rect:
         serializedVersion: 2
-        x: 55
-        y: 474
-        width: 34
-        height: 34
+        x: 144
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38d7801a466ef2540800000000000000
-      internalID: 4985456632395234691
+      spriteID: a875afd0ed5da8c4e8476773dbe89c52
+      internalID: 2035960455
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_4
+      name: weezing_Shoot_d0_f4
       rect:
         serializedVersion: 2
-        x: 56
-        y: 502
-        width: 8
-        height: 6
+        x: 192
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a614b8683077e8d80800000000000000
-      internalID: -8246523010642919062
+      spriteID: ae55a6804e1e78945aef9d9fae8e7018
+      internalID: -2100009595
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_5
+      name: weezing_Shoot_d0_f5
       rect:
         serializedVersion: 2
-        x: 72
-        y: 502
-        width: 6
-        height: 6
+        x: 240
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1f56e002997c60840800000000000000
-      internalID: 5190055081072813553
+      spriteID: 19e6092b5b9ae224dade6a9ba6243940
+      internalID: 2021976651
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_6
+      name: weezing_Shoot_d0_f6
       rect:
         serializedVersion: 2
-        x: 103
-        y: 475
-        width: 34
-        height: 34
+        x: 288
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8411367d20f032330800000000000000
-      internalID: 3684805424997142856
+      spriteID: 87a33a73239c2f2428616e3488fccfc3
+      internalID: 1766888360
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_7
+      name: weezing_Shoot_d0_f7
       rect:
         serializedVersion: 2
-        x: 149
-        y: 480
-        width: 39
-        height: 28
+        x: 336
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1099a452d720bf4a0800000000000000
-      internalID: -6558645695815182079
+      spriteID: 9dfe8b20d12170345994f86126194904
+      internalID: 1980478379
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_8
+      name: weezing_Shoot_d0_f8
       rect:
         serializedVersion: 2
-        x: 193
-        y: 479
-        width: 44
-        height: 31
+        x: 384
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1be4a0b5b1861c9c0800000000000000
-      internalID: -3908728534880072015
+      spriteID: bd9fe0997294eec43b1d725b10937d23
+      internalID: 1293419118
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_9
+      name: weezing_Shoot_d0_f9
       rect:
         serializedVersion: 2
-        x: 242
-        y: 479
-        width: 44
-        height: 31
+        x: 432
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ab264c1d5017369a0800000000000000
-      internalID: -6241020388797291846
+      spriteID: 0f142449f2a285d4bb5ba1be2085d9de
+      internalID: -337510774
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_10
+      name: weezing_Shoot_d0_f10
       rect:
         serializedVersion: 2
-        x: 289
-        y: 479
-        width: 44
-        height: 31
+        x: 480
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8d8252d860523fed0800000000000000
-      internalID: -2381519067880806184
+      spriteID: 9fd84becaa4c515408b81e35e4286965
+      internalID: -878381911
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_11
+      name: weezing_Shoot_d0_f11
       rect:
         serializedVersion: 2
-        x: 338
-        y: 479
-        width: 44
-        height: 31
+        x: 528
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 81fbfd53cd43115d0800000000000000
-      internalID: -3093633348625514728
+      spriteID: b47f64e3650432741964071092b41016
+      internalID: 1234394733
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_12
+      name: weezing_Shoot_d0_f12
       rect:
         serializedVersion: 2
-        x: 391
-        y: 470
-        width: 34
-        height: 34
+        x: 576
+        y: 448
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 591185713f853b4c0800000000000000
-      internalID: -4272973820352523883
+      spriteID: 2a459bfd3aaef614b95ed989fb5ad05b
+      internalID: 392057593
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_13
+      name: weezing_Shoot_d1_f0
       rect:
         serializedVersion: 2
-        x: 440
-        y: 474
-        width: 32
-        height: 23
+        x: 0
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a51a25e923654d00800000000000000
-      internalID: 956279527475647912
+      spriteID: 6ea44c96a8db6ec4f8e23e103e055dea
+      internalID: 122402300
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_14
+      name: weezing_Shoot_d1_f1
       rect:
         serializedVersion: 2
-        x: 487
-        y: 474
-        width: 32
-        height: 23
+        x: 48
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5c3d3dd59b964ab0800000000000000
-      internalID: -5024157266320999329
+      spriteID: 62e2334550cc618469843a7f0e2493d5
+      internalID: -706359099
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_15
+      name: weezing_Shoot_d1_f2
       rect:
         serializedVersion: 2
-        x: 536
-        y: 474
-        width: 32
-        height: 23
+        x: 96
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f910c8f7e9f1a5c30800000000000000
-      internalID: 4348823155784810911
+      spriteID: 4e64bdad8ed18714ab91e60fefe29184
+      internalID: 1169283712
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_16
+      name: weezing_Shoot_d1_f3
       rect:
         serializedVersion: 2
-        x: 583
-        y: 474
-        width: 32
-        height: 23
+        x: 144
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c09ecf6228ac6c80800000000000000
-      internalID: -8328096745056726840
+      spriteID: edd34842f209e4345b6734dcc5475e7d
+      internalID: -1470739012
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_17
+      name: weezing_Shoot_d1_f4
       rect:
         serializedVersion: 2
-        x: 7
-        y: 414
-        width: 28
-        height: 29
+        x: 192
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 504ef57da2ddad490800000000000000
-      internalID: -7720615435101543419
+      spriteID: 283f45efcf8294c4b892317d9829cdb2
+      internalID: 1815670888
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_18
+      name: weezing_Shoot_d1_f5
       rect:
         serializedVersion: 2
-        x: 30
-        y: 417
-        width: 7
-        height: 7
+        x: 240
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: df4b8138d0aab0600800000000000000
-      internalID: 435628763982116093
+      spriteID: 68d6e85849ca44e439de57bd4513d406
+      internalID: -1782928679
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_19
+      name: weezing_Shoot_d1_f6
       rect:
         serializedVersion: 2
-        x: 55
-        y: 415
-        width: 28
-        height: 29
+        x: 288
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0e63e58ad8ca1ea00800000000000000
-      internalID: 784097534554289888
+      spriteID: 6577b02b73811fe42a2b4962d7ed8603
+      internalID: -1734029578
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_20
+      name: weezing_Shoot_d1_f7
       rect:
         serializedVersion: 2
-        x: 79
-        y: 417
-        width: 8
-        height: 11
+        x: 336
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7d0e580103d603fc0800000000000000
-      internalID: -3517191255773290281
+      spriteID: 4c1d445429d01a749a7b9fe75fca3f35
+      internalID: -56995410
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_21
+      name: weezing_Shoot_d1_f8
       rect:
         serializedVersion: 2
-        x: 103
-        y: 411
-        width: 33
-        height: 34
+        x: 384
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 46814976da04bfc50800000000000000
-      internalID: 6700019984155023460
+      spriteID: 0758729a2ef8cb642abbab7a53bc3c0f
+      internalID: 719550173
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_22
+      name: weezing_Shoot_d1_f9
       rect:
         serializedVersion: 2
-        x: 151
-        y: 414
-        width: 31
-        height: 32
+        x: 432
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2074bad739bbee630800000000000000
-      internalID: 3958307364648208130
+      spriteID: 1b33942924ab9fb489ee59089f16ec72
+      internalID: -97132202
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_23
+      name: weezing_Shoot_d1_f10
       rect:
         serializedVersion: 2
-        x: 197
-        y: 411
-        width: 35
-        height: 37
+        x: 480
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2b7b4265c38c6ea10800000000000000
-      internalID: 1938456851098417074
+      spriteID: 471b944a24e5e53429fccb1404f36fa7
+      internalID: 353157516
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_24
+      name: weezing_Shoot_d1_f11
       rect:
         serializedVersion: 2
-        x: 246
-        y: 412
-        width: 35
-        height: 37
+        x: 528
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a311ec6d247356780800000000000000
-      internalID: -8690479145730305734
+      spriteID: 6af063444efeae04aa73a26fd98e4e42
+      internalID: -994154987
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_25
+      name: weezing_Shoot_d1_f12
       rect:
         serializedVersion: 2
-        x: 293
-        y: 411
-        width: 35
-        height: 37
+        x: 576
+        y: 384
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 468eb3f995ec4b8c0800000000000000
-      internalID: -3984332885997131676
+      spriteID: ba09194580c52a04ba8128234ebb9983
+      internalID: -863643532
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_26
+      name: weezing_Shoot_d2_f0
       rect:
         serializedVersion: 2
-        x: 342
-        y: 412
-        width: 35
-        height: 37
+        x: 0
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 90c2e9af8ef620940800000000000000
-      internalID: 5260890361149926409
+      spriteID: e4915baf66a0cab489a1f9d229976f57
+      internalID: -1982144582
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_27
+      name: weezing_Shoot_d2_f1
       rect:
         serializedVersion: 2
-        x: 395
-        y: 408
-        width: 33
-        height: 34
+        x: 48
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6376a291eff6508f0800000000000000
-      internalID: -574930240285284554
+      spriteID: d9898e8c9090de04b832afb740543900
+      internalID: 1685129851
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_28
+      name: weezing_Shoot_d2_f2
       rect:
         serializedVersion: 2
-        x: 448
-        y: 412
-        width: 25
-        height: 27
+        x: 96
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6d4b61c47ff3c3880800000000000000
-      internalID: -8629952454582684458
+      spriteID: 1c2d762ef04b527449299a246c41b88d
+      internalID: 1145444528
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_29
+      name: weezing_Shoot_d2_f3
       rect:
         serializedVersion: 2
-        x: 495
-        y: 411
-        width: 25
-        height: 27
+        x: 144
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d7b52a1021bfc64f0800000000000000
-      internalID: -834015776214983811
+      spriteID: b7319ba596a95d6469b18eb5c024cf45
+      internalID: -224697692
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_30
+      name: weezing_Shoot_d2_f4
       rect:
         serializedVersion: 2
-        x: 544
-        y: 412
-        width: 25
-        height: 27
+        x: 192
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5a856a7a203afd740800000000000000
-      internalID: 5179037328297318565
+      spriteID: 3336b35e7f05cc44cae83d1e3c18dbf6
+      internalID: -1624263009
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_31
+      name: weezing_Shoot_d2_f5
       rect:
         serializedVersion: 2
-        x: 591
-        y: 411
-        width: 25
-        height: 27
+        x: 240
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b2095a4f4e755bf10800000000000000
-      internalID: 2284829026829045803
+      spriteID: e19eb93b341b1724b937bf2a891d53de
+      internalID: 1936425418
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_32
+      name: weezing_Shoot_d2_f6
       rect:
         serializedVersion: 2
-        x: 19
-        y: 409
-        width: 7
-        height: 6
+        x: 288
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3eac5f83734708ee0800000000000000
-      internalID: -1260880115136083229
+      spriteID: 8f85b4b9dc7a76941b86c76cc235a395
+      internalID: 1956866508
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_33
+      name: weezing_Shoot_d2_f7
       rect:
         serializedVersion: 2
-        x: 65
-        y: 410
-        width: 11
-        height: 6
+        x: 336
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2ebe16692da2f44c0800000000000000
-      internalID: -4301172035161035806
+      spriteID: 9d7ea1f1a264b0448a9d3026a8d37fb8
+      internalID: 2088000069
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_34
+      name: weezing_Shoot_d2_f8
       rect:
         serializedVersion: 2
-        x: 7
-        y: 354
-        width: 9
-        height: 14
+        x: 384
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cf4bd54a056eecf00800000000000000
-      internalID: 1139100989800690940
+      spriteID: fe20e219fc5f66d4da910424c0cdf4a0
+      internalID: -1994209007
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_35
+      name: weezing_Shoot_d2_f9
       rect:
         serializedVersion: 2
-        x: 13
-        y: 350
-        width: 25
-        height: 29
+        x: 432
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5c722e4c89a4c2220800000000000000
-      internalID: 2462425116263458757
+      spriteID: 4ff0189e5689f6e469b8a44153bb4023
+      internalID: -1629305366
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_36
+      name: weezing_Shoot_d2_f10
       rect:
         serializedVersion: 2
-        x: 55
-        y: 347
-        width: 33
-        height: 33
+        x: 480
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f9713b050570b2b00800000000000000
-      internalID: 804744999948457887
+      spriteID: 10e14b7f494978b4091e0d0747fac48d
+      internalID: -1842716507
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_37
+      name: weezing_Shoot_d2_f11
       rect:
         serializedVersion: 2
-        x: 103
-        y: 347
-        width: 34
-        height: 34
+        x: 528
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0db6e45bfd7d5cba0800000000000000
-      internalID: -6069207566992380976
+      spriteID: b4f0a5074f1cf8f47aa96ae3742b682c
+      internalID: -280462529
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_38
+      name: weezing_Shoot_d2_f12
       rect:
         serializedVersion: 2
-        x: 155
-        y: 352
-        width: 27
-        height: 30
+        x: 576
+        y: 320
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9965358dd2be43730800000000000000
-      internalID: 3978062953010386585
+      spriteID: 0a9c77958bfac4a4d81cef9e74173214
+      internalID: -1598670986
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_39
+      name: weezing_Shoot_d3_f0
       rect:
         serializedVersion: 2
-        x: 200
-        y: 349
-        width: 31
-        height: 35
+        x: 0
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 25cfeeb6c23ccd9c0800000000000000
-      internalID: -3901028581652890542
+      spriteID: 671dbffcb84f71849a67f148f04e9f40
+      internalID: -1840629513
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_40
+      name: weezing_Shoot_d3_f1
       rect:
         serializedVersion: 2
-        x: 249
-        y: 349
-        width: 31
-        height: 35
+        x: 48
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c7adc308e144423f0800000000000000
-      internalID: -926540725540300164
+      spriteID: ff76e41010736d242aeddaa780e30822
+      internalID: 703366720
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_41
+      name: weezing_Shoot_d3_f2
       rect:
         serializedVersion: 2
-        x: 296
-        y: 349
-        width: 31
-        height: 35
+        x: 96
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 575a8968329cc7c40800000000000000
-      internalID: 5511501198413833589
+      spriteID: f6245138e4acf854a95de2558020b3cb
+      internalID: -1882557953
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_42
+      name: weezing_Shoot_d3_f3
       rect:
         serializedVersion: 2
-        x: 345
-        y: 349
-        width: 31
-        height: 35
+        x: 144
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 55246392e2fd29570800000000000000
-      internalID: 8472079238390235733
+      spriteID: 8502411d2035c0748986c96e5752bafd
+      internalID: 1732390615
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_43
+      name: weezing_Shoot_d3_f4
       rect:
         serializedVersion: 2
-        x: 393
-        y: 346
-        width: 34
-        height: 34
+        x: 192
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5aec57700c05565e0800000000000000
-      internalID: -1917037280687173979
+      spriteID: 4aa73d4df14d9494db50d67e98ea900e
+      internalID: -264958269
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_44
+      name: weezing_Shoot_d3_f5
       rect:
         serializedVersion: 2
-        x: 451
-        y: 351
-        width: 21
-        height: 25
+        x: 240
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8b7421feed471e4d0800000000000000
-      internalID: -3107073767066417224
+      spriteID: 1281ee7f725191842b3797b54344dd5c
+      internalID: 1709235268
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_45
+      name: weezing_Shoot_d3_f6
       rect:
         serializedVersion: 2
-        x: 499
-        y: 352
-        width: 21
-        height: 25
+        x: 288
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 83e259d6f59a358a0800000000000000
-      internalID: -6317519624945193416
+      spriteID: d22d1f7c0fe25d244a12a4145a249db6
+      internalID: 52469224
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_46
+      name: weezing_Shoot_d3_f7
       rect:
         serializedVersion: 2
-        x: 547
-        y: 351
-        width: 21
-        height: 25
+        x: 336
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3fcbafe845eb75370800000000000000
-      internalID: 8311320907720867059
+      spriteID: c16d1509c83ca9845ab77559ebc019ef
+      internalID: -958213313
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_47
+      name: weezing_Shoot_d3_f8
       rect:
         serializedVersion: 2
-        x: 595
-        y: 352
-        width: 21
-        height: 25
+        x: 384
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c25142c7d92becb20800000000000000
-      internalID: 3156656778295645484
+      spriteID: 112b347605ad34642804157b8ca2bbb7
+      internalID: 27939303
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_48
+      name: weezing_Shoot_d3_f9
       rect:
         serializedVersion: 2
-        x: 28
-        y: 346
-        width: 7
-        height: 6
+        x: 432
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8f432de50eb61910800000000000000
-      internalID: 1807841233098461067
+      spriteID: db784897a6ab3c14383b7ed5f7225219
+      internalID: 1737871803
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_49
+      name: weezing_Shoot_d3_f10
       rect:
         serializedVersion: 2
-        x: 8
-        y: 286
-        width: 31
-        height: 28
+        x: 480
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 688573aa89f3068f0800000000000000
-      internalID: -549369229615867770
+      spriteID: 278965269c18f394ba804022b2b37d49
+      internalID: 420779191
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_50
+      name: weezing_Shoot_d3_f11
       rect:
         serializedVersion: 2
-        x: 55
-        y: 284
-        width: 34
-        height: 32
+        x: 528
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e8a822d159742ec70800000000000000
-      internalID: 8998833711204174478
+      spriteID: 4a2f52777ef57d545bd9ce110e35795c
+      internalID: -841400742
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_51
+      name: weezing_Shoot_d3_f12
       rect:
         serializedVersion: 2
-        x: 103
-        y: 283
-        width: 34
-        height: 34
+        x: 576
+        y: 256
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 64defd46469c12a90800000000000000
-      internalID: -7340364484610888378
+      spriteID: 7aa4782f0fb4c054694850c442a2e1d5
+      internalID: 446224225
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_52
+      name: weezing_Shoot_d4_f0
       rect:
         serializedVersion: 2
-        x: 152
-        y: 287
-        width: 33
-        height: 30
+        x: 0
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00de5d67dbca825b0800000000000000
-      internalID: -5392870624033641216
+      spriteID: b460de796fa5e844088f1bb0e09b2e23
+      internalID: 1014909871
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_53
+      name: weezing_Shoot_d4_f1
       rect:
         serializedVersion: 2
-        x: 197
-        y: 284
-        width: 38
-        height: 35
+        x: 48
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c473b890c918366b0800000000000000
-      internalID: -5304253428937312436
+      spriteID: c511b005161ddbf41aca6abfda75a390
+      internalID: 894091525
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_54
+      name: weezing_Shoot_d4_f2
       rect:
         serializedVersion: 2
-        x: 246
-        y: 283
-        width: 38
-        height: 35
+        x: 96
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 62c122e391da76500800000000000000
-      internalID: 389470216719047718
+      spriteID: 2cee1e23697f0884dbc67449af00da87
+      internalID: 1729058967
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_55
+      name: weezing_Shoot_d4_f3
       rect:
         serializedVersion: 2
-        x: 293
-        y: 284
-        width: 38
-        height: 35
+        x: 144
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c3cc0fecca003caa0800000000000000
-      internalID: -6142064724596962244
+      spriteID: f9a439c5dd98d544681bda3d9cb9cf33
+      internalID: -1361167751
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_56
+      name: weezing_Shoot_d4_f4
       rect:
         serializedVersion: 2
-        x: 342
-        y: 283
-        width: 38
-        height: 35
+        x: 192
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b611e3c80127ae970800000000000000
-      internalID: 8784959438537494891
+      spriteID: 505d83950fb517a42a31f0e4b37f5659
+      internalID: 753170280
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_57
+      name: weezing_Shoot_d4_f5
       rect:
         serializedVersion: 2
-        x: 394
-        y: 283
-        width: 34
-        height: 34
+        x: 240
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ff321a75a25910d00800000000000000
-      internalID: 937194206561117183
+      spriteID: 411034e1c153dd74582628c41dcc9989
+      internalID: 1314931144
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_58
+      name: weezing_Shoot_d4_f6
       rect:
         serializedVersion: 2
-        x: 447
-        y: 291
-        width: 27
-        height: 25
+        x: 288
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fcb40768140ffbd50800000000000000
-      internalID: 6755382130298080207
+      spriteID: 9a152ef3170dfa041b2cdf99ae7dbc23
+      internalID: -1662994421
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_59
+      name: weezing_Shoot_d4_f7
       rect:
         serializedVersion: 2
-        x: 496
-        y: 290
-        width: 27
-        height: 25
+        x: 336
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f0110c27ff224fa50800000000000000
-      internalID: 6553901838268109071
+      spriteID: f1551dfd083d1274bb30a16ca567af71
+      internalID: -1527587450
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_60
+      name: weezing_Shoot_d4_f8
       rect:
         serializedVersion: 2
-        x: 543
-        y: 291
-        width: 27
-        height: 25
+        x: 384
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1517086e0366b7390800000000000000
-      internalID: -7819543967787093679
+      spriteID: 7da551a3eb65e85409543733b597b910
+      internalID: 1730978838
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_61
+      name: weezing_Shoot_d4_f9
       rect:
         serializedVersion: 2
-        x: 592
-        y: 290
-        width: 27
-        height: 25
+        x: 432
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c4b30d93d8d50fc40800000000000000
-      internalID: 5544034002434800460
+      spriteID: 648f723fa6f638341a37f419d21d79bf
+      internalID: -1945090020
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_62
+      name: weezing_Shoot_d4_f10
       rect:
         serializedVersion: 2
-        x: 14
-        y: 284
-        width: 6
-        height: 6
+        x: 480
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 49d5e595aa5e34b10800000000000000
-      internalID: 1964666382270225812
+      spriteID: 30f276afc6e884a4ea207498b2bf0ce5
+      internalID: 653804614
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_63
+      name: weezing_Shoot_d4_f11
       rect:
         serializedVersion: 2
-        x: 33
-        y: 284
-        width: 7
-        height: 6
+        x: 528
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 576919e53cbf5ca00800000000000000
-      internalID: 776303327315072629
+      spriteID: e783b52e2a44ea24e8e0b74856e25d4b
+      internalID: 1003386711
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_64
+      name: weezing_Shoot_d4_f12
       rect:
         serializedVersion: 2
-        x: 79
-        y: 283
-        width: 8
-        height: 6
+        x: 576
+        y: 192
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f233f7f8edb2c8ef0800000000000000
-      internalID: -104660456446151889
+      spriteID: 50be33b194ffc014a8f7ead5d934d9ad
+      internalID: 864562279
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_65
+      name: weezing_Shoot_d5_f0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 215
-        width: 34
-        height: 30
+        x: 0
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d37a2db775d6b9aa0800000000000000
-      internalID: -6153204243364665539
+      spriteID: 5691685eb879a3a4ba509584e085de8f
+      internalID: -448061829
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_66
+      name: weezing_Shoot_d5_f1
       rect:
         serializedVersion: 2
-        x: 19
-        y: 241
-        width: 9
-        height: 7
+        x: 48
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2058315eb1cbb7210800000000000000
-      internalID: 1331864942811514114
+      spriteID: 90ca642b5a5d0744cbae806e7978564a
+      internalID: -1725521109
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_67
+      name: weezing_Shoot_d5_f2
       rect:
         serializedVersion: 2
-        x: 55
-        y: 214
-        width: 34
-        height: 34
+        x: 96
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5f8e1ea000bfa970800000000000000
-      internalID: 8768420516481371996
+      spriteID: 892b1a7bd56f7e0418ac8bbaad130522
+      internalID: 626428410
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_68
+      name: weezing_Shoot_d5_f3
       rect:
         serializedVersion: 2
-        x: 72
-        y: 242
-        width: 6
-        height: 6
+        x: 144
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9573d0ede49892320800000000000000
-      internalID: 2533707237198477145
+      spriteID: b748ff807baa57c41bc66e6220c324a2
+      internalID: 1838326919
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_69
+      name: weezing_Shoot_d5_f4
       rect:
         serializedVersion: 2
-        x: 103
-        y: 213
-        width: 34
-        height: 34
+        x: 192
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c11af631b3b15c590800000000000000
-      internalID: -7654682051103186660
+      spriteID: c5b5044e05a02114e95bc758ce759dce
+      internalID: -296127290
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_70
+      name: weezing_Shoot_d5_f5
       rect:
         serializedVersion: 2
-        x: 150
-        y: 217
-        width: 35
-        height: 25
+        x: 240
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ce09da866fb1ec9c0800000000000000
-      internalID: -3905153081751531284
+      spriteID: 09903c45f1edd704b8d2484fb99243c0
+      internalID: 2016346355
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_71
+      name: weezing_Shoot_d5_f6
       rect:
         serializedVersion: 2
-        x: 194
-        y: 214
-        width: 41
-        height: 29
+        x: 288
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4e1588d2e8db60c60800000000000000
-      internalID: 7784117424303395300
+      spriteID: c4229d4effff3224892fc431c137ca67
+      internalID: -930312497
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_72
+      name: weezing_Shoot_d5_f7
       rect:
         serializedVersion: 2
-        x: 243
-        y: 214
-        width: 41
-        height: 29
+        x: 336
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6936bc945fa0310f0800000000000000
-      internalID: -1147561431428013162
+      spriteID: fcdd18ecaf8c36849b53c07aa0fc42e5
+      internalID: 1717803494
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_73
+      name: weezing_Shoot_d5_f8
       rect:
         serializedVersion: 2
-        x: 290
-        y: 214
-        width: 41
-        height: 29
+        x: 384
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a539ef6205a808580800000000000000
-      internalID: -8826903192789937318
+      spriteID: 6b327fb40f3ad8343b7d8f5173c336f3
+      internalID: 563518390
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_74
+      name: weezing_Shoot_d5_f9
       rect:
         serializedVersion: 2
-        x: 339
-        y: 214
-        width: 41
-        height: 29
+        x: 432
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: aa0c56d049f40a8d0800000000000000
-      internalID: -2837180267944886102
+      spriteID: 283af9702178bcf46a0f4103d526f3c7
+      internalID: 972637099
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_75
+      name: weezing_Shoot_d5_f10
       rect:
         serializedVersion: 2
-        x: 391
-        y: 218
-        width: 34
-        height: 34
+        x: 480
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b123a1e6f13dbcc10800000000000000
-      internalID: 2074984185278902811
+      spriteID: c4a2d576b21716c4aa7d17aa3d237c65
+      internalID: 1492097406
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_76
+      name: weezing_Shoot_d5_f11
       rect:
         serializedVersion: 2
-        x: 443
-        y: 228
-        width: 29
-        height: 21
+        x: 528
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4ffe01008823f8290800000000000000
-      internalID: -7886028862804398092
+      spriteID: da5ef1e16c25953428f6f526cbd249db
+      internalID: 1560853105
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_77
+      name: weezing_Shoot_d5_f12
       rect:
         serializedVersion: 2
-        x: 490
-        y: 228
-        width: 29
-        height: 21
+        x: 576
+        y: 128
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd7e1404eb7406ae0800000000000000
-      internalID: -1558166588622772260
+      spriteID: 85db434ff5cd63341a214992ef46ecc2
+      internalID: 1819757036
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_78
+      name: weezing_Shoot_d6_f0
       rect:
         serializedVersion: 2
-        x: 539
-        y: 228
-        width: 29
-        height: 21
+        x: 0
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a78f386a92d136d60800000000000000
-      internalID: 7882175837553031290
+      spriteID: ddabec672121400409ccf2989763a1f0
+      internalID: 2029364554
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_79
+      name: weezing_Shoot_d6_f1
       rect:
         serializedVersion: 2
-        x: 586
-        y: 228
-        width: 29
-        height: 21
+        x: 48
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c2388f15f19abaa80800000000000000
-      internalID: -8454477923473652948
+      spriteID: fc148806cd76271498713fccb17143a1
+      internalID: 1292625801
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_80
+      name: weezing_Shoot_d6_f2
       rect:
         serializedVersion: 2
-        x: 11
-        y: 158
-        width: 28
-        height: 29
+        x: 96
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7216e2b97a84fbb00800000000000000
-      internalID: 846475139669188903
+      spriteID: a65292770c5767e41a062621e9fabac4
+      internalID: -1890381631
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_81
+      name: weezing_Shoot_d6_f3
       rect:
         serializedVersion: 2
-        x: 57
-        y: 155
-        width: 32
-        height: 33
+        x: 144
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ca6a1670207a2b530800000000000000
-      internalID: 3869338657020290732
+      spriteID: a09f208fe33efe24d8a1d02428dccc97
+      internalID: 2107721743
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_82
+      name: weezing_Shoot_d6_f4
       rect:
         serializedVersion: 2
-        x: 66
-        y: 181
-        width: 7
-        height: 6
+        x: 192
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4f8e8b93dc65914c0800000000000000
-      internalID: -4316323328421205772
+      spriteID: d6cac603d22300a4899cb8d24057b0c0
+      internalID: -1907715624
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_83
+      name: weezing_Shoot_d6_f5
       rect:
         serializedVersion: 2
-        x: 105
-        y: 155
-        width: 32
-        height: 34
+        x: 240
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec13cd9283afe6c80800000000000000
-      internalID: -8327443541834059314
+      spriteID: 219e780a31911cf479d77492cfaf568c
+      internalID: 1419365622
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_84
+      name: weezing_Shoot_d6_f6
       rect:
         serializedVersion: 2
-        x: 153
-        y: 162
-        width: 28
-        height: 25
+        x: 288
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5b89b5a56b574ef0800000000000000
-      internalID: -124029972599174305
+      spriteID: 141d9b0fbb5aa8d43b3f1f977b8dc919
+      internalID: -1544633122
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_85
+      name: weezing_Shoot_d6_f7
       rect:
         serializedVersion: 2
-        x: 198
-        y: 160
-        width: 33
-        height: 27
+        x: 336
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fac3743611d9a2e20800000000000000
-      internalID: 3326643972772150447
+      spriteID: fc0632670727d0d468e08ad779a9a762
+      internalID: 385836426
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_86
+      name: weezing_Shoot_d6_f8
       rect:
         serializedVersion: 2
-        x: 245
-        y: 159
-        width: 33
-        height: 27
+        x: 384
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5590e643455459610800000000000000
-      internalID: 1627283068323498325
+      spriteID: 607294be15e37f644966b855fd3e7ede
+      internalID: 1630938756
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_87
+      name: weezing_Shoot_d6_f9
       rect:
         serializedVersion: 2
-        x: 294
-        y: 160
-        width: 33
-        height: 27
+        x: 432
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 990366066c8786ce0800000000000000
-      internalID: -1411745689764482919
+      spriteID: 89c2df309e341e94191260d95ce664d7
+      internalID: 348089433
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_88
+      name: weezing_Shoot_d6_f10
       rect:
         serializedVersion: 2
-        x: 341
-        y: 159
-        width: 33
-        height: 27
+        x: 480
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a03c2f0fafaf9ac80800000000000000
-      internalID: -8310835681644330230
+      spriteID: fea97763330e20741b406761ce32d8dd
+      internalID: -443710463
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_89
+      name: weezing_Shoot_d6_f11
       rect:
         serializedVersion: 2
-        x: 390
-        y: 155
-        width: 32
-        height: 34
+        x: 528
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dcb6c100983ca1400800000000000000
-      internalID: 295763718725987277
+      spriteID: 94c3f348e039703449bfd36df02d8351
+      internalID: -1052984224
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_90
+      name: weezing_Shoot_d6_f12
       rect:
         serializedVersion: 2
-        x: 440
-        y: 165
-        width: 24
-        height: 19
+        x: 576
+        y: 64
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3b982da74a4f763b0800000000000000
-      internalID: -5519173831046821453
+      spriteID: 67ecfe0384544c443ab4e90f70ec4971
+      internalID: -118781570
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_91
+      name: weezing_Shoot_d7_f0
       rect:
         serializedVersion: 2
-        x: 487
-        y: 164
-        width: 24
-        height: 19
+        x: 0
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b374681905f372a30800000000000000
-      internalID: 4190387593562965819
+      spriteID: 5cb4b3528d6fc5f49876df0e47c6f290
+      internalID: 862064744
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_92
+      name: weezing_Shoot_d7_f1
       rect:
         serializedVersion: 2
-        x: 536
-        y: 165
-        width: 24
-        height: 19
+        x: 48
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3be06a31e3bc2bee0800000000000000
-      internalID: -1246710679350145357
+      spriteID: 97762cf6ff80cb542a25ce625c938284
+      internalID: -1849808715
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_93
+      name: weezing_Shoot_d7_f2
       rect:
         serializedVersion: 2
-        x: 583
-        y: 164
-        width: 24
-        height: 19
+        x: 96
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: eb96280e884e4ff60800000000000000
-      internalID: 8067324109060729278
+      spriteID: 277a6a8673fceaf46b82f1cf0918e36e
+      internalID: 267786035
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_94
+      name: weezing_Shoot_d7_f3
       rect:
         serializedVersion: 2
-        x: 12
-        y: 156
-        width: 7
-        height: 7
+        x: 144
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f41fff972d7a7a460800000000000000
-      internalID: 7252950247335260495
+      spriteID: 0a50079282c2fdb4abd98e214daaf519
+      internalID: 1607888766
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_95
+      name: weezing_Shoot_d7_f4
       rect:
         serializedVersion: 2
-        x: 11
-        y: 96
-        width: 27
-        height: 27
+        x: 192
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6a1f234778874b760800000000000000
-      internalID: 7472730204879909286
+      spriteID: 85e72283769df854da27b9880a63cd76
+      internalID: 1453272326
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_96
+      name: weezing_Shoot_d7_f5
       rect:
         serializedVersion: 2
-        x: 31
-        y: 95
-        width: 6
-        height: 7
+        x: 240
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f76c130236eb07990800000000000000
-      internalID: -7390197655563811201
+      spriteID: 817019251be10064489652689f32b27b
+      internalID: 1909567300
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_97
+      name: weezing_Shoot_d7_f6
       rect:
         serializedVersion: 2
-        x: 56
-        y: 90
-        width: 31
-        height: 34
+        x: 288
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7c61ffdff780b13a0800000000000000
-      internalID: -6693747075340888377
+      spriteID: f3d31c2452c7e2440bf8b614ee240a83
+      internalID: -836047176
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_98
+      name: weezing_Shoot_d7_f7
       rect:
         serializedVersion: 2
-        x: 103
-        y: 91
-        width: 33
-        height: 34
+        x: 336
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 61e00b11291a28970800000000000000
-      internalID: 8755738274295713302
+      spriteID: 341a75bd55ced1444992d54eda2fac5b
+      internalID: -1752578901
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_99
+      name: weezing_Shoot_d7_f8
       rect:
         serializedVersion: 2
-        x: 153
-        y: 97
-        width: 31
-        height: 25
+        x: 384
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c212826c35044a150800000000000000
-      internalID: 5882897741803692332
+      spriteID: f95ffe982232aa745be70c2ab000e4f6
+      internalID: -247771613
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_100
+      name: weezing_Shoot_d7_f9
       rect:
         serializedVersion: 2
-        x: 198
-        y: 94
-        width: 35
-        height: 28
+        x: 432
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 92b7773ab096ab520800000000000000
-      internalID: 2718600823779588905
+      spriteID: a86dab4f6cfb3be4eb97033fc6195408
+      internalID: 1631067310
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_101
+      name: weezing_Shoot_d7_f10
       rect:
         serializedVersion: 2
-        x: 245
-        y: 94
-        width: 35
-        height: 28
+        x: 480
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 26e4c76f53b2d4910800000000000000
-      internalID: 1823160934923521634
+      spriteID: a8783d590a3cbe140874f97f25a4e26a
+      internalID: 790851616
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_102
+      name: weezing_Shoot_d7_f11
       rect:
         serializedVersion: 2
-        x: 294
-        y: 94
-        width: 35
-        height: 28
+        x: 528
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 64106ecf7eaafc8c0800000000000000
-      internalID: -3976772032587759290
+      spriteID: fcc7459590dc4a04a9314e11e25ed827
+      internalID: -478202858
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_103
+      name: weezing_Shoot_d7_f12
       rect:
         serializedVersion: 2
-        x: 341
-        y: 94
-        width: 35
-        height: 28
+        x: 576
+        y: 0
+        width: 48
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ed611a4c5668ca460800000000000000
-      internalID: 7254320871435736798
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_104
-      rect:
-        serializedVersion: 2
-        x: 389
-        y: 90
-        width: 33
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c951146ae4a4d2eb0800000000000000
-      internalID: -4743053130894076516
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_105
-      rect:
-        serializedVersion: 2
-        x: 440
-        y: 97
-        width: 25
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8bebc46c316c4c630800000000000000
-      internalID: 3946496961716993720
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_106
-      rect:
-        serializedVersion: 2
-        x: 488
-        y: 98
-        width: 25
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 31b5293e2b10130f0800000000000000
-      internalID: -1139127362914198765
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_107
-      rect:
-        serializedVersion: 2
-        x: 536
-        y: 97
-        width: 25
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 899b8e128dccd1a60800000000000000
-      internalID: 7646492970998872472
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_108
-      rect:
-        serializedVersion: 2
-        x: 584
-        y: 98
-        width: 25
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 34869c45d006a9ec0800000000000000
-      internalID: -3559426945109628861
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_109
-      rect:
-        serializedVersion: 2
-        x: 22
-        y: 90
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f4cd0722e8ce954b0800000000000000
-      internalID: -5451065778747941809
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_110
-      rect:
-        serializedVersion: 2
-        x: 9
-        y: 29
-        width: 32
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 67d7ada5f38add5f0800000000000000
-      internalID: -730242574503477898
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_111
-      rect:
-        serializedVersion: 2
-        x: 18
-        y: 52
-        width: 12
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ee9b444356d17edb0800000000000000
-      internalID: -4762805760415188498
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_112
-      rect:
-        serializedVersion: 2
-        x: 55
-        y: 27
-        width: 34
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cc44634bb9d2e86b0800000000000000
-      internalID: -5292242365347117876
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_113
-      rect:
-        serializedVersion: 2
-        x: 103
-        y: 27
-        width: 34
-        height: 33
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 472ae78ccdfc3b450800000000000000
-      internalID: 6103450467180651124
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_114
-      rect:
-        serializedVersion: 2
-        x: 148
-        y: 32
-        width: 39
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2a6b2cd8859b66220800000000000000
-      internalID: 2478872434900645538
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_115
-      rect:
-        serializedVersion: 2
-        x: 194
-        y: 30
-        width: 43
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8836007948f5862a0800000000000000
-      internalID: -6744035418913610872
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_116
-      rect:
-        serializedVersion: 2
-        x: 241
-        y: 31
-        width: 43
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 55b6ae5d18d047670800000000000000
-      internalID: 8535462045064784725
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_117
-      rect:
-        serializedVersion: 2
-        x: 290
-        y: 30
-        width: 43
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c4ec0649f3f3bcd80800000000000000
-      internalID: -8229414351784587700
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_118
-      rect:
-        serializedVersion: 2
-        x: 337
-        y: 31
-        width: 43
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0abffa6eb6ed82640800000000000000
-      internalID: 5055535136736541600
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_119
-      rect:
-        serializedVersion: 2
-        x: 387
-        y: 24
-        width: 34
-        height: 33
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a845a852fd2b00790800000000000000
-      internalID: -7565850702505159542
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_120
-      rect:
-        serializedVersion: 2
-        x: 26
-        y: 27
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 89391c2507b70a120800000000000000
-      internalID: 2423072321880298392
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_121
-      rect:
-        serializedVersion: 2
-        x: 435
-        y: 30
-        width: 30
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7bcc301471dc99f00800000000000000
-      internalID: 1124155081764359351
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_122
-      rect:
-        serializedVersion: 2
-        x: 484
-        y: 29
-        width: 30
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2fce7750511dd8e90800000000000000
-      internalID: -7021726355784471310
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_123
-      rect:
-        serializedVersion: 2
-        x: 531
-        y: 30
-        width: 30
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e3d3a0fd231a69ed0800000000000000
-      internalID: -2407559710920524482
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Shoot-Anim_124
-      rect:
-        serializedVersion: 2
-        x: 580
-        y: 29
-        width: 30
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7da3bfb07e5d73f10800000000000000
-      internalID: 2249501727210027735
+      spriteID: 664618351550bf84b9e9dfdf963cfaff
+      internalID: -1142997727
       vertices: []
       indices: 
       edges: []
@@ -3238,7 +2789,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: be1ea090875e6e648827609e7bc1f457
     internalID: 0
     vertices: []
     indices: 
@@ -3248,131 +2799,110 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shoot-Anim_0: -3384586819210364289
-      Shoot-Anim_1: -5801578410851538803
-      Shoot-Anim_10: -2381519067880806184
-      Shoot-Anim_100: 2718600823779588905
-      Shoot-Anim_101: 1823160934923521634
-      Shoot-Anim_102: -3976772032587759290
-      Shoot-Anim_103: 7254320871435736798
-      Shoot-Anim_104: -4743053130894076516
-      Shoot-Anim_105: 3946496961716993720
-      Shoot-Anim_106: -1139127362914198765
-      Shoot-Anim_107: 7646492970998872472
-      Shoot-Anim_108: -3559426945109628861
-      Shoot-Anim_109: -5451065778747941809
-      Shoot-Anim_11: -3093633348625514728
-      Shoot-Anim_110: -730242574503477898
-      Shoot-Anim_111: -4762805760415188498
-      Shoot-Anim_112: -5292242365347117876
-      Shoot-Anim_113: 6103450467180651124
-      Shoot-Anim_114: 2478872434900645538
-      Shoot-Anim_115: -6744035418913610872
-      Shoot-Anim_116: 8535462045064784725
-      Shoot-Anim_117: -8229414351784587700
-      Shoot-Anim_118: 5055535136736541600
-      Shoot-Anim_119: -7565850702505159542
-      Shoot-Anim_12: -4272973820352523883
-      Shoot-Anim_120: 2423072321880298392
-      Shoot-Anim_121: 1124155081764359351
-      Shoot-Anim_122: -7021726355784471310
-      Shoot-Anim_123: -2407559710920524482
-      Shoot-Anim_124: 2249501727210027735
-      Shoot-Anim_13: 956279527475647912
-      Shoot-Anim_14: -5024157266320999329
-      Shoot-Anim_15: 4348823155784810911
-      Shoot-Anim_16: -8328096745056726840
-      Shoot-Anim_17: -7720615435101543419
-      Shoot-Anim_18: 435628763982116093
-      Shoot-Anim_19: 784097534554289888
-      Shoot-Anim_2: 2814634840575591994
-      Shoot-Anim_20: -3517191255773290281
-      Shoot-Anim_21: 6700019984155023460
-      Shoot-Anim_22: 3958307364648208130
-      Shoot-Anim_23: 1938456851098417074
-      Shoot-Anim_24: -8690479145730305734
-      Shoot-Anim_25: -3984332885997131676
-      Shoot-Anim_26: 5260890361149926409
-      Shoot-Anim_27: -574930240285284554
-      Shoot-Anim_28: -8629952454582684458
-      Shoot-Anim_29: -834015776214983811
-      Shoot-Anim_3: 4985456632395234691
-      Shoot-Anim_30: 5179037328297318565
-      Shoot-Anim_31: 2284829026829045803
-      Shoot-Anim_32: -1260880115136083229
-      Shoot-Anim_33: -4301172035161035806
-      Shoot-Anim_34: 1139100989800690940
-      Shoot-Anim_35: 2462425116263458757
-      Shoot-Anim_36: 804744999948457887
-      Shoot-Anim_37: -6069207566992380976
-      Shoot-Anim_38: 3978062953010386585
-      Shoot-Anim_39: -3901028581652890542
-      Shoot-Anim_4: -8246523010642919062
-      Shoot-Anim_40: -926540725540300164
-      Shoot-Anim_41: 5511501198413833589
-      Shoot-Anim_42: 8472079238390235733
-      Shoot-Anim_43: -1917037280687173979
-      Shoot-Anim_44: -3107073767066417224
-      Shoot-Anim_45: -6317519624945193416
-      Shoot-Anim_46: 8311320907720867059
-      Shoot-Anim_47: 3156656778295645484
-      Shoot-Anim_48: 1807841233098461067
-      Shoot-Anim_49: -549369229615867770
-      Shoot-Anim_5: 5190055081072813553
-      Shoot-Anim_50: 8998833711204174478
-      Shoot-Anim_51: -7340364484610888378
-      Shoot-Anim_52: -5392870624033641216
-      Shoot-Anim_53: -5304253428937312436
-      Shoot-Anim_54: 389470216719047718
-      Shoot-Anim_55: -6142064724596962244
-      Shoot-Anim_56: 8784959438537494891
-      Shoot-Anim_57: 937194206561117183
-      Shoot-Anim_58: 6755382130298080207
-      Shoot-Anim_59: 6553901838268109071
-      Shoot-Anim_6: 3684805424997142856
-      Shoot-Anim_60: -7819543967787093679
-      Shoot-Anim_61: 5544034002434800460
-      Shoot-Anim_62: 1964666382270225812
-      Shoot-Anim_63: 776303327315072629
-      Shoot-Anim_64: -104660456446151889
-      Shoot-Anim_65: -6153204243364665539
-      Shoot-Anim_66: 1331864942811514114
-      Shoot-Anim_67: 8768420516481371996
-      Shoot-Anim_68: 2533707237198477145
-      Shoot-Anim_69: -7654682051103186660
-      Shoot-Anim_7: -6558645695815182079
-      Shoot-Anim_70: -3905153081751531284
-      Shoot-Anim_71: 7784117424303395300
-      Shoot-Anim_72: -1147561431428013162
-      Shoot-Anim_73: -8826903192789937318
-      Shoot-Anim_74: -2837180267944886102
-      Shoot-Anim_75: 2074984185278902811
-      Shoot-Anim_76: -7886028862804398092
-      Shoot-Anim_77: -1558166588622772260
-      Shoot-Anim_78: 7882175837553031290
-      Shoot-Anim_79: -8454477923473652948
-      Shoot-Anim_8: -3908728534880072015
-      Shoot-Anim_80: 846475139669188903
-      Shoot-Anim_81: 3869338657020290732
-      Shoot-Anim_82: -4316323328421205772
-      Shoot-Anim_83: -8327443541834059314
-      Shoot-Anim_84: -124029972599174305
-      Shoot-Anim_85: 3326643972772150447
-      Shoot-Anim_86: 1627283068323498325
-      Shoot-Anim_87: -1411745689764482919
-      Shoot-Anim_88: -8310835681644330230
-      Shoot-Anim_89: 295763718725987277
-      Shoot-Anim_9: -6241020388797291846
-      Shoot-Anim_90: -5519173831046821453
-      Shoot-Anim_91: 4190387593562965819
-      Shoot-Anim_92: -1246710679350145357
-      Shoot-Anim_93: 8067324109060729278
-      Shoot-Anim_94: 7252950247335260495
-      Shoot-Anim_95: 7472730204879909286
-      Shoot-Anim_96: -7390197655563811201
-      Shoot-Anim_97: -6693747075340888377
-      Shoot-Anim_98: 8755738274295713302
-      Shoot-Anim_99: 5882897741803692332
+      weezing_Shoot_d0_f0: -1478010953
+      weezing_Shoot_d0_f1: -454627219
+      weezing_Shoot_d0_f10: -878381911
+      weezing_Shoot_d0_f11: 1234394733
+      weezing_Shoot_d0_f12: 392057593
+      weezing_Shoot_d0_f2: -637304271
+      weezing_Shoot_d0_f3: 2035960455
+      weezing_Shoot_d0_f4: -2100009595
+      weezing_Shoot_d0_f5: 2021976651
+      weezing_Shoot_d0_f6: 1766888360
+      weezing_Shoot_d0_f7: 1980478379
+      weezing_Shoot_d0_f8: 1293419118
+      weezing_Shoot_d0_f9: -337510774
+      weezing_Shoot_d1_f0: 122402300
+      weezing_Shoot_d1_f1: -706359099
+      weezing_Shoot_d1_f10: 353157516
+      weezing_Shoot_d1_f11: -994154987
+      weezing_Shoot_d1_f12: -863643532
+      weezing_Shoot_d1_f2: 1169283712
+      weezing_Shoot_d1_f3: -1470739012
+      weezing_Shoot_d1_f4: 1815670888
+      weezing_Shoot_d1_f5: -1782928679
+      weezing_Shoot_d1_f6: -1734029578
+      weezing_Shoot_d1_f7: -56995410
+      weezing_Shoot_d1_f8: 719550173
+      weezing_Shoot_d1_f9: -97132202
+      weezing_Shoot_d2_f0: -1982144582
+      weezing_Shoot_d2_f1: 1685129851
+      weezing_Shoot_d2_f10: -1842716507
+      weezing_Shoot_d2_f11: -280462529
+      weezing_Shoot_d2_f12: -1598670986
+      weezing_Shoot_d2_f2: 1145444528
+      weezing_Shoot_d2_f3: -224697692
+      weezing_Shoot_d2_f4: -1624263009
+      weezing_Shoot_d2_f5: 1936425418
+      weezing_Shoot_d2_f6: 1956866508
+      weezing_Shoot_d2_f7: 2088000069
+      weezing_Shoot_d2_f8: -1994209007
+      weezing_Shoot_d2_f9: -1629305366
+      weezing_Shoot_d3_f0: -1840629513
+      weezing_Shoot_d3_f1: 703366720
+      weezing_Shoot_d3_f10: 420779191
+      weezing_Shoot_d3_f11: -841400742
+      weezing_Shoot_d3_f12: 446224225
+      weezing_Shoot_d3_f2: -1882557953
+      weezing_Shoot_d3_f3: 1732390615
+      weezing_Shoot_d3_f4: -264958269
+      weezing_Shoot_d3_f5: 1709235268
+      weezing_Shoot_d3_f6: 52469224
+      weezing_Shoot_d3_f7: -958213313
+      weezing_Shoot_d3_f8: 27939303
+      weezing_Shoot_d3_f9: 1737871803
+      weezing_Shoot_d4_f0: 1014909871
+      weezing_Shoot_d4_f1: 894091525
+      weezing_Shoot_d4_f10: 653804614
+      weezing_Shoot_d4_f11: 1003386711
+      weezing_Shoot_d4_f12: 864562279
+      weezing_Shoot_d4_f2: 1729058967
+      weezing_Shoot_d4_f3: -1361167751
+      weezing_Shoot_d4_f4: 753170280
+      weezing_Shoot_d4_f5: 1314931144
+      weezing_Shoot_d4_f6: -1662994421
+      weezing_Shoot_d4_f7: -1527587450
+      weezing_Shoot_d4_f8: 1730978838
+      weezing_Shoot_d4_f9: -1945090020
+      weezing_Shoot_d5_f0: -448061829
+      weezing_Shoot_d5_f1: -1725521109
+      weezing_Shoot_d5_f10: 1492097406
+      weezing_Shoot_d5_f11: 1560853105
+      weezing_Shoot_d5_f12: 1819757036
+      weezing_Shoot_d5_f2: 626428410
+      weezing_Shoot_d5_f3: 1838326919
+      weezing_Shoot_d5_f4: -296127290
+      weezing_Shoot_d5_f5: 2016346355
+      weezing_Shoot_d5_f6: -930312497
+      weezing_Shoot_d5_f7: 1717803494
+      weezing_Shoot_d5_f8: 563518390
+      weezing_Shoot_d5_f9: 972637099
+      weezing_Shoot_d6_f0: 2029364554
+      weezing_Shoot_d6_f1: 1292625801
+      weezing_Shoot_d6_f10: -443710463
+      weezing_Shoot_d6_f11: -1052984224
+      weezing_Shoot_d6_f12: -118781570
+      weezing_Shoot_d6_f2: -1890381631
+      weezing_Shoot_d6_f3: 2107721743
+      weezing_Shoot_d6_f4: -1907715624
+      weezing_Shoot_d6_f5: 1419365622
+      weezing_Shoot_d6_f6: -1544633122
+      weezing_Shoot_d6_f7: 385836426
+      weezing_Shoot_d6_f8: 1630938756
+      weezing_Shoot_d6_f9: 348089433
+      weezing_Shoot_d7_f0: 862064744
+      weezing_Shoot_d7_f1: -1849808715
+      weezing_Shoot_d7_f10: 790851616
+      weezing_Shoot_d7_f11: -478202858
+      weezing_Shoot_d7_f12: -1142997727
+      weezing_Shoot_d7_f2: 267786035
+      weezing_Shoot_d7_f3: 1607888766
+      weezing_Shoot_d7_f4: 1453272326
+      weezing_Shoot_d7_f5: 1909567300
+      weezing_Shoot_d7_f6: -836047176
+      weezing_Shoot_d7_f7: -1752578901
+      weezing_Shoot_d7_f8: -247771613
+      weezing_Shoot_d7_f9: 1631067310
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

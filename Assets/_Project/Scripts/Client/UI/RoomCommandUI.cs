@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using UnityEngine;
 using PokeChess.Core.Match;
@@ -75,7 +75,7 @@ namespace PokeChess.Client.UI
             if(unit?.id==selectedOnlineUnit){selectedOnlineUnit=null;return;}
             SendOnline(MatchCommandKind.Move,c=>{c.unitId=selectedOnlineUnit;c.destination=kind;c.column=column;c.row=row;c.bench=bench;});
         }
-        private static string UnitCaption(OwnerUnit unit)=>unit==null?"":unit.definitionId.Substring(0,Math.Min(9,unit.definitionId.Length))+" R"+unit.rank;
+        private static string UnitCaption(PublicBenchUnit unit)=>unit==null?"":unit.definitionId.Substring(0,Math.Min(9,unit.definitionId.Length))+" R"+unit.rank;
         private void UpdateOnlineCommandUI(OnlineConnection service)
         {
             if(!onlineMatchPanel.activeSelf)return;var state=service.LocalMatchState;
@@ -93,9 +93,9 @@ namespace PokeChess.Client.UI
             onlineLock.GetComponentInChildren<UnityEngine.UI.Text>().text=state?.locked==true?"Unlock":"Lock";
             if(selectedOnlineUnit!=null&&state!=null&&!state.units.Any(u=>u.id==selectedOnlineUnit))selectedOnlineUnit=null;
             for(int i=0;i<28;i++){int col=i%7,row=i/7;var unit=observed?.board.FirstOrDefault(u=>u.column==col&&u.row==row);onlineBoard[i].interactable=preparation&&myBoard;onlineBoard[i].GetComponentInChildren<UnityEngine.UI.Text>().text=unit==null?col+","+row:unit.definitionId.Substring(0,Math.Min(9,unit.definitionId.Length))+" R"+unit.rank+(unit.items.Length>0?" +"+unit.items.Length:"");}
-            for(int i=0;i<9;i++){int slot=i;var unit=state?.units.FirstOrDefault(u=>u.placement==PlacementKind.Bench&&u.bench==slot);onlineBench[i].interactable=active&&myBoard;onlineBench[i].GetComponentInChildren<UnityEngine.UI.Text>().text=unit==null?"B"+i:UnitCaption(unit);}
+            for(int i=0;i<9;i++){int slot=i;var unit=observed?.bench?.FirstOrDefault(u=>u.bench==slot);onlineBench[i].interactable=active&&myBoard;onlineBench[i].GetComponentInChildren<UnityEngine.UI.Text>().text=unit==null?"B"+i:UnitCaption(unit);}
             onlineSelection.text=selectedOnlineUnit==null?"Select a unit, then a destination to move or swap.":"Selected: "+selectedOnlineUnit+" / Select destination or sell.";
-            onlineSell.interactable=preparation&&selectedOnlineUnit!=null;
+            onlineSell.interactable=preparation&&myBoard&&selectedOnlineUnit!=null;
             onlineActionStatus.text=service.StateSynchronized?(service.CommandFeedback??service.SyncFeedback):service.SyncFeedback??"Synchronizing state…";onlineRetry.gameObject.SetActive(pending);
             UpdateOnlineCombatUI(service);
         }

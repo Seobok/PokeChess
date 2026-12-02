@@ -59,6 +59,8 @@
 
 ### 실제 판정에 연결한 스킬 연출
 
+기술별 몸동작 개선을 위한 [모션 검수 도구·작업 현황](Documentation/AnimationReview/README.md)을 제공합니다. 사용자 검수의 선택 모션·핵심 프레임·충전/발사 구간·연타·이펙트 중지를 게임에 연결했으며 [전체 적용 결과와 검증 범위](Documentation/AnimationReview/Batch3_Results.md)를 기록했습니다.
+
 ![화염방사의 실제 적용 범위와 상태 표시](Documentation/Images/07-skill-visual.png)
 
 *EffectLab에서 리자몽 3성의 화염방사 범위와 화상 상태를 확인하는 장면입니다.*

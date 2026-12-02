@@ -298,7 +298,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -312,7 +312,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -336,7 +336,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -370,1941 +370,1954 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shoot-Anim_0
+      name: pidgeot_Shoot_d0_f0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 475
-        width: 25
-        height: 26
+        x: 0
+        y: 448
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f7a3f7168388701d0800000000000000
-      internalID: -3384586819210364289
+      spriteID: 7b0db96810722394c84df09a54643360
+      internalID: 1125714483
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_1
+      name: pidgeot_Shoot_d0_f1
       rect:
         serializedVersion: 2
         x: 32
-        y: 478
-        width: 31
-        height: 27
+        y: 448
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d886e946c27ac7fa0800000000000000
-      internalID: -5801578410851538803
+      spriteID: 1b45764e5a68dc343a954c7ad11a858f
+      internalID: 1800358146
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_2
+      name: pidgeot_Shoot_d0_f2
       rect:
         serializedVersion: 2
-        x: 67
-        y: 478
-        width: 25
-        height: 26
+        x: 64
+        y: 448
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a3642f499779f0720800000000000000
-      internalID: 2814634840575591994
+      spriteID: d11e4651f60b7374796224c3aa159967
+      internalID: 1386806623
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_3
+      name: pidgeot_Shoot_d0_f3
       rect:
         serializedVersion: 2
         x: 96
-        y: 481
-        width: 31
-        height: 27
+        y: 448
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38d7801a466ef2540800000000000000
-      internalID: 4985456632395234691
+      spriteID: afe77b8466dc8c343b6e128b5a3116f1
+      internalID: -325813970
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_4
+      name: pidgeot_Shoot_d0_f4
       rect:
         serializedVersion: 2
-        x: 131
-        y: 481
-        width: 25
-        height: 26
+        x: 128
+        y: 448
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a614b8683077e8d80800000000000000
-      internalID: -8246523010642919062
+      spriteID: 9d082c9d7f8e6a246921e3ef03785fdc
+      internalID: 1501489052
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_5
+      name: pidgeot_Shoot_d0_f5
       rect:
         serializedVersion: 2
         x: 160
-        y: 482
-        width: 31
-        height: 27
+        y: 448
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1f56e002997c60840800000000000000
-      internalID: 5190055081072813553
+      spriteID: 757d1485fc14f2d42a9c42a0a3895a77
+      internalID: -1472572220
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_6
+      name: pidgeot_Shoot_d0_f6
       rect:
         serializedVersion: 2
-        x: 195
-        y: 481
-        width: 25
-        height: 26
+        x: 192
+        y: 448
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8411367d20f032330800000000000000
-      internalID: 3684805424997142856
+      spriteID: 4fc2574729dd3ee49a9cfa3a4cc11102
+      internalID: 175977135
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_7
+      name: pidgeot_Shoot_d0_f7
       rect:
         serializedVersion: 2
         x: 224
-        y: 482
-        width: 31
-        height: 27
+        y: 448
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1099a452d720bf4a0800000000000000
-      internalID: -6558645695815182079
+      spriteID: 51acf454d381ab5459612fc2daefb4b1
+      internalID: 1785503544
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_8
+      name: pidgeot_Shoot_d0_f8
       rect:
         serializedVersion: 2
-        x: 259
-        y: 481
-        width: 25
-        height: 26
+        x: 256
+        y: 448
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1be4a0b5b1861c9c0800000000000000
-      internalID: -3908728534880072015
+      spriteID: fbfb6db6491f7394084def7a6f36a163
+      internalID: -1721365175
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_9
+      name: pidgeot_Shoot_d0_f9
       rect:
         serializedVersion: 2
-        x: 291
-        y: 479
-        width: 25
-        height: 26
+        x: 288
+        y: 448
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ab264c1d5017369a0800000000000000
-      internalID: -6241020388797291846
+      spriteID: 530102cb2fc55144292f971a7260c178
+      internalID: -656887850
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_10
+      name: pidgeot_Shoot_d0_f10
       rect:
         serializedVersion: 2
-        x: 323
-        y: 476
-        width: 25
-        height: 26
+        x: 320
+        y: 448
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8d8252d860523fed0800000000000000
-      internalID: -2381519067880806184
+      spriteID: 0c285f85b80ff17429d21426cc55fef5
+      internalID: 898863477
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_11
+      name: pidgeot_Shoot_d1_f0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 408
-        width: 28
-        height: 29
+        x: 0
+        y: 384
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 81fbfd53cd43115d0800000000000000
-      internalID: -3093633348625514728
+      spriteID: 3c8c1a63cc9a7d64ea0a3e95d4db7ea2
+      internalID: -1385019072
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_12
+      name: pidgeot_Shoot_d1_f1
       rect:
         serializedVersion: 2
-        x: 31
-        y: 414
-        width: 29
-        height: 28
+        x: 32
+        y: 384
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 591185713f853b4c0800000000000000
-      internalID: -4272973820352523883
+      spriteID: 463e74db5c7b7cd42ac917672cfcdc00
+      internalID: -11300111
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_13
+      name: pidgeot_Shoot_d1_f2
       rect:
         serializedVersion: 2
-        x: 66
-        y: 411
-        width: 28
-        height: 29
+        x: 64
+        y: 384
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a51a25e923654d00800000000000000
-      internalID: 956279527475647912
+      spriteID: 9213dab345646984e9bfc9ba07f1f0ce
+      internalID: -232215993
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_14
+      name: pidgeot_Shoot_d1_f3
       rect:
         serializedVersion: 2
-        x: 95
-        y: 417
-        width: 29
-        height: 28
+        x: 96
+        y: 384
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5c3d3dd59b964ab0800000000000000
-      internalID: -5024157266320999329
+      spriteID: 437a51ceb1a8e11459a11266bc2d33c2
+      internalID: 348386981
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_15
+      name: pidgeot_Shoot_d1_f4
       rect:
         serializedVersion: 2
-        x: 130
-        y: 414
-        width: 28
-        height: 29
+        x: 128
+        y: 384
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f910c8f7e9f1a5c30800000000000000
-      internalID: 4348823155784810911
+      spriteID: 14b342245b4f8fd44a15147db554e46b
+      internalID: -58096937
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_16
+      name: pidgeot_Shoot_d1_f5
       rect:
         serializedVersion: 2
-        x: 159
-        y: 418
-        width: 29
-        height: 28
+        x: 160
+        y: 384
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c09ecf6228ac6c80800000000000000
-      internalID: -8328096745056726840
+      spriteID: 88ca7c10b965e5f44a062511accf2114
+      internalID: -637975011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_17
+      name: pidgeot_Shoot_d1_f6
       rect:
         serializedVersion: 2
-        x: 194
-        y: 414
-        width: 28
-        height: 29
+        x: 192
+        y: 384
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 504ef57da2ddad490800000000000000
-      internalID: -7720615435101543419
+      spriteID: 1fa4edcb5b115b0418c2c11c3505a51c
+      internalID: -119531770
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_18
+      name: pidgeot_Shoot_d1_f7
       rect:
         serializedVersion: 2
-        x: 223
-        y: 418
-        width: 29
-        height: 28
+        x: 224
+        y: 384
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: df4b8138d0aab0600800000000000000
-      internalID: 435628763982116093
+      spriteID: bbd6120ae2af8654abb51d95547fd6e7
+      internalID: -139185474
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_19
+      name: pidgeot_Shoot_d1_f8
       rect:
         serializedVersion: 2
-        x: 258
-        y: 414
-        width: 28
-        height: 29
+        x: 256
+        y: 384
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0e63e58ad8ca1ea00800000000000000
-      internalID: 784097534554289888
+      spriteID: 8139041043a84c94685a8f58258716bc
+      internalID: -982400768
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_20
+      name: pidgeot_Shoot_d1_f9
       rect:
         serializedVersion: 2
-        x: 290
-        y: 412
-        width: 28
-        height: 29
+        x: 288
+        y: 384
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7d0e580103d603fc0800000000000000
-      internalID: -3517191255773290281
+      spriteID: 593946c7d90f87741ac3ca32ef588194
+      internalID: 1428822503
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_21
+      name: pidgeot_Shoot_d1_f10
       rect:
         serializedVersion: 2
-        x: 322
-        y: 409
-        width: 28
-        height: 29
+        x: 320
+        y: 384
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 46814976da04bfc50800000000000000
-      internalID: 6700019984155023460
+      spriteID: 267eefd15c47b224cae066ec023e905b
+      internalID: -2043371981
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_22
+      name: pidgeot_Shoot_d2_f0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 345
-        width: 28
-        height: 28
+        x: 0
+        y: 320
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2074bad739bbee630800000000000000
-      internalID: 3958307364648208130
+      spriteID: 26cf13acf72132a498e2a843d35f7ed0
+      internalID: 780165653
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_23
+      name: pidgeot_Shoot_d2_f1
       rect:
         serializedVersion: 2
-        x: 33
-        y: 351
-        width: 28
-        height: 28
+        x: 32
+        y: 320
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2b7b4265c38c6ea10800000000000000
-      internalID: 1938456851098417074
+      spriteID: f97f2792acc6bb841be4ade5f6255323
+      internalID: 1842774603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_24
+      name: pidgeot_Shoot_d2_f2
       rect:
         serializedVersion: 2
-        x: 65
-        y: 348
-        width: 28
-        height: 28
+        x: 64
+        y: 320
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a311ec6d247356780800000000000000
-      internalID: -8690479145730305734
+      spriteID: 9709ff50aa8a77d4e97af82c0514fa4d
+      internalID: -1834960151
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_25
+      name: pidgeot_Shoot_d2_f3
       rect:
         serializedVersion: 2
-        x: 97
-        y: 354
-        width: 28
-        height: 28
+        x: 96
+        y: 320
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 468eb3f995ec4b8c0800000000000000
-      internalID: -3984332885997131676
+      spriteID: f32d3a6334a941a4793f57c1c2b7024e
+      internalID: -813283369
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_26
+      name: pidgeot_Shoot_d2_f4
       rect:
         serializedVersion: 2
-        x: 129
-        y: 351
-        width: 28
-        height: 28
+        x: 128
+        y: 320
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 90c2e9af8ef620940800000000000000
-      internalID: 5260890361149926409
+      spriteID: 6875ec4d8878c404f898a6362f3be3e9
+      internalID: 1932111487
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_27
+      name: pidgeot_Shoot_d2_f5
       rect:
         serializedVersion: 2
-        x: 161
-        y: 355
-        width: 28
-        height: 28
+        x: 160
+        y: 320
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6376a291eff6508f0800000000000000
-      internalID: -574930240285284554
+      spriteID: 91c7c5a3f9b412a499ee2900e522040a
+      internalID: -1364871855
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_28
+      name: pidgeot_Shoot_d2_f6
       rect:
         serializedVersion: 2
-        x: 193
-        y: 351
-        width: 28
-        height: 28
+        x: 192
+        y: 320
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6d4b61c47ff3c3880800000000000000
-      internalID: -8629952454582684458
+      spriteID: 8744efa344d79ef46bfd13dd5181738c
+      internalID: 1055842887
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_29
+      name: pidgeot_Shoot_d2_f7
       rect:
         serializedVersion: 2
-        x: 225
-        y: 355
-        width: 28
-        height: 28
+        x: 224
+        y: 320
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d7b52a1021bfc64f0800000000000000
-      internalID: -834015776214983811
+      spriteID: 684b9afc3f37b3c44a8cfe564e3a4d37
+      internalID: 335339389
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_30
+      name: pidgeot_Shoot_d2_f8
       rect:
         serializedVersion: 2
-        x: 257
-        y: 351
-        width: 28
-        height: 28
+        x: 256
+        y: 320
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5a856a7a203afd740800000000000000
-      internalID: 5179037328297318565
+      spriteID: 6eda4b7788e33db40b05827c3f50ce8a
+      internalID: -1082590411
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_31
+      name: pidgeot_Shoot_d2_f9
       rect:
         serializedVersion: 2
-        x: 289
-        y: 349
-        width: 28
-        height: 28
+        x: 288
+        y: 320
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b2095a4f4e755bf10800000000000000
-      internalID: 2284829026829045803
+      spriteID: 6f4504851fe826e4480a51401693dec0
+      internalID: -1372711046
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_32
+      name: pidgeot_Shoot_d2_f10
       rect:
         serializedVersion: 2
-        x: 321
-        y: 346
-        width: 28
-        height: 28
+        x: 320
+        y: 320
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3eac5f83734708ee0800000000000000
-      internalID: -1260880115136083229
+      spriteID: 2ac9654ffa9da14498c320e0d7a80b7d
+      internalID: -1714855227
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_33
+      name: pidgeot_Shoot_d3_f0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 282
-        width: 26
-        height: 27
+        x: 0
+        y: 256
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2ebe16692da2f44c0800000000000000
-      internalID: -4301172035161035806
+      spriteID: 8f8a34c43afce2f4ab7753a0db67e85d
+      internalID: 1729185852
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_34
+      name: pidgeot_Shoot_d3_f1
       rect:
         serializedVersion: 2
-        x: 34
-        y: 288
-        width: 26
-        height: 26
+        x: 32
+        y: 256
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cf4bd54a056eecf00800000000000000
-      internalID: 1139100989800690940
+      spriteID: b19958ef78e0fb84f8719090dd0dbc29
+      internalID: 1146004182
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_35
+      name: pidgeot_Shoot_d3_f2
       rect:
         serializedVersion: 2
-        x: 66
-        y: 285
-        width: 26
-        height: 27
+        x: 64
+        y: 256
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5c722e4c89a4c2220800000000000000
-      internalID: 2462425116263458757
+      spriteID: 074dbe7288a1d0a4a9edb298b66c127c
+      internalID: 337445681
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_36
+      name: pidgeot_Shoot_d3_f3
       rect:
         serializedVersion: 2
-        x: 98
-        y: 291
-        width: 26
-        height: 26
+        x: 96
+        y: 256
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f9713b050570b2b00800000000000000
-      internalID: 804744999948457887
+      spriteID: d5017f0330f58814e927dcb219e57a79
+      internalID: 509367277
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_37
+      name: pidgeot_Shoot_d3_f4
       rect:
         serializedVersion: 2
-        x: 130
-        y: 288
-        width: 26
-        height: 27
+        x: 128
+        y: 256
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0db6e45bfd7d5cba0800000000000000
-      internalID: -6069207566992380976
+      spriteID: 1b635146e96923e458f2d72e4b24eb86
+      internalID: 313742382
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_38
+      name: pidgeot_Shoot_d3_f5
       rect:
         serializedVersion: 2
-        x: 162
-        y: 292
-        width: 26
-        height: 26
+        x: 160
+        y: 256
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9965358dd2be43730800000000000000
-      internalID: 3978062953010386585
+      spriteID: bb9403bff036c4247a8950dfeb4c6761
+      internalID: -219330667
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_39
+      name: pidgeot_Shoot_d3_f6
       rect:
         serializedVersion: 2
-        x: 194
-        y: 288
-        width: 26
-        height: 27
+        x: 192
+        y: 256
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 25cfeeb6c23ccd9c0800000000000000
-      internalID: -3901028581652890542
+      spriteID: 141866839a40d944a9ecf6b30a48dc1c
+      internalID: -2002636138
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_40
+      name: pidgeot_Shoot_d3_f7
       rect:
         serializedVersion: 2
-        x: 226
-        y: 292
-        width: 26
-        height: 26
+        x: 224
+        y: 256
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c7adc308e144423f0800000000000000
-      internalID: -926540725540300164
+      spriteID: e5d5d96fd09fabb4a9ad254ea915763d
+      internalID: -856800437
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_41
+      name: pidgeot_Shoot_d3_f8
       rect:
         serializedVersion: 2
-        x: 258
-        y: 288
-        width: 26
-        height: 27
+        x: 256
+        y: 256
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 575a8968329cc7c40800000000000000
-      internalID: 5511501198413833589
+      spriteID: b40bcc20c7ba6a340bfb0fa3d753d38a
+      internalID: 653115014
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_42
+      name: pidgeot_Shoot_d3_f9
       rect:
         serializedVersion: 2
-        x: 290
-        y: 286
-        width: 26
-        height: 27
+        x: 288
+        y: 256
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 55246392e2fd29570800000000000000
-      internalID: 8472079238390235733
+      spriteID: ab83f59caee311b4c9fb0eaa0ab46dbb
+      internalID: -1648325004
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_43
+      name: pidgeot_Shoot_d3_f10
       rect:
         serializedVersion: 2
-        x: 322
-        y: 283
-        width: 26
-        height: 27
+        x: 320
+        y: 256
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5aec57700c05565e0800000000000000
-      internalID: -1917037280687173979
+      spriteID: 67d2eabd84c26cb47b81b317be92ab86
+      internalID: 712679582
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_44
+      name: pidgeot_Shoot_d4_f0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 218
-        width: 23
-        height: 27
+        x: 0
+        y: 192
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8b7421feed471e4d0800000000000000
-      internalID: -3107073767066417224
+      spriteID: b5f18306558c8df419efbe051f3923a5
+      internalID: 994666310
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_45
+      name: pidgeot_Shoot_d4_f1
       rect:
         serializedVersion: 2
-        x: 31
-        y: 223
-        width: 33
-        height: 26
+        x: 32
+        y: 192
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 83e259d6f59a358a0800000000000000
-      internalID: -6317519624945193416
+      spriteID: 4ff60ce79e235cc47be575956d6cbf2f
+      internalID: 2070377296
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_46
+      name: pidgeot_Shoot_d4_f2
       rect:
         serializedVersion: 2
-        x: 68
-        y: 221
-        width: 23
-        height: 27
+        x: 64
+        y: 192
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3fcbafe845eb75370800000000000000
-      internalID: 8311320907720867059
+      spriteID: c5134e5a0518aef48996ed8808f221ef
+      internalID: -1712471868
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_47
+      name: pidgeot_Shoot_d4_f3
       rect:
         serializedVersion: 2
-        x: 95
-        y: 226
-        width: 33
-        height: 26
+        x: 96
+        y: 192
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c25142c7d92becb20800000000000000
-      internalID: 3156656778295645484
+      spriteID: b88485f8e23f7d2458923adde39f7432
+      internalID: 1794421558
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_48
+      name: pidgeot_Shoot_d4_f4
       rect:
         serializedVersion: 2
-        x: 132
-        y: 224
-        width: 23
-        height: 27
+        x: 128
+        y: 192
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8f432de50eb61910800000000000000
-      internalID: 1807841233098461067
+      spriteID: 12cbd8050dfe8ca4ab81f85e937b36dd
+      internalID: 1670272830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_49
+      name: pidgeot_Shoot_d4_f5
       rect:
         serializedVersion: 2
-        x: 159
-        y: 227
-        width: 33
-        height: 26
+        x: 160
+        y: 192
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 688573aa89f3068f0800000000000000
-      internalID: -549369229615867770
+      spriteID: b92659bb354ea3b409d860a8685ee284
+      internalID: 1120138778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_50
+      name: pidgeot_Shoot_d4_f6
       rect:
         serializedVersion: 2
-        x: 196
-        y: 224
-        width: 23
-        height: 27
+        x: 192
+        y: 192
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e8a822d159742ec70800000000000000
-      internalID: 8998833711204174478
+      spriteID: 1792793aabc149e4380c4fd7c04ce8ce
+      internalID: -659355660
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_51
+      name: pidgeot_Shoot_d4_f7
       rect:
         serializedVersion: 2
-        x: 223
-        y: 227
-        width: 33
-        height: 26
+        x: 224
+        y: 192
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 64defd46469c12a90800000000000000
-      internalID: -7340364484610888378
+      spriteID: 1e4f1255a7c94e44abe66395880e2f1e
+      internalID: 38312021
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_52
+      name: pidgeot_Shoot_d4_f8
       rect:
         serializedVersion: 2
-        x: 260
-        y: 224
-        width: 23
-        height: 27
+        x: 256
+        y: 192
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00de5d67dbca825b0800000000000000
-      internalID: -5392870624033641216
+      spriteID: 3669ec39a8b0cba4cb9bb6654e213e59
+      internalID: -1361953035
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_53
+      name: pidgeot_Shoot_d4_f9
       rect:
         serializedVersion: 2
-        x: 292
-        y: 222
-        width: 23
-        height: 27
+        x: 288
+        y: 192
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c473b890c918366b0800000000000000
-      internalID: -5304253428937312436
+      spriteID: 7d44644361a729f4381de9b5bb83e42d
+      internalID: 1025691689
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_54
+      name: pidgeot_Shoot_d4_f10
       rect:
         serializedVersion: 2
-        x: 324
-        y: 219
-        width: 23
-        height: 27
+        x: 320
+        y: 192
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 62c122e391da76500800000000000000
-      internalID: 389470216719047718
+      spriteID: 26189684bafe06c4bb20b7cad34100f8
+      internalID: -1854036781
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_55
+      name: pidgeot_Shoot_d5_f0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 154
-        width: 26
-        height: 27
+        x: 0
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c3cc0fecca003caa0800000000000000
-      internalID: -6142064724596962244
+      spriteID: 89f4996be59b1f14c9a0954228a40a4e
+      internalID: 1220248584
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_56
+      name: pidgeot_Shoot_d5_f1
       rect:
         serializedVersion: 2
-        x: 35
-        y: 160
-        width: 26
-        height: 26
+        x: 32
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b611e3c80127ae970800000000000000
-      internalID: 8784959438537494891
+      spriteID: 42d539023951a094aad1bb4fcf161993
+      internalID: -1041982079
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_57
+      name: pidgeot_Shoot_d5_f2
       rect:
         serializedVersion: 2
-        x: 67
-        y: 157
-        width: 26
-        height: 27
+        x: 64
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ff321a75a25910d00800000000000000
-      internalID: 937194206561117183
+      spriteID: ff2d75cbb3f4e2f40a3fcdb1f16f3632
+      internalID: -1357660041
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_58
+      name: pidgeot_Shoot_d5_f3
       rect:
         serializedVersion: 2
-        x: 99
-        y: 163
-        width: 26
-        height: 26
+        x: 96
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fcb40768140ffbd50800000000000000
-      internalID: 6755382130298080207
+      spriteID: c43b7ab1863359d45bddf551658ff9b7
+      internalID: -725191797
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_59
+      name: pidgeot_Shoot_d5_f4
       rect:
         serializedVersion: 2
-        x: 131
-        y: 160
-        width: 26
-        height: 27
+        x: 128
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f0110c27ff224fa50800000000000000
-      internalID: 6553901838268109071
+      spriteID: 35d2a1356dd5be440970976a284c42f5
+      internalID: -1138965029
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_60
+      name: pidgeot_Shoot_d5_f5
       rect:
         serializedVersion: 2
-        x: 163
-        y: 164
-        width: 26
-        height: 26
+        x: 160
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1517086e0366b7390800000000000000
-      internalID: -7819543967787093679
+      spriteID: 6b01aa67b2778b14295c9d7f4344df60
+      internalID: -1735854957
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_61
+      name: pidgeot_Shoot_d5_f6
       rect:
         serializedVersion: 2
-        x: 195
-        y: 160
-        width: 26
-        height: 27
+        x: 192
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c4b30d93d8d50fc40800000000000000
-      internalID: 5544034002434800460
+      spriteID: 1468506192f94d441998bc96c152cfa7
+      internalID: 239823837
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_62
+      name: pidgeot_Shoot_d5_f7
       rect:
         serializedVersion: 2
-        x: 227
-        y: 164
-        width: 26
-        height: 26
+        x: 224
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 49d5e595aa5e34b10800000000000000
-      internalID: 1964666382270225812
+      spriteID: 4fb3bbcc47a6b0f479107c7a0c05cffa
+      internalID: 986805467
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_63
+      name: pidgeot_Shoot_d5_f8
       rect:
         serializedVersion: 2
-        x: 259
-        y: 160
-        width: 26
-        height: 27
+        x: 256
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 576919e53cbf5ca00800000000000000
-      internalID: 776303327315072629
+      spriteID: df6972be4879cd445be09fbbdf56ee30
+      internalID: -1391612319
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_64
+      name: pidgeot_Shoot_d5_f9
       rect:
         serializedVersion: 2
-        x: 291
-        y: 158
-        width: 26
-        height: 27
+        x: 288
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f233f7f8edb2c8ef0800000000000000
-      internalID: -104660456446151889
+      spriteID: 4a7a1a5e2fdc9c44fb9a66db8ab1fe6a
+      internalID: -796066891
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_65
+      name: pidgeot_Shoot_d5_f10
       rect:
         serializedVersion: 2
-        x: 323
-        y: 155
-        width: 26
-        height: 27
+        x: 320
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d37a2db775d6b9aa0800000000000000
-      internalID: -6153204243364665539
+      spriteID: ff069559e9993cc4099f465bdc2f59c7
+      internalID: -831351800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_66
+      name: pidgeot_Shoot_d6_f0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 89
-        width: 28
-        height: 28
+        x: 0
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2058315eb1cbb7210800000000000000
-      internalID: 1331864942811514114
+      spriteID: 3db60a856478f514fa7b79412209c2fc
+      internalID: 665964872
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_67
+      name: pidgeot_Shoot_d6_f1
       rect:
         serializedVersion: 2
-        x: 34
-        y: 95
-        width: 28
-        height: 28
+        x: 32
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5f8e1ea000bfa970800000000000000
-      internalID: 8768420516481371996
+      spriteID: 4122bf0525c634147aa7860647868331
+      internalID: -1822673327
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_68
+      name: pidgeot_Shoot_d6_f2
       rect:
         serializedVersion: 2
-        x: 66
-        y: 92
-        width: 28
-        height: 28
+        x: 64
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9573d0ede49892320800000000000000
-      internalID: 2533707237198477145
+      spriteID: 23044d9ee0e6c2b44a0312069fd05649
+      internalID: -1254944215
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_69
+      name: pidgeot_Shoot_d6_f3
       rect:
         serializedVersion: 2
-        x: 98
-        y: 98
-        width: 28
-        height: 28
+        x: 96
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c11af631b3b15c590800000000000000
-      internalID: -7654682051103186660
+      spriteID: 08bee85ffe8a4854298c1b16a7f3b0a8
+      internalID: 683516935
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_70
+      name: pidgeot_Shoot_d6_f4
       rect:
         serializedVersion: 2
-        x: 130
-        y: 95
-        width: 28
-        height: 28
+        x: 128
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ce09da866fb1ec9c0800000000000000
-      internalID: -3905153081751531284
+      spriteID: ff1dfc1b37700d5428757798673233a9
+      internalID: 645025516
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_71
+      name: pidgeot_Shoot_d6_f5
       rect:
         serializedVersion: 2
-        x: 162
-        y: 99
-        width: 28
-        height: 28
+        x: 160
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4e1588d2e8db60c60800000000000000
-      internalID: 7784117424303395300
+      spriteID: 7e7bf043c4e7e23419d3a8e56c61ebb8
+      internalID: 83255444
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_72
+      name: pidgeot_Shoot_d6_f6
       rect:
         serializedVersion: 2
-        x: 194
-        y: 95
-        width: 28
-        height: 28
+        x: 192
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6936bc945fa0310f0800000000000000
-      internalID: -1147561431428013162
+      spriteID: 548a696fd0022b94ba8721490d299514
+      internalID: -581648229
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_73
+      name: pidgeot_Shoot_d6_f7
       rect:
         serializedVersion: 2
-        x: 226
-        y: 99
-        width: 28
-        height: 28
+        x: 224
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a539ef6205a808580800000000000000
-      internalID: -8826903192789937318
+      spriteID: 9be769e76a8bfa4448a0a1ab675edfbd
+      internalID: 1100340209
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_74
+      name: pidgeot_Shoot_d6_f8
       rect:
         serializedVersion: 2
-        x: 258
-        y: 95
-        width: 28
-        height: 28
+        x: 256
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: aa0c56d049f40a8d0800000000000000
-      internalID: -2837180267944886102
+      spriteID: c6ccd8e578580af49bddc0a80528fd60
+      internalID: 1883998110
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_75
+      name: pidgeot_Shoot_d6_f9
       rect:
         serializedVersion: 2
-        x: 290
-        y: 93
-        width: 28
-        height: 28
+        x: 288
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b123a1e6f13dbcc10800000000000000
-      internalID: 2074984185278902811
+      spriteID: 7b4bf18049605994799217943d3eb3e4
+      internalID: 473149223
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_76
+      name: pidgeot_Shoot_d6_f10
       rect:
         serializedVersion: 2
-        x: 322
-        y: 90
-        width: 28
-        height: 28
+        x: 320
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4ffe01008823f8290800000000000000
-      internalID: -7886028862804398092
+      spriteID: e47353ab96fef764b9d2804606eb6777
+      internalID: -950230776
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_77
+      name: pidgeot_Shoot_d7_f0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 24
-        width: 28
-        height: 29
+        x: 0
+        y: 0
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd7e1404eb7406ae0800000000000000
-      internalID: -1558166588622772260
+      spriteID: 1219fd830453fa640a2b220f9535f3d4
+      internalID: 262278476
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_78
+      name: pidgeot_Shoot_d7_f1
       rect:
         serializedVersion: 2
-        x: 35
-        y: 30
-        width: 29
-        height: 28
+        x: 32
+        y: 0
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a78f386a92d136d60800000000000000
-      internalID: 7882175837553031290
+      spriteID: 56e379eb8661fc44fae9e75bf95990c7
+      internalID: -234201907
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_79
+      name: pidgeot_Shoot_d7_f2
       rect:
         serializedVersion: 2
-        x: 65
-        y: 27
-        width: 28
-        height: 29
+        x: 64
+        y: 0
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c2388f15f19abaa80800000000000000
-      internalID: -8454477923473652948
+      spriteID: 896629986722cea49a886e7fca69b784
+      internalID: 718242175
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_80
+      name: pidgeot_Shoot_d7_f3
       rect:
         serializedVersion: 2
-        x: 99
-        y: 33
-        width: 29
-        height: 28
+        x: 96
+        y: 0
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7216e2b97a84fbb00800000000000000
-      internalID: 846475139669188903
+      spriteID: e3eec7130031d9b45b380d4fa81e983b
+      internalID: 1779229845
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_81
+      name: pidgeot_Shoot_d7_f4
       rect:
         serializedVersion: 2
-        x: 129
-        y: 30
-        width: 28
-        height: 29
+        x: 128
+        y: 0
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ca6a1670207a2b530800000000000000
-      internalID: 3869338657020290732
+      spriteID: 5428edfcfe098974fb4953b55d4f3e2d
+      internalID: 1789382848
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_82
+      name: pidgeot_Shoot_d7_f5
       rect:
         serializedVersion: 2
-        x: 163
-        y: 34
-        width: 29
-        height: 28
+        x: 160
+        y: 0
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4f8e8b93dc65914c0800000000000000
-      internalID: -4316323328421205772
+      spriteID: f80905f9777210746adb1530c266e377
+      internalID: 253426614
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_83
+      name: pidgeot_Shoot_d7_f6
       rect:
         serializedVersion: 2
-        x: 193
-        y: 30
-        width: 28
-        height: 29
+        x: 192
+        y: 0
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec13cd9283afe6c80800000000000000
-      internalID: -8327443541834059314
+      spriteID: 31426b0d76273ef4992906462e75c911
+      internalID: -1264718377
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_84
+      name: pidgeot_Shoot_d7_f7
       rect:
         serializedVersion: 2
-        x: 227
-        y: 34
-        width: 29
-        height: 28
+        x: 224
+        y: 0
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5b89b5a56b574ef0800000000000000
-      internalID: -124029972599174305
+      spriteID: d40ce42222cf72f42b47ca079cdf5863
+      internalID: 692924048
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_85
+      name: pidgeot_Shoot_d7_f8
       rect:
         serializedVersion: 2
-        x: 257
-        y: 30
-        width: 28
-        height: 29
+        x: 256
+        y: 0
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fac3743611d9a2e20800000000000000
-      internalID: 3326643972772150447
+      spriteID: f62d341951715994ba9245917691f138
+      internalID: -1921250058
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_86
+      name: pidgeot_Shoot_d7_f9
       rect:
         serializedVersion: 2
-        x: 289
-        y: 28
-        width: 28
-        height: 29
+        x: 288
+        y: 0
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5590e643455459610800000000000000
-      internalID: 1627283068323498325
+      spriteID: d9ea2390250840f4eab7eb1408a16e6b
+      internalID: -704674035
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_87
+      name: pidgeot_Shoot_d7_f10
       rect:
         serializedVersion: 2
-        x: 321
-        y: 25
-        width: 28
-        height: 29
+        x: 320
+        y: 0
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 990366066c8786ce0800000000000000
-      internalID: -1411745689764482919
+      spriteID: c1a998a113555cf4897b39682c4cedbb
+      internalID: 61773935
       vertices: []
       indices: 
       edges: []
@@ -2313,7 +2326,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 079670abf1a1c6244921331ec289dc15
     internalID: 0
     vertices: []
     indices: 
@@ -2323,94 +2336,94 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shoot-Anim_0: -3384586819210364289
-      Shoot-Anim_1: -5801578410851538803
-      Shoot-Anim_10: -2381519067880806184
-      Shoot-Anim_11: -3093633348625514728
-      Shoot-Anim_12: -4272973820352523883
-      Shoot-Anim_13: 956279527475647912
-      Shoot-Anim_14: -5024157266320999329
-      Shoot-Anim_15: 4348823155784810911
-      Shoot-Anim_16: -8328096745056726840
-      Shoot-Anim_17: -7720615435101543419
-      Shoot-Anim_18: 435628763982116093
-      Shoot-Anim_19: 784097534554289888
-      Shoot-Anim_2: 2814634840575591994
-      Shoot-Anim_20: -3517191255773290281
-      Shoot-Anim_21: 6700019984155023460
-      Shoot-Anim_22: 3958307364648208130
-      Shoot-Anim_23: 1938456851098417074
-      Shoot-Anim_24: -8690479145730305734
-      Shoot-Anim_25: -3984332885997131676
-      Shoot-Anim_26: 5260890361149926409
-      Shoot-Anim_27: -574930240285284554
-      Shoot-Anim_28: -8629952454582684458
-      Shoot-Anim_29: -834015776214983811
-      Shoot-Anim_3: 4985456632395234691
-      Shoot-Anim_30: 5179037328297318565
-      Shoot-Anim_31: 2284829026829045803
-      Shoot-Anim_32: -1260880115136083229
-      Shoot-Anim_33: -4301172035161035806
-      Shoot-Anim_34: 1139100989800690940
-      Shoot-Anim_35: 2462425116263458757
-      Shoot-Anim_36: 804744999948457887
-      Shoot-Anim_37: -6069207566992380976
-      Shoot-Anim_38: 3978062953010386585
-      Shoot-Anim_39: -3901028581652890542
-      Shoot-Anim_4: -8246523010642919062
-      Shoot-Anim_40: -926540725540300164
-      Shoot-Anim_41: 5511501198413833589
-      Shoot-Anim_42: 8472079238390235733
-      Shoot-Anim_43: -1917037280687173979
-      Shoot-Anim_44: -3107073767066417224
-      Shoot-Anim_45: -6317519624945193416
-      Shoot-Anim_46: 8311320907720867059
-      Shoot-Anim_47: 3156656778295645484
-      Shoot-Anim_48: 1807841233098461067
-      Shoot-Anim_49: -549369229615867770
-      Shoot-Anim_5: 5190055081072813553
-      Shoot-Anim_50: 8998833711204174478
-      Shoot-Anim_51: -7340364484610888378
-      Shoot-Anim_52: -5392870624033641216
-      Shoot-Anim_53: -5304253428937312436
-      Shoot-Anim_54: 389470216719047718
-      Shoot-Anim_55: -6142064724596962244
-      Shoot-Anim_56: 8784959438537494891
-      Shoot-Anim_57: 937194206561117183
-      Shoot-Anim_58: 6755382130298080207
-      Shoot-Anim_59: 6553901838268109071
-      Shoot-Anim_6: 3684805424997142856
-      Shoot-Anim_60: -7819543967787093679
-      Shoot-Anim_61: 5544034002434800460
-      Shoot-Anim_62: 1964666382270225812
-      Shoot-Anim_63: 776303327315072629
-      Shoot-Anim_64: -104660456446151889
-      Shoot-Anim_65: -6153204243364665539
-      Shoot-Anim_66: 1331864942811514114
-      Shoot-Anim_67: 8768420516481371996
-      Shoot-Anim_68: 2533707237198477145
-      Shoot-Anim_69: -7654682051103186660
-      Shoot-Anim_7: -6558645695815182079
-      Shoot-Anim_70: -3905153081751531284
-      Shoot-Anim_71: 7784117424303395300
-      Shoot-Anim_72: -1147561431428013162
-      Shoot-Anim_73: -8826903192789937318
-      Shoot-Anim_74: -2837180267944886102
-      Shoot-Anim_75: 2074984185278902811
-      Shoot-Anim_76: -7886028862804398092
-      Shoot-Anim_77: -1558166588622772260
-      Shoot-Anim_78: 7882175837553031290
-      Shoot-Anim_79: -8454477923473652948
-      Shoot-Anim_8: -3908728534880072015
-      Shoot-Anim_80: 846475139669188903
-      Shoot-Anim_81: 3869338657020290732
-      Shoot-Anim_82: -4316323328421205772
-      Shoot-Anim_83: -8327443541834059314
-      Shoot-Anim_84: -124029972599174305
-      Shoot-Anim_85: 3326643972772150447
-      Shoot-Anim_86: 1627283068323498325
-      Shoot-Anim_87: -1411745689764482919
-      Shoot-Anim_9: -6241020388797291846
+      pidgeot_Shoot_d0_f0: 1125714483
+      pidgeot_Shoot_d0_f1: 1800358146
+      pidgeot_Shoot_d0_f10: 898863477
+      pidgeot_Shoot_d0_f2: 1386806623
+      pidgeot_Shoot_d0_f3: -325813970
+      pidgeot_Shoot_d0_f4: 1501489052
+      pidgeot_Shoot_d0_f5: -1472572220
+      pidgeot_Shoot_d0_f6: 175977135
+      pidgeot_Shoot_d0_f7: 1785503544
+      pidgeot_Shoot_d0_f8: -1721365175
+      pidgeot_Shoot_d0_f9: -656887850
+      pidgeot_Shoot_d1_f0: -1385019072
+      pidgeot_Shoot_d1_f1: -11300111
+      pidgeot_Shoot_d1_f10: -2043371981
+      pidgeot_Shoot_d1_f2: -232215993
+      pidgeot_Shoot_d1_f3: 348386981
+      pidgeot_Shoot_d1_f4: -58096937
+      pidgeot_Shoot_d1_f5: -637975011
+      pidgeot_Shoot_d1_f6: -119531770
+      pidgeot_Shoot_d1_f7: -139185474
+      pidgeot_Shoot_d1_f8: -982400768
+      pidgeot_Shoot_d1_f9: 1428822503
+      pidgeot_Shoot_d2_f0: 780165653
+      pidgeot_Shoot_d2_f1: 1842774603
+      pidgeot_Shoot_d2_f10: -1714855227
+      pidgeot_Shoot_d2_f2: -1834960151
+      pidgeot_Shoot_d2_f3: -813283369
+      pidgeot_Shoot_d2_f4: 1932111487
+      pidgeot_Shoot_d2_f5: -1364871855
+      pidgeot_Shoot_d2_f6: 1055842887
+      pidgeot_Shoot_d2_f7: 335339389
+      pidgeot_Shoot_d2_f8: -1082590411
+      pidgeot_Shoot_d2_f9: -1372711046
+      pidgeot_Shoot_d3_f0: 1729185852
+      pidgeot_Shoot_d3_f1: 1146004182
+      pidgeot_Shoot_d3_f10: 712679582
+      pidgeot_Shoot_d3_f2: 337445681
+      pidgeot_Shoot_d3_f3: 509367277
+      pidgeot_Shoot_d3_f4: 313742382
+      pidgeot_Shoot_d3_f5: -219330667
+      pidgeot_Shoot_d3_f6: -2002636138
+      pidgeot_Shoot_d3_f7: -856800437
+      pidgeot_Shoot_d3_f8: 653115014
+      pidgeot_Shoot_d3_f9: -1648325004
+      pidgeot_Shoot_d4_f0: 994666310
+      pidgeot_Shoot_d4_f1: 2070377296
+      pidgeot_Shoot_d4_f10: -1854036781
+      pidgeot_Shoot_d4_f2: -1712471868
+      pidgeot_Shoot_d4_f3: 1794421558
+      pidgeot_Shoot_d4_f4: 1670272830
+      pidgeot_Shoot_d4_f5: 1120138778
+      pidgeot_Shoot_d4_f6: -659355660
+      pidgeot_Shoot_d4_f7: 38312021
+      pidgeot_Shoot_d4_f8: -1361953035
+      pidgeot_Shoot_d4_f9: 1025691689
+      pidgeot_Shoot_d5_f0: 1220248584
+      pidgeot_Shoot_d5_f1: -1041982079
+      pidgeot_Shoot_d5_f10: -831351800
+      pidgeot_Shoot_d5_f2: -1357660041
+      pidgeot_Shoot_d5_f3: -725191797
+      pidgeot_Shoot_d5_f4: -1138965029
+      pidgeot_Shoot_d5_f5: -1735854957
+      pidgeot_Shoot_d5_f6: 239823837
+      pidgeot_Shoot_d5_f7: 986805467
+      pidgeot_Shoot_d5_f8: -1391612319
+      pidgeot_Shoot_d5_f9: -796066891
+      pidgeot_Shoot_d6_f0: 665964872
+      pidgeot_Shoot_d6_f1: -1822673327
+      pidgeot_Shoot_d6_f10: -950230776
+      pidgeot_Shoot_d6_f2: -1254944215
+      pidgeot_Shoot_d6_f3: 683516935
+      pidgeot_Shoot_d6_f4: 645025516
+      pidgeot_Shoot_d6_f5: 83255444
+      pidgeot_Shoot_d6_f6: -581648229
+      pidgeot_Shoot_d6_f7: 1100340209
+      pidgeot_Shoot_d6_f8: 1883998110
+      pidgeot_Shoot_d6_f9: 473149223
+      pidgeot_Shoot_d7_f0: 262278476
+      pidgeot_Shoot_d7_f1: -234201907
+      pidgeot_Shoot_d7_f10: 61773935
+      pidgeot_Shoot_d7_f2: 718242175
+      pidgeot_Shoot_d7_f3: 1779229845
+      pidgeot_Shoot_d7_f4: 1789382848
+      pidgeot_Shoot_d7_f5: 253426614
+      pidgeot_Shoot_d7_f6: -1264718377
+      pidgeot_Shoot_d7_f7: 692924048
+      pidgeot_Shoot_d7_f8: -1921250058
+      pidgeot_Shoot_d7_f9: -704674035
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -202,7 +202,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -216,7 +216,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -240,7 +240,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -274,1237 +274,1250 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shoot-Anim_0
+      name: tentacool_Shoot_d0_f0
       rect:
         serializedVersion: 2
-        x: 14
-        y: 413
-        width: 21
-        height: 25
+        x: 0
+        y: 392
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f7a3f7168388701d0800000000000000
-      internalID: -3384586819210364289
+      spriteID: f05c7aeb5b9ef9e43a178758680f50b4
+      internalID: 250271039
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_1
+      name: tentacool_Shoot_d0_f1
       rect:
         serializedVersion: 2
-        x: 61
-        y: 428
-        width: 23
-        height: 18
+        x: 48
+        y: 392
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d886e946c27ac7fa0800000000000000
-      internalID: -5801578410851538803
+      spriteID: ca35bc09306db5b46aabff008dc14579
+      internalID: -827612983
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_2
+      name: tentacool_Shoot_d0_f2
       rect:
         serializedVersion: 2
-        x: 109
-        y: 430
-        width: 23
-        height: 18
+        x: 96
+        y: 392
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a3642f499779f0720800000000000000
-      internalID: 2814634840575591994
+      spriteID: 434631a9673f71c40bf3c446456b29c4
+      internalID: -951575290
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_3
+      name: tentacool_Shoot_d0_f3
       rect:
         serializedVersion: 2
-        x: 157
-        y: 431
-        width: 23
-        height: 17
+        x: 144
+        y: 392
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 38d7801a466ef2540800000000000000
-      internalID: 4985456632395234691
+      spriteID: 629d22e83f531c14897afdda5dbb2633
+      internalID: -530206536
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_4
+      name: tentacool_Shoot_d0_f4
       rect:
         serializedVersion: 2
-        x: 206
-        y: 424
-        width: 21
-        height: 24
+        x: 192
+        y: 392
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a614b8683077e8d80800000000000000
-      internalID: -8246523010642919062
+      spriteID: 308bf9af1decf934c8bc658275da08bb
+      internalID: 1010676381
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_5
+      name: tentacool_Shoot_d0_f5
       rect:
         serializedVersion: 2
-        x: 254
-        y: 419
-        width: 21
-        height: 24
+        x: 240
+        y: 392
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1f56e002997c60840800000000000000
-      internalID: 5190055081072813553
+      spriteID: 8805326d7d85554469801d0f4a05c9fb
+      internalID: 501909701
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_6
+      name: tentacool_Shoot_d0_f6
       rect:
         serializedVersion: 2
-        x: 302
-        y: 415
-        width: 21
-        height: 25
+        x: 288
+        y: 392
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8411367d20f032330800000000000000
-      internalID: 3684805424997142856
+      spriteID: 8a68d4b8dfa0c1941a468b424f54355f
+      internalID: -453791132
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_7
+      name: tentacool_Shoot_d1_f0
       rect:
         serializedVersion: 2
-        x: 14
-        y: 356
-        width: 20
-        height: 26
+        x: 0
+        y: 336
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1099a452d720bf4a0800000000000000
-      internalID: -6558645695815182079
+      spriteID: 37e2066d980dca540a4bdfa54f322af2
+      internalID: 1311103834
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_8
+      name: tentacool_Shoot_d1_f1
       rect:
         serializedVersion: 2
-        x: 53
-        y: 369
-        width: 24
-        height: 20
+        x: 48
+        y: 336
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1be4a0b5b1861c9c0800000000000000
-      internalID: -3908728534880072015
+      spriteID: 4967e81215d09c746917c8eb9a93cd6a
+      internalID: -1333680078
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_9
+      name: tentacool_Shoot_d1_f2
       rect:
         serializedVersion: 2
-        x: 99
-        y: 371
-        width: 24
-        height: 20
+        x: 96
+        y: 336
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ab264c1d5017369a0800000000000000
-      internalID: -6241020388797291846
+      spriteID: 2da7d1864eb7d19448d71721696a5abf
+      internalID: 1177690972
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_10
+      name: tentacool_Shoot_d1_f3
       rect:
         serializedVersion: 2
-        x: 146
-        y: 372
-        width: 24
-        height: 20
+        x: 144
+        y: 336
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8d8252d860523fed0800000000000000
-      internalID: -2381519067880806184
+      spriteID: 6cbad764b88a06d43b38fb2feae6dd81
+      internalID: -1124728604
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_11
+      name: tentacool_Shoot_d1_f4
       rect:
         serializedVersion: 2
-        x: 196
-        y: 368
-        width: 20
-        height: 24
+        x: 192
+        y: 336
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 81fbfd53cd43115d0800000000000000
-      internalID: -3093633348625514728
+      spriteID: 95e867b5fde9e2d40955d4dcde728b60
+      internalID: 575804791
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_12
+      name: tentacool_Shoot_d1_f5
       rect:
         serializedVersion: 2
-        x: 248
-        y: 363
-        width: 20
-        height: 24
+        x: 240
+        y: 336
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 591185713f853b4c0800000000000000
-      internalID: -4272973820352523883
+      spriteID: 8b39c54ca6706ef4e9657eaa64bbc47a
+      internalID: -2044120510
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_13
+      name: tentacool_Shoot_d1_f6
       rect:
         serializedVersion: 2
-        x: 300
-        y: 358
-        width: 20
-        height: 26
+        x: 288
+        y: 336
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a51a25e923654d00800000000000000
-      internalID: 956279527475647912
+      spriteID: 170184228911ba1408a3e60d7d01c0bf
+      internalID: -929371718
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_14
+      name: tentacool_Shoot_d2_f0
       rect:
         serializedVersion: 2
-        x: 15
-        y: 299
-        width: 19
-        height: 27
+        x: 0
+        y: 280
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5c3d3dd59b964ab0800000000000000
-      internalID: -5024157266320999329
+      spriteID: 394cee0ed9d376f47ac0c0dfd97ae6fd
+      internalID: 691377180
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_15
+      name: tentacool_Shoot_d2_f1
       rect:
         serializedVersion: 2
-        x: 54
-        y: 306
-        width: 21
-        height: 21
+        x: 48
+        y: 280
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f910c8f7e9f1a5c30800000000000000
-      internalID: 4348823155784810911
+      spriteID: 61168271b4c1bd8418e57324f630dbf2
+      internalID: -127970433
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_16
+      name: tentacool_Shoot_d2_f2
       rect:
         serializedVersion: 2
-        x: 100
-        y: 306
-        width: 21
-        height: 21
+        x: 96
+        y: 280
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c09ecf6228ac6c80800000000000000
-      internalID: -8328096745056726840
+      spriteID: c836cb3f0659a1547859cfe6a0bfd1b0
+      internalID: 486602181
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_17
+      name: tentacool_Shoot_d2_f3
       rect:
         serializedVersion: 2
-        x: 146
-        y: 306
-        width: 21
-        height: 21
+        x: 144
+        y: 280
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 504ef57da2ddad490800000000000000
-      internalID: -7720615435101543419
+      spriteID: 425242f1fbabd4b48a126a9561e5227f
+      internalID: -824669683
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_18
+      name: tentacool_Shoot_d2_f4
       rect:
         serializedVersion: 2
-        x: 197
-        y: 302
-        width: 19
-        height: 25
+        x: 192
+        y: 280
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: df4b8138d0aab0600800000000000000
-      internalID: 435628763982116093
+      spriteID: 47bbaf9c3ee57b04eb88eb66a29d5b55
+      internalID: 798886795
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_19
+      name: tentacool_Shoot_d2_f5
       rect:
         serializedVersion: 2
-        x: 249
-        y: 302
-        width: 19
-        height: 25
+        x: 240
+        y: 280
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0e63e58ad8ca1ea00800000000000000
-      internalID: 784097534554289888
+      spriteID: 7e95cde4fad85494483651379feaf88c
+      internalID: -966156551
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_20
+      name: tentacool_Shoot_d2_f6
       rect:
         serializedVersion: 2
-        x: 301
-        y: 299
-        width: 19
-        height: 27
+        x: 288
+        y: 280
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7d0e580103d603fc0800000000000000
-      internalID: -3517191255773290281
+      spriteID: db9d06de7b64274469ea1a88b5d12ddf
+      internalID: 2111587099
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_21
+      name: tentacool_Shoot_d3_f0
       rect:
         serializedVersion: 2
-        x: 16
-        y: 243
-        width: 18
-        height: 27
+        x: 0
+        y: 224
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 46814976da04bfc50800000000000000
-      internalID: 6700019984155023460
+      spriteID: 6ac0ba99cecef784daca79b69f7ce49f
+      internalID: -1643958094
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_22
+      name: tentacool_Shoot_d3_f1
       rect:
         serializedVersion: 2
-        x: 53
-        y: 244
-        width: 23
-        height: 19
+        x: 48
+        y: 224
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2074bad739bbee630800000000000000
-      internalID: 3958307364648208130
+      spriteID: 13a66401e856e374583926c2d1ba97b7
+      internalID: -1659121225
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_23
+      name: tentacool_Shoot_d3_f2
       rect:
         serializedVersion: 2
-        x: 99
-        y: 242
-        width: 23
-        height: 19
+        x: 96
+        y: 224
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2b7b4265c38c6ea10800000000000000
-      internalID: 1938456851098417074
+      spriteID: 8828e09d67dda4c4791a084d19d98f4e
+      internalID: 1818331724
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_24
+      name: tentacool_Shoot_d3_f3
       rect:
         serializedVersion: 2
-        x: 146
-        y: 241
-        width: 23
-        height: 19
+        x: 144
+        y: 224
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a311ec6d247356780800000000000000
-      internalID: -8690479145730305734
+      spriteID: 5d92a102dc05707488fa358fafcf8545
+      internalID: 435062510
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_25
+      name: tentacool_Shoot_d3_f4
       rect:
         serializedVersion: 2
-        x: 196
-        y: 236
-        width: 19
-        height: 25
+        x: 192
+        y: 224
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 468eb3f995ec4b8c0800000000000000
-      internalID: -3984332885997131676
+      spriteID: 8c8fc41c218f98e4c982cc695daa82e8
+      internalID: -1945176253
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_26
+      name: tentacool_Shoot_d3_f5
       rect:
         serializedVersion: 2
-        x: 248
-        y: 240
-        width: 19
-        height: 25
+        x: 240
+        y: 224
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 90c2e9af8ef620940800000000000000
-      internalID: 5260890361149926409
+      spriteID: 5a7b63db8c0cbc840b364e38ffef893e
+      internalID: -2005168738
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_27
+      name: tentacool_Shoot_d3_f6
       rect:
         serializedVersion: 2
-        x: 302
-        y: 241
-        width: 18
-        height: 27
+        x: 288
+        y: 224
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6376a291eff6508f0800000000000000
-      internalID: -574930240285284554
+      spriteID: 1d77f2d36ba86044a8f46bb04dfd26d6
+      internalID: 1547099957
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_28
+      name: tentacool_Shoot_d4_f0
       rect:
         serializedVersion: 2
-        x: 15
-        y: 189
-        width: 19
-        height: 25
+        x: 0
+        y: 168
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6d4b61c47ff3c3880800000000000000
-      internalID: -8629952454582684458
+      spriteID: 80d5ad02563011f44bbc51cc541e5ac4
+      internalID: 1701062972
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_29
+      name: tentacool_Shoot_d4_f1
       rect:
         serializedVersion: 2
-        x: 59
-        y: 187
-        width: 27
-        height: 19
+        x: 48
+        y: 168
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d7b52a1021bfc64f0800000000000000
-      internalID: -834015776214983811
+      spriteID: 6d2cb8805d3eac7429ac23611b376466
+      internalID: 304166856
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_30
+      name: tentacool_Shoot_d4_f2
       rect:
         serializedVersion: 2
-        x: 107
-        y: 185
-        width: 27
-        height: 19
+        x: 96
+        y: 168
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5a856a7a203afd740800000000000000
-      internalID: 5179037328297318565
+      spriteID: 2b53669e399fb6240a581d72f9f7cad2
+      internalID: -379629378
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_31
+      name: tentacool_Shoot_d4_f3
       rect:
         serializedVersion: 2
-        x: 155
-        y: 184
-        width: 27
-        height: 19
+        x: 144
+        y: 168
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b2095a4f4e755bf10800000000000000
-      internalID: 2284829026829045803
+      spriteID: 9bac8ff8173034f4194592e83fa3dd81
+      internalID: -524172702
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_32
+      name: tentacool_Shoot_d4_f4
       rect:
         serializedVersion: 2
-        x: 207
-        y: 180
-        width: 19
-        height: 23
+        x: 192
+        y: 168
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3eac5f83734708ee0800000000000000
-      internalID: -1260880115136083229
+      spriteID: 295cbf5815b0daf46a5bff77ab63060a
+      internalID: -1345497025
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_33
+      name: tentacool_Shoot_d4_f5
       rect:
         serializedVersion: 2
-        x: 255
-        y: 184
-        width: 19
-        height: 23
+        x: 240
+        y: 168
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2ebe16692da2f44c0800000000000000
-      internalID: -4301172035161035806
+      spriteID: 23f00d08c7936b447a26d8ffa6b0936b
+      internalID: 1056148463
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_34
+      name: tentacool_Shoot_d4_f6
       rect:
         serializedVersion: 2
-        x: 303
-        y: 187
-        width: 19
-        height: 25
+        x: 288
+        y: 168
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cf4bd54a056eecf00800000000000000
-      internalID: 1139100989800690940
+      spriteID: b83e52ff92e1b0d4688b3081de4b4d58
+      internalID: -1019955163
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_35
+      name: tentacool_Shoot_d5_f0
       rect:
         serializedVersion: 2
-        x: 17
-        y: 131
-        width: 18
-        height: 27
+        x: 0
+        y: 112
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5c722e4c89a4c2220800000000000000
-      internalID: 2462425116263458757
+      spriteID: 485b1a65feb042242848e50a104bce7c
+      internalID: -824737160
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_36
+      name: tentacool_Shoot_d5_f1
       rect:
         serializedVersion: 2
-        x: 71
-        y: 132
-        width: 23
-        height: 19
+        x: 48
+        y: 112
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f9713b050570b2b00800000000000000
-      internalID: 804744999948457887
+      spriteID: c88ace9e4f9d80f48998f7dedebb6802
+      internalID: -564755971
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_37
+      name: tentacool_Shoot_d5_f2
       rect:
         serializedVersion: 2
-        x: 121
-        y: 130
-        width: 23
-        height: 19
+        x: 96
+        y: 112
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0db6e45bfd7d5cba0800000000000000
-      internalID: -6069207566992380976
+      spriteID: 62ab2922347a8ee42a7073be738a2da3
+      internalID: 360280152
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_38
+      name: tentacool_Shoot_d5_f3
       rect:
         serializedVersion: 2
-        x: 170
-        y: 129
-        width: 23
-        height: 19
+        x: 144
+        y: 112
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9965358dd2be43730800000000000000
-      internalID: 3978062953010386585
+      spriteID: fed9ddea8593f8a4792565f3df87b952
+      internalID: -667507339
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_39
+      name: tentacool_Shoot_d5_f4
       rect:
         serializedVersion: 2
-        x: 218
-        y: 124
-        width: 19
-        height: 25
+        x: 192
+        y: 112
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 25cfeeb6c23ccd9c0800000000000000
-      internalID: -3901028581652890542
+      spriteID: 2d4ea778ae8c8e6498481015a2efd7fd
+      internalID: 626546079
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_40
+      name: tentacool_Shoot_d5_f5
       rect:
         serializedVersion: 2
-        x: 262
-        y: 128
-        width: 19
-        height: 25
+        x: 240
+        y: 112
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c7adc308e144423f0800000000000000
-      internalID: -926540725540300164
+      spriteID: d5bf1250152430e48bdd7481317ae0b4
+      internalID: -101697501
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_41
+      name: tentacool_Shoot_d5_f6
       rect:
         serializedVersion: 2
-        x: 307
-        y: 129
-        width: 18
-        height: 27
+        x: 288
+        y: 112
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 575a8968329cc7c40800000000000000
-      internalID: 5511501198413833589
+      spriteID: b7f343ef67d50ee4396af25f4c53a34a
+      internalID: -2041790934
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_42
+      name: tentacool_Shoot_d6_f0
       rect:
         serializedVersion: 2
-        x: 15
-        y: 75
-        width: 19
-        height: 27
+        x: 0
+        y: 56
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 55246392e2fd29570800000000000000
-      internalID: 8472079238390235733
+      spriteID: 9881dbc4fb2d4184282308592c45a391
+      internalID: -698694142
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_43
+      name: tentacool_Shoot_d6_f1
       rect:
         serializedVersion: 2
-        x: 70
-        y: 82
-        width: 21
-        height: 21
+        x: 48
+        y: 56
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5aec57700c05565e0800000000000000
-      internalID: -1917037280687173979
+      spriteID: 19084e748f5b79d4d91bf80e73b52a1b
+      internalID: 424697595
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_44
+      name: tentacool_Shoot_d6_f2
       rect:
         serializedVersion: 2
-        x: 120
-        y: 82
-        width: 21
-        height: 21
+        x: 96
+        y: 56
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8b7421feed471e4d0800000000000000
-      internalID: -3107073767066417224
+      spriteID: ea37384e152066d41a7b56cfad590aac
+      internalID: 240434792
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_45
+      name: tentacool_Shoot_d6_f3
       rect:
         serializedVersion: 2
-        x: 170
-        y: 82
-        width: 21
-        height: 21
+        x: 144
+        y: 56
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 83e259d6f59a358a0800000000000000
-      internalID: -6317519624945193416
+      spriteID: 4bc9c8264ff52ab429b31265da090c18
+      internalID: -1179663177
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_46
+      name: tentacool_Shoot_d6_f4
       rect:
         serializedVersion: 2
-        x: 217
-        y: 78
-        width: 19
-        height: 25
+        x: 192
+        y: 56
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3fcbafe845eb75370800000000000000
-      internalID: 8311320907720867059
+      spriteID: 802f385330f3dc748b6a29222be6c5dc
+      internalID: -1725834151
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_47
+      name: tentacool_Shoot_d6_f5
       rect:
         serializedVersion: 2
-        x: 261
-        y: 78
-        width: 19
-        height: 25
+        x: 240
+        y: 56
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c25142c7d92becb20800000000000000
-      internalID: 3156656778295645484
+      spriteID: f3d4bc68138213d48a22cadfb80a8fa6
+      internalID: -1747183103
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_48
+      name: tentacool_Shoot_d6_f6
       rect:
         serializedVersion: 2
-        x: 305
-        y: 75
-        width: 19
-        height: 27
+        x: 288
+        y: 56
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8f432de50eb61910800000000000000
-      internalID: 1807841233098461067
+      spriteID: 413e96a9d50cb5c4b82f7ff2d4c65264
+      internalID: 1542681211
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_49
+      name: tentacool_Shoot_d7_f0
       rect:
         serializedVersion: 2
-        x: 15
-        y: 20
-        width: 20
-        height: 26
+        x: 0
+        y: 0
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 688573aa89f3068f0800000000000000
-      internalID: -549369229615867770
+      spriteID: c30be6443a137cd43abeb86f04f9c6fb
+      internalID: -933722496
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_50
+      name: tentacool_Shoot_d7_f1
       rect:
         serializedVersion: 2
-        x: 68
-        y: 33
-        width: 24
-        height: 20
+        x: 48
+        y: 0
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e8a822d159742ec70800000000000000
-      internalID: 8998833711204174478
+      spriteID: ee0623d86a8661c4a9f11e3e71c36fe4
+      internalID: 550845045
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_51
+      name: tentacool_Shoot_d7_f2
       rect:
         serializedVersion: 2
-        x: 118
-        y: 35
-        width: 24
-        height: 20
+        x: 96
+        y: 0
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 64defd46469c12a90800000000000000
-      internalID: -7340364484610888378
+      spriteID: c4182f8f1cfdbc844aa00650a7ce1ff2
+      internalID: 1038901059
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_52
+      name: tentacool_Shoot_d7_f3
       rect:
         serializedVersion: 2
-        x: 167
-        y: 36
-        width: 24
-        height: 20
+        x: 144
+        y: 0
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00de5d67dbca825b0800000000000000
-      internalID: -5392870624033641216
+      spriteID: fc852d469edd3cf43a7e27a682277438
+      internalID: -908796955
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_53
+      name: tentacool_Shoot_d7_f4
       rect:
         serializedVersion: 2
-        x: 217
-        y: 32
-        width: 20
-        height: 24
+        x: 192
+        y: 0
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c473b890c918366b0800000000000000
-      internalID: -5304253428937312436
+      spriteID: 9c9c023e00152bd44b3fec70b1b2d15b
+      internalID: 380095194
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_54
+      name: tentacool_Shoot_d7_f5
       rect:
         serializedVersion: 2
-        x: 261
-        y: 27
-        width: 20
-        height: 24
+        x: 240
+        y: 0
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 62c122e391da76500800000000000000
-      internalID: 389470216719047718
+      spriteID: 45eaf806b74eedb48a1ea60f9cfe02a1
+      internalID: 764291606
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Shoot-Anim_55
+      name: tentacool_Shoot_d7_f6
       rect:
         serializedVersion: 2
-        x: 305
-        y: 22
-        width: 20
-        height: 26
+        x: 288
+        y: 0
+        width: 48
+        height: 56
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c3cc0fecca003caa0800000000000000
-      internalID: -6142064724596962244
+      spriteID: 9ff56abc63e631e46a83ef8b59d4c3f8
+      internalID: 1769624968
       vertices: []
       indices: 
       edges: []
@@ -1513,7 +1526,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5557f2894db28af4b834b00bc5e42868
     internalID: 0
     vertices: []
     indices: 
@@ -1523,62 +1536,62 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shoot-Anim_0: -3384586819210364289
-      Shoot-Anim_1: -5801578410851538803
-      Shoot-Anim_10: -2381519067880806184
-      Shoot-Anim_11: -3093633348625514728
-      Shoot-Anim_12: -4272973820352523883
-      Shoot-Anim_13: 956279527475647912
-      Shoot-Anim_14: -5024157266320999329
-      Shoot-Anim_15: 4348823155784810911
-      Shoot-Anim_16: -8328096745056726840
-      Shoot-Anim_17: -7720615435101543419
-      Shoot-Anim_18: 435628763982116093
-      Shoot-Anim_19: 784097534554289888
-      Shoot-Anim_2: 2814634840575591994
-      Shoot-Anim_20: -3517191255773290281
-      Shoot-Anim_21: 6700019984155023460
-      Shoot-Anim_22: 3958307364648208130
-      Shoot-Anim_23: 1938456851098417074
-      Shoot-Anim_24: -8690479145730305734
-      Shoot-Anim_25: -3984332885997131676
-      Shoot-Anim_26: 5260890361149926409
-      Shoot-Anim_27: -574930240285284554
-      Shoot-Anim_28: -8629952454582684458
-      Shoot-Anim_29: -834015776214983811
-      Shoot-Anim_3: 4985456632395234691
-      Shoot-Anim_30: 5179037328297318565
-      Shoot-Anim_31: 2284829026829045803
-      Shoot-Anim_32: -1260880115136083229
-      Shoot-Anim_33: -4301172035161035806
-      Shoot-Anim_34: 1139100989800690940
-      Shoot-Anim_35: 2462425116263458757
-      Shoot-Anim_36: 804744999948457887
-      Shoot-Anim_37: -6069207566992380976
-      Shoot-Anim_38: 3978062953010386585
-      Shoot-Anim_39: -3901028581652890542
-      Shoot-Anim_4: -8246523010642919062
-      Shoot-Anim_40: -926540725540300164
-      Shoot-Anim_41: 5511501198413833589
-      Shoot-Anim_42: 8472079238390235733
-      Shoot-Anim_43: -1917037280687173979
-      Shoot-Anim_44: -3107073767066417224
-      Shoot-Anim_45: -6317519624945193416
-      Shoot-Anim_46: 8311320907720867059
-      Shoot-Anim_47: 3156656778295645484
-      Shoot-Anim_48: 1807841233098461067
-      Shoot-Anim_49: -549369229615867770
-      Shoot-Anim_5: 5190055081072813553
-      Shoot-Anim_50: 8998833711204174478
-      Shoot-Anim_51: -7340364484610888378
-      Shoot-Anim_52: -5392870624033641216
-      Shoot-Anim_53: -5304253428937312436
-      Shoot-Anim_54: 389470216719047718
-      Shoot-Anim_55: -6142064724596962244
-      Shoot-Anim_6: 3684805424997142856
-      Shoot-Anim_7: -6558645695815182079
-      Shoot-Anim_8: -3908728534880072015
-      Shoot-Anim_9: -6241020388797291846
+      tentacool_Shoot_d0_f0: 250271039
+      tentacool_Shoot_d0_f1: -827612983
+      tentacool_Shoot_d0_f2: -951575290
+      tentacool_Shoot_d0_f3: -530206536
+      tentacool_Shoot_d0_f4: 1010676381
+      tentacool_Shoot_d0_f5: 501909701
+      tentacool_Shoot_d0_f6: -453791132
+      tentacool_Shoot_d1_f0: 1311103834
+      tentacool_Shoot_d1_f1: -1333680078
+      tentacool_Shoot_d1_f2: 1177690972
+      tentacool_Shoot_d1_f3: -1124728604
+      tentacool_Shoot_d1_f4: 575804791
+      tentacool_Shoot_d1_f5: -2044120510
+      tentacool_Shoot_d1_f6: -929371718
+      tentacool_Shoot_d2_f0: 691377180
+      tentacool_Shoot_d2_f1: -127970433
+      tentacool_Shoot_d2_f2: 486602181
+      tentacool_Shoot_d2_f3: -824669683
+      tentacool_Shoot_d2_f4: 798886795
+      tentacool_Shoot_d2_f5: -966156551
+      tentacool_Shoot_d2_f6: 2111587099
+      tentacool_Shoot_d3_f0: -1643958094
+      tentacool_Shoot_d3_f1: -1659121225
+      tentacool_Shoot_d3_f2: 1818331724
+      tentacool_Shoot_d3_f3: 435062510
+      tentacool_Shoot_d3_f4: -1945176253
+      tentacool_Shoot_d3_f5: -2005168738
+      tentacool_Shoot_d3_f6: 1547099957
+      tentacool_Shoot_d4_f0: 1701062972
+      tentacool_Shoot_d4_f1: 304166856
+      tentacool_Shoot_d4_f2: -379629378
+      tentacool_Shoot_d4_f3: -524172702
+      tentacool_Shoot_d4_f4: -1345497025
+      tentacool_Shoot_d4_f5: 1056148463
+      tentacool_Shoot_d4_f6: -1019955163
+      tentacool_Shoot_d5_f0: -824737160
+      tentacool_Shoot_d5_f1: -564755971
+      tentacool_Shoot_d5_f2: 360280152
+      tentacool_Shoot_d5_f3: -667507339
+      tentacool_Shoot_d5_f4: 626546079
+      tentacool_Shoot_d5_f5: -101697501
+      tentacool_Shoot_d5_f6: -2041790934
+      tentacool_Shoot_d6_f0: -698694142
+      tentacool_Shoot_d6_f1: 424697595
+      tentacool_Shoot_d6_f2: 240434792
+      tentacool_Shoot_d6_f3: -1179663177
+      tentacool_Shoot_d6_f4: -1725834151
+      tentacool_Shoot_d6_f5: -1747183103
+      tentacool_Shoot_d6_f6: 1542681211
+      tentacool_Shoot_d7_f0: -933722496
+      tentacool_Shoot_d7_f1: 550845045
+      tentacool_Shoot_d7_f2: 1038901059
+      tentacool_Shoot_d7_f3: -908796955
+      tentacool_Shoot_d7_f4: 380095194
+      tentacool_Shoot_d7_f5: 764291606
+      tentacool_Shoot_d7_f6: 1769624968
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

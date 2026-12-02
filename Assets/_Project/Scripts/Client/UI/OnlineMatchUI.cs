@@ -210,7 +210,7 @@ namespace PokeChess.Client.UI
             }
             AnimateGuardianTiles();
             AnimateStormLinks();
-            foreach(var unit in owner.units.Where(u=>u.placement==PlacementKind.Bench)){ShowOnlineToken(unit.id,unit.definitionId,unit.rank,UnitPlacement.OnBench(unit.bench));RenderEquippedItemIcon(tokens[unit.id],unit.items);RenderPreparationVitals(tokens[unit.id],unit.definitionId,unit.rank,true);}
+            foreach(var unit in observed?.bench ?? Array.Empty<PublicBenchUnit>()){ShowOnlineToken(unit.id,unit.definitionId,unit.rank,UnitPlacement.OnBench(unit.bench));RenderEquippedItemIcon(tokens[unit.id],unit.items);RenderPreparationVitals(tokens[unit.id],unit.definitionId,unit.rank,observed.id==owner.playerId);}
         }
         private void ShowOnlineToken(string id,string definition,int rank,UnitPlacement placement)
         {
@@ -224,16 +224,17 @@ namespace PokeChess.Client.UI
             inventoryLabel.text="ITEMS ("+owner.inventory.Length+")\n"+(owner.inventory.Length==0?"No items":string.Join("\n",owner.inventory.Take(3).Select(ItemCatalog.DisplayName)))+"\n"+ItemFeedbackText;
             if (RenderNatureGuardianInfo()) return;
             var unit=owner.units.FirstOrDefault(u=>u.id==selectedUnitId);var board=pub.players.SelectMany(p=>p.board).FirstOrDefault(u=>u.id==selectedUnitId);
+            var bench=pub.players.SelectMany(p=>p.bench??Array.Empty<PublicBenchUnit>()).FirstOrDefault(u=>u.id==selectedUnitId);
             var activeFrame=onlineService.Combat.Current;
             var fighter=activeFrame?.round==pub.round&&(pub.phase.IsBattlePhase()||onlineService.Combat.IsPlaying)?activeFrame.units.FirstOrDefault(u=>u.id==selectedUnitId):null;
-            string definition=unit?.definitionId??board?.definitionId??fighter?.definitionId;int rank=unit?.rank??board?.rank??fighter?.rank??1;
+            string definition=unit?.definitionId??board?.definitionId??bench?.definitionId??fighter?.definitionId;int rank=unit?.rank??board?.rank??bench?.rank??fighter?.rank??1;
             if(definition==null){RenderUnitInfoIcons(null,UnitRank.One,null,0,0,0,0,0,Array.Empty<string>());sellButton.interactable=false;ButtonText(sellButton,"판매");return;}
             var d = catalog.Get(definition);
             int natureTier = fighter?.isSynergySummon == true ? fighter.natureTier : 0;
             var stats = natureTier > 0 ? SynergySystem.NatureGuardianDefinition(natureTier).BaseStats : RankRules.Default.Apply(d, (UnitRank)rank);
             if(fighter!=null&&definition==WildRoundSystem.BossId&&fighter.id.StartsWith("wild-",StringComparison.Ordinal))
                 stats=WildRoundSystem.BossStats(activeFrame.round);
-            var items = unit?.items ?? board?.items ?? fighter?.items ?? Array.Empty<string>();
+            var items = unit?.items ?? board?.items ?? bench?.items ?? fighter?.items ?? Array.Empty<string>();
             detailLabel.font=itemFont;
             detailLabel.text=d.DisplayName+" "+RankBadge((UnitRank)rank)+"\n"+Readable(d.RoleId)+" · "+string.Join(" / ",d.TypeIds)+"\n"+(d.TraitIds.Count>0?"Traits: "+string.Join(", ",d.TraitIds)+"\n":"")+
                 (fighter==null?"Base HP "+Number(stats.MaxHP):"HP "+Number(fighter.hp)+" / "+Number(fighter.maxHP)+" · S "+Number(fighter.shield))+"\nBase AT "+Number(stats.Attack)+" · Range "+stats.AttackRange+"\n"+ContextSkill(d,(UnitRank)rank,stats)+"\nItems ("+items.Length+"): "+(items.Length==0?"None":string.Join(", ",items.Select(ItemCatalog.DisplayName)))+"\n"+RankFeedbackText;

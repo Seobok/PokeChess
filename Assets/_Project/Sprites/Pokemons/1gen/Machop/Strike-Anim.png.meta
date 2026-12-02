@@ -250,7 +250,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -264,7 +264,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -288,7 +288,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -322,1589 +322,1602 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Strike-Anim_0
+      name: machop_Strike_d0_f0
       rect:
         serializedVersion: 2
-        x: 23
-        y: 536
-        width: 20
-        height: 22
+        x: 0
+        y: 504
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6cff5fd8e3d6fe780800000000000000
-      internalID: -8651576243718324282
+      spriteID: 8d6059f4d1a3da546950722fde8ca6cb
+      internalID: -2123491546
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_1
+      name: machop_Strike_d0_f1
       rect:
         serializedVersion: 2
-        x: 87
-        y: 538
-        width: 20
-        height: 22
+        x: 64
+        y: 504
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f3751e147928b9790800000000000000
-      internalID: -7522275166435322049
+      spriteID: a82f4978b38c61540acf7c43d1ee8f1a
+      internalID: -33049700
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_2
+      name: machop_Strike_d0_f2
       rect:
         serializedVersion: 2
-        x: 151
-        y: 535
-        width: 20
-        height: 22
+        x: 128
+        y: 504
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4b604737178dcaab0800000000000000
-      internalID: -4995379904880834892
+      spriteID: c1ab0fd42fd344a4cba9478d699807ec
+      internalID: 1512270564
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_3
+      name: machop_Strike_d0_f3
       rect:
         serializedVersion: 2
-        x: 215
-        y: 532
-        width: 20
-        height: 22
+        x: 192
+        y: 504
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 020334f682a827c60800000000000000
-      internalID: 7814460209711231008
+      spriteID: df8b48d2d40633145a637d516fedcea3
+      internalID: 1878511707
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_4
+      name: machop_Strike_d0_f4
       rect:
         serializedVersion: 2
-        x: 275
-        y: 515
-        width: 22
-        height: 28
+        x: 256
+        y: 504
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ecb20090a0006d170800000000000000
-      internalID: 8202743814402616270
+      spriteID: 8a0f18f5e7d02494080384b434c21ccf
+      internalID: -1843060827
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_5
+      name: machop_Strike_d0_f5
       rect:
         serializedVersion: 2
-        x: 340
-        y: 517
-        width: 20
-        height: 21
+        x: 320
+        y: 504
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 56d51de321c7b5070800000000000000
-      internalID: 8096201172933762405
+      spriteID: 8933544a4279d4f4793ecc01c31bb6af
+      internalID: 863902339
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_6
+      name: machop_Strike_d0_f6
       rect:
         serializedVersion: 2
-        x: 403
-        y: 517
-        width: 20
-        height: 21
+        x: 384
+        y: 504
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 60ce39dbb3ae19b50800000000000000
-      internalID: 6598312471379045382
+      spriteID: 4d02be2a684513240a24dbce0ad16143
+      internalID: -862032366
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_7
+      name: machop_Strike_d0_f7
       rect:
         serializedVersion: 2
-        x: 468
-        y: 517
-        width: 20
-        height: 21
+        x: 448
+        y: 504
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a81b4d6cf4f520af0800000000000000
-      internalID: -431677818031263350
+      spriteID: 71d1298eab7cf7d4fa1b529a28c363aa
+      internalID: 587588552
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_8
+      name: machop_Strike_d0_f8
       rect:
         serializedVersion: 2
-        x: 533
-        y: 528
-        width: 21
-        height: 22
+        x: 512
+        y: 504
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 764297b0a97a435d0800000000000000
-      internalID: -3083655564782656409
+      spriteID: f5fd5a2a92b2c1448a19cef183cb84d8
+      internalID: 744949226
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_9
+      name: machop_Strike_d1_f0
       rect:
         serializedVersion: 2
-        x: 18
-        y: 461
-        width: 25
-        height: 24
+        x: 0
+        y: 432
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e5271e61e9a517a50800000000000000
-      internalID: 6517089770817024606
+      spriteID: 357f02908bab66f46bdaedc521b2e5cd
+      internalID: -1336063005
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_10
+      name: machop_Strike_d1_f1
       rect:
         serializedVersion: 2
-        x: 82
-        y: 466
-        width: 20
-        height: 22
+        x: 64
+        y: 432
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e8547227fcb570650800000000000000
-      internalID: 6199024358630311310
+      spriteID: d68af132da236c442b59403090558842
+      internalID: 289833383
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_11
+      name: machop_Strike_d1_f2
       rect:
         serializedVersion: 2
-        x: 147
-        y: 460
-        width: 25
-        height: 24
+        x: 128
+        y: 432
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a2c7131709831e0d0800000000000000
-      internalID: -3395370451035128790
+      spriteID: f61f029e680c9ad4eb4141cc52d71da8
+      internalID: -7868810
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_12
+      name: machop_Strike_d1_f3
       rect:
         serializedVersion: 2
-        x: 219
-        y: 452
-        width: 25
-        height: 24
+        x: 192
+        y: 432
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4e4e02d34d6f01c50800000000000000
-      internalID: 6634073642535806180
+      spriteID: d76b3b393132ed745b1abbe3e0aa9072
+      internalID: -335357691
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_13
+      name: machop_Strike_d1_f4
       rect:
         serializedVersion: 2
-        x: 293
-        y: 445
-        width: 23
-        height: 23
+        x: 256
+        y: 432
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 984cd158a294b0880800000000000000
-      internalID: -8643734612836760439
+      spriteID: f0721fe12f45a8c4488fa408f8ae31ef
+      internalID: -326201174
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_14
+      name: machop_Strike_d1_f5
       rect:
         serializedVersion: 2
-        x: 358
-        y: 447
-        width: 23
-        height: 20
+        x: 320
+        y: 432
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 82454415f519058f0800000000000000
-      internalID: -553782915595217880
+      spriteID: 84d1513041461de4b8b2b6b0275d3eca
+      internalID: 536697769
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_15
+      name: machop_Strike_d1_f6
       rect:
         serializedVersion: 2
-        x: 421
-        y: 446
-        width: 23
-        height: 20
+        x: 384
+        y: 432
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 08b2673ffdb69bb10800000000000000
-      internalID: 1997746519322012544
+      spriteID: d7616e170dadefb43b8523f8a69db4a6
+      internalID: 1900532708
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_16
+      name: machop_Strike_d1_f7
       rect:
         serializedVersion: 2
-        x: 486
-        y: 447
-        width: 23
-        height: 20
+        x: 448
+        y: 432
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6988da27cef598870800000000000000
-      internalID: 8685578825501608086
+      spriteID: c833ddd082f5fbc45b85503000c0614f
+      internalID: -299268771
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_17
+      name: machop_Strike_d1_f8
       rect:
         serializedVersion: 2
-        x: 540
-        y: 454
-        width: 19
-        height: 24
+        x: 512
+        y: 432
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 27b7fb33d3b5114a0800000000000000
-      internalID: -6624413258465969294
+      spriteID: 59ba7ba5719d1a14085916915fd552a5
+      internalID: 1833425283
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_18
+      name: machop_Strike_d2_f0
       rect:
         serializedVersion: 2
-        x: 16
-        y: 388
-        width: 21
-        height: 23
+        x: 0
+        y: 360
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0ae2f2e3290ac2ac0800000000000000
-      internalID: -3878548629103890784
+      spriteID: fafaba2aad626a740ab8cd8c0819db7b
+      internalID: 2077249921
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_19
+      name: machop_Strike_d2_f1
       rect:
         serializedVersion: 2
-        x: 80
-        y: 388
-        width: 25
-        height: 24
+        x: 64
+        y: 360
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9cbe76a71b19aa030800000000000000
-      internalID: 3506775451310222281
+      spriteID: 8f4e8f08434bb3e4990a115c86c5a092
+      internalID: 1683253001
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_20
+      name: machop_Strike_d2_f2
       rect:
         serializedVersion: 2
-        x: 149
-        y: 388
-        width: 21
-        height: 23
+        x: 128
+        y: 360
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9743597dd91aef2e0800000000000000
-      internalID: -2090055477754514311
+      spriteID: f9c10fbc04f8923478487c517e33fdb3
+      internalID: 967730967
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_21
+      name: machop_Strike_d2_f3
       rect:
         serializedVersion: 2
-        x: 217
-        y: 388
-        width: 21
-        height: 23
+        x: 192
+        y: 360
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 125daf4364488d780800000000000000
-      internalID: -8658024846548347615
+      spriteID: d2bc7891500934345aaf27b7c550829c
+      internalID: 1118110073
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_22
+      name: machop_Strike_d2_f4
       rect:
         serializedVersion: 2
-        x: 292
-        y: 388
-        width: 25
-        height: 22
+        x: 256
+        y: 360
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 56e9924bfbff2cd80800000000000000
-      internalID: -8231735970053382555
+      spriteID: 5376b36f98cfa6d4fa7a5d21f7db7f04
+      internalID: 1706747252
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_23
+      name: machop_Strike_d2_f5
       rect:
         serializedVersion: 2
-        x: 357
-        y: 388
-        width: 21
-        height: 21
+        x: 320
+        y: 360
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0a00b44ad02d30aa0800000000000000
-      internalID: -6195877706298883936
+      spriteID: 3622716dcfc18424ca0c3b6ab69d8ed6
+      internalID: -1101991140
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_24
+      name: machop_Strike_d2_f6
       rect:
         serializedVersion: 2
-        x: 421
-        y: 389
-        width: 21
-        height: 21
+        x: 384
+        y: 360
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e046b861d3228d6f0800000000000000
-      internalID: -659739699643194354
+      spriteID: 26155bf5e11dcde48bc7a3091821e285
+      internalID: 255408317
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_25
+      name: machop_Strike_d2_f7
       rect:
         serializedVersion: 2
-        x: 485
-        y: 388
-        width: 21
-        height: 21
+        x: 448
+        y: 360
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d665389c3644f0fa0800000000000000
-      internalID: -5832367797048224147
+      spriteID: a6f8043ee7d27474fbea6da677aef470
+      internalID: -1319517120
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_26
+      name: machop_Strike_d2_f8
       rect:
         serializedVersion: 2
-        x: 540
-        y: 388
-        width: 17
-        height: 24
+        x: 512
+        y: 360
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 210bbfaf57c32b6c0800000000000000
-      internalID: -4129171430925684718
+      spriteID: 1b93cf50c3cf5464aaebfaaec7fc23b4
+      internalID: -1719482425
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_27
+      name: machop_Strike_d3_f0
       rect:
         serializedVersion: 2
-        x: 151
-        y: 316
-        width: 17
-        height: 24
+        x: 0
+        y: 288
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 42f87a530864017d0800000000000000
-      internalID: -2949780239457743068
+      spriteID: 3014edf45ac24604b8fdd39eabdb28b7
+      internalID: 1454488167
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_28
+      name: machop_Strike_d3_f1
       rect:
         serializedVersion: 2
-        x: 224
-        y: 326
-        width: 17
-        height: 24
+        x: 64
+        y: 288
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ccef0ac8347615ed0800000000000000
-      internalID: -2427045184356155700
+      spriteID: 4c024e112fbc5cf4d8e17f18d6243dce
+      internalID: 656029450
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_29
+      name: machop_Strike_d3_f2
       rect:
         serializedVersion: 2
-        x: 292
-        y: 338
-        width: 25
-        height: 22
+        x: 128
+        y: 288
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4582041ca92ed5c90800000000000000
-      internalID: -7179333076663654316
+      spriteID: afd4329af88e6e24fa0cd2244d840426
+      internalID: -1238551190
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_30
+      name: machop_Strike_d3_f3
       rect:
         serializedVersion: 2
-        x: 355
-        y: 339
-        width: 20
-        height: 22
+        x: 192
+        y: 288
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 42bbc3da033beff20800000000000000
-      internalID: 3458398585513360164
+      spriteID: 70ed16e3380388f408cbe19c0f50b72b
+      internalID: 1993425256
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_31
+      name: machop_Strike_d3_f4
       rect:
         serializedVersion: 2
-        x: 420
-        y: 338
-        width: 20
-        height: 22
+        x: 256
+        y: 288
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1c3ecc81d7c7a4870800000000000000
-      internalID: 8667877309556777921
+      spriteID: 1ffa3a043cb5ce541acefb40ff6154fb
+      internalID: -1799449500
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_32
+      name: machop_Strike_d3_f5
       rect:
         serializedVersion: 2
-        x: 483
-        y: 339
-        width: 20
-        height: 22
+        x: 320
+        y: 288
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 780910848ccf7a030800000000000000
-      internalID: 3506048772062941319
+      spriteID: 6448fb2fe4349ad4b9a17aa2cf6592cd
+      internalID: -2024179229
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_33
+      name: machop_Strike_d3_f6
       rect:
         serializedVersion: 2
-        x: 542
-        y: 322
-        width: 17
-        height: 24
+        x: 384
+        y: 288
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b419dfd9a49441ab0800000000000000
-      internalID: -5038321498293694133
+      spriteID: 6376e022e41ff684188cbefd8300328a
+      internalID: 918091077
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_34
+      name: machop_Strike_d3_f7
       rect:
         serializedVersion: 2
-        x: 20
-        y: 313
-        width: 17
-        height: 24
+        x: 448
+        y: 288
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 71940fb2e090ba600800000000000000
-      internalID: 480487741716449559
+      spriteID: 39fcba60ce0dea24f94b0bf376cf7335
+      internalID: 35776039
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_35
+      name: machop_Strike_d3_f8
       rect:
         serializedVersion: 2
-        x: 78
-        y: 313
-        width: 21
-        height: 23
+        x: 512
+        y: 288
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: efbebe4696e285320800000000000000
-      internalID: 2546836619477642238
+      spriteID: 2d74af45bbada7c48bfcd8dbac72d65e
+      internalID: 1646161387
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_36
+      name: machop_Strike_d4_f0
       rect:
         serializedVersion: 2
-        x: 20
-        y: 242
-        width: 18
-        height: 23
+        x: 0
+        y: 216
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4cf25da4111c72e60800000000000000
-      internalID: 7937525148277878724
+      spriteID: 2ce323aed4078b14e9fade50cff243f1
+      internalID: 1739262029
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_37
+      name: machop_Strike_d4_f1
       rect:
         serializedVersion: 2
-        x: 88
-        y: 239
-        width: 17
-        height: 24
+        x: 64
+        y: 216
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9eecadc0ae7d27890800000000000000
-      internalID: -7461664232361505047
+      spriteID: 887f6b20463c21c409ddd0a4b2a4db05
+      internalID: -1914685129
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_38
+      name: machop_Strike_d4_f2
       rect:
         serializedVersion: 2
-        x: 148
-        y: 243
-        width: 18
-        height: 23
+        x: 128
+        y: 216
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c61a3414e55d9d8e0800000000000000
-      internalID: -1668067586165464724
+      spriteID: 7513baf554f8bb54ba93a4a46ac5b03e
+      internalID: -1590801025
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_39
+      name: machop_Strike_d4_f3
       rect:
         serializedVersion: 2
-        x: 212
-        y: 249
-        width: 18
-        height: 23
+        x: 192
+        y: 216
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ac715c7db0562dc40800000000000000
-      internalID: 5535597993530824650
+      spriteID: 80b26397ee7be1741adf22ddd9733c8d
+      internalID: -819233346
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_40
+      name: machop_Strike_d4_f4
       rect:
         serializedVersion: 2
-        x: 275
-        y: 263
-        width: 24
-        height: 24
+        x: 256
+        y: 216
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 03e32ef31825ba520800000000000000
-      internalID: 2714353915496906288
+      spriteID: 6edc965921bcdcc4daa780fdaa34525c
+      internalID: 1664450951
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_41
+      name: machop_Strike_d4_f5
       rect:
         serializedVersion: 2
-        x: 345
-        y: 263
-        width: 19
-        height: 23
+        x: 320
+        y: 216
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 53073eb3c287be400800000000000000
-      internalID: 354509127057371189
+      spriteID: 6cbe22b6c462f554cbee82854b60ea31
+      internalID: 181063194
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_42
+      name: machop_Strike_d4_f6
       rect:
         serializedVersion: 2
-        x: 408
-        y: 263
-        width: 19
-        height: 23
+        x: 384
+        y: 216
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3a3d01b8761803a70800000000000000
-      internalID: 8804679553224070051
+      spriteID: c4e6a389b2829cf4c98c6e1aff908fda
+      internalID: -394810924
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_43
+      name: machop_Strike_d4_f7
       rect:
         serializedVersion: 2
-        x: 473
-        y: 263
-        width: 19
-        height: 23
+        x: 448
+        y: 216
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6d607190f483d4d00800000000000000
-      internalID: 958484207805859542
+      spriteID: 5023f5059ce5ef242a36197ab35c6432
+      internalID: 1191211129
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_44
+      name: machop_Strike_d4_f8
       rect:
         serializedVersion: 2
-        x: 533
-        y: 250
-        width: 21
-        height: 24
+        x: 512
+        y: 216
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d42bf420ae535de80800000000000000
-      internalID: -8154552271107018163
+      spriteID: ac58792585451e4448f9a8ed6773b628
+      internalID: 577834920
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_45
+      name: machop_Strike_d5_f0
       rect:
         serializedVersion: 2
-        x: 23
-        y: 171
-        width: 17
-        height: 24
+        x: 0
+        y: 144
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec18bbd63416d1050800000000000000
-      internalID: 5772877239590552014
+      spriteID: 93bd6366f1fecea46bb86fd5471db381
+      internalID: -1416109120
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_46
+      name: machop_Strike_d5_f1
       rect:
         serializedVersion: 2
-        x: 206
-        y: 182
-        width: 17
-        height: 24
+        x: 64
+        y: 144
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 41a36ab42785ed960800000000000000
-      internalID: 7628632066730899988
+      spriteID: c73b3cfb55fe01b4890dcb3cae224631
+      internalID: -1467726637
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_47
+      name: machop_Strike_d5_f2
       rect:
         serializedVersion: 2
-        x: 258
-        y: 194
-        width: 25
-        height: 22
+        x: 128
+        y: 144
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cbc8917e82f103790800000000000000
-      internalID: -7552502314563957572
+      spriteID: 7a988429e10b57d40b3fbacb80c9c93f
+      internalID: -196110891
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_48
+      name: machop_Strike_d5_f3
       rect:
         serializedVersion: 2
-        x: 328
-        y: 195
-        width: 20
-        height: 22
+        x: 192
+        y: 144
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fa0986de5af30ee20800000000000000
-      internalID: 3377769702413078703
+      spriteID: f2b53822411f36244ace2f771dda6f18
+      internalID: -1954061902
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_49
+      name: machop_Strike_d5_f4
       rect:
         serializedVersion: 2
-        x: 391
-        y: 194
-        width: 20
-        height: 22
+        x: 256
+        y: 144
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f93d012adbeb1a4e0800000000000000
-      internalID: -1972085440134458465
+      spriteID: 059e5c635de675248bbc85c2c01eea2c
+      internalID: 1473206889
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_50
+      name: machop_Strike_d5_f5
       rect:
         serializedVersion: 2
-        x: 456
-        y: 195
-        width: 20
-        height: 22
+        x: 320
+        y: 144
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e1b5740fce2595480800000000000000
-      internalID: -8909999210178847970
+      spriteID: 3365132df85cb8d47b940ba5ee574ee0
+      internalID: 651967661
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_51
+      name: machop_Strike_d5_f6
       rect:
         serializedVersion: 2
-        x: 528
-        y: 178
-        width: 17
-        height: 24
+        x: 384
+        y: 144
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f1b80109d71da6b40800000000000000
-      internalID: 5434386237594045215
+      spriteID: 799be53b08780f047b0f27d880a59333
+      internalID: 1116070576
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_52
+      name: machop_Strike_d5_f7
       rect:
         serializedVersion: 2
-        x: 92
-        y: 169
-        width: 21
-        height: 23
+        x: 448
+        y: 144
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 52543be9cb3b34680800000000000000
-      internalID: -8771970026489821915
+      spriteID: 1075a0ade6ac33b4396a826f0870b182
+      internalID: -616257020
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_53
+      name: machop_Strike_d5_f8
       rect:
         serializedVersion: 2
-        x: 153
-        y: 170
-        width: 17
-        height: 24
+        x: 512
+        y: 144
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b3d5a5e5df1f2b610800000000000000
-      internalID: 1635635685200911675
+      spriteID: be4a1d4e268fb6e4abc3154a5924df00
+      internalID: 768487778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_54
+      name: machop_Strike_d6_f0
       rect:
         serializedVersion: 2
-        x: 26
-        y: 100
-        width: 21
-        height: 23
+        x: 0
+        y: 72
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7a9c2c2aa00cc0e90800000000000000
-      internalID: -7058055364083529305
+      spriteID: 52da4f8be9bfa9d49a832ac1c7dd6928
+      internalID: -449812626
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_55
+      name: machop_Strike_d6_f1
       rect:
         serializedVersion: 2
-        x: 88
-        y: 100
-        width: 25
-        height: 24
+        x: 64
+        y: 72
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f1bca896e09cf6b10800000000000000
-      internalID: 1977019825176365855
+      spriteID: 894fa55466940904383d66313a2140c8
+      internalID: 433303586
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_56
+      name: machop_Strike_d6_f2
       rect:
         serializedVersion: 2
-        x: 150
-        y: 100
-        width: 21
-        height: 23
+        x: 128
+        y: 72
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 88e246950e69aa460800000000000000
-      internalID: 7253776040150183560
+      spriteID: cee3578cd1830b646a9f9c40a09bb613
+      internalID: 1005684549
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_57
+      name: machop_Strike_d6_f3
       rect:
         serializedVersion: 2
-        x: 210
-        y: 100
-        width: 21
-        height: 23
+        x: 192
+        y: 72
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 896c107da14a5ada0800000000000000
-      internalID: -5934156498807437672
+      spriteID: e44eb09bf29b64b4d881e248d286a71a
+      internalID: 51362117
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_58
+      name: machop_Strike_d6_f4
       rect:
         serializedVersion: 2
-        x: 257
-        y: 101
-        width: 25
-        height: 21
+        x: 256
+        y: 72
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 46c40f714376d05c0800000000000000
-      internalID: -4247625400102925212
+      spriteID: 3d72fd3d18d10e1419f50d5491c56f19
+      internalID: 1565607290
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_59
+      name: machop_Strike_d6_f5
       rect:
         serializedVersion: 2
-        x: 325
-        y: 100
-        width: 21
-        height: 21
+        x: 320
+        y: 72
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6c853a86eafcda1a0800000000000000
-      internalID: -6796547914645415738
+      spriteID: 7d44254af5bee9d4991ec18fdd5586c6
+      internalID: -1881210812
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_60
+      name: machop_Strike_d6_f6
       rect:
         serializedVersion: 2
-        x: 389
-        y: 101
-        width: 21
-        height: 21
+        x: 384
+        y: 72
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1eeac26631fcaff60800000000000000
-      internalID: 8068989364613197537
+      spriteID: 7371c9ecdd39f1f4fbe2835866970466
+      internalID: 701008203
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_61
+      name: machop_Strike_d6_f7
       rect:
         serializedVersion: 2
-        x: 453
-        y: 100
-        width: 21
-        height: 21
+        x: 448
+        y: 72
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a964e3309c030250800000000000000
-      internalID: 5909580949525653928
+      spriteID: 5baa90dcd8568174aa0eb09175c5d8f3
+      internalID: 679398713
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_62
+      name: machop_Strike_d6_f8
       rect:
         serializedVersion: 2
-        x: 530
-        y: 100
-        width: 17
-        height: 24
+        x: 512
+        y: 72
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 570d54923037d8ff0800000000000000
-      internalID: -32243164907188107
+      spriteID: f85276249ec2b7a4c97fc62b4a7b46b3
+      internalID: -1793530622
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_63
+      name: machop_Strike_d7_f0
       rect:
         serializedVersion: 2
-        x: 20
-        y: 29
-        width: 25
-        height: 24
+        x: 0
+        y: 0
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3fbec059110b0d530800000000000000
-      internalID: 3877792868727581683
+      spriteID: f34f31ab43b5e04459fe5582c5bc6a53
+      internalID: 1129831466
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_64
+      name: machop_Strike_d7_f1
       rect:
         serializedVersion: 2
-        x: 90
-        y: 34
-        width: 20
-        height: 22
+        x: 64
+        y: 0
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3bd59e0e2a7a0d680800000000000000
-      internalID: -8732295359471460941
+      spriteID: b66d057a51f0657469c02753a61c99b6
+      internalID: -1381765186
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_65
+      name: machop_Strike_d7_f2
       rect:
         serializedVersion: 2
-        x: 147
-        y: 28
-        width: 25
-        height: 24
+        x: 128
+        y: 0
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a45fff7bd64d2400800000000000000
-      internalID: 300974658662913192
+      spriteID: 62b5d6e942798bd408dc7e4afb3d6275
+      internalID: -1963920027
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_66
+      name: machop_Strike_d7_f3
       rect:
         serializedVersion: 2
-        x: 205
-        y: 22
-        width: 25
-        height: 24
+        x: 192
+        y: 0
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 09e6c37acc5aa61e0800000000000000
-      internalID: -2203766769246769520
+      spriteID: 61f9f8097eea86c468fc63a17d108019
+      internalID: 159175440
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_67
+      name: machop_Strike_d7_f4
       rect:
         serializedVersion: 2
-        x: 259
-        y: 13
-        width: 23
-        height: 23
+        x: 256
+        y: 0
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4babb76a6c57900f0800000000000000
-      internalID: -1150258733759350092
+      spriteID: 02a54b8c1099c7f4ab92d836e815842b
+      internalID: 1337527333
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_68
+      name: machop_Strike_d7_f5
       rect:
         serializedVersion: 2
-        x: 322
-        y: 15
-        width: 23
-        height: 20
+        x: 320
+        y: 0
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: efec8fa08cb762680800000000000000
-      internalID: -8780194324404449538
+      spriteID: 203820d3598ba8346864f0e6faa73dd1
+      internalID: 1042645678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_69
+      name: machop_Strike_d7_f6
       rect:
         serializedVersion: 2
-        x: 387
-        y: 14
-        width: 23
-        height: 20
+        x: 384
+        y: 0
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c2cdbfe464c61bb70800000000000000
-      internalID: 8913024186771561516
+      spriteID: 3755d240048b0c7429e5d0a43982eb8d
+      internalID: -306049802
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_70
+      name: machop_Strike_d7_f7
       rect:
         serializedVersion: 2
-        x: 450
-        y: 15
-        width: 23
-        height: 20
+        x: 448
+        y: 0
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3153dc99bcb9ac130800000000000000
-      internalID: 3587851351915050259
+      spriteID: 242830687700b9448aa793faf1fa5e05
+      internalID: 384099954
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Strike-Anim_71
+      name: machop_Strike_d7_f8
       rect:
         serializedVersion: 2
-        x: 528
-        y: 22
-        width: 19
-        height: 24
+        x: 512
+        y: 0
+        width: 64
+        height: 72
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: db59054d641db7ed0800000000000000
-      internalID: -2415106673014172227
+      spriteID: 33ca86f85b2b4a842aeaf06c64a4865b
+      internalID: 1236446206
       vertices: []
       indices: 
       edges: []
@@ -1913,7 +1926,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: b56aba94b7a8439448c8f5909250cb13
     internalID: 0
     vertices: []
     indices: 
@@ -1923,78 +1936,78 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Strike-Anim_0: -8651576243718324282
-      Strike-Anim_1: -7522275166435322049
-      Strike-Anim_10: 6199024358630311310
-      Strike-Anim_11: -3395370451035128790
-      Strike-Anim_12: 6634073642535806180
-      Strike-Anim_13: -8643734612836760439
-      Strike-Anim_14: -553782915595217880
-      Strike-Anim_15: 1997746519322012544
-      Strike-Anim_16: 8685578825501608086
-      Strike-Anim_17: -6624413258465969294
-      Strike-Anim_18: -3878548629103890784
-      Strike-Anim_19: 3506775451310222281
-      Strike-Anim_2: -4995379904880834892
-      Strike-Anim_20: -2090055477754514311
-      Strike-Anim_21: -8658024846548347615
-      Strike-Anim_22: -8231735970053382555
-      Strike-Anim_23: -6195877706298883936
-      Strike-Anim_24: -659739699643194354
-      Strike-Anim_25: -5832367797048224147
-      Strike-Anim_26: -4129171430925684718
-      Strike-Anim_27: -2949780239457743068
-      Strike-Anim_28: -2427045184356155700
-      Strike-Anim_29: -7179333076663654316
-      Strike-Anim_3: 7814460209711231008
-      Strike-Anim_30: 3458398585513360164
-      Strike-Anim_31: 8667877309556777921
-      Strike-Anim_32: 3506048772062941319
-      Strike-Anim_33: -5038321498293694133
-      Strike-Anim_34: 480487741716449559
-      Strike-Anim_35: 2546836619477642238
-      Strike-Anim_36: 7937525148277878724
-      Strike-Anim_37: -7461664232361505047
-      Strike-Anim_38: -1668067586165464724
-      Strike-Anim_39: 5535597993530824650
-      Strike-Anim_4: 8202743814402616270
-      Strike-Anim_40: 2714353915496906288
-      Strike-Anim_41: 354509127057371189
-      Strike-Anim_42: 8804679553224070051
-      Strike-Anim_43: 958484207805859542
-      Strike-Anim_44: -8154552271107018163
-      Strike-Anim_45: 5772877239590552014
-      Strike-Anim_46: 7628632066730899988
-      Strike-Anim_47: -7552502314563957572
-      Strike-Anim_48: 3377769702413078703
-      Strike-Anim_49: -1972085440134458465
-      Strike-Anim_5: 8096201172933762405
-      Strike-Anim_50: -8909999210178847970
-      Strike-Anim_51: 5434386237594045215
-      Strike-Anim_52: -8771970026489821915
-      Strike-Anim_53: 1635635685200911675
-      Strike-Anim_54: -7058055364083529305
-      Strike-Anim_55: 1977019825176365855
-      Strike-Anim_56: 7253776040150183560
-      Strike-Anim_57: -5934156498807437672
-      Strike-Anim_58: -4247625400102925212
-      Strike-Anim_59: -6796547914645415738
-      Strike-Anim_6: 6598312471379045382
-      Strike-Anim_60: 8068989364613197537
-      Strike-Anim_61: 5909580949525653928
-      Strike-Anim_62: -32243164907188107
-      Strike-Anim_63: 3877792868727581683
-      Strike-Anim_64: -8732295359471460941
-      Strike-Anim_65: 300974658662913192
-      Strike-Anim_66: -2203766769246769520
-      Strike-Anim_67: -1150258733759350092
-      Strike-Anim_68: -8780194324404449538
-      Strike-Anim_69: 8913024186771561516
-      Strike-Anim_7: -431677818031263350
-      Strike-Anim_70: 3587851351915050259
-      Strike-Anim_71: -2415106673014172227
-      Strike-Anim_8: -3083655564782656409
-      Strike-Anim_9: 6517089770817024606
+      machop_Strike_d0_f0: -2123491546
+      machop_Strike_d0_f1: -33049700
+      machop_Strike_d0_f2: 1512270564
+      machop_Strike_d0_f3: 1878511707
+      machop_Strike_d0_f4: -1843060827
+      machop_Strike_d0_f5: 863902339
+      machop_Strike_d0_f6: -862032366
+      machop_Strike_d0_f7: 587588552
+      machop_Strike_d0_f8: 744949226
+      machop_Strike_d1_f0: -1336063005
+      machop_Strike_d1_f1: 289833383
+      machop_Strike_d1_f2: -7868810
+      machop_Strike_d1_f3: -335357691
+      machop_Strike_d1_f4: -326201174
+      machop_Strike_d1_f5: 536697769
+      machop_Strike_d1_f6: 1900532708
+      machop_Strike_d1_f7: -299268771
+      machop_Strike_d1_f8: 1833425283
+      machop_Strike_d2_f0: 2077249921
+      machop_Strike_d2_f1: 1683253001
+      machop_Strike_d2_f2: 967730967
+      machop_Strike_d2_f3: 1118110073
+      machop_Strike_d2_f4: 1706747252
+      machop_Strike_d2_f5: -1101991140
+      machop_Strike_d2_f6: 255408317
+      machop_Strike_d2_f7: -1319517120
+      machop_Strike_d2_f8: -1719482425
+      machop_Strike_d3_f0: 1454488167
+      machop_Strike_d3_f1: 656029450
+      machop_Strike_d3_f2: -1238551190
+      machop_Strike_d3_f3: 1993425256
+      machop_Strike_d3_f4: -1799449500
+      machop_Strike_d3_f5: -2024179229
+      machop_Strike_d3_f6: 918091077
+      machop_Strike_d3_f7: 35776039
+      machop_Strike_d3_f8: 1646161387
+      machop_Strike_d4_f0: 1739262029
+      machop_Strike_d4_f1: -1914685129
+      machop_Strike_d4_f2: -1590801025
+      machop_Strike_d4_f3: -819233346
+      machop_Strike_d4_f4: 1664450951
+      machop_Strike_d4_f5: 181063194
+      machop_Strike_d4_f6: -394810924
+      machop_Strike_d4_f7: 1191211129
+      machop_Strike_d4_f8: 577834920
+      machop_Strike_d5_f0: -1416109120
+      machop_Strike_d5_f1: -1467726637
+      machop_Strike_d5_f2: -196110891
+      machop_Strike_d5_f3: -1954061902
+      machop_Strike_d5_f4: 1473206889
+      machop_Strike_d5_f5: 651967661
+      machop_Strike_d5_f6: 1116070576
+      machop_Strike_d5_f7: -616257020
+      machop_Strike_d5_f8: 768487778
+      machop_Strike_d6_f0: -449812626
+      machop_Strike_d6_f1: 433303586
+      machop_Strike_d6_f2: 1005684549
+      machop_Strike_d6_f3: 51362117
+      machop_Strike_d6_f4: 1565607290
+      machop_Strike_d6_f5: -1881210812
+      machop_Strike_d6_f6: 701008203
+      machop_Strike_d6_f7: 679398713
+      machop_Strike_d6_f8: -1793530622
+      machop_Strike_d7_f0: 1129831466
+      machop_Strike_d7_f1: -1381765186
+      machop_Strike_d7_f2: -1963920027
+      machop_Strike_d7_f3: 159175440
+      machop_Strike_d7_f4: 1337527333
+      machop_Strike_d7_f5: 1042645678
+      machop_Strike_d7_f6: -306049802
+      machop_Strike_d7_f7: 384099954
+      machop_Strike_d7_f8: 1236446206
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

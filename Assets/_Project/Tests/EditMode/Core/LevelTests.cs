@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using PokeChess.Core.Match;
@@ -43,7 +43,7 @@ namespace PokeChess.Core.Tests
             var change = new LevelSystem().BuyXP(m,"p1");
             Assert.That(new[] {change.GoldBefore,change.GoldAfter,change.GoldSpent,change.LevelBefore,change.LevelAfter,change.XPGranted,change.XPAfter}, Is.EqualTo(new[] {5,1,4,1,3,4,0}));
             Assert.That(p.BoardCapacity, Is.EqualTo(3)); Assert.That(p.LastAutomaticXPRound, Is.Zero);
-            Assert.That(p.HP, Is.EqualTo(60)); Assert.That(State(m.GetPlayer("p2")), Is.EqualTo(other));
+            Assert.That(p.HP, Is.EqualTo(120)); Assert.That(State(m.GetPlayer("p2")), Is.EqualTo(other));
         }
         [Test]
         public void RemainderAndLargeGrantsReachMaximumSafely()

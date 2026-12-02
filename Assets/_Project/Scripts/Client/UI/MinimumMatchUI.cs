@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -95,9 +95,7 @@ namespace PokeChess.Client.UI
         {
             CancelDrag("Reset.");catalog=PokeChess.Content.GameContent.CreateCatalog();
             playtestSeed = randomizedPlaytest ? BitConverter.ToUInt64(Guid.NewGuid().ToByteArray(), 0) : 123UL;
-            var rules = randomizedPlaytest
-                ? new MatchRules(startingHP: 200, enableWildRounds: true)
-                : new MatchRules(enableWildRounds: true);
+            var rules = new MatchRules(enableWildRounds: true);
             Match = MatchStateFactory.CreateWithPool(
                 randomizedPlaytest ? "playtest-" + playtestSeed : "minimum-ui", new[] { "p1", "p2" },
                 catalog, PokeChess.Content.GameContent.CreateDefinitions().Select(d => d.Id),

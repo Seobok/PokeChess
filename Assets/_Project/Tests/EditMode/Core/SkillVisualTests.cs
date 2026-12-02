@@ -511,16 +511,16 @@ namespace PokeChess.Core.Tests
             Render(37);Assert.That(Images().All(i=>entry.OutroFrames.Contains(i.sprite)),Is.True);
             Render(42);Assert.That(Images(),Is.Empty);
         }
-        [Test] public void SkullBashShowsDefenseThenAdjacentContactAndAfterimages()
+        [Test] public void SkullBashOmitsDefenseVisualButKeepsAdjacentContactAndAfterimages()
         {
             var node=new GameObject("Actor",typeof(RectTransform));node.transform.SetParent(root.transform,false);
             var actor=node.AddComponent<PokemonSpriteView>();actor.Initialize("wartortle","caster");actor.ShowIdle(0);
             frame.units[0].column=3;frame.units[0].action=CombatActionState.Idle;
             frame.units[0].statusDetails=new[]{new CombatStatusView{id=501,definition="status-wartortle-r1-s0",source="caster",startTick=12,endTick=42}};
             frame.events=new[]{Skill("skill-wartortle-r1")};Render(12);
-            Assert.That(Images().Single(i=>i.name.StartsWith("SkillVisual_")).name,Is.EqualTo("SkillVisual_SkullBashDefense"));
+            Assert.That(Images().Any(i=>i.name=="SkillVisual_SkullBashDefense"),Is.False);
             frame.events=Array.Empty<CombatEventView>();Render(41);
-            Assert.That(Images().Any(i=>i.name=="SkillVisual_SkullBashDefense"),Is.True);
+            Assert.That(Images().Any(i=>i.name=="SkillVisual_SkullBashDefense"),Is.False);
             frame.events=new[]{new CombatEventView{kind="MovementArrived",source="caster",target="caster",castId=1,stepIndex=1,tick=42,
                 movement=new CombatMovementView{id=502,source="caster",unit="caster",kind=(int)SkillMovementKind.DashToTarget,
                     path=new[]{new CombatCellView{column=3,row=2}}}}};
@@ -664,7 +664,7 @@ namespace PokeChess.Core.Tests
             Assert.That(session.Unit("target").Position,Is.EqualTo(new BoardPosition(6,3)));
         }
         [TestCase("slowbro",1)] [TestCase("alakazam",1)] [TestCase("mewtwo",3)]
-        public void PsychicEnergyAndDefenseBreakUseEveryActualVictim(string species,int victims)
+        public void PsychicEnergyUsesEveryActualVictimWithoutDefenseBreakVisual(string species,int victims)
         {
             frame.units[0].action=CombatActionState.Idle;
             frame.units=frame.units.Concat(Enumerable.Range(1,victims-1).Select(n=>new CombatUnitView{id="victim"+n,hp=100,onBoard=true,column=4,row=2+n})).ToArray();
@@ -675,10 +675,9 @@ namespace PokeChess.Core.Tests
             }
             frame.events=events.ToArray();Render(12);Render(12);
             Assert.That(Images().Count(i=>i.name=="SkillVisual_PsychicEnergy"&&i.enabled),Is.EqualTo(victims));
-            Assert.That(Images().Count(i=>i.name=="SkillVisual_PsychicDefenseBreak"&&i.enabled),Is.EqualTo(victims));
+            Assert.That(Images().Any(i=>i.name=="SkillVisual_PsychicDefenseBreak"),Is.False);
             foreach(var victim in frame.units.Skip(1)) {
                 Assert.That(Images().Any(i=>i.name=="SkillVisual_PsychicEnergy"&&i.rectTransform.anchoredPosition==Point(victim.column,victim.row)+Vector2.up*24),Is.True);
-                Assert.That(Images().Any(i=>i.name=="SkillVisual_PsychicDefenseBreak"&&i.rectTransform.anchoredPosition==Point(victim.column,victim.row)+Vector2.up*42),Is.True);
             }
             frame.events=Array.Empty<CombatEventView>();Render(40);Assert.That(Images().Any(i=>i.enabled),Is.False);
         }
@@ -1197,7 +1196,7 @@ namespace PokeChess.Core.Tests
             Render(30);Assert.That(Images(),Is.Empty);
         }
         [TestCase("arbok")] [TestCase("gloom")]
-        public void AcidImpactAndDefenseLoopFollowActualHitAndStatusLifetime(string pokemon)
+        public void AcidKeepsProjectileAndImpactWithoutDefenseVisuals(string pokemon)
         {
             frame.units[0].skillId="skill-"+pokemon+"-r1";Render(8);
             Assert.That(Images().Single().name,Is.EqualTo("SkillVisual_AcidProjectile"));
@@ -1206,11 +1205,9 @@ namespace PokeChess.Core.Tests
             frame.events=new[]{Skill(frame.units[0].skillId),Damage(12),new CombatEventView{kind="StatusApplied",detail=status,source="caster",target="target",sequence=9,tick=12}};
             Render(12);
             Assert.That(Images().Any(i=>i.name=="SkillVisual_AcidImpact"&&i.enabled),Is.True);
-            Assert.That(Images().Any(i=>i.name=="SkillVisual_AcidDefenseBreak"&&i.enabled),Is.True);
-            Assert.That(Images().Single(i=>i.name=="SkillVisual_AcidDefenseDown").enabled,Is.False);
+            Assert.That(Images().Any(i=>i.name=="SkillVisual_AcidDefenseBreak"||i.name=="SkillVisual_AcidDefenseDown"),Is.False);
             frame.units[1].column=5;Render(28);
-            var loop=Images().Single(i=>i.name=="SkillVisual_AcidDefenseDown");
-            Assert.That(loop.enabled,Is.True);Assert.That(loop.rectTransform.anchoredPosition,Is.EqualTo(Point(5,2)+Vector2.up*42));
+            Assert.That(Images().Any(i=>i.name=="SkillVisual_AcidDefenseDown"),Is.False);
             Render(102);Assert.That(Images(),Is.Empty);
         }
         [Test] public void ConfusionUsesTheActualDamageTarget()
@@ -1231,23 +1228,25 @@ namespace PokeChess.Core.Tests
             Assert.That(Images().All(i=>i.name=="SkillVisual_Earthquake"&&i.rectTransform.sizeDelta.x==60),Is.True);
             Render(40);Assert.That(Images(),Is.Empty);
         }
-        [Test] public void DigHidesDuringBurrowAndReappearsAtSuccessfulArrival()
+        [Test] public void DigHidesBeforeEntryAndReappearsAfterExitEffectFinishes()
         {
             var actorNode=new GameObject("Actor",typeof(RectTransform));actorNode.transform.SetParent(root.transform,false);
             var actor=actorNode.AddComponent<PokemonSpriteView>();actor.Initialize("diglett","caster");actor.ShowIdle(0);
             frame.units[0].action=CombatActionState.Idle;
             frame.units[0].statusDetails=new[]{new CombatStatusView{id=11,definition="status-diglett-r1-s0",source="caster",startTick=12,endTick=42}};
             frame.events=new[]{Skill("skill-diglett-r1")};Render(12);view.UpdateSpriteVisibility();
-            Assert.That(actor.CharacterImage.color.a,Is.EqualTo(1));
+            Assert.That(actor.CharacterImage.color.a,Is.Zero);
             Assert.That(Images().Any(i=>i.name=="SkillVisual_DigIn"&&i.enabled),Is.True);
             Render(20);view.UpdateSpriteVisibility();Assert.That(actor.CharacterImage.color.a,Is.Zero);
             frame.units[0].column=1;frame.units[0].row=3;
             frame.events=new[]{new CombatEventView{kind="MovementArrived",castId=1,stepIndex=1,tick=42,
                 movement=new CombatMovementView{id=12,unit="caster",kind=(int)SkillMovementKind.BurrowToTarget,
                     path=new[]{new CombatCellView{column=2,row=2},new CombatCellView{column=1,row=3}}}}};
-            Render(42);view.UpdateSpriteVisibility();Assert.That(actor.CharacterImage.color.a,Is.EqualTo(1));
+            Render(42);view.UpdateSpriteVisibility();Assert.That(actor.CharacterImage.color.a,Is.Zero);
             Assert.That(Images().Single(i=>i.name=="SkillVisual_DigOut").rectTransform.anchoredPosition,Is.EqualTo(Point(1,3)+Vector2.up*6));
             Assert.That(Images().Any(i=>i.name=="SkillVisual_AgilityAfterimage"),Is.False);
+            frame.events=Array.Empty<CombatEventView>();Render(63);view.UpdateSpriteVisibility();
+            Assert.That(actor.CharacterImage.color.a,Is.EqualTo(1));
         }
         [Test] public void ClearingTheBattleRestoresHiddenSprites()
         {

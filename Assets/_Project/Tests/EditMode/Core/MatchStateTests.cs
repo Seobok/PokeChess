@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -26,11 +26,11 @@ namespace PokeChess.Core.Tests
             Assert.That(match.Players.Count, Is.EqualTo(2));
             var a = match.GetPlayer("p1");
             var b = match.GetPlayer("p2");
-            Assert.That(new[] { a.HP,a.Gold,a.XP,a.Level }, Is.EqualTo(new[] {60,5,0,1}));
+            Assert.That(new[] { a.HP,a.Gold,a.XP,a.Level }, Is.EqualTo(new[] {120,5,0,1}));
             a.SetHP(0);
             a.SetProgress(20,7,4);
             a.AddUnit(Unit("u1"));
-            Assert.That(new[] { b.HP,b.Gold,b.XP,b.Level }, Is.EqualTo(new[] {60,5,0,1}));
+            Assert.That(new[] { b.HP,b.Gold,b.XP,b.Level }, Is.EqualTo(new[] {120,5,0,1}));
             Assert.That(b.Units, Is.Empty);
             Assert.That(a.Board, Is.Empty);
             Assert.That(a.Bench.Count, Is.EqualTo(9));
@@ -79,12 +79,12 @@ namespace PokeChess.Core.Tests
         {
             var player = Create().GetPlayer("p1");
             Assert.Throws<ArgumentOutOfRangeException>(() => player.SetHP(-1));
-            Assert.Throws<ArgumentOutOfRangeException>(() => player.SetHP(61));
+            Assert.Throws<ArgumentOutOfRangeException>(() => player.SetHP(player.Rules.StartingHP + 1));
             Assert.Throws<ArgumentOutOfRangeException>(() => player.SetProgress(-1,0,3));
             Assert.Throws<ArgumentOutOfRangeException>(() => player.SetProgress(10,-1,3));
             Assert.Throws<ArgumentOutOfRangeException>(() => player.SetProgress(10,4,11));
             Assert.Throws<ArgumentOutOfRangeException>(() => player.SetProgress(10,4,0));
-            Assert.That(new[] {player.HP,player.Gold,player.XP,player.Level}, Is.EqualTo(new[] {60,5,0,1}));
+            Assert.That(new[] {player.HP,player.Gold,player.XP,player.Level}, Is.EqualTo(new[] {120,5,0,1}));
             player.SetProgress(int.MaxValue,int.MaxValue,8);
             Assert.That(player.XP, Is.EqualTo(int.MaxValue));
         }
@@ -235,7 +235,7 @@ namespace PokeChess.Core.Tests
             a.AddItem("after");
             Assert.That(a.Placement.Position.Value, Is.EqualTo(new BoardPosition(0,0)));
             Assert.That(b.Placement.Position.Value, Is.EqualTo(new BoardPosition(6,3)));
-            Assert.That(match.GetPlayer("p1").HP, Is.EqualTo(60));
+            Assert.That(match.GetPlayer("p1").HP, Is.EqualTo(120));
             Assert.That(battle.Units[0].ItemInstanceIds, Is.EqualTo(new[] {"before"}));
         }
     }
