@@ -13,7 +13,6 @@ namespace PokeChess.Client.UI
         public Sprite[] freeToken;
         public Sprite[] ready;
         public Sprite[] spent;
-        public Sprite[] expire;
         public Sprite[] originGlyphs;
         public Sprite[] select;
         public Sprite[] cardReveal;

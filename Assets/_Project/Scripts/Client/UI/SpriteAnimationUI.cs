@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using PokeChess.Core.Battle;
@@ -183,11 +183,13 @@ namespace PokeChess.Client.UI
             RenderEquippedItemIcon(label.transform.parent,
                 Player.Units.FirstOrDefault(owned => owned.InstanceId == unit.UnitInstanceId)?.ItemInstanceIds ?? unit.ItemInstanceIds,unit.IsAlive);
             var healthBar = RenderUnitHealthBar(root, unit.CurrentHP, unit.Stats.MaxHP,
-                unit.TeamId == (pair.Pairing.PlayerOneId == localViewedPlayerId ? 1 : 2), unit.CurrentShield);
+                unit.TeamId == (pair.Pairing.PlayerOneId == localViewedPlayerId ? 1 : 2), unit.CurrentShield,
+                combatRoot.GetComponent<SkillVisualBattleView>().NatureHealHighlight(unit.UnitInstanceId));
             var battle = pair.Battle;
             BruiserVisuals.Render(root, healthBar, unit.IsAlive && unit.IsOnBoard, battle.Synergies.AppliedBruiserHealth(unit),
                 battle.Synergies.BruiserSurvivalEnd(unit), battle.CurrentTick, battle.TickRate);
-            RenderUnitEnergyBar(label.transform.parent, unit.CurrentEnergy, unit.Stats.MaxEnergy, unit.IsAlive);
+            RenderUnitEnergyBar(label.transform.parent, unit.CurrentEnergy, unit.Stats.MaxEnergy, unit.IsAlive,
+                combatRoot.GetComponent<SkillVisualBattleView>().TorrentManaHighlight(unit.UnitInstanceId));
 
             RenderUnitRank(label.transform.parent,(int)unit.Rank,unit.EvolutionStage,unit.IsAlive);
             RenderLocalUnitStatuses(root, battle, unit);

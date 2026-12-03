@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokeChess.Core.Pokemon;
@@ -82,7 +82,6 @@ namespace PokeChess.Core.Battle
                     RecordTorrent(source,new BoardPosition(3,team==1?4:3),"surge");
                     foreach(var enemy in Enemies(source).ToArray())
                     {
-                        RecordTorrent(source,enemy.Position,"impact");
                         Control(source,enemy,CrowdControlKind.Stun,1.5f);
                         Push(source,enemy,2);
                     }
@@ -125,7 +124,6 @@ namespace PokeChess.Core.Battle
             if(forced&&SynergyTraits.Family(unit.DefinitionId)==SynergyTraits.Family("snorlax"))return true;
             foreach(var source in passengers.Keys.OrderBy(id=>id,StringComparer.Ordinal))if(passengers[source]==unit.UnitInstanceId&&!protectedOnce.Contains(source)&&(forced||!protectionForcedOnly[source])){protectedOnce.Add(source);Record("passenger",unit,unit,"IMMUNE",1);return true;}return false;
         }
-        public const string EarthPulseShieldGroup = "earth-pulse";
 
         private bool InEarthRange(UnitCombatState unit) => earthRecipients.Contains(unit.UnitInstanceId);
         private float EarthReduction(UnitCombatState target, DamageRequest request, int tier)
@@ -173,7 +171,6 @@ namespace PokeChess.Core.Battle
                         if(torrent<10&&front.Length>0)RecordTorrent(source,new BoardPosition(3,front[0].Position.Row),"flood");
                         foreach(var enemy in front.Take(torrent==10?int.MaxValue:torrent>=6?5:torrent>=4?3:2))
                         {
-                            RecordTorrent(source,enemy.Position,"impact");
                             if(torrent>=6)Deal(source,enemy,torrent==10?rules.Origins.UltimateWaveDamage:rules.Origins.TorrentDamage);
                             if(enemy.CurrentHP>0)Push(source,enemy,1);
                         }
@@ -206,7 +203,7 @@ namespace PokeChess.Core.Battle
             if(!battle.Movement.TryStart(source,target,new SkillMovementDefinition(SkillMovementKind.Knockback,distance:distance),generated:true))return;
             var movement=battle.Movement.Active.FirstOrDefault(m=>m.UnitId==target.UnitInstanceId&&m.Kind==SkillMovementKind.Knockback);
             if(movement!=null&&movement.Path.Count>1)
-                RecordTorrent(source,origin,"arrow",movement.Path.Last());
+                RecordTorrent(source,origin,"impact",movement.Path.Last(),target);
         }
         private void OriginDamage(UnitCombatState source,UnitCombatState target,DamageResult result)
         {
@@ -221,7 +218,7 @@ namespace PokeChess.Core.Battle
         }
         private void Ignite(UnitCombatState source,BoardPosition tile,float duration,bool spread)
         {
-            var fire=fires.FirstOrDefault(f=>f.Tile.Equals(tile));if(fire!=null){fire.End=battle.CurrentTick+T(duration);return;}
+            var fire=fires.FirstOrDefault(f=>f.Tile.Equals(tile));if(fire!=null){fire.End=Math.Max(fire.End,battle.CurrentTick+T(duration));return;}
             AddFire(source,tile,duration,spread);
             Record(SynergyTraits.Flame,source,source,"FIRE",duration);
             if(Tier(source,SynergyTraits.Flame)<5)return;
@@ -230,8 +227,12 @@ namespace PokeChess.Core.Battle
                 Deal(source,enemy,rules.Origins.FlameExplosion);
             if(!spread)
                 foreach(var p in HexCoordinates.Neighbors(HexCoordinates.ToAxial(tile)))
-                    if(HexCoordinates.TryToOffset(p,out var offset)&&battle.Board.Contains(offset)&&!fires.Any(f=>f.Tile.Equals(offset)))
-                        AddFire(source,offset,duration,true);
+                    if(HexCoordinates.TryToOffset(p,out var offset)&&battle.Board.Contains(offset))
+                    {
+                        var existing = fires.FirstOrDefault(f => f.Tile.Equals(offset));
+                        if (existing == null) AddFire(source,offset,duration,true);
+                        else existing.End = Math.Max(existing.End, battle.CurrentTick + T(duration));
+                    }
         }
 
         private void RecordFlame(UnitCombatState source,BoardPosition tile,string clip)

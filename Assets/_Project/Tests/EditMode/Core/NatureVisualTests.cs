@@ -48,6 +48,9 @@ namespace PokeChess.Core.Tests
             Render(240);
             Assert.That(Find("WorldtreeSummon").enabled, Is.False);
             Assert.That(Find("Pulse").sprite, Is.SameAs(art.pulse[0]));
+            Assert.That(Find("PulseHit").enabled, Is.False);
+            Render(247.5);
+            Assert.That(Find("PulseHit").enabled, Is.True);
             Assert.That(Find("PulseHit").rectTransform.anchoredPosition, Is.EqualTo(Point(3, 3)));
             Assert.That(Find("Judgment"), Is.Null);
 
@@ -55,9 +58,11 @@ namespace PokeChess.Core.Tests
             Render(300);
             Render(300);
             Assert.That(Find("Pulse").enabled, Is.False);
-            Assert.That(Find("Judgment").sprite, Is.SameAs(art.judgment[0]));
+            Assert.That(Find("Judgment"), Is.Null);
+            Assert.That(Find("JudgmentDim").enabled, Is.True);
+            Render(311);
             Assert.That(Find("JudgmentHit").sprite, Is.SameAs(art.judgmentHit[0]));
-            Assert.That(Find("Heal").sprite, Is.SameAs(art.heal[0]));
+            Assert.That(Find("Heal"), Is.Null);
             Assert.That(Find("TauntWave").rectTransform.sizeDelta.x, Is.EqualTo(300));
         }
 
@@ -73,16 +78,14 @@ namespace PokeChess.Core.Tests
             Assert.That(Find("WorldtreeSummon"), Is.Null);
             Assert.That(art.rootLoop, Does.Contain(Find("Root").sprite));
             Assert.That(art.shieldLoop, Does.Contain(Find("Shield").sprite));
-            Assert.That(Find("TauntMarker").enabled, Is.True);
 
             guardian.shields = Array.Empty<CombatShieldView>();
             frame.events = new[] { new CombatEventView { kind = "ShieldAbsorbed", detail = "nature", target = guardian.id, tick = 110, value = 0 } };
             Render(110);
-            Assert.That(Find("Shield").sprite, Is.SameAs(art.shieldBreak[0]));
-            Assert.That(Find("TauntMarker").enabled, Is.False);
+            Assert.That(Find("Shield").sprite, Is.SameAs(art.shieldLoop[0]));
             frame.events = Array.Empty<CombatEventView>();
             Render(120);
-            Assert.That(Find("Root").sprite, Is.SameAs(art.rootExit[0]));
+            Assert.That(Find("Root").sprite, Is.SameAs(art.rootLoop[0]));
             frame.complete = true;
             Render(121);
             Assert.That(Find("Root"), Is.Null);
@@ -106,7 +109,7 @@ namespace PokeChess.Core.Tests
             frame.events = Array.Empty<CombatEventView>();
             guardian.shields = Array.Empty<CombatShieldView>();
             Render(120);
-            Assert.That(Find("Shield").sprite, Is.SameAs(art.shieldExpire[0]));
+            Assert.That(Find("Shield").sprite, Is.SameAs(art.shieldLoop[0]));
         }
     }
 }

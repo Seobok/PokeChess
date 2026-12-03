@@ -35,7 +35,7 @@ namespace PokeChess.Client.UI
                 earthRockGhost.rectTransform.pivot = EarthVisuals.RockPivot;
             }
             earthRockGhost.sprite=art.idle[0];earthRockGhost.enabled=true;
-            earthRockGhost.rectTransform.sizeDelta=Vector2.one*Vector2.Distance(FindSlot(UnitPlacement.OnBoard(new BoardPosition(0,0))).Rect.anchoredPosition,FindSlot(UnitPlacement.OnBoard(new BoardPosition(1,0))).Rect.anchoredPosition);
+            earthRockGhost.rectTransform.sizeDelta=Vector2.one*EarthVisuals.RockScale*Vector2.Distance(FindSlot(UnitPlacement.OnBoard(new BoardPosition(0,0))).Rect.anchoredPosition,FindSlot(UnitPlacement.OnBoard(new BoardPosition(1,0))).Rect.anchoredPosition);
             DragEarthRock(screen);
         }
         public void DragEarthRock(Vector2 screen)

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -41,6 +41,7 @@ namespace PokeChess.Client.UI
         private void Awake() { BuildUI();ResetMatchUI(); }
         private void Update()
         {
+            UpdateNatureGuardianReveal();
             venomHud?.Tick(Time.unscaledTimeAsDouble);
             adversityHud?.Tick(Time.unscaledTimeAsDouble);
             if(Keyboard.current?.escapeKey.wasPressedThisFrame==true){CancelEarthRockDrag();CancelNatureGuardianDrag();CancelItemDrag();HideItemHint();HideUnitInfoHint();}

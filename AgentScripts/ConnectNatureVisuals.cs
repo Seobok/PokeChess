@@ -13,13 +13,8 @@ public static class ConnectNatureVisuals
         var specs = new[]
         {
             ("summon", "summon", 11, 128), ("worldtreeSummon", "worldtree-summon", 15, 192),
-            ("tauntWave", "taunt-wave", 7, 192), ("tauntMarker", "taunt-marker", 1, 32),
-            ("rootEnter", "root-enter", 8, 64), ("rootLoop", "root-loop", 8, 64), ("rootExit", "root-exit", 5, 64),
-            ("shieldEnter", "shield-enter", 8, 96), ("shieldLoop", "shield-loop", 8, 96),
-            ("shieldBreak", "shield-break", 5, 96), ("shieldExpire", "shield-expire", 5, 96),
             ("pulse", "worldtree-pulse", 11, 192), ("pulseHit", "worldtree-pulse-hit", 7, 64),
-            ("judgment", "worldtree-judgment", 11, 192), ("judgmentHit", "worldtree-judgment-hit", 9, 96),
-            ("heal", "worldtree-heal", 9, 64)
+            ("judgmentHit", "worldtree-judgment-hit", 9, 96)
         };
         var frames = specs.Select(spec =>
         {

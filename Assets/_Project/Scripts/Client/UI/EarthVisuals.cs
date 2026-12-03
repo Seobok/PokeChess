@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -10,9 +10,12 @@ namespace PokeChess.Client.UI
 {
     public sealed class EarthVisuals : ScriptableObject
     {
-        public Sprite[] preview,idle,spawn,end,range,guard,shieldEnter,shieldHold,shieldBreak,shieldExpire,pulse;
+        public Sprite[] idle,spawn,end,range,guard,shieldEnter,shieldHold,shieldHit,shieldBreak,shieldExpire;
         // Keep the tile center as the depth and input reference while lifting the artwork.
-        internal static readonly Vector2 RockPivot = new Vector2(.5f, .36f);
+        internal const float RockScale = 1.5f;
+        internal const double GuardDuration = .3;
+        internal const double GuardRepeatInterval = .4;
+        internal static readonly Vector2 RockPivot = new Vector2(.5f, .15f);
 
         internal static UnityEngine.UI.Image Create(Transform root,string name) {
             var image=new GameObject("Earth_"+name,typeof(RectTransform),typeof(UnityEngine.UI.Image)).GetComponent<UnityEngine.UI.Image>();
@@ -34,8 +37,8 @@ namespace PokeChess.Client.UI
     internal sealed class EarthBattleVisuals
     {
         private sealed class Tile {
-            public UnityEngine.UI.Image Rock,Pulse;
-            public long PulseTick=long.MinValue,Ended=long.MinValue;
+            public UnityEngine.UI.Image Rock;
+            public long Ended=long.MinValue;
         }
         private sealed class ShieldFx
         {
@@ -43,16 +46,16 @@ namespace PokeChess.Client.UI
             public string Clip;
             public long Tick, End;
             public bool WasActive;
+            public long HitTick = long.MinValue;
+            public double HitTime = double.NegativeInfinity;
         }
         private sealed class UnitFx
         {
-            public ShieldFx FirstShield, PulseShield;
+            public ShieldFx FirstShield;
             public UnityEngine.UI.Image Guard;
             public long GuardTick = long.MinValue;
-            public string GuardSource;
-            public bool FortressGuard;
+            public double GuardTime = double.NegativeInfinity;
         }
-        private static readonly Color PulseTint = new Color(.77f, 1f, .73f, .9f);
         private readonly Dictionary<(int team,int column,int row),Tile> tiles=new Dictionary<(int,int,int),Tile>();
         private readonly Dictionary<(int team,int column,int row),UnityEngine.UI.Image> ranges=new Dictionary<(int,int,int),UnityEngine.UI.Image>();
         private readonly Dictionary<string,UnitFx> effects=new Dictionary<string,UnitFx>(StringComparer.Ordinal);
@@ -70,31 +73,23 @@ namespace PokeChess.Client.UI
                 var rock = EarthVisuals.Create(root, "Rock");
                 rock.rectTransform.pivot = EarthVisuals.RockPivot;
                 rock.transform.SetAsFirstSibling();
-                tile = new Tile { Rock = rock, Pulse = EarthVisuals.Create(root, "Pulse") };
+                tile = new Tile { Rock = rock };
                 tiles.Add(key, tile);
             }
             return tile;
-        }
-        public void TileSignal(Transform root,string clip,int team,int column,int row,long tick) {
-            if (clip != "protective-pulse") return;
-            var tile=Rock(root,(team,column,row));
-            if(clip=="protective-pulse")tile.PulseTick=Math.Max(tile.PulseTick,tick);
         }
         public void GuardSignal(Transform root, string source, string target, long tick, bool fortress)
         {
             if (target == null) return;
             var fx = Unit(target);
-            if (tick < fx.GuardTick) return;
-            fx.Guard ??= EarthVisuals.Create(root, "RangedGuard");
+            if (tick <= fx.GuardTick) return;
             fx.GuardTick = tick;
-            fx.GuardSource = source;
-            fx.FortressGuard = fortress;
+            fx.Guard ??= EarthVisuals.Create(root, "RangedGuard");
+            // Rendering uses battle time so playback and live combat share the same throttle.
         }
 
-        private static ShieldFx ShieldLayer(Transform root, UnitFx unit, bool pulse)
+        private static ShieldFx ShieldLayer(Transform root, UnitFx unit)
         {
-            if (pulse)
-                return unit.PulseShield ??= new ShieldFx { Image = EarthVisuals.Create(root, "PulseShield") };
             return unit.FirstShield ??= new ShieldFx { Image = EarthVisuals.Create(root, "Shield") };
         }
 
@@ -104,21 +99,27 @@ namespace PokeChess.Client.UI
             string clip = kind == "Applied" || kind == "Replaced" ? "enter"
                 : kind == "Absorbed" && remaining <= 0 ? "break"
                 : kind == "Expired" || kind == "Removed" ? "expire" : null;
+            var layer = ShieldLayer(root, Unit(target));
+            if (kind == "Absorbed" && remaining > 0)
+            {
+                layer.HitTick = Math.Max(layer.HitTick, tick);
+                return;
+            }
             if (clip == null) return;
-            var layer = ShieldLayer(root, Unit(target), group == SynergySystem.EarthPulseShieldGroup);
             if (tick < layer.Tick) return;
             layer.Tick = tick;
-            layer.Clip = clip;
+            // Initial Earth shields were already previewed during preparation.
+            layer.Clip = clip == "enter" && group == SynergyTraits.Earth && tick == 0 ? "hold" : clip;
         }
 
-        private void RenderShield(Transform root, UnitFx unitFx, SkillVisualUnit unit, bool pulse, double tick, int rate, float width)
+        private void RenderShield(Transform root, UnitFx unitFx, SkillVisualUnit unit, double tick, int rate, float width)
         {
-            string group = pulse ? SynergySystem.EarthPulseShieldGroup : SynergyTraits.Earth;
+            string group = SynergyTraits.Earth;
             var shield = Array.Find(unit.Shields ?? Array.Empty<CombatShieldView>(),
                 value => value.group == group && value.remaining > 0 && value.endTick > tick);
-            var layer = pulse ? unitFx.PulseShield : unitFx.FirstShield;
+            var layer = unitFx.FirstShield;
             if (layer == null && shield == null) return;
-            layer ??= ShieldLayer(root, unitFx, pulse);
+            layer ??= ShieldLayer(root, unitFx);
 
             if (shield != null)
             {
@@ -141,7 +142,7 @@ namespace PokeChess.Client.UI
             }
 
             double age = (tick - layer.Tick) / rate;
-            double enterDuration = (art.shieldEnter?.Length ?? 0) / 12d;
+            double enterDuration = .3;
             bool hold = shield != null && (layer.Clip == "hold" || layer.Clip == "enter" && age >= enterDuration);
             var frames = hold ? art.shieldHold : layer.Clip switch
             {
@@ -151,17 +152,26 @@ namespace PokeChess.Client.UI
                 _ => null
             };
             if (hold && layer.Clip == "enter") age -= enterDuration;
-            EarthVisuals.Draw(layer.Image, frames, age, hold);
-            layer.Image.color = pulse ? PulseTint : Color.white;
-            layer.Image.rectTransform.sizeDelta = Vector2.one * width * (pulse ? 1.45f : 1.2f);
+            double hitTime = (double)layer.HitTick / rate;
+            if (shield != null && hitTime >= layer.HitTime + .25)
+                layer.HitTime = hitTime;
+            bool hit = hold && tick / rate - layer.HitTime >= 0 && tick / rate - layer.HitTime < .2
+                && art.shieldHit != null && art.shieldHit.Length > 0;
+            if (hit) { frames = art.shieldHit; age = tick / rate - layer.HitTime; }
+            double duration = hit ? .2 : hold ? (frames?.Length ?? 0) / 12d
+                : layer.Clip == "enter" ? enterDuration : layer.Clip == "break" ? .35 : .4;
+            double frameAge = duration > 0 ? age * (frames?.Length ?? 0) / (12d * duration) : -1;
+            EarthVisuals.Draw(layer.Image, frames, frameAge, hold && !hit);
+            layer.Image.color = Color.white;
+            layer.Image.rectTransform.sizeDelta = Vector2.one * width * 1.2f;
             layer.Image.rectTransform.anchoredPosition = unit.Position + Vector2.up * width * .25f;
+            layer.Image.rectTransform.localRotation = Quaternion.identity;
             layer.Image.transform.SetAsLastSibling();
         }
 
         private static void Hide(UnitFx fx)
         {
             if (fx.FirstShield != null) fx.FirstShield.Image.enabled = false;
-            if (fx.PulseShield != null) fx.PulseShield.Image.enabled = false;
             if (fx.Guard != null) fx.Guard.enabled = false;
         }
 
@@ -177,20 +187,14 @@ namespace PokeChess.Client.UI
                 Vector2 position=point(key.column,key.row);
                 if(tile.Ended!=long.MinValue)tile.Rock.enabled=false;
                 else EarthVisuals.Draw(tile.Rock,art.idle,0,true);
-                tile.Rock.rectTransform.anchoredPosition=position;tile.Rock.rectTransform.sizeDelta=Vector2.one*width;
-                EarthVisuals.Draw(tile.Pulse,art.pulse,tile.PulseTick==long.MinValue?-1:(tick-tile.PulseTick)/rate);
-                tile.Pulse.color = PulseTint;
-                if(tile.Ended!=long.MinValue)tile.Pulse.enabled=false;
-                tile.Pulse.rectTransform.anchoredPosition=position;tile.Pulse.rectTransform.sizeDelta=Vector2.one*width*3;
-                tile.Pulse.transform.SetAsFirstSibling();
+                tile.Rock.rectTransform.anchoredPosition=position;tile.Rock.rectTransform.sizeDelta=Vector2.one*width*EarthVisuals.RockScale;
             }
             var covered=new HashSet<(int team,int column,int row)>(active.SelectMany(r=>EarthVisuals.Cells(new BoardPosition(r.column,r.row)).Select(p=>(r.team,p.Column,p.Row))));
             foreach(var stale in ranges.Where(p=>!covered.Contains(p.Key)))stale.Value.enabled=false;
             foreach(var cell in covered) {
-                if(!ranges.TryGetValue(cell,out var image))ranges[cell]=image=EarthVisuals.Create(root,"Range");
+                if(!ranges.TryGetValue(cell,out var image))ranges[cell]=image=EarthRangeGraphic.Create(root,"Range");
                 EarthVisuals.Draw(image,art.range,tick/rate,true);
-                image.rectTransform.anchoredPosition=point(cell.column,cell.row);image.rectTransform.sizeDelta=Vector2.one*width*64/50;
-                image.color=cell.team==1?new Color(1,.9f,.65f,.3f):new Color(1,.65f,.35f,.3f);image.transform.SetAsFirstSibling();
+                ((EarthRangeGraphic)image).Place(root,cell.column,cell.row,point(cell.column,cell.row),new Vector2(width,Mathf.Abs(point(0,1).y-point(0,0).y)*4/3));
             }
             foreach (var missing in effects.Where(entry => !units.Any(unit => unit.Id == entry.Key)))
                 Hide(missing.Value);
@@ -205,33 +209,32 @@ namespace PokeChess.Client.UI
                 if (!effects.TryGetValue(unit.Id, out var fx))
                 {
                     if (unit.Shields == null || !unit.Shields.Any(shield =>
-                        shield.group == SynergyTraits.Earth || shield.group == SynergySystem.EarthPulseShieldGroup)) continue;
+                        shield.group == SynergyTraits.Earth)) continue;
                     fx = Unit(unit.Id);
                 }
-                RenderShield(root, fx, unit, true, tick, rate, width);
-                RenderShield(root, fx, unit, false, tick, rate, width);
+                RenderShield(root, fx, unit, tick, rate, width);
                 if (fx.Guard == null) continue;
 
-                EarthVisuals.Draw(fx.Guard, art.guard, (tick - fx.GuardTick) / rate);
-                fx.Guard.color = fx.FortressGuard ? PulseTint : Color.white;
+                double signalTime = (double)fx.GuardTick / rate;
+                if (signalTime >= fx.GuardTime + EarthVisuals.GuardRepeatInterval)
+                    fx.GuardTime = signalTime;
+                double guardAge = tick / rate - fx.GuardTime;
+                double clipAge = art.guard == null || art.guard.Length == 0 ? -1
+                    : guardAge * art.guard.Length / (12d * EarthVisuals.GuardDuration);
+                EarthVisuals.Draw(fx.Guard, art.guard, clipAge);
+                fx.Guard.color = Color.white;
                 fx.Guard.rectTransform.sizeDelta = Vector2.one * width;
                 fx.Guard.rectTransform.anchoredPosition = unit.Position + Vector2.up * width * .25f;
-                var source = Array.Find(units, value => value.Id == fx.GuardSource);
-                if (source != null)
-                {
-                    var delta = source.Position - unit.Position;
-                    fx.Guard.rectTransform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
-                }
+                fx.Guard.rectTransform.localRotation = Quaternion.identity;
                 fx.Guard.transform.SetAsLastSibling();
             }
         }
         public void Clear() {
-            foreach(var tile in tiles.Values){EarthVisuals.Release(tile.Rock.gameObject);EarthVisuals.Release(tile.Pulse.gameObject);}
+            foreach(var tile in tiles.Values){EarthVisuals.Release(tile.Rock.gameObject);}
             foreach(var image in ranges.Values)EarthVisuals.Release(image.gameObject);
             foreach (var fx in effects.Values)
             {
                 if (fx.FirstShield != null) EarthVisuals.Release(fx.FirstShield.Image.gameObject);
-                if (fx.PulseShield != null) EarthVisuals.Release(fx.PulseShield.Image.gameObject);
                 if (fx.Guard != null) EarthVisuals.Release(fx.Guard.gameObject);
             }
             tiles.Clear();ranges.Clear();effects.Clear();
@@ -239,27 +242,39 @@ namespace PokeChess.Client.UI
     }
     public sealed class EarthRockEndView : MonoBehaviour
     {
-        private UnityEngine.UI.Image image;private Sprite[] frames;private double started;
-        public void Initialize(UnityEngine.UI.Image target,Sprite[] sprites,double age) {
-            image=target;frames=sprites;started=Time.unscaledTimeAsDouble-age;Update();
+        private UnityEngine.UI.Image image;private Sprite[] frames;private double started;private Action completed;
+        public void Initialize(UnityEngine.UI.Image target,Sprite[] sprites,double age,Action onCompleted=null) {
+            image=target;frames=sprites;completed=onCompleted;started=Time.unscaledTimeAsDouble-age;Update();
         }
         private void Update() {
-            if(image!=null&&!EarthVisuals.Draw(image,frames,Time.unscaledTimeAsDouble-started))Destroy(gameObject);
+            if(image!=null&&!EarthVisuals.Draw(image,frames,Time.unscaledTimeAsDouble-started)) {
+                var callback=completed;completed=null;callback?.Invoke();Destroy(gameObject);
+            }
         }
     }
     internal sealed class EarthPreparationVisuals
     {
         private readonly Dictionary<BoardPosition,UnityEngine.UI.Image> rocks=new Dictionary<BoardPosition,UnityEngine.UI.Image>();
+        private readonly Dictionary<BoardPosition,UnityEngine.UI.Image> inputs = new Dictionary<BoardPosition,UnityEngine.UI.Image>();
+        private readonly Dictionary<BoardPosition,double> revealTimes = new Dictionary<BoardPosition,double>();
+        public void ClearReveals() => revealTimes.Clear();
+        public void DelayReveal(BoardPosition tile, double duration)
+        {
+            revealTimes[tile] = Time.unscaledTimeAsDouble + duration;
+            if (rocks.TryGetValue(tile, out var image)) image.enabled = false;
+            if (inputs.TryGetValue(tile, out var input)) input.enabled = false;
+        }
+
         private readonly Dictionary<BoardPosition,UnityEngine.UI.Image> ranges=new Dictionary<BoardPosition,UnityEngine.UI.Image>();
         private EarthVisuals art;
 
         public void SetDraggedRock(int slot, bool dragging, bool editable)
         {
-            foreach (var rock in rocks.Values.Where(rock => rock.enabled))
+            foreach (var entry in inputs)
             {
-                if (rock.GetComponent<EarthRockDragToken>().Slot != slot) continue;
-                rock.color = dragging ? new Color(1,1,1,.35f) : Color.white;
-                rock.raycastTarget = editable && !dragging;
+                if (entry.Value.GetComponent<EarthRockDragToken>().Slot != slot) continue;
+                rocks[entry.Key].color = dragging ? new Color(1,1,1,.35f) : Color.white;
+                entry.Value.raycastTarget = editable && !dragging;
             }
         }
 
@@ -271,8 +286,10 @@ namespace PokeChess.Client.UI
             if(art==null)art=Resources.Load<EarthVisuals>("EarthVisuals");if(art==null)return;
             var ordered=selected.Where(HexBoardBounds.Preparation.Contains).Distinct().ToArray();
             var active=new HashSet<BoardPosition>(ordered);
+            foreach(var stale in revealTimes.Keys.Where(tile=>!active.Contains(tile)).ToArray())revealTimes.Remove(stale);
             var covered=new HashSet<BoardPosition>(active.SelectMany(p=>EarthVisuals.Cells(p,true)));
             foreach(var image in rocks.Values)image.enabled=false;foreach(var image in ranges.Values)image.enabled=false;
+            foreach(var input in inputs.Values)input.enabled=false;
             foreach(var tile in active) {
                 if (!rocks.TryGetValue(tile, out var image))
                 {
@@ -280,16 +297,31 @@ namespace PokeChess.Client.UI
                     image.rectTransform.pivot = EarthVisuals.RockPivot;
                     rocks.Add(tile, image);
                 }
-                EarthVisuals.Draw(image,art.idle,0,true);image.color=Color.white;
-                var token=image.GetComponent<EarthRockDragToken>()??image.gameObject.AddComponent<EarthRockDragToken>();
-                token.View=view;token.Slot=Array.IndexOf(ordered,tile);image.raycastTarget=editable&&!view.IsDraggingRock(token.Slot);image.color=view.IsDraggingRock(token.Slot)?new Color(1,1,1,.35f):Color.white;
-                image.rectTransform.sizeDelta=Vector2.one*width;image.rectTransform.anchoredPosition=point(tile);
+                EarthVisuals.Draw(image,art.idle,revealTimes.TryGetValue(tile,out var revealAt)&&Time.unscaledTimeAsDouble<revealAt?-1:0,true);image.color=Color.white;
+                // Match the unit's ground-level input rectangle; artwork never receives pointer input.
+                if (!inputs.TryGetValue(tile, out var input))
+                {
+                    input = EarthVisuals.Create(root, "RockGroundInput");
+                    input.color = Color.clear;
+                    input.gameObject.AddComponent<EarthRockDragToken>();
+                    inputs.Add(tile, input);
+                }
+                var token=input.GetComponent<EarthRockDragToken>();
+                token.View=view;token.Slot=Array.IndexOf(ordered,tile);
+                input.enabled=image.enabled;
+                input.raycastTarget=editable&&!view.IsDraggingRock(token.Slot);
+                input.rectTransform.pivot=new Vector2(.5f,.5f);
+                input.rectTransform.sizeDelta=new Vector2(60,44);
+                input.rectTransform.anchoredPosition=point(tile);
+                input.transform.SetAsLastSibling();
+                image.raycastTarget=false;
+                image.color=view.IsDraggingRock(token.Slot)?new Color(1,1,1,.35f):Color.white;
+                image.rectTransform.sizeDelta=Vector2.one*width*EarthVisuals.RockScale;image.rectTransform.anchoredPosition=point(tile);
             }
             foreach(var tile in covered) {
-                if(!ranges.TryGetValue(tile,out var image))ranges[tile]=image=EarthVisuals.Create(root,"PreviewRange");
-                EarthVisuals.Draw(image,art.range,Time.unscaledTimeAsDouble,true);image.color=new Color(1,.9f,.65f,.3f);
-                image.rectTransform.sizeDelta=Vector2.one*width*64/50;image.rectTransform.anchoredPosition=point(tile);
-                image.transform.SetAsLastSibling();
+                if(!ranges.TryGetValue(tile,out var image))ranges[tile]=image=EarthRangeGraphic.Create(root,"PreviewRange");
+                EarthVisuals.Draw(image,art.range,Time.unscaledTimeAsDouble,true);
+                ((EarthRangeGraphic)image).Place(root,tile.Column,tile.Row,point(tile),new Vector2(width,width*86/74));
             }
         }
     }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -11,18 +11,16 @@ namespace PokeChess.Client.UI
 {
     public sealed partial class PlacementSandboxView
     {
-        private readonly Dictionary<string,PlacementHexGraphic> synergyTiles=new Dictionary<string,PlacementHexGraphic>();
         private RectTransform synergyRoot, synergyTooltip;
         private UnityEngine.UI.Button synergyDemoButton;
         private UnityEngine.UI.Text synergyHelp;
         private string synergyHovered;
-        private BattleState synergyVisualBattle;
-        private long synergyVisualTick = -1;
-        private readonly Dictionary<string, (string text, float until)> synergyFlashes = new Dictionary<string, (string, float)>();
         private int synergyRockChoice;
         private RectTransform synergyStacks, venomStack, adversityStack, mysticStack, stormStack, stormBattleHud;
+        private RectTransform torrentStack, torrentWater;
+        private UnityEngine.UI.Text torrentTideLabel;
         private UnityEngine.UI.Text stormPreparationLabel;
-        private UnityEngine.UI.Image stormPreparationGauge;
+        private RectTransform stormPreparationGauge;
         private UnityEngine.UI.Text venomStackTitle, venomStackResearch, adversityStackTitle, mysticStackTitle;
         private VenomHud venomHud;
         private MysticShopVisuals mysticVisuals;
@@ -72,11 +70,24 @@ namespace PokeChess.Client.UI
             stormBattleHud = Rect("BattleHud", stormStack, Vector2.zero, Vector2.zero);
             stormPreparationLabel = ItemLabel("Preparation", stormStack, "폭풍 · 충전 0/4", 12,
                 new Vector2(130, 20), new Vector2(0, -15));
-            stormPreparationGauge = HudImage("PreparationGauge", stormStack, new Vector2(110, 64),
-                new Vector2(0, 13), Color.white);
-            var stormArt = Resources.Load<StormVisuals>("StormVisuals");
-            stormPreparationGauge.sprite = stormArt?.charge?.FirstOrDefault();
-            stormPreparationGauge.enabled = stormPreparationGauge.sprite != null;
+            stormPreparationGauge = Rect("PreparationGauge", stormStack, Vector2.zero, new Vector2(0, 10));
+            Resources.Load<StormVisuals>("StormVisuals")?.CreateChargeSlots(stormPreparationGauge, Vector2.zero);
+            torrentStack = BuildSynergyStackRow("Torrent", out var torrentTitle);
+            torrentStack.sizeDelta = new Vector2(134, 54);
+            torrentTitle.rectTransform.anchoredPosition = new Vector2(16, 12);
+            torrentTitle.text = "격류";
+            torrentTideLabel = ItemLabel("NextTide", torrentStack, "", 11, new Vector2(94, 18), new Vector2(16, -9));
+            var gauge = Rect("TideGauge", torrentStack, new Vector2(28, 42), new Vector2(-46, 0));
+            var mask = Rect("WaterClip", gauge, new Vector2(24, 38), Vector2.zero);
+            mask.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
+            var art = Resources.Load<TorrentVisuals>("TorrentVisuals");
+            var water = HudImage("Water", mask, gauge.sizeDelta, Vector2.zero, Color.white);
+            water.sprite = art?.gaugeWater;
+            water.enabled = water.sprite != null;
+            torrentWater = water.rectTransform;
+            var gaugeFrame = HudImage("Frame", gauge, gauge.sizeDelta, Vector2.zero, Color.white);
+            gaugeFrame.sprite = art?.gaugeFrame;
+            gaugeFrame.enabled = gaugeFrame.sprite != null;
             synergyStacks.gameObject.SetActive(false);
         }
 
@@ -90,15 +101,27 @@ namespace PokeChess.Client.UI
         }
 
         private void RenderSynergyStacks(bool venom, int samples, int research, bool adversity,
-            int resolve, int equipment, int emblem, int mysticTier, int mysticBattles, bool freeReroll, bool storm = false, bool stormCombat = false)
+            int resolve, int equipment, int emblem, int mysticTier, int mysticBattles, bool freeReroll, bool storm = false, bool stormCombat = false, int torrentTier = 0, double torrentTick = 0, int torrentRate = 30)
         {
             bool mystic = mysticTier > 0 || freeReroll;
-            synergyStacks.gameObject.SetActive(venom || adversity || mystic || storm);
+            synergyStacks.gameObject.SetActive(venom || adversity || mystic || storm || torrentTier > 0);
             float offset = 0;
             SetStackRow(venomStack, venom, ref offset);
             SetStackRow(adversityStack, adversity, ref offset);
             SetStackRow(mysticStack, mystic, ref offset);
             SetStackRow(stormStack, storm, ref offset);
+            SetStackRow(torrentStack, torrentTier > 0, ref offset);
+            if (torrentTier > 0)
+            {
+                long first = BattleSimulation.ToTicks(4, torrentRate);
+                long interval = BattleSimulation.ToTicks(torrentTier == 10 ? 4 : 7, torrentRate);
+                double cycle = Math.Max(0, torrentTick - first);
+                bool flood = torrentTick < first || ((long)(cycle / interval) % 2 != 0);
+                float progress = (float)(torrentTick < first ? Math.Max(0, torrentTick) / first : cycle % interval / interval);
+                float fill = flood ? progress : 1 - progress;
+                torrentWater.anchoredPosition = Vector2.up * Mathf.Lerp(-42f, 0f, fill);
+                torrentTideLabel.text = flood ? "다음 · 밀물" : "다음 · 썰물";
+            }
             stormBattleHud.gameObject.SetActive(stormCombat);
             stormPreparationLabel.gameObject.SetActive(!stormCombat);
             stormPreparationGauge.gameObject.SetActive(!stormCombat);
@@ -142,28 +165,11 @@ namespace PokeChess.Client.UI
             if(IsOnlineMatch)SendOnlineCommand(MatchCommandKind.ConfigureSynergy,c=>{c.bench=mode;c.unitId=selectedUnitId;c.slot=slot;c.column=col;c.row=row;});
             else {var result=commands.ConfigureSynergy(mode,selectedUnitId,null,slot,col,row);Feedback(result.Accepted&&mode==1?"바위 "+(slot+1)+": "+col+", "+row:result.Message);Render();}
         }
-        private void RenderSynergyTiles(IEnumerable<BoardPosition> fire,IEnumerable<BoardPosition> rocks)
-        {
-            foreach(var tile in synergyTiles.Values)tile.gameObject.SetActive(false);
-            foreach(var marker in fire.Select(p=>(p,fire:true))) {
-                string key=(marker.fire?"fire":"rock")+marker.p.Column+":"+marker.p.Row;
-                if(!synergyTiles.TryGetValue(key,out var image)){var node=Rect("SynergyTile_"+key,combatRoot,new Vector2(44,50),Vector2.zero);image=node.gameObject.AddComponent<PlacementHexGraphic>();image.raycastTarget=false;synergyTiles[key]=image;node.SetSiblingIndex(56);Label("Kind",node,marker.fire?"불길":"바위",9,new Vector2(40,15),new Vector2(0,-16));}
-                image.gameObject.SetActive(true);image.rectTransform.anchoredPosition=CombatPoint(marker.p);image.color=marker.fire?new Color(1,.24f,.04f,.5f):new Color(.65f,.65f,.7f,.45f);
-            }
-        }
         private void RenderLocalSynergies()
         {
             synergyDemoButton.gameObject.SetActive(true);
             var progress = ViewedPlayer.Synergy;
             var battle = Match.Phase == MatchPhase.Combat ? RoundLoop.GetBattleFor(localViewedPlayerId)?.Battle : null;
-            if (synergyVisualBattle != battle) { synergyVisualBattle = battle; synergyVisualTick = -1; synergyFlashes.Clear(); }
-            if (battle != null && synergyVisualTick != battle.CurrentTick)
-            {
-                synergyVisualTick = battle.CurrentTick;
-                foreach (var e in battle.Synergies.EventsThisTick.Where(e=>!e.Cell.HasValue&&e.Detail!="FIRST_HIT"&&e.Detail!="GUARD_START")) synergyFlashes[e.TargetId] = (e.Detail, Time.unscaledTime + .65f);
-                foreach (var e in battle.Items.EventsThisTick) synergyFlashes[e.TargetId] = (e.ItemId==ItemCatalog.RockyHelmet?"REFLECT":"ITEM",Time.unscaledTime+.65f);
-            }
-            RenderSynergyTiles(battle?.Synergies.FireTiles??Array.Empty<BoardPosition>(),battle==null?Array.Empty<BoardPosition>():battle.Synergies.RockTiles(1).Concat(battle.Synergies.RockTiles(2)));
             var own = battle?.Units.FirstOrDefault(u => u.OwnerPlayerId == localViewedPlayerId);
             var counts = own == null ? SynergyPreparation.Count(ViewedPlayer,catalog) : battle.Synergies.TeamCounts(own.TeamId);
             int earthTier=counts.First(c=>c.TraitId==SynergyTraits.Earth).Tier;
@@ -190,11 +196,12 @@ namespace PokeChess.Client.UI
                 showStacks && ownView && counts.Any(c => c.TraitId == SynergyTraits.Adversity && c.Tier > 0),
                 progress.Resolve, progress.EquipmentFragments, progress.EmblemFragments, showStacks ? localMysticTier : 0,
                 progress.MysticBattles, showStacks && ownView && SynergyProgress.IsFreeRerollAvailable(progress.FreeRerollRound, Match.RoundNumber),
-                showStacks && counts.Any(c => c.TraitId == SynergyTraits.Storm && c.Tier >= 6), battle != null);
+                showStacks && counts.Any(c => c.TraitId == SynergyTraits.Storm && c.Tier >= 6), battle != null,
+                battle != null ? counts.First(c => c.TraitId == SynergyTraits.Torrent).Tier : 0,
+                battle?.CurrentTick ?? 0, battle?.TickRate ?? 30);
             RenderLocalMystic();
             RenderSynergies(counts, Match.Phase != MatchPhase.Finished);
         }
-        private string LocalSynergyFlash(UnitCombatState unit) => synergyFlashes.TryGetValue(unit.UnitInstanceId, out var flash) && flash.until > Time.unscaledTime ? flash.text : "";
         internal static BoardPosition[] OnlinePreparationRockTiles(PublicMatchState state, string watching, int tier)
         {
             if (state.phase != MatchPhase.Preparation || tier == 0) return Array.Empty<BoardPosition>();
@@ -217,7 +224,6 @@ namespace PokeChess.Client.UI
                 pub.phase == MatchPhase.Combat && frame?.round == pub.round ? member?.venomResearch ?? 0 : 0,
                 pub.phase == MatchPhase.Result && progress?.playerId == watching && progress.venomMinimumRewardRound == pub.round);
             bool combat=pub.phase==MatchPhase.Combat&&frame!=null&&frame.round==pub.round;
-            RenderSynergyTiles(combat?(frame.synergyFire??Array.Empty<CombatCellView>()).Select(p=>new BoardPosition(p.column,p.row)):Array.Empty<BoardPosition>(),combat?(frame.synergyRocksOne??Array.Empty<CombatCellView>()).Concat(frame.synergyRocksTwo??Array.Empty<CombatCellView>()).Select(p=>new BoardPosition(p.column,p.row)):Array.Empty<BoardPosition>());
             IReadOnlyList<SynergyCount> counts;
             if (pub.phase == MatchPhase.Combat && frame != null && frame.round == pub.round)
                 counts = SynergySystem.CountAssignments(frame.units.Where(u => u.owner == onlineService.WatchingPlayerId && !u.isSynergySummon).Select(u => new KeyValuePair<string,IReadOnlyList<string>>(u.definitionId,u.synergyIds??SynergyTraits.ForPokemon(u.definitionId))));
@@ -257,7 +263,9 @@ namespace PokeChess.Client.UI
                 progress?.resolve ?? 0, progress?.equipmentFragments ?? 0, progress?.emblemFragments ?? 0,
                 showStacks ? counts.First(c => c.TraitId == SynergyTraits.Mystic).Tier : 0,
                 progress?.mysticBattles ?? 0, pub.phase != MatchPhase.Finished && ownView && SynergyProgress.IsFreeRerollAvailable(progress?.freeRerollRound ?? 0, pub.round),
-                pub.phase != MatchPhase.Finished && counts.Any(c => c.TraitId == SynergyTraits.Storm && c.Tier >= 6), combat);
+                pub.phase != MatchPhase.Finished && counts.Any(c => c.TraitId == SynergyTraits.Storm && c.Tier >= 6), combat,
+                combat ? counts.First(c => c.TraitId == SynergyTraits.Torrent).Tier : 0,
+                combat ? onlineService.Combat.Tick : 0, combat ? frame.tickRate : 30);
             RenderSynergies(counts, pub.phase != MatchPhase.Finished);
         }
         private void RenderLocalMystic()

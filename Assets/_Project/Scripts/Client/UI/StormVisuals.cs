@@ -12,8 +12,8 @@ namespace PokeChess.Client.UI
 {
     public sealed class StormVisuals : ScriptableObject
     {
-        public Sprite[] link, current, discharge, charge;
-        public Sprite[] badgeTwo, badgeThree, ready, spent, slowEnter, slowHold, slowExit;
+        public Sprite chargeEmpty, chargeFull;
+        public Sprite[] current;
 
         internal static Image Create(Transform root,string name)
         {
@@ -22,6 +22,29 @@ namespace PokeChess.Client.UI
             image.raycastTarget=false;
             image.enabled=false;
             return image;
+        }
+
+        internal Image[] CreateChargeSlots(Transform parent, Vector2 center)
+        {
+            var slots = new Image[4];
+            for (int i = 0; i < slots.Length; i++)
+            {
+                var slot = Create(parent, "ChargeSlot" + i);
+                slot.rectTransform.anchoredPosition = center + Vector2.right * ((i - 1.5f) * 26f);
+                slot.rectTransform.sizeDelta = new Vector2(24, 16.5f);
+                slots[i] = slot;
+            }
+            DrawCharge(slots, 0);
+            return slots;
+        }
+
+        internal void DrawCharge(Image[] slots, int count)
+        {
+            for (int i = 0; i < slots.Length; i++)
+            {
+                slots[i].sprite = i < count ? chargeFull : chargeEmpty;
+                slots[i].enabled = slots[i].sprite != null;
+            }
         }
 
         internal static void Line(Image image,Vector2 from,Vector2 to,float height,float span)
@@ -34,17 +57,191 @@ namespace PokeChess.Client.UI
         }
     }
 
+    internal sealed class StormDischargeLine : MaskableGraphic
+    {
+        private Vector2 from, to;
+        private float width, opacity, impact;
+        private int phase;
+
+        public void Draw(Vector2 start, Vector2 end, float thickness, float alpha, int flicker, float impactStrength)
+        {
+            from = start;
+            to = end;
+            width = thickness;
+            opacity = alpha;
+            phase = flicker;
+            impact = impactStrength;
+            SetVerticesDirty();
+        }
+
+        protected override void OnPopulateMesh(VertexHelper mesh)
+        {
+            mesh.Clear();
+            var direction = to - from;
+            if (direction.sqrMagnitude < .01f) return;
+            var normal = Vector2.Perpendicular(direction.normalized);
+            const int segments = 7;
+            var points = new Vector2[segments + 1];
+            points[0] = from;
+            points[segments] = to;
+            for (int i = 1; i < segments; i++)
+            {
+                float zigzag = ((i + phase) % 2 == 0 ? 1 : -1) * (.75f + .25f * Mathf.Sin(i * 2 + phase));
+                points[i] = Vector2.Lerp(from, to, i / (float)segments) + normal * width * .42f * zigzag;
+            }
+
+            AddStroke(mesh, points, width * 1.7f, new Color(.12f, .31f, 1f, opacity * .22f));
+            AddStroke(mesh, points, width * 1.28f, new Color(.26f, .52f, 1f, opacity * .55f));
+            AddStroke(mesh, points, width, new Color(.39f, .72f, 1f, opacity));
+            AddStroke(mesh, points, width * Mathf.Lerp(.48f, .63f, impact),
+                Color.Lerp(new Color(.86f, .97f, 1f, opacity), new Color(1f, 1f, 1f, opacity), impact));
+
+            if (impact <= 0) return;
+
+            AddImpactFlash(mesh, to, width * .86f, impact * opacity);
+            var forward = direction.normalized;
+            for (int branch = -2; branch <= 2; branch++)
+            {
+                float angle = branch * 38f + (phase % 2 == 0 ? -12f : 12f);
+                var ray = (Vector2)(Quaternion.Euler(0, 0, angle) * forward);
+                float length = width * (branch == 0 ? .65f : .95f);
+                var fork = new[]
+                {
+                    to,
+                    to + ray * length * .5f + Vector2.Perpendicular(ray) * width * .12f,
+                    to + ray * length
+                };
+                AddStroke(mesh, fork, width * .25f, new Color(.55f, .79f, 1f, opacity * impact));
+            }
+        }
+
+        private static void AddImpactFlash(VertexHelper mesh, Vector2 center, float radius, float alpha)
+        {
+            const int rays = 8;
+            int first = mesh.currentVertCount;
+            mesh.AddVert(center, new Color(1f, 1f, 1f, alpha), Vector2.zero);
+            for (int i = 0; i < rays * 2; i++)
+            {
+                float angle = i * Mathf.PI / rays;
+                var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                float distance = radius * (i % 2 == 0 ? 1f : .32f);
+                mesh.AddVert(center + direction * distance, new Color(.45f, .79f, 1f, 0f), Vector2.zero);
+            }
+            for (int i = 0; i < rays * 2; i++)
+                mesh.AddTriangle(first, first + 1 + i, first + 1 + (i + 1) % (rays * 2));
+        }
+
+        private static void AddStroke(VertexHelper mesh, Vector2[] points, float thickness, Color32 color)
+        {
+            for (int i = 1; i < points.Length; i++)
+            {
+                var offset = Vector2.Perpendicular((points[i] - points[i - 1]).normalized) * (thickness * .5f);
+                int index = mesh.currentVertCount;
+                mesh.AddVert(points[i - 1] - offset, color, Vector2.zero);
+                mesh.AddVert(points[i - 1] + offset, color, Vector2.zero);
+                mesh.AddVert(points[i] + offset, color, Vector2.zero);
+                mesh.AddVert(points[i] - offset, color, Vector2.zero);
+                mesh.AddTriangle(index, index + 1, index + 2);
+                mesh.AddTriangle(index, index + 2, index + 3);
+            }
+        }
+    }
+
+    internal sealed class StormCircuitGraphic : MaskableGraphic
+    {
+        private Vector2 from, to;
+        private bool connected, advanced;
+        private float pulse;
+
+        public static StormCircuitGraphic Create(Transform parent, string name, int sibling)
+        {
+            var graphic = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer))
+                .AddComponent<StormCircuitGraphic>();
+            graphic.transform.SetParent(parent, false);
+            graphic.transform.SetSiblingIndex(sibling);
+            graphic.rectTransform.anchoredPosition = Vector2.zero;
+            graphic.raycastTarget = false;
+            graphic.enabled = false;
+            return graphic;
+        }
+
+        public void Draw(Vector2 start, Vector2 end, bool isLink, bool higherTier, float pulseProgress = -1)
+        {
+            from = start;
+            to = end;
+            connected = isLink;
+            advanced = higherTier;
+            pulse = pulseProgress;
+            enabled = true;
+            SetVerticesDirty();
+        }
+
+        protected override void OnPopulateMesh(VertexHelper mesh)
+        {
+            mesh.Clear();
+            Color32 cyan = new Color32(92, 238, 255, 255);
+            Color32 gold = new Color32(255, 221, 121, 255);
+            if (!connected)
+            {
+                if (advanced)
+                {
+                    Dot(mesh, from + Vector2.left * 4, 3, gold);
+                    Dot(mesh, from + Vector2.right * 4, 3, gold);
+                }
+                else Dot(mesh, from, 3.5f, cyan);
+                return;
+            }
+
+            var normal = Vector2.Perpendicular((to - from).normalized);
+            Stroke(mesh, from, to, normal * (advanced ? 4.5f : 2.5f), new Color32(12, 49, 88, 230));
+            if (advanced)
+            {
+                Stroke(mesh, from - normal * 2.5f, to - normal * 2.5f, normal, cyan);
+                Stroke(mesh, from + normal * 2.5f, to + normal * 2.5f, normal, gold);
+            }
+            else Stroke(mesh, from, to, normal * 1.35f, cyan);
+
+            Dot(mesh, from, 3.5f, advanced ? gold : cyan);
+            Dot(mesh, to, 3.5f, advanced ? gold : cyan);
+            if (pulse >= 0 && pulse < 1)
+                Dot(mesh, Vector2.Lerp(from, to, pulse), 5f, Color.white);
+        }
+
+        private static void Stroke(VertexHelper mesh, Vector2 start, Vector2 end, Vector2 offset, Color32 color)
+        {
+            int i = mesh.currentVertCount;
+            mesh.AddVert(start - offset, color, Vector2.zero);
+            mesh.AddVert(start + offset, color, Vector2.zero);
+            mesh.AddVert(end + offset, color, Vector2.zero);
+            mesh.AddVert(end - offset, color, Vector2.zero);
+            mesh.AddTriangle(i, i + 1, i + 2);
+            mesh.AddTriangle(i, i + 2, i + 3);
+        }
+
+        private static void Dot(VertexHelper mesh, Vector2 center, float radius, Color32 color)
+        {
+            int first = mesh.currentVertCount;
+            mesh.AddVert(center, color, Vector2.zero);
+            const int sides = 8;
+            for (int i = 0; i < sides; i++)
+            {
+                float angle = i * Mathf.PI * 2 / sides;
+                mesh.AddVert(center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius, color, Vector2.zero);
+            }
+            for (int i = 0; i < sides; i++)
+                mesh.AddTriangle(first, first + 1 + i, first + 1 + (i + 1) % sides);
+        }
+    }
+
     internal sealed class StormBattleVisuals
     {
-        private sealed class Arc { public UnityEngine.UI.Image Image; public long Tick; public float Delay,Strength=1; }
-        private sealed class Mark { public UnityEngine.UI.Image Image; public long Start,End; }
+        private sealed class Arc { public UnityEngine.UI.Image Image; public StormDischargeLine Line; public long Tick; public float Delay,Strength=1; }
         private sealed class TeamHud {
-            public RectTransform Root; public UnityEngine.UI.Image Gauge,Flash;
+            public RectTransform Root; public Image[] Slots; public Image Flash;
             public UnityEngine.UI.Text Label; public long Burst=long.MinValue;
         }
         private readonly Dictionary<(string clip,string from,string to),Arc> arcs=new Dictionary<(string,string,string),Arc>();
-        private readonly Dictionary<string,Mark> badges=new Dictionary<string,Mark>();
-        private readonly Dictionary<string,Mark> slows=new Dictionary<string,Mark>();
+        private readonly Dictionary<string, StormCircuitGraphic> circuitMarkers = new Dictionary<string, StormCircuitGraphic>();
         private readonly Dictionary<int,TeamHud> teams=new Dictionary<int,TeamHud>();
         private readonly Dictionary<string,long> bursts=new Dictionary<string,long>();
         private StormVisuals art;
@@ -56,7 +253,20 @@ namespace PokeChess.Client.UI
             if(from==null||to==null)return;
             if(clip!="ARC"&&clip!="CHAIN"&&clip!="DISCHARGE")return;
             var key=(clip,from,to);
-            if(!arcs.TryGetValue(key,out var arc))arcs.Add(key,arc=new Arc{Image=StormVisuals.Create(root,clip),Tick=long.MinValue});
+            if (!arcs.TryGetValue(key, out var arc))
+            {
+                arc = new Arc { Tick = long.MinValue };
+                if (clip == "DISCHARGE")
+                {
+                    arc.Line = new GameObject("Storm_DischargeLine", typeof(RectTransform), typeof(CanvasRenderer)).AddComponent<StormDischargeLine>();
+                    arc.Line.transform.SetParent(root, false);
+                    arc.Line.rectTransform.anchoredPosition = Vector2.zero;
+                    arc.Line.raycastTarget = false;
+                    arc.Line.enabled = false;
+                }
+                else arc.Image = StormVisuals.Create(root, clip);
+                arcs.Add(key, arc);
+            }
             if(tick<=arc.Tick)return;
             arc.Tick=tick;arc.Delay=0;arc.Strength=1;
             if(clip=="CHAIN") {
@@ -72,11 +282,6 @@ namespace PokeChess.Client.UI
             if(image.enabled)image.sprite=frames[index];
             return image.enabled;
         }
-        private static Mark Get(Dictionary<string,Mark> list,string id,Transform root,string name)
-        {
-            if(!list.TryGetValue(id,out var mark))list.Add(id,mark=new Mark{Image=StormVisuals.Create(root,name),End=long.MinValue});
-            return mark;
-        }
         private TeamHud Hud(Transform root,int team)
         {
             if(teams.TryGetValue(team,out var hud))return hud;
@@ -88,11 +293,13 @@ namespace PokeChess.Client.UI
             label.font=hudParent.parent.GetComponentInChildren<UnityEngine.UI.Text>(true).font;label.fontSize=12;label.alignment=TextAnchor.MiddleCenter;label.color=new Color(.65f,.9f,1);
             label.rectTransform.anchorMin=label.rectTransform.anchorMax=Vector2.one;
             label.rectTransform.sizeDelta=new Vector2(143,20);label.rectTransform.anchoredPosition=new Vector2(-72.5f,-44);
-            hud=new TeamHud{Root=rect,Label=label,Gauge=StormVisuals.Create(rect,"Gauge"),Flash=StormVisuals.Create(rect,"Burst")};
-            hud.Gauge.rectTransform.anchorMin=hud.Gauge.rectTransform.anchorMax=Vector2.one;
-            hud.Gauge.rectTransform.anchoredPosition=new Vector2(-72.5f,-16);hud.Gauge.rectTransform.sizeDelta=new Vector2(110,64);
-            hud.Flash.rectTransform.anchorMin=hud.Flash.rectTransform.anchorMax=Vector2.one;
-            hud.Flash.rectTransform.anchoredPosition=new Vector2(-72.5f,-16);hud.Flash.rectTransform.sizeDelta=new Vector2(145,96);
+            var flash = StormVisuals.Create(rect, "ChargeFlash");
+            flash.rectTransform.anchoredPosition = new Vector2(0, 10);
+            flash.rectTransform.sizeDelta = new Vector2(102, 16.5f);
+            hud = new TeamHud
+            {
+                Root = rect, Label = label, Slots = art.CreateChargeSlots(rect, new Vector2(0, 10)), Flash = flash
+            };
             teams.Add(team,hud);return hud;
         }
         public void Render(Transform root,SkillVisualUnit[] units,double tick,int rate,Func<int,int,Vector2> point)
@@ -101,47 +308,53 @@ namespace PokeChess.Client.UI
             if(art==null)art=Resources.Load<StormVisuals>("StormVisuals");
             if(art==null)return;
             rate=Math.Max(1,rate);float width=Vector2.Distance(point(0,0),point(1,0));
-            float readySeconds=(art.ready?.Length??0)/12f;
+            const float readySeconds = 5f / 12f;
             foreach(var entry in arcs) {
                 var key=entry.Key;var arc=entry.Value;
                 var from=Array.Find(units,u=>u.Id==key.from);var to=Array.Find(units,u=>u.Id==key.to);
-                bool discharge=key.clip=="DISCHARGE";
-                int frame=(int)Math.Floor(((tick-arc.Tick)/rate-(discharge?readySeconds:arc.Delay))*12);
-                if(!Frame(arc.Image,discharge?art.discharge:art.current,frame)||from==null||to==null){arc.Image.enabled=false;continue;}
-                var offset=Vector2.up*width*.25f;
-                StormVisuals.Line(arc.Image,from.Position+offset,to.Position+offset,width*(discharge?1.35f:.85f)*Mathf.Sqrt(arc.Strength),48);
+                var offset = Vector2.up * width * .25f;
+                if (arc.Line != null)
+                {
+                    const double duration = .42;
+                    double age = (tick - arc.Tick) / rate - readySeconds;
+                    arc.Line.enabled = from != null && to != null && age >= 0 && age < duration;
+                    if (arc.Line.enabled)
+                    {
+                        float alpha = 1f - Mathf.InverseLerp(.20f, (float)duration, (float)age);
+                        float seconds = (float)age;
+                        float thickness = width * Mathf.Lerp(.66f, .28f, Mathf.InverseLerp(.09f, .30f, seconds));
+                        float impact = 1f - Mathf.InverseLerp(.045f, .20f, seconds);
+                        arc.Line.Draw(from.Position + offset, to.Position + offset, thickness, alpha,
+                            (int)(seconds * 18), impact);
+                        arc.Line.transform.SetAsLastSibling();
+                    }
+                    continue;
+                }
+                int frame = (int)Math.Floor(((tick - arc.Tick) / rate - arc.Delay) * 12);
+                if (!Frame(arc.Image, art.current, frame) || from == null || to == null)
+                {
+                    arc.Image.enabled = false;
+                    continue;
+                }
+                StormVisuals.Line(arc.Image, from.Position + offset, to.Position + offset, width * .85f * Mathf.Sqrt(arc.Strength), 48);
                 arc.Image.color=new Color(1,1,1,Mathf.Lerp(.45f,1,arc.Strength));arc.Image.transform.SetAsLastSibling();
             }
-            foreach(var mark in badges.Values)mark.Image.enabled=false;
+            foreach (var marker in circuitMarkers.Values) marker.enabled = false;
             foreach(var unit in units) {
                 if(!unit.Alive)continue;
                 if(unit.StormBonus>0) {
-                    var mark=Get(badges,unit.Id,root,"CircuitBadge");
-                    var frames=unit.StormBonus>=.25f?art.badgeThree:art.badgeTwo;
-                    if(frames!=null&&frames.Length>0)Frame(mark.Image,frames,(int)Math.Floor(tick/rate*12)%frames.Length);
-                    mark.Image.rectTransform.sizeDelta=Vector2.one*28;
-                    mark.Image.rectTransform.anchoredPosition=unit.Position+new Vector2(width*.42f,width*.75f);
-                    mark.Image.transform.SetAsLastSibling();
+                    if (!circuitMarkers.TryGetValue(unit.Id, out var marker))
+                    {
+                        int groundIndex = 0;
+                        for (int index = 0; index < root.childCount; index++)
+                            if (root.GetChild(index).name.StartsWith("CombatCell_", StringComparison.Ordinal))
+                                groundIndex = index + 1;
+                        marker = StormCircuitGraphic.Create(root, "StormCircuitFootprint", groundIndex);
+                        circuitMarkers.Add(unit.Id, marker);
+                    }
+                    marker.Draw(unit.Position + Vector2.down * width * .18f, Vector2.zero,
+                        false, unit.StormBonus >= .25f);
                 }
-                var status=unit.Statuses?.Where(s=>s.definition=="synergy-storm-overcharge"&&s.startTick<=tick&&s.endTick>tick)
-                    .OrderByDescending(s=>s.endTick).FirstOrDefault();
-                if(status!=null) {
-                    var mark=Get(slows,unit.Id,root,"Slow");
-                    mark.Start=status.startTick;mark.End=status.endTick;
-                }
-            }
-            foreach(var pair in slows) {
-                var mark=pair.Value;var unit=Array.Find(units,u=>u.Id==pair.Key&&u.Alive);
-                if(unit==null){mark.Image.enabled=false;continue;}
-                if(tick<mark.End&&!(unit.Statuses??Array.Empty<CombatStatusView>()).Any(s=>s.definition=="synergy-storm-overcharge"&&s.startTick<=tick&&s.endTick>tick))mark.End=(long)tick;
-                double age=(tick-mark.Start)/rate;bool ended=tick>=mark.End;
-                var frames=ended?art.slowExit:age<(art.slowEnter?.Length??0)/12d?art.slowEnter:art.slowHold;
-                int index=ended?(int)Math.Floor((tick-mark.End)/rate*12):(int)Math.Floor(age*12);
-                if(!ended&&frames==art.slowHold&&frames!=null&&frames.Length>0)index=(index-(art.slowEnter?.Length??0))%frames.Length;
-                Frame(mark.Image,frames,index);
-                mark.Image.rectTransform.sizeDelta=Vector2.one*48;
-                mark.Image.rectTransform.anchoredPosition=unit.Position+new Vector2(-width*.35f,width*.75f);
-                mark.Image.transform.SetAsLastSibling();
             }
             foreach(var hud in teams.Values)hud.Root.gameObject.SetActive(false);
             foreach(var group in units.Where(u=>u.StormTier>=6 && hudParent!=null && u.Team==hudTeam).GroupBy(u=>u.Team)) {
@@ -150,31 +363,35 @@ namespace PokeChess.Client.UI
                 double elapsed=hud.Burst==long.MinValue?double.PositiveInfinity:(tick-hud.Burst)/rate;
                 bool ready=member.StormTier>=6&&elapsed>=0&&elapsed<readySeconds;
                 int count=ready?4:member.StormEnergy;
-                hud.Gauge.enabled=member.StormTier>=6&&art.charge!=null&&art.charge.Length>0;
-                if(hud.Gauge.enabled)hud.Gauge.sprite=art.charge[Mathf.Clamp(count,0,Math.Min(4,art.charge.Length-1))];
-                hud.Label.text="폭풍 · "+(member.StormTier>=6?"충전 "+count+"/4":"팀 에너지 "+count);
-                var frames=ready?art.ready:art.spent;
-                int frame=(int)Math.Floor((elapsed-(ready?0:readySeconds))*12);
-                Frame(hud.Flash,member.StormTier>=6?frames:null,frame);
+                art.DrawCharge(hud.Slots, count);
+                hud.Label.text = "폭풍 · " + count + "/4";
+                float flash = ready ? 1f - Mathf.Clamp01((float)(elapsed / .13)) : 0;
+                hud.Flash.enabled = flash > 0;
+                hud.Flash.color = new Color(.85f, .96f, 1f, flash * .55f);
                 hud.Root.SetAsLastSibling();
             }
         }
         private static void Release(UnityEngine.Object value){if(Application.isPlaying)UnityEngine.Object.Destroy(value);else UnityEngine.Object.DestroyImmediate(value);}
         public void Clear()
         {
-            foreach(var arc in arcs.Values)Release(arc.Image.gameObject);
-            foreach(var mark in badges.Values)Release(mark.Image.gameObject);
-            foreach(var mark in slows.Values)Release(mark.Image.gameObject);
+            foreach(var arc in arcs.Values)Release(arc.Line != null ? arc.Line.gameObject : arc.Image.gameObject);
+            foreach (var marker in circuitMarkers.Values) Release(marker.gameObject);
             foreach(var hud in teams.Values)Release(hud.Root.gameObject);
-            arcs.Clear();badges.Clear();slows.Clear();teams.Clear();bursts.Clear();
+            arcs.Clear();circuitMarkers.Clear();teams.Clear();bursts.Clear();
         }
     }
 
     public sealed partial class PlacementSandboxView
     {
-        private readonly Dictionary<(string from,string to),Image> stormLinks=new Dictionary<(string,string),Image>();
-        private StormVisuals stormArt;
-        private readonly Dictionary<string,(Image image,int families)> stormBadges=new Dictionary<string,(Image,int)>();
+        private sealed class StormLink
+        {
+            public StormCircuitGraphic Graphic;
+            public bool Advanced;
+            public double PulseStart;
+        }
+
+        private readonly Dictionary<(string from, string to), StormLink> stormLinks =
+            new Dictionary<(string, string), StormLink>();
 
         private void RefreshStormLinks(IEnumerable<UnitInstance> roster)
         {
@@ -200,47 +417,50 @@ namespace PokeChess.Client.UI
                 int families=group.Select(u=>SynergyTraits.Family(u.DefinitionId)).Distinct().Count();
                 if(families>=2)foreach(var member in group)grades[member.InstanceId]=families;
             }
-            foreach(var stale in stormBadges.Keys.Where(id=>!grades.ContainsKey(id)).ToArray()){Destroy(stormBadges[stale].image.gameObject);stormBadges.Remove(stale);}
-            foreach(var grade in grades) {
-                if(!stormBadges.TryGetValue(grade.Key,out var old))old=(StormVisuals.Create(canvasRect,"PrepBadge"),grade.Value);
-                stormBadges[grade.Key]=(old.image,grade.Value);
-            }
-            foreach(var stale in stormLinks.Keys.Where(k=>!desired.Contains(k)).ToArray())
+            desired.RemoveWhere(link => !grades.ContainsKey(link.from));
+            foreach (var stale in stormLinks.Keys.Where(key => !desired.Contains(key)).ToArray())
             {
-                stormLinks[stale].enabled=false;
-                Destroy(stormLinks[stale].gameObject);
+                stormLinks[stale].Graphic.enabled = false;
+                EarthVisuals.Release(stormLinks[stale].Graphic.gameObject);
                 stormLinks.Remove(stale);
             }
-            foreach(var link in desired)
-                if(!stormLinks.ContainsKey(link))stormLinks.Add(link,StormVisuals.Create(canvasRect,"link"));
+
+            var board = canvasRect.Find("PlacementArt");
+            int sibling = board != null ? board.GetSiblingIndex() + 1 : 0;
+            foreach (var link in desired)
+            {
+                bool advanced = grades[link.from] >= 3;
+                if (!stormLinks.TryGetValue(link, out var state))
+                {
+                    state = new StormLink
+                    {
+                        Graphic = StormCircuitGraphic.Create(canvasRect, "StormCircuitLink", sibling),
+                        PulseStart = Time.unscaledTimeAsDouble
+                    };
+                    stormLinks.Add(link, state);
+                }
+                else if (advanced && !state.Advanced) state.PulseStart = Time.unscaledTimeAsDouble;
+                state.Advanced = advanced;
+            }
         }
 
         private void AnimateStormLinks()
         {
-            if(stormLinks.Count==0&&stormBadges.Count==0)return;
-            if(stormArt==null)stormArt=Resources.Load<StormVisuals>("StormVisuals");
-            if(stormArt==null)return;
-            int frame=(int)(Time.unscaledTimeAsDouble*12)%stormArt.link.Length;
-            foreach(var entry in stormBadges) {
-                var image=entry.Value.image;
-                image.enabled=tokens.TryGetValue(entry.Key,out var token)&&token.gameObject.activeInHierarchy&&dragged!=entry.Key;
-                var frames=entry.Value.families>=3?stormArt.badgeThree:stormArt.badgeTwo;
-                if(!image.enabled||frames==null||frames.Length==0){image.enabled=false;continue;}
-                image.sprite=frames[(int)(Time.unscaledTimeAsDouble*12)%frames.Length];
-                image.rectTransform.sizeDelta=Vector2.one*28;
-                image.rectTransform.anchoredPosition=token.anchoredPosition+new Vector2(23,43);
-                image.transform.SetAsLastSibling();
-            }
-            foreach(var pair in stormLinks)
+            foreach (var pair in stormLinks)
             {
-                var from=tokens[pair.Key.from];
-                var to=tokens[pair.Key.to];
-                var image=pair.Value;
-                image.enabled=from.gameObject.activeInHierarchy&&to.gameObject.activeInHierarchy&&
-                    dragged!=pair.Key.from&&dragged!=pair.Key.to;
-                if(!image.enabled)continue;
-                image.sprite=stormArt.link[frame];
-                StormVisuals.Line(image,from.anchoredPosition,to.anchoredPosition,46,50);
+                var state = pair.Value;
+                if (!tokens.TryGetValue(pair.Key.from, out var from) || !tokens.TryGetValue(pair.Key.to, out var to)
+                    || !from.gameObject.activeInHierarchy || !to.gameObject.activeInHierarchy
+                    || dragged == pair.Key.from || dragged == pair.Key.to)
+                {
+                    state.Graphic.enabled = false;
+                    continue;
+                }
+
+                var groundOffset = Vector2.down * 8;
+                float pulse = (float)((Time.unscaledTimeAsDouble - state.PulseStart) / .35);
+                state.Graphic.Draw(from.anchoredPosition + groundOffset, to.anchoredPosition + groundOffset,
+                    true, state.Advanced, pulse);
             }
         }
     }

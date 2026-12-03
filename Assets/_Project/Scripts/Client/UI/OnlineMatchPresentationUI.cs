@@ -72,7 +72,7 @@ namespace PokeChess.Client.UI
             visuals.RenderPlayback(frame,tick,(column,row)=>CombatPoint(new BoardPosition(column,row)));
             foreach(var unit in frame.units){
                 if(!combatTokens.TryGetValue(unit.id,out var label)){
-                    var node=Rect("Fighter_"+unit.id,combatRoot,new Vector2(43,35),Vector2.zero);var image=node.gameObject.AddComponent<UnityEngine.UI.Image>();image.color=new Color(.12f,.44f,.58f,.2f);
+                    var node=Rect("Fighter_"+unit.id,combatRoot,new Vector2(43,35),Vector2.zero);var image=node.gameObject.AddComponent<UnityEngine.UI.Image>();image.color=Color.clear;
                     var button=node.gameObject.AddComponent<UnityEngine.UI.Button>();button.targetGraphic=image;string id=unit.id;button.onClick.AddListener(()=>SelectOnlineUnit(id));var hover=node.gameObject.AddComponent<UnitHoverTarget>();hover.View=this;hover.UnitId=id;
                     combatTokens[unit.id]=label=Label("HP",node,"",9,new Vector2(60,26),new Vector2(0,-15));fighterSprites[unit.id]=AddSprite(node,unit.definitionId,unit.id);
                     onlineEffects[unit.id]=Label("Effect",node,"",11,new Vector2(90,18),new Vector2(0,98));
@@ -86,10 +86,11 @@ namespace PokeChess.Client.UI
                 ((RectTransform)label.transform.parent).anchoredPosition=position;sprite.ShowPlayback(unit,tick,frame.tickRate,facing,1.5f,frame.complete);
                 label.transform.parent.gameObject.SetActive(unit.onBoard&&(unit.hp>0||fighterSprites[unit.id].Visible));
                 RenderEquippedItemIcon(label.transform.parent,owner.units.FirstOrDefault(owned => owned.id == unit.id)?.items ?? unit.items,unit.hp>0);
-                var healthBar = RenderUnitHealthBar(label.transform.parent, unit.hp, unit.maxHP, unit.owner == onlineService.WatchingPlayerId, unit.shield);
+                var healthBar = RenderUnitHealthBar(label.transform.parent, unit.hp, unit.maxHP, unit.owner == onlineService.WatchingPlayerId, unit.shield, visuals.NatureHealHighlight(unit.id));
                 BruiserVisuals.Render(label.transform.parent, healthBar, unit.hp > 0 && unit.onBoard, unit.bruiserHealth,
                     unit.bruiserSurvivalEndTick, tick, 30);
-                RenderUnitEnergyBar(label.transform.parent, unit.energy, unit.maxEnergy, unit.hp > 0);
+                RenderUnitEnergyBar(label.transform.parent, unit.energy, unit.maxEnergy, unit.hp > 0,
+                    visuals.TorrentManaHighlight(unit.id));
 
                 RenderUnitRank(label.transform.parent,unit.rank,PokeChess.Content.GameContent.Stage(unit.definitionId),unit.hp>0);
                 RenderOnlineUnitStatuses(label.transform.parent, unit, tick);
@@ -122,9 +123,8 @@ namespace PokeChess.Client.UI
             PlayOnlineUnitCry(effect);
             PlayOnlineCombatSound(effect);
             if(effect.target==null||!onlineEffects.TryGetValue(effect.target,out var label))return;
-            if(effect.kind=="Item") { label.font=itemFont;label.text=ItemCatalog.Get(effect.detail).Name;label.color=new Color(.5f,1,.7f);onlineEffectUntil[effect.target]=Time.unscaledTime+.65f; }
             if(effect.kind=="Damage"||effect.kind=="EffectHeal"){
-                label.text=effect.kind=="Damage"?"-"+Math.Ceiling(effect.value):effect.kind=="EffectHeal"?"+"+Math.Ceiling(effect.value):effect.detail;
+                label.text=effect.kind=="Damage"?"-"+Math.Ceiling(effect.value):"+"+Math.Ceiling(effect.value);
                 label.color=effect.kind=="Damage"?Color.red:Color.green;onlineEffectUntil[effect.target]=Time.unscaledTime+.45f;
             }
         }

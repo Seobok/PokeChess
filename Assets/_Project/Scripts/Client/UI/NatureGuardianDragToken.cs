@@ -12,15 +12,25 @@ namespace PokeChess.Client.UI
         private BoardPosition[] previousPreparationRocks = System.Array.Empty<BoardPosition>();
         private BoardPosition? previousPreparationGuardian;
         private int previousPreparationGuardianTier;
+        private double natureGuardianRevealAt;
 
         private void RenderPreparationSummonEffects(bool preparation, string playerId,
             System.Collections.Generic.IEnumerable<BoardPosition> rocks, BoardPosition? guardian, int tier)
         {
-            if (!preparation) return;
+            RenderEarthPreparationShields(preparation, playerId, rocks);
+            if (!preparation)
+            {
+                natureGuardianRevealAt = 0;
+                return;
+            }
             var current = System.Linq.Enumerable.ToArray(rocks);
             if (summonEffectsPlayer != playerId)
             {
                 summonEffectsPlayer = playerId;
+                natureGuardianRevealAt = 0;
+                UpdateNatureGuardianReveal();
+                earthPreparation.ClearReveals();
+                RenderEarthPreparation(current, earthPreviewTier);
                 previousPreparationRocks = current;
                 previousPreparationGuardian = guardian;
                 previousPreparationGuardianTier = tier;
@@ -33,10 +43,17 @@ namespace PokeChess.Client.UI
                     System.Math.Max(0, current.Length - previousPreparationRocks.Length));
                 var removed = System.Linq.Enumerable.Take(System.Linq.Enumerable.Except(previousPreparationRocks, current),
                     System.Math.Max(0, previousPreparationRocks.Length - current.Length));
-                foreach (var tile in added) PlayPreparationSummonEffect(tile, earthArt.spawn, 1, true);
-                foreach (var tile in removed) PlayPreparationSummonEffect(tile, earthArt.end, 1, true);
+                foreach (var tile in added)
+                {
+                    if (Application.isPlaying && earthArt.spawn != null && earthArt.spawn.Length > 0)
+                        earthPreparation.DelayReveal(tile, earthArt.spawn.Length / 12d);
+                    PlayPreparationSummonEffect(tile, earthArt.spawn, EarthVisuals.RockScale, true,
+                        () => { if (this != null) Render(); });
+                }
+                foreach (var tile in removed) PlayPreparationSummonEffect(tile, earthArt.end, EarthVisuals.RockScale, true);
             }
-            if (guardian.HasValue != previousPreparationGuardian.HasValue)
+            bool upgradedToWorldtree = guardian.HasValue && tier >= 10 && previousPreparationGuardianTier < 10;
+            if (guardian.HasValue != previousPreparationGuardian.HasValue || upgradedToWorldtree)
             {
                 bool spawning = guardian.HasValue;
                 int effectTier = spawning ? tier : previousPreparationGuardianTier;
@@ -44,10 +61,14 @@ namespace PokeChess.Client.UI
                 if (art != null)
                 {
                     var frames = effectTier >= 10 ? art.worldtreeSummon : art.summon;
+                    if (spawning && Application.isPlaying && frames != null && frames.Length >= 5)
+                        natureGuardianRevealAt = Time.unscaledTimeAsDouble + 4d / 12d;
+                    else natureGuardianRevealAt = 0;
+                    UpdateNatureGuardianReveal();
                     // No dedicated dismissal asset exists: reverse the summon clip.
                     if (!spawning && frames != null) frames = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Reverse(frames));
                     PlayPreparationSummonEffect(spawning ? guardian.Value : previousPreparationGuardian.Value,
-                        frames, effectTier >= 10 ? 3 : 1.85f, false);
+                        frames, effectTier >= 10 ? 2f : 1.15f, false);
                 }
             }
             previousPreparationRocks = current;
@@ -55,7 +76,7 @@ namespace PokeChess.Client.UI
             previousPreparationGuardianTier = tier;
         }
 
-        private void PlayPreparationSummonEffect(BoardPosition tile, Sprite[] frames, float scale, bool rock)
+        private void PlayPreparationSummonEffect(BoardPosition tile, Sprite[] frames, float scale, bool rock, System.Action onCompleted = null)
         {
             if (!Application.isPlaying || frames == null || frames.Length == 0) return;
             var a = FindSlot(UnitPlacement.OnBoard(new BoardPosition(0, 0))).Rect.anchoredPosition;
@@ -64,7 +85,7 @@ namespace PokeChess.Client.UI
             if (rock) image.rectTransform.pivot = EarthVisuals.RockPivot;
             image.rectTransform.anchoredPosition = FindSlot(UnitPlacement.OnBoard(tile)).Rect.anchoredPosition;
             image.rectTransform.sizeDelta = Vector2.one * Vector2.Distance(a, b) * scale;
-            image.gameObject.AddComponent<EarthRockEndView>().Initialize(image, frames, 0);
+            image.gameObject.AddComponent<EarthRockEndView>().Initialize(image, frames, 0, onCompleted);
         }
 
         private const string NatureGuardianPreviewId = "nature-guardian-preview";
@@ -100,7 +121,7 @@ namespace PokeChess.Client.UI
                 natureGuardianSprite = AddSprite(natureGuardianPreview, tier == 2 ? "exeggcute" : "exeggutor");
             }
             natureGuardianPreview.gameObject.SetActive(true);
-            natureGuardianGroup.blocksRaycasts = !draggingNatureGuardian;
+            UpdateNatureGuardianReveal();
             string species = tier == 2 ? "exeggcute" : "exeggutor";
             if (natureGuardianSprite.PokemonId != species) natureGuardianSprite.Initialize(species);
             natureGuardianSprite.SetGuardianForm(tier);
@@ -113,6 +134,14 @@ namespace PokeChess.Client.UI
             if (!draggingNatureGuardian)
                 natureGuardianPreview.anchoredPosition = FindSlot(UnitPlacement.OnBoard(tile.Value)).Rect.anchoredPosition;
             AnimateNatureGuardian();
+        }
+
+        private void UpdateNatureGuardianReveal()
+        {
+            if (natureGuardianGroup == null || !natureGuardianTile.HasValue) return;
+            bool revealing = Time.unscaledTimeAsDouble < natureGuardianRevealAt;
+            natureGuardianGroup.alpha = revealing ? 0 : draggingNatureGuardian ? .35f : 1;
+            natureGuardianGroup.blocksRaycasts = !revealing && !draggingNatureGuardian;
         }
 
         private void AnimateNatureGuardian()
@@ -145,7 +174,7 @@ namespace PokeChess.Client.UI
 
         private void BeginNatureGuardianDrag(Vector2 screen)
         {
-            if (!CanMoveSynergyPlacement || !natureGuardianTile.HasValue || IsDragging || IsItemDragging || IsEarthRockDragging) return;
+            if (Time.unscaledTimeAsDouble < natureGuardianRevealAt || !CanMoveSynergyPlacement || !natureGuardianTile.HasValue || IsDragging || IsItemDragging || IsEarthRockDragging) return;
             draggingNatureGuardian = true;
             natureGuardianGroup.blocksRaycasts = false;
             natureGuardianGroup.alpha = .35f;

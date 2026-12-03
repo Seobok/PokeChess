@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -52,6 +52,8 @@ namespace PokeChess.Client.UI
         private int rate=30;
         private float pixelScale=1.5f;
         private const float SkillEffectSizeMultiplier = 1.5f;
+        internal (float amount, float alpha) NatureHealHighlight(string unit) => nature.HealHighlight(unit, lastTick, rate);
+        internal (float amount, float alpha) TorrentManaHighlight(string unit) => torrent.ManaHighlight(unit, lastTick, rate);
         private double lastTick=-1;
         private readonly VenomBattleVisuals venom = new VenomBattleVisuals();
         private VenomHud venomHud;
@@ -136,7 +138,7 @@ namespace PokeChess.Client.UI
                         e.Value, e.Cell.Value, e.Destination, e.Tick);
             foreach (var e in battle.Synergies.EventsThisTick)
                 if (e.TraitId == SynergyTraits.Nature && e.Cell.HasValue)
-                    nature.Signal(transform, e.Detail, e.TargetId, e.Cell.Value, e.Tick, (int)e.Value);
+                    nature.Signal(transform, e.Detail, e.TargetId, e.Cell.Value, e.Tick, (int)e.Value, e.SourceId, e.Value);
             foreach (var e in battle.Shields.EventsThisTick)
                 if (e.Shield.Group == SynergyTraits.Nature)
                     nature.ShieldSignal(transform, e.Shield.TargetId, e.Kind.ToString(), e.Shield.Remaining, e.Tick);
@@ -148,10 +150,9 @@ namespace PokeChess.Client.UI
                     point(cell.Column, cell.Row), point(destination.Column, destination.Row), e.Tick);
             }
             foreach(var e in battle.Synergies.EventsThisTick)if(e.TraitId==SynergyTraits.Earth) {
-                if(e.Cell.HasValue)earth.TileSignal(transform,e.Detail,(int)e.Value,e.Cell.Value.Column,e.Cell.Value.Row,e.Tick);
-                else if(e.Detail=="RANGED_GUARD"||e.Detail=="FORTRESS_GUARD")earth.GuardSignal(transform,e.SourceId,e.TargetId,e.Tick,e.Detail=="FORTRESS_GUARD");
+                if(!e.Cell.HasValue && (e.Detail=="RANGED_GUARD"||e.Detail=="FORTRESS_GUARD"))earth.GuardSignal(transform,e.SourceId,e.TargetId,e.Tick,e.Detail=="FORTRESS_GUARD");
             }
-            foreach(var e in battle.Shields.EventsThisTick)if(e.Shield.Group==SynergyTraits.Earth||e.Shield.Group==SynergySystem.EarthPulseShieldGroup)
+            foreach(var e in battle.Shields.EventsThisTick)if(e.Shield.Group==SynergyTraits.Earth)
                 earth.ShieldSignal(transform,e.Shield.TargetId,e.Shield.Group,e.Kind.ToString(),e.Shield.Remaining,e.Tick);
             foreach (var e in battle.Synergies.EventsThisTick)
             {
@@ -194,7 +195,7 @@ namespace PokeChess.Client.UI
                 if(e.TraitId==SynergyTraits.Torrent)
                 {
                     if(e.Cell.HasValue)torrent.Tile(transform,e.Detail,e.Cell.Value.Column,e.Cell.Value.Row,(int)e.Value,e.Tick,e.TargetId,e.Destination.HasValue?(e.Destination.Value.Column,e.Destination.Value.Row):((int,int)?)null);
-                    else if(e.Detail=="MANA"&&e.Value>0)torrent.Mana(transform,e.TargetId,e.Tick);
+                    else if(e.Detail=="MANA"&&e.Value>0)torrent.Mana(e.TargetId,e.Tick,e.Value);
                 }
             if(catalog==null)return;
             units=SkillVisualSnapshot.Local(battle,localRuntime,battle.CurrentTick,point);
@@ -283,20 +284,18 @@ namespace PokeChess.Client.UI
             if (e.kind == "SynergyTile" && e.synergyCell != null &&
                 e.detail?.StartsWith("nature:", StringComparison.Ordinal) == true)
                 nature.Signal(transform, e.detail.Substring(7), e.target,
-                    new PokeChess.Core.Pokemon.BoardPosition(e.synergyCell.column, e.synergyCell.row), e.tick, (int)e.value);
+                    new PokeChess.Core.Pokemon.BoardPosition(e.synergyCell.column, e.synergyCell.row), e.tick, (int)e.value, e.source, e.value);
             if (e.detail == SynergyTraits.Nature && e.kind?.StartsWith("Shield", StringComparison.Ordinal) == true)
                 nature.ShieldSignal(transform, e.target, e.kind.Substring(6), e.value, e.tick);
-            if(e.kind=="SynergyTile"&&e.synergyCell!=null&&e.detail?.StartsWith("earth:",StringComparison.Ordinal)==true)
-                earth.TileSignal(transform,e.detail.Substring(6),(int)e.value,e.synergyCell.column,e.synergyCell.row,e.tick);
             if(e.kind=="Synergy"&&(e.detail=="earth:RANGED_GUARD"||e.detail=="earth:FORTRESS_GUARD"))earth.GuardSignal(transform,e.source,e.target,e.tick,e.detail=="earth:FORTRESS_GUARD");
-            if(e.kind?.StartsWith("Shield",StringComparison.Ordinal)==true&&(e.detail==SynergyTraits.Earth||e.detail==SynergySystem.EarthPulseShieldGroup))
+            if(e.kind?.StartsWith("Shield",StringComparison.Ordinal)==true&&(e.detail==SynergyTraits.Earth))
                 earth.ShieldSignal(transform,e.target,e.detail,e.kind.Substring(6),e.value,e.tick);
             if(e.kind=="Synergy"&&e.detail?.StartsWith("storm:",StringComparison.Ordinal)==true)
                 storm.Signal(transform,e.detail.Substring(6),e.source,e.target,(int)e.value,e.tick);
             if(e.kind=="SynergyTile"&&e.synergyCell!=null&&e.detail?.StartsWith("torrent:",StringComparison.Ordinal)==true)
                 torrent.Tile(transform,e.detail.Substring(8),e.synergyCell.column,e.synergyCell.row,(int)e.value,e.tick,e.target,e.synergyDestination==null?((int,int)?)null:(e.synergyDestination.column,e.synergyDestination.row));
             if(e.kind=="Synergy"&&e.detail=="torrent:MANA"&&e.value>0&&e.target!=null)
-                torrent.Mana(transform,e.target,e.tick);
+                torrent.Mana(e.target,e.tick,e.value);
             if(e.kind=="SynergyTile" && e.synergyCell!=null && e.detail?.StartsWith("flame:",StringComparison.Ordinal)==true)
                 flame.Trigger(transform,(e.synergyCell.column,e.synergyCell.row),e.detail.Substring(6),e.tick);
             if (e.kind == "SynergyTile" && e.synergyCell != null && e.detail?.StartsWith("tracker:", StringComparison.Ordinal) == true)

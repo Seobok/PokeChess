@@ -8,19 +8,18 @@ namespace PokeChess.Client.UI
 {
     public sealed class TorrentVisuals : ScriptableObject
     {
-        [SerializeField] private Sprite[] flood, ebb, impact, mana, shield, surge, field, fieldEbb, marker, arrow, guide;
+        [SerializeField] private Sprite[] impact, shield, shieldCreate, surge, field, fieldEbb, marker, guide;
+
+        public Sprite gaugeFrame, gaugeWater;
 
         internal Sprite[] Frames(string clip)
         {
             switch(clip)
             {
-                case "flood": return flood;
-                case "ebb": return ebb;
                 case "impact": return impact;
-                case "mana": return mana;
                 case "shield": return shield;
+                case "shield-create": return shieldCreate;
                 case "marker": return marker;
-                case "arrow": return arrow;
                 case "guide": return guide;
                 case "surge": return surge;
                 case "field": return field;
@@ -34,15 +33,16 @@ namespace PokeChess.Client.UI
     {
         private readonly Dictionary<(string clip,string unit,int column,int row,int team),(Image image,long start)> effects =
             new Dictionary<(string,string,int,int,int),(Image,long)>();
+        private const double ShieldCreateSeconds = .25;
+        private const double ShieldFadeSeconds = .15;
+        private readonly Dictionary<string,double> shieldFadeStarts = new Dictionary<string,double>();
         private const double GuideArrivalSeconds=.5;
         private const double FieldRowSeconds=.055;
         private const int FieldIntroFrame=6;
-        private const int FieldFoamFrame=8;
-        private const int SurgeFoamFrame=7;
         private const int FieldGuideFrame=9;
         private static int RowOrder(int row,int team,bool returning) => (team==2)^returning?7-row:row;
         private readonly Dictionary<string,long> guideStarts=new Dictionary<string,long>();
-        private readonly Dictionary<(int column,int row,int team),(int column,int row)> arrowDestinations =
+        private readonly Dictionary<(int column,int row,int team),(int column,int row)> impactDestinations =
             new Dictionary<(int,int,int),(int,int)>();
         private readonly Dictionary<string,double> guideDelays=new Dictionary<string,double>();
         private TorrentVisuals catalog;
@@ -55,12 +55,11 @@ namespace PokeChess.Client.UI
                     for(int x=0;x<7;x++)Trigger(root,(clip,null,x,y,team),tick);
                 return;
             }
-            if(clip=="impact"||clip=="guide")Trigger(root,("marker",null,column,row,team),tick);
-            if(clip=="arrow")
-            {
-                if(!destination.HasValue)return;
-                arrowDestinations[(column,row,team)]=destination.Value;
-            }
+            if (clip == "impact" && destination.HasValue &&
+                (!effects.TryGetValue((clip, null, column, row, team), out var hit) || tick > hit.start))
+                impactDestinations[(column, row, team)] = destination.Value;
+            if (clip == "guide" && target != null)
+                Trigger(root, ("marker", target, column, row, team), tick);
             if(clip=="guide"&&target!=null)
             {
                 if(!guideStarts.TryGetValue(target,out long previous)||tick>previous)
@@ -70,17 +69,28 @@ namespace PokeChess.Client.UI
                     guideDelays[target]=fieldEbb?RowOrder(row,team,true)*FieldRowSeconds+(FieldGuideFrame-FieldIntroFrame)/12d:0;
                 }
             }
-            if(clip=="flood"||clip=="ebb")
-            {
-                if(clip=="ebb"&&effects.TryGetValue(("field-ebb",null,0,0,team),out var fieldWave)&&fieldWave.start==tick)return;
-                for(int lane=0;lane<7;lane++)Trigger(root,(clip,null,lane,row,team),tick);
-                return;
-            }
+            if (clip == "flood" || clip == "ebb" || clip == "arrow") return;
             Trigger(root,(clip,clip=="guide"?target:null,column,row,team),tick);
         }
 
-        public void Mana(Transform root,string unit,long tick)
-            =>Trigger(root,("mana",unit,0,0,0),tick);
+        private readonly Dictionary<string, (long tick, float amount)> manaGains =
+            new Dictionary<string, (long, float)>();
+
+        public void Mana(string unit, long tick, float amount)
+        {
+            if (unit == null || amount <= 0) return;
+            if (!manaGains.TryGetValue(unit, out var previous) || tick > previous.tick)
+                manaGains[unit] = (tick, amount);
+        }
+
+        public (float amount, float alpha) ManaHighlight(string unit, double tick, int rate)
+        {
+            if (!manaGains.TryGetValue(unit, out var gain)) return default;
+            double delay = guideStarts.TryGetValue(unit, out var start) && start == gain.tick
+                ? GuideArrivalSeconds + guideDelays[unit] : 0;
+            double age = (tick - gain.tick) / Math.Max(1, rate) - delay;
+            return age >= 0 && age < .2 ? (gain.amount, 1f - (float)(age / .2)) : default;
+        }
 
         private void Trigger(Transform root,(string clip,string unit,int column,int row,int team) key,long tick)
         {
@@ -116,78 +126,95 @@ namespace PokeChess.Client.UI
                 var (image,start)=entry.Value;
                 var frames=catalog.Frames(clip);
                 var unit=id==null?null:Array.Find(units,u=>u.Id==id&&u.Alive);
-                bool shield=clip=="shield", marker=clip=="marker", arrow=clip=="arrow";
+                bool shield=clip=="shield", marker=clip=="marker";
                 double elapsed=(tick-start)/Math.Max(1,rate);
                 bool field=clip=="field"||clip=="field-ebb"||clip=="surge";
                 if(field)elapsed-=RowOrder(row,team,clip=="field-ebb")*FieldRowSeconds;
                 double guideDelay=0;
-                if(clip=="guide" && effects.TryGetValue(("field-ebb",null,column,row,team),out var ebbWave)&&ebbWave.start==start)
+                if((clip=="guide" || marker) && effects.TryGetValue(("field-ebb",null,column,row,team),out var ebbWave)&&ebbWave.start==start)
                     guideDelay=RowOrder(row,team,true)*FieldRowSeconds+(FieldGuideFrame-FieldIntroFrame)/12d;
-                if(clip=="guide")elapsed-=guideDelay;
-                if(clip=="mana")elapsed-=GuideArrivalSeconds+(guideDelays.TryGetValue(id,out double manaDelay)?manaDelay:0);
-                if(clip=="impact")
+                if(clip=="guide" || marker)elapsed-=guideDelay;
+                bool impact = clip == "impact";
+                int frame = impact
+                    ? (int)Math.Floor(elapsed / .28 * (frames?.Length ?? 0))
+                    : (int)Math.Floor(elapsed * 12) + (field ? FieldIntroFrame : 0);
+                if (shield)
                 {
-                    bool surgeHit=effects.TryGetValue(("surge",null,column,row,team),out var surgeWave)&&surgeWave.start==start;
-                    bool fieldHit=effects.TryGetValue(("field",null,column,row,team),out var crest)&&crest.start==start;
-                    if(surgeHit||fieldHit)
-                        elapsed-=RowOrder(row,team,false)*FieldRowSeconds+((surgeHit?SurgeFoamFrame:FieldFoamFrame)-FieldIntroFrame)/12d;
+                    RenderShield(image, unit, id, tick, rate, width);
+                    continue;
                 }
-                int frame=(int)Math.Floor(elapsed*12)+(field?FieldIntroFrame:0);
-                bool pending=shield&&guideStarts.TryGetValue(id,out long guideTick)&&
-                    tick>=guideTick&&(tick-guideTick)/Math.Max(1,rate)<GuideArrivalSeconds+guideDelays[id];
-                image.enabled=frames!=null&&frames.Length>0&&frame>=0&&elapsed>=0&&!pending&&(id==null||unit!=null)&&
-                    (shield?unit.Shields.Any(s=>s.group=="torrent"&&s.remaining>0&&s.endTick>tick):
-                    marker?elapsed<.7:arrow?elapsed<.45:frame<frames.Length);
+                image.enabled = frames != null && frames.Length > 0 && frame >= 0 && elapsed >= 0
+                    && (id == null || unit != null)
+                    && (marker ? elapsed < GuideArrivalSeconds && guideStarts.TryGetValue(id, out var markerStart) && markerStart == start : frame < frames.Length);
                 if(!image.enabled)continue;
                 image.sprite=frames[frame%frames.Length];
                 var rect=image.rectTransform;
-                bool laneWave=clip=="flood"||clip=="ebb";
-                bool directed=laneWave||field;
+                bool directed=field;
                 var direction=team==2?-forward:forward;
                 if(clip=="field-ebb")direction=-direction;
                 var cell=point(column,row);
-                if(arrow)
-                {
-                    var destination=arrowDestinations[(column,row,team)];
-                    direction=point(destination.column,destination.row)-cell;
-                }
+                if (impact && impactDestinations.TryGetValue((column, row, team), out var impactDestination))
+                    direction = point(impactDestination.column, impactDestination.row) - cell;
                 bool guide=clip=="guide";
                 if(guide)direction=(unit?.Position??cell)-point(3,team==1?2:5);
                 if(direction.sqrMagnitude<.01f)direction=-forward;
                 float angle=Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg;
-                rect.localRotation=Quaternion.Euler(0,0,directed||arrow||guide?angle+(clip=="field-ebb"?-90:field?90:0):0);
-                rect.anchoredPosition=guide?(unit?.Position??cell)+groundOffset:
+                rect.localRotation=Quaternion.Euler(0,0,directed||guide||impact?angle+(clip=="field-ebb"?-90:field?90:0):0);
+                rect.anchoredPosition=(guide || marker)?(unit?.Position??cell)+groundOffset:
                     unit!=null?unit.Position+Vector2.up*width*.3f:
-                    cell+groundOffset+
-                    (arrow?direction.normalized*width*.32f:Vector2.zero);
+                    cell+groundOffset;
                 rect.sizeDelta=Vector2.one*width*(directed?2.5f:1.25f);
-                if(clip=="impact")rect.sizeDelta*=Mathf.Lerp(1.45f,1f,Mathf.Clamp01((float)elapsed/.25f));
+                if (marker) rect.sizeDelta = Vector2.one * width * .7f;
+                if (impact) rect.sizeDelta = Vector2.one * width * 1.2f;
                 if(field)
                 {
                     rect.anchoredPosition=cell+groundOffset;
                     rect.sizeDelta=new Vector2(width*1.2f,width*1.25f);
                 }
-                if(laneWave)
-                {
-                    bool returning=clip=="ebb";
-                    int from=team==2?7:0;
-                    if(returning)from=7-from;
-                    int lane=column;
-                    float progress=Mathf.Clamp01((float)(elapsed*12/(frames.Length-1)));
-                    float rowProgress=progress*7;
-                    int segment=Mathf.Min(6,Mathf.FloorToInt(rowProgress));
-                    int step=from==0?1:-1;
-                    var startCell=point(lane,from+step*segment);
-                    var endCell=point(lane,from+step*(segment+1));
-                    rect.sizeDelta=new Vector2(width*1.8f,width*2.8f);
 
-                    // The art already moves inside its 64px frame. Keep its crest on the board path.
-                    float artProgress=(frame%frames.Length)/(float)(frames.Length-1);
-                    Vector2 artOffset=Vector2.right*(returning?Mathf.Lerp(17,-17,artProgress):Mathf.Lerp(-16,16,artProgress))/64f;
-                    var projectedOffset=(Vector2)(rect.localRotation*Vector2.Scale(artOffset,rect.sizeDelta));
-                    rect.anchoredPosition=Vector2.Lerp(startCell,endCell,rowProgress-segment)+groundOffset-projectedOffset;
+            }
+        }
+
+        private void RenderShield(Image image, SkillVisualUnit unit, string id, double tick, int rate, float width)
+        {
+            if (unit == null)
+            {
+                image.enabled = false;
+                shieldFadeStarts.Remove(id);
+                return;
+            }
+
+            bool active = unit.Shields.Any(s => s.group == "torrent" && s.remaining > 0 && s.endTick > tick);
+            double safeRate = Math.Max(1, rate);
+            if (active)
+            {
+                shieldFadeStarts.Remove(id);
+                double age = guideStarts.TryGetValue(id, out var start)
+                    ? (tick - start) / safeRate - GuideArrivalSeconds - guideDelays[id]
+                    : double.PositiveInfinity;
+                var create = catalog.Frames("shield-create");
+                bool entering = age < ShieldCreateSeconds && create != null && create.Length > 0;
+                var frames = entering ? create : catalog.Frames("shield");
+                image.enabled = age >= 0 && frames != null && frames.Length > 0;
+                if (image.enabled)
+                {
+                    int frame = entering ? (int)(age / ShieldCreateSeconds * frames.Length)
+                        : (int)Math.Floor(tick * 12 / safeRate) % frames.Length;
+                    image.sprite = frames[frame];
+                    image.color = Color.white;
                 }
             }
+            else if (image.enabled)
+            {
+                if (!shieldFadeStarts.TryGetValue(id, out double start))
+                    shieldFadeStarts[id] = start = tick;
+                float alpha = 1f - Mathf.Clamp01((float)((tick - start) / safeRate / ShieldFadeSeconds));
+                image.color = new Color(1, 1, 1, alpha);
+                image.enabled = alpha > 0;
+            }
+
+            image.rectTransform.sizeDelta = Vector2.one * width * 1.25f;
+            image.rectTransform.anchoredPosition = unit.Position + Vector2.up * width * .3f;
         }
 
         public IEnumerable<RectTransform> VisibleLayers => effects.Values
@@ -201,9 +228,11 @@ namespace PokeChess.Client.UI
                 UnityEngine.Object.Destroy(entry.image.gameObject);
             }
             effects.Clear();
+            shieldFadeStarts.Clear();
+            manaGains.Clear();
             guideStarts.Clear();
             guideDelays.Clear();
-            arrowDestinations.Clear();
+            impactDestinations.Clear();
         }
     }
 }

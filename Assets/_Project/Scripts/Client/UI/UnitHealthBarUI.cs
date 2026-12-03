@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -139,16 +139,41 @@ namespace PokeChess.Client.UI
             row.SetAsLastSibling();
         }
 
-        private void RenderUnitEnergyBar(Transform fighter, double energy, double maxEnergy, bool alive)
+        private void RenderUnitEnergyBar(Transform fighter, double energy, double maxEnergy, bool alive, (float amount, float alpha) torrentMana = default)
         {
             var track = fighter.Find("HealthBar");
             if (track == null) return;
             var fill = track.Find("EnergyBar").GetComponent<UnityEngine.UI.Image>();
             fill.enabled = alive && maxEnergy > 0;
             fill.fillAmount = maxEnergy > 0 ? Mathf.Clamp01((float)(energy / maxEnergy)) : 0;
+
+            DrawMeterHighlight(track, fill, "TorrentManaHighlight", maxEnergy, torrentMana, new Color(.67f, .96f, 1f));
         }
 
-        private RectTransform RenderUnitHealthBar(Transform fighter, double hp, double maxHP, bool friendly, double shield = 0)
+        private void DrawMeterHighlight(Transform track, UnityEngine.UI.Image fill, string name, double capacity,
+            (float amount, float alpha) effect, Color color)
+        {
+            var highlight = track.Find(name) as RectTransform;
+            float span = fill.enabled && capacity > 0 && effect.alpha > 0
+                ? Mathf.Min(fill.fillAmount, (float)(effect.amount / capacity)) : 0;
+            if (span <= 0)
+            {
+                if (highlight != null) highlight.gameObject.SetActive(false);
+                return;
+            }
+
+            if (highlight == null)
+                highlight = UnitHudImage(name, track, Vector2.zero, Vector2.zero, null).rectTransform;
+            highlight.gameObject.SetActive(true);
+            var bar = fill.rectTransform;
+            highlight.sizeDelta = new Vector2(bar.rect.width * span, bar.rect.height);
+            highlight.anchoredPosition = bar.anchoredPosition
+                + Vector2.right * bar.rect.width * (fill.fillAmount - span * .5f - bar.pivot.x);
+            color.a = effect.alpha;
+            highlight.GetComponent<UnityEngine.UI.Image>().color = color;
+        }
+
+        private RectTransform RenderUnitHealthBar(Transform fighter, double hp, double maxHP, bool friendly, double shield = 0, (float amount, float alpha) natureHeal = default)
         {
             LoadUnitOverheadSprites();
             var track = fighter.Find("HealthBar") as RectTransform;
@@ -175,6 +200,7 @@ namespace PokeChess.Client.UI
             float shieldRatio = capacity > 0 ? Mathf.Clamp01((float)(shield / capacity)) : 0;
             image.sprite = friendly ? unitAllyHP : unitEnemyHP;
             image.fillAmount = hpRatio;
+            DrawMeterHighlight(track, image, "NatureHealHighlight", capacity, natureHeal, new Color(.79f, 1f, .54f));
             var shieldImage = track.Find("Shield").GetComponent<UnityEngine.UI.Image>();
             shieldImage.enabled = shieldRatio > 0;
             shieldImage.rectTransform.anchoredPosition = new Vector2(MeterWidth * (hpRatio - .5f), 0);

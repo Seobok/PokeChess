@@ -78,8 +78,8 @@ namespace PokeChess.Client.UI
             var visualFrame=subscribedPlayback?.Current;
             if(visualFrame!=null)SkillVisualBattleView.Get(combatLayer,SkillVisuals).PlaybackEvent(effect,visualFrame,ReplayPoint,1f);
             if(effect.target==null||!combatFighters.TryGetValue(effect.target,out var f))return;
-            if(effect.kind=="Damage"||effect.kind=="EffectHeal"||effect.kind.StartsWith("Status")){
-                f.popup.text=effect.kind=="Damage"?"-"+Math.Ceiling(effect.value):effect.kind=="EffectHeal"?"+"+Math.Ceiling(effect.value):effect.detail;
+            if(effect.kind=="Damage"||effect.kind=="EffectHeal"){
+                f.popup.text=effect.kind=="Damage"?"-"+Math.Ceiling(effect.value):"+"+Math.Ceiling(effect.value);
                 f.popup.color=effect.kind=="Damage"?Color.red:Color.green;f.popupUntil=Time.unscaledTimeAsDouble+.45;
             }
         }
