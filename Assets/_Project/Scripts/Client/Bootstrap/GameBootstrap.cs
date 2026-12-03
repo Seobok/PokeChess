@@ -17,6 +17,7 @@ namespace PokeChess.Client.Bootstrap
         private void Update() => OnlineAuthenticationService.Instance.Tick();
         private void Awake()
         {
+            if(LocalDedicatedServer.Requested||DedicatedConnectionProbe.Requested){enabled=false;return;}
             // Room/local UI needs pointer input even when the account UI is disabled.
             var events = FindFirstObjectByType<UnityEngine.EventSystems.EventSystem>();
             if (events == null)
@@ -28,6 +29,7 @@ namespace PokeChess.Client.Bootstrap
         }
         private async void Start()
         {
+            if(LocalDedicatedServer.Requested||DedicatedConnectionProbe.Requested)return;
             if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-pokechess-content-qa") >= 0) return;
             if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-pokechess-items-qa") >= 0) return;
             OnlineAuthenticationService.ConfigureBootMode(UseAccountLogin);

@@ -28,6 +28,7 @@ namespace PokeChess.Network.Session
         private string TicketKey=>"PokeChess.Recovery.v1."+AuthenticationService.Instance.PlayerId;
         private void SaveRecoveryTicket()
         {
+            if(localDedicated||localSwitching)return;
             if(wasHosting||session==null||StartInfo==null||!AuthenticationService.Instance.IsAuthorized)return;
             if(LocalMatchState?.eliminated==true||PublicState?.phase==MatchPhase.Finished){ClearRecoveryTicket();return;}
             recoveryTicket=new RecoveryTicket{sessionId=session.Id,sessionType=session.Type,playerId=session.CurrentPlayer.Id,start=StartInfo,watch=WatchingPlayerId,
@@ -38,6 +39,8 @@ namespace PokeChess.Network.Session
         {if(Unity.Services.Core.UnityServices.State==Unity.Services.Core.ServicesInitializationState.Initialized && AuthenticationService.Instance.IsAuthorized){PlayerPrefs.DeleteKey(TicketKey);PlayerPrefs.Save();}recoveryTicket=null;}
         private void ClientDisconnected(ulong clientId)
         {
+            if(localDedicated||localSwitching)return;
+            if(UseLocalDedicatedServer&&!wasHosting&&session!=null&&LobbyState!=LobbyPhase.Waiting&&State!=ConnectionState.Leaving){RecoverLocalHandoff();return;}
             if(State==ConnectionState.Leaving)return;
             if(wasHosting){if(clientId!=Unity.Netcode.NetworkManager.ServerClientId)HostPlayerDisconnected(clientId);return;}
             if(clientId==manager.LocalClientId||!manager.IsConnectedClient)HandleConnectionLoss(manager.DisconnectReason??"ConnectionLost");

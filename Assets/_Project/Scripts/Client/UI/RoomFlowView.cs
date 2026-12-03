@@ -107,7 +107,7 @@ namespace PokeChess.Client.UI
         {
             var s=OnlineConnection.Instance;bool ready=OnlineAuthenticationService.Instance.IsReady;
             bool inRoom=s.Room!=null;bool idle=ready&&!s.IsBusy&&!inRoom;
-            bool inMatch=(inRoom||s.IsRecovering)&&s.StartInfo!=null;onlineMatchPanel.SetActive(false);
+            bool inMatch=(inRoom||s.IsRecovering)&&s.MatchPresentationReady;onlineMatchPanel.SetActive(false);
             recoveryPanel.SetActive(s.IsRecovering);if(s.IsRecovering){recoveryPanel.transform.SetAsLastSibling();recoveryText.text=s.RecoveryFeedback+"\n"+Math.Ceiling(s.ReconnectRemainingSeconds)+"s remaining\nThe match continues. Input resumes after state recovery.";recoveryRetry.interactable=!s.IsBusy&&s.State==ConnectionState.DisconnectedGrace;}
             roomsToggle.SetActive(!inMatch&&!panel.activeSelf);
             if(inMatch){if(matchClient==null)matchClient=FindFirstObjectByType<PlacementSandboxView>();if(matchClient==null)matchClient=new GameObject("MatchClient").AddComponent<PlacementSandboxView>();matchClient.SkillVisuals=SkillVisuals??matchClient.SkillVisuals;matchClient.EnterOnlineMatch(s);panel.SetActive(false);}

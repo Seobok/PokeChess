@@ -158,7 +158,7 @@ namespace PokeChess.Network.Session
                 // Deduplicates unchanged projections; also publishes non-command Host writes.
                 AdvanceCombat();
                 if(hostCommands!=null&&Time.realtimeSinceStartupAsDouble>=nextMatchSync){nextMatchSync=Time.realtimeSinceStartupAsDouble+.5;BroadcastOwnerStates();}
-            }else if(IdentityBound&&StartInfo!=null&&!StateSynchronized&&PendingCommand==null&&Time.realtimeSinceStartupAsDouble>=nextMatchSync){nextMatchSync=Time.realtimeSinceStartupAsDouble+2;_ = RequestStateSyncAsync();}
+            }else if(IdentityBound&&StartInfo!=null&&(!localDedicated||LocalMatchState!=null)&&!StateSynchronized&&PendingCommand==null&&Time.realtimeSinceStartupAsDouble>=nextMatchSync){nextMatchSync=Time.realtimeSinceStartupAsDouble+2;_ = RequestStateSyncAsync();}
         }
         public Task<CommandAck> RequestStateSyncAsync()
         {if(PendingCommand!=null)return RetryPendingCommandAsync();SyncFeedback="Synchronizing state…";return SubmitCommandAsync(CreateCommand(MatchCommandKind.Sync));}
@@ -173,6 +173,9 @@ namespace PokeChess.Network.Session
         }
         public async Task<CommandAck> SubmitCommandAsync(MatchCommand command)
         {
+            // The dedicated server publishes the first baseline when every seat is connected.
+            // A Sync before that point must not create a pending command that locks all input.
+            if(localDedicated&&LocalMatchState==null){SyncFeedback="Waiting for players and initial server state…";return null;}
             if(PendingCommand!=null){CommandFeedback="Waiting for the previous command. Retry to confirm it.";return null;}
             if(command==null||!IdentityBound||StartInfo==null||State!=ConnectionState.Connected||(command.kind!=MatchCommandKind.Sync&&!StateSynchronized)){CommandFeedback="Match connection is not ready.";return null;}
             PendingCommand=command.Copy();pendingAck=new TaskCompletionSource<CommandAck>();CommandFeedback="Confirming action…";SaveRecoveryTicket();var completion=pendingAck.Task;DispatchPending();

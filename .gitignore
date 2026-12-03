@@ -119,3 +119,45 @@ InitTestScene*.unity*
 !/Server/AccountApi/AccountApi.csproj
 
 !/Server/AccountApi.Tests/AccountApi.Tests.csproj
+
+# Hand-maintained game server manager projects (not Unity-generated projects).
+!/Server/GameServerManager/GameServerManager.csproj
+!/Server/GameServerManager.Tests/GameServerManager.Tests.csproj
+
+# Per-machine remote endpoint/certificate pin. Configure.ps1 regenerates these.
+/Assets/_Project/Resources/RemoteServerSettings.json
+/Assets/_Project/Resources/RemoteServerSettings.json.meta
+
+# Server runtime secrets, credentials, private TLS material and identity databases.
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.p8
+/Server/**/appsettings.json
+/Server/**/appsettings.*.json
+!/Server/**/appsettings*.example.json
+/Server/**/ugs-settings.json
+/Server/**/ugs-settings.*.json
+!/Server/**/ugs-settings.example.json
+/Server/**/data/
+/Server/**/matches/
+/Server/**/*.db
+/Server/**/*.db-*
+/Server/**/*.sqlite*
+/Server/**/bin/
+/Server/**/obj/
+
+# Launch manifests can contain admission tokens; exclude local server/test outputs.
+/LocalServer/
+/LocalServers/
+/GameServerManager/
+/outputs/
+*.json.ready
+*.json.ready.*
+*.pid

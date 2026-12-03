@@ -161,6 +161,7 @@ namespace PokeChess.Network.Session
         }
         private void Update()
         {
+            if(localDedicated||localSwitching){UpdateLocalServer();if(!localSwitching&&State==ConnectionState.Connected){UpdateGameCommands();Combat.Advance(Time.unscaledDeltaTime);}return;}
             UpdateReconnect();
             UpdateLobby();
             UpdateGameCommands();
@@ -172,6 +173,7 @@ namespace PokeChess.Network.Session
         }
         private async void SessionEnded()
         {
+            if(localDedicated||localSwitching)return;
             if(IsBusy || State == ConnectionState.Leaving) return;
             if(StartInfo!=null||recoveryActive){await EndRecoveryAsync("HostLost");return;}
             if(Error == null) Error="SessionEnded";
@@ -180,6 +182,8 @@ namespace PokeChess.Network.Session
         private async Task LeaveCoreAsync() {recoveryGeneration++;ClearRecoveryTicket();recoveryActive=false;State=ConnectionState.Leaving;await CleanupAsync();State=ConnectionState.Idle;}
         private async Task CleanupAsync()
         {
+            await CancelPreparedRemoteServer();
+            StopLocalServer();localDedicated=false;localSwitching=false;
             networkHandler?.Cancel();
             var old=session; session=null; ResetLobby();
             if(old != null)
@@ -198,6 +202,9 @@ namespace PokeChess.Network.Session
             if(manager.IsListening) manager.Shutdown();
             // NGO shutdown finishes on a subsequent frame before another connection can start.
             while(manager.ShutdownInProgress) await Task.Yield();
+            manager.NetworkConfig.ConnectionApproval=false;
+            manager.NetworkConfig.ConnectionData=Array.Empty<byte>();
+            ((UnityTransport)manager.NetworkConfig.NetworkTransport).UseEncryption=false;
         }
     }
 }
