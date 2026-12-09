@@ -24,6 +24,7 @@ namespace PokeChess.Network.Session
     [Serializable] internal sealed class RemoteAdmission {public string matchId,playerId,token,address;public int port;public long expiresAt;}
     internal static class RemoteServerApi
     {
+        [Serializable] sealed class ApiError{public string error,requestId;}
         sealed class PinnedCertificate:CertificateHandler
         {
             readonly string expected;public PinnedCertificate(string expected){this.expected=expected;}
@@ -34,11 +35,16 @@ namespace PokeChess.Network.Session
             if(!AuthenticationService.Instance.IsAuthorized)throw new InvalidOperationException("NotAuthenticated");
             using(var request=new UnityWebRequest(settings.apiUrl+path,"POST")){
                 request.uploadHandler=new UploadHandlerRaw(Encoding.UTF8.GetBytes(body==null?"{}":JsonUtility.ToJson(body)));
-                request.downloadHandler=new DownloadHandlerBuffer();request.timeout=45;request.redirectLimit=0;
+                request.downloadHandler=new DownloadHandlerBuffer();request.timeout=75;request.redirectLimit=0;
                 request.certificateHandler=new PinnedCertificate(settings.apiCertificateSha256);
                 request.SetRequestHeader("Content-Type","application/json");request.SetRequestHeader("Authorization","Bearer "+AuthenticationService.Instance.AccessToken);
                 await request.SendWebRequest();
-                if(request.result!=UnityWebRequest.Result.Success)throw new InvalidOperationException("RemoteServerRequestFailed:"+request.responseCode);
+                if(request.result!=UnityWebRequest.Result.Success){
+                    ApiError error=null;try{error=JsonUtility.FromJson<ApiError>(request.downloadHandler.text);}catch(Exception){}
+                    string code=error?.error??"transport_error",id=error?.requestId??request.GetResponseHeader("X-Request-ID")??"none";
+                    Debug.LogWarning("Remote server request failed: status="+request.responseCode+" code="+code+" requestId="+id+" retryAfter="+request.GetResponseHeader("Retry-After")+" transport="+request.error);
+                    throw new InvalidOperationException("RemoteServerRequestFailed:"+request.responseCode+":"+code+" ["+id+"]");
+                }
                 if(typeof(T)==typeof(string))return default;
                 return JsonUtility.FromJson<T>(request.downloadHandler.text);
             }

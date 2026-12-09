@@ -1,12 +1,13 @@
 param(
     [Parameter(Mandatory=$true)][guid]$EnvironmentId,
-    [Parameter(Mandatory=$true)][string[]]$AllowedStarters,
+    [string[]]$AllowedStarters=@(),
+    [bool]$AllowAnyRoomHost=$true,
     [string]$ProjectId='0b5ee0cc-e363-4a58-b58c-d79ab10fa31e',
     [switch]$EnableClient
 )
 $ErrorActionPreference='Stop'
 if($EnvironmentId -eq [guid]::Empty){throw 'A real Unity environment ID is required.'}
-if(!$AllowedStarters.Count -or ($AllowedStarters|Where-Object {$_ -notmatch '^[A-Za-z0-9_-]{1,128}$'})){throw 'Set actual allowed UGS player IDs.'}
+if((!$AllowAnyRoomHost -and !$AllowedStarters.Count) -or ($AllowedStarters|Where-Object {$_ -notmatch '^[A-Za-z0-9_-]{1,128}$'})){throw 'Set actual allowed UGS player IDs or allow verified room hosts.'}
 $managerRoot=Join-Path $env:LOCALAPPDATA 'PokeChess/GameServerManager'
 New-Item -ItemType Directory -Force $managerRoot | Out-Null
 # Private certificates and launch manifests are accessible only by this Windows user and SYSTEM.
@@ -37,7 +38,7 @@ $certificate=[System.Security.Cryptography.X509Certificates.X509Certificate2]::n
 if($certificate.NotAfter -lt (Get-Date).AddDays(1)){throw 'Certificate expired or expiring; regenerate and redistribute the client pin.'}
 $fingerprint=[Convert]::ToHexString([System.Security.Cryptography.SHA256]::HashData($certificate.RawData))
 $settings=@{
-    Manager=@{ProjectId=$ProjectId;EnvironmentId=$EnvironmentId.ToString();GameVersion='1.0';RuleVersion='pokechess-alpha-v8-synergy-v12';Executable=(Join-Path $env:LOCALAPPDATA 'PokeChess/LocalServers/Build/PokeChessServer.exe');DataDirectory=(Join-Path $managerRoot 'matches');AdvertisedAddress='175.197.85.70';ListenAddress='0.0.0.0';ServerCertificatePath=$certPath;ServerPrivateKeyPath=$keyPath;FirstPort=17777;PortCount=4;MaxServers=2;AllowedStarters=@($AllowedStarters)}
+    Manager=@{ProjectId=$ProjectId;EnvironmentId=$EnvironmentId.ToString();GameVersion='1.0';RuleVersion='pokechess-alpha-v8-synergy-v12';Executable=(Join-Path $env:LOCALAPPDATA 'PokeChess/LocalServers/Build/PokeChessServer.exe');DataDirectory=(Join-Path $managerRoot 'matches');AdvertisedAddress='175.197.85.70';ListenAddress='0.0.0.0';ServerCertificatePath=$certPath;ServerPrivateKeyPath=$keyPath;FirstPort=17777;PortCount=4;MaxServers=2;AllowAnyRoomHost=$AllowAnyRoomHost;AllowedStarters=@($AllowedStarters)}
     Kestrel=@{Endpoints=@{Https=@{Url='https://0.0.0.0:18443';Certificate=@{Path=$pfxPath}}}}
     Logging=@{LogLevel=@{Default='Warning';'Microsoft.AspNetCore'='Warning'}}
 }

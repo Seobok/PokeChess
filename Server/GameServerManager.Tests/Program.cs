@@ -37,6 +37,18 @@ Denied(()=>Allocations.ValidateStart(options,"host",room with{Ready=false},match
 Denied(()=>Allocations.ValidateStart(options,"host",room,match with{players=["host","intruder"]}),"forged roster denied");
 Denied(()=>Allocations.ValidateStart(options,"host",room,match with{ruleVersion="wrong"}),"wrong rules denied");
 var authority=new FakeAuthority{Room=room};var manager=new Allocations(options,authority,NullLogger<Allocations>.Instance);
+var outsideRoom=room with{Host="external",Players=["external","peer"]};
+var outsideMatch=match with{players=["external","peer"]};
+void Rejection(Action action,string code){try{action();throw new Exception("Expected "+code);}catch(ApiFault e){Check(e.Message==code,"specific rejection: "+code);}}
+Rejection(()=>Allocations.ValidateStart(options,"external",outsideRoom,outsideMatch),"starter_not_allowed");
+options.AllowAnyRoomHost=true;
+Allocations.ValidateStart(options,"external",outsideRoom,outsideMatch);Check(true,"unlisted authenticated external room host allowed");
+Rejection(()=>Allocations.ValidateStart(options,"peer",outsideRoom,outsideMatch),"starter_not_room_host");
+Rejection(()=>Allocations.ValidateStart(options,"outsider",outsideRoom,outsideMatch),"starter_not_room_member");
+Rejection(()=>Allocations.ValidateStart(options,"external",outsideRoom with{Ready=false},outsideMatch),"room_players_not_ready");
+Rejection(()=>Allocations.ValidateStart(options,"external",outsideRoom with{Locked=false},outsideMatch),"room_not_locked");
+Rejection(()=>Allocations.ValidateStart(options,"external",outsideRoom with{Phase="Waiting"},outsideMatch),"room_not_starting");
+options.AllowAnyRoomHost=false;
 await manager.StartAsync(CancellationToken.None);
 try{
     var results=await Task.WhenAll(manager.Start("host","not-a-real-token","room",match,default),manager.Start("host","not-a-real-token","room",match,default));
@@ -53,7 +65,26 @@ try{
     authority.Room=room;
     await DeniedAsync(()=>manager.Cancel("host","unused","room",match.matchId,default),"lobby rollback cannot cancel started server");
 }finally{await manager.StopAsync(default);manager.Dispose();}
+string roomJson=JsonSerializer.Serialize(new{id="room",upid=options.ProjectId,environmentId=options.EnvironmentId,hostId="host",isLocked=true,players=new[]{new{id="host",data=new{connected=new{value="1"},ready=new{value="1"}}},new{id="peer",data=new{connected=new{value="1"},ready=new{value="1"}}}},data=new{lobbyPhase=new{value="Starting"},gameVersion=new{value="1.0"}}});
+var delays=new List<TimeSpan>();
+Task FakeDelay(TimeSpan time,CancellationToken ct){ct.ThrowIfCancellationRequested();delays.Add(time);return Task.CompletedTask;}
+var retryHandler=new SequenceHandler(roomJson,429,200);
+var retryAuthority=new UnityAuthority(new HttpClient(retryHandler),options,null,FakeDelay);
+var verified=await retryAuthority.GetRoom("synthetic","room",default);
+Check(verified.Host=="host"&&retryHandler.Calls==2,"Unity 429 retried then succeeds");
+Check(delays[0]>=TimeSpan.FromMilliseconds(1250)&&delays[1]>=TimeSpan.FromSeconds(2),"quiet interval and Retry-After honored");
+var exhaustedHandler=new SequenceHandler(roomJson,429,429,429,200);
+try{await new UnityAuthority(new HttpClient(exhaustedHandler),options,null,FakeDelay).GetRoom("synthetic","room",default);throw new Exception("Expected rate limit");}
+catch(ApiFault e){Check(e.Status==429&&e.Message=="unity_room_rate_limited"&&e.RetryAfterSeconds==2&&exhaustedHandler.Calls==3,"Unity retries bounded with distinct error");}
+var forbiddenHandler=new SequenceHandler(roomJson,403,200);
+await DeniedAsync(()=>new UnityAuthority(new HttpClient(forbiddenHandler),options,null,FakeDelay).GetRoom("synthetic","room",default),"permission rejection preserved");
+Check(forbiddenHandler.Calls==1,"permission errors not retried");
 Console.WriteLine($"{passed} checks passed");
+sealed class SequenceHandler(string body,params int[] statuses):HttpMessageHandler
+{
+    public int Calls;
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,CancellationToken ct){var status=statuses[Math.Min(Calls++,statuses.Length-1)];var response=new HttpResponseMessage((System.Net.HttpStatusCode)status){Content=new StringContent(body)};if(status==429)response.Headers.RetryAfter=new System.Net.Http.Headers.RetryConditionHeaderValue(TimeSpan.FromSeconds(2));return Task.FromResult(response);}
+}
 sealed class FakeAuthority:IUnityAuthority
 {
     public required VerifiedRoom Room;

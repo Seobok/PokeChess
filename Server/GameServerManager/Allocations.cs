@@ -22,12 +22,19 @@ public sealed class Allocations(ManagerOptions options,IUnityAuthority authority
     readonly Dictionary<string,Entry> entries=new();
     public static void ValidateStart(ManagerOptions options,string player,VerifiedRoom room,MatchInfo match)
     {
-        if(!options.AllowedStarters.Contains(player)||room.Host!=player||!room.Ready||!room.Locked||room.Phase!="Starting")throw new ApiFault(403,"start_not_authorized");
+        if(!options.AllowAnyRoomHost&&!options.AllowedStarters.Contains(player))throw new ApiFault(403,"starter_not_allowed");
+        if(!room.Players.Contains(player))throw new ApiFault(403,"starter_not_room_member");
+        if(room.Host!=player)throw new ApiFault(403,"starter_not_room_host");
+        if(!room.Ready)throw new ApiFault(403,"room_players_not_ready");
+        if(!room.Locked)throw new ApiFault(403,"room_not_locked");
+        if(room.Phase!="Starting")throw new ApiFault(403,"room_not_starting");
         if(match.players==null||match.players.Length<2||match.players.Length>8||match.players.Distinct().Count()!=match.players.Length||!room.Players.SequenceEqual(match.players)||!Guid.TryParseExact(match.matchId,"N",out _)||match.gameVersion!=options.GameVersion||room.Version!=options.GameVersion||match.ruleVersion!=options.RuleVersion)throw new ApiFault(409,"start_mismatch");
     }
     public async Task<Allocation> Start(string player,string bearer,string roomId,MatchInfo match,CancellationToken ct)
     {
-        var room=await authority.GetRoom(bearer,roomId,ct);ValidateStart(options,player,room,match);
+        var room=await authority.GetRoom(bearer,roomId,ct);
+        try{ValidateStart(options,player,room,match);}
+        catch(ApiFault fault){log.LogWarning("Start rejected code={Code} room={Room} match={Match} player={Player} actualHost={Host} allowAnyRoomHost={AllowAny} listedStarter={Listed} ready={Ready} locked={Locked} phase={Phase}",fault.Message,roomId,match.matchId,player,room.Host,options.AllowAnyRoomHost,options.AllowedStarters.Contains(player),room.Ready,room.Locked,room.Phase);throw;}
         Entry entry;bool created=false;
         lock(gate){
             if(entries.TryGetValue(roomId,out var previous)){

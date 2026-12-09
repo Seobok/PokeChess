@@ -7,8 +7,10 @@ using System.Text.RegularExpressions;
 namespace PokeChess.Server.Manager;
 
 // Only the fixed Unity origin is contacted. Caller-supplied URLs and JWKS URLs are never used.
-public sealed class UnityAuthority(HttpClient http,ManagerOptions options):IUnityAuthority
+public sealed class UnityAuthority(HttpClient http,ManagerOptions options,ILogger<UnityAuthority>? logger=null,Func<TimeSpan,CancellationToken,Task>? delay=null):IUnityAuthority
 {
+    readonly SemaphoreSlim roomQueries=new(1,1);
+    Task Wait(TimeSpan time,CancellationToken ct)=>(delay??Task.Delay)(time,ct);
     readonly SemaphoreSlim refresh=new(1,1);
     JsonElement keys;
     DateTime nextRefresh=DateTime.MinValue;
@@ -48,15 +50,30 @@ public sealed class UnityAuthority(HttpClient http,ManagerOptions options):IUnit
     public async Task<VerifiedRoom> GetRoom(string token,string room,CancellationToken ct)
     {
         if(!Regex.IsMatch(room,"\\A[a-zA-Z0-9_-]{1,64}\\z"))throw new ApiFault(400,"invalid_room");
+        await roomQueries.WaitAsync(ct);
+        try{
+        // Includes a quiet interval after the caller's SDK RefreshAsync. No cached authorization.
+        await Wait(TimeSpan.FromMilliseconds(1250),ct);
+        for(int attempt=1;;attempt++){
         using var request=new HttpRequestMessage(HttpMethod.Get,"https://lobby.services.api.unity.com/v1/"+room);
         request.Headers.Authorization=new AuthenticationHeaderValue("Bearer",token);
         using var response=await http.SendAsync(request,ct);
-        if(!response.IsSuccessStatusCode)throw new ApiFault(response.StatusCode==System.Net.HttpStatusCode.TooManyRequests?429:403,"room_access_denied");
+        logger?.LogInformation("Unity room query room={Room} attempt={Attempt} status={Status}",room,attempt,(int)response.StatusCode);
+        if(response.StatusCode==System.Net.HttpStatusCode.TooManyRequests){
+            var requested=response.Headers.RetryAfter?.Delta?.TotalSeconds??(response.Headers.RetryAfter?.Date-DateTimeOffset.UtcNow)?.TotalSeconds??1.25*attempt;
+            int retry=(int)Math.Ceiling(Math.Max(1.25,requested));
+            logger?.LogWarning("Unity room rate limit room={Room} attempt={Attempt} retryAfterSeconds={Retry}",room,attempt,retry);
+            if(attempt>=3||retry>5)throw new ApiFault(429,"unity_room_rate_limited",retry);
+            await Wait(TimeSpan.FromSeconds(retry),ct);continue;
+        }
+        if(!response.IsSuccessStatusCode)throw new ApiFault((int)response.StatusCode>=500?503:403,(int)response.StatusCode>=500?"unity_room_unavailable":"room_access_denied");
         using var doc=JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));var data=doc.RootElement;
         if(data.GetProperty("upid").GetString()!=options.ProjectId||data.GetProperty("environmentId").GetString()!=options.EnvironmentId)throw new ApiFault(403,"wrong_project_environment");
         string host=data.GetProperty("hostId").GetString()!;
         var roster=data.GetProperty("players").EnumerateArray().ToArray();
         string Value(JsonElement value,string key)=>value.TryGetProperty("data",out var properties)&&properties.TryGetProperty(key,out var item)?item.GetProperty("value").GetString()??"":"";
         return new VerifiedRoom(host,roster.Select(p=>p.GetProperty("id").GetString()!).OrderBy(p=>p==host?0:1).ThenBy(p=>p,StringComparer.Ordinal).ToArray(),roster.All(p=>Value(p,"connected")=="1"&&(p.GetProperty("id").GetString()==host||Value(p,"ready")=="1")),Value(data,"lobbyPhase"),data.GetProperty("isLocked").GetBoolean(),Value(data,"gameVersion"));
+        }
+        }finally{roomQueries.Release();}
     }
 }
