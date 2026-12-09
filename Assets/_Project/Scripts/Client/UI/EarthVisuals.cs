@@ -63,6 +63,8 @@ namespace PokeChess.Client.UI
 
         public IEnumerable<RectTransform> VisibleRocks => tiles.Values
             .Where(tile => tile.Rock.enabled).Select(tile => tile.Rock.rectTransform);
+        public IEnumerable<RectTransform> VisibleRanges => ranges.Values
+            .Where(image => image.enabled).Select(image => image.rectTransform);
         private UnitFx Unit(string id) {
             if(!effects.TryGetValue(id,out var fx))effects[id]=fx=new UnitFx();
             return fx;

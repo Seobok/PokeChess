@@ -471,13 +471,16 @@ namespace PokeChess.Client.UI
         {
             var ground=visuals.Where(v=>v.Image.enabled&&v.Entry.Trigger==SkillVisualTrigger.GroundActive)
                 .Select(v=>v.Image.rectTransform);
-            SortBoardDepth(transform,fighters.Concat(earth.VisibleRocks),ground.Concat(flame.VisibleLayers).Concat(torrent.VisibleLayers));
+            SortBoardDepth(transform,fighters.Concat(earth.VisibleRocks),ground.Concat(flame.VisibleLayers).Concat(torrent.VisibleLayers),earth.VisibleRanges);
         }
 
-        internal static void SortBoardDepth(Transform parent,IEnumerable<RectTransform> fighters,IEnumerable<RectTransform> foreground=null)
+        internal static void SortBoardDepth(Transform parent,IEnumerable<RectTransform> fighters,IEnumerable<RectTransform> foreground=null,IEnumerable<RectTransform> background=null)
         {
-            var desired=fighters.Where(r=>r!=null&&r.parent==parent&&r.gameObject.activeSelf)
+            // Include ground overlays in the same slot permutation so rocks cannot stay beneath them.
+            var desired=(background??Array.Empty<RectTransform>()).OrderBy(r=>r.GetSiblingIndex())
+                .Concat(fighters.Where(r=>r!=null&&r.parent==parent&&r.gameObject.activeSelf)
                 .OrderByDescending(r=>r.anchoredPosition.y).ThenBy(r=>r.GetSiblingIndex())
+                )
                 .Concat((foreground??Array.Empty<RectTransform>()).OrderBy(r=>r.GetSiblingIndex()))
                 .ToArray();
             if(desired.Length<2)return;

@@ -13,7 +13,8 @@ namespace PokeChess.Client.UI
         private double started;
         public void SetProtected(bool value, bool animate, float width)
         {
-            if (image == null) image = EarthVisuals.Create(transform, "PreparationShield");
+            if (image == null) image = transform.Find("Earth_PreparationShield")?.GetComponent<UnityEngine.UI.Image>()
+                ?? EarthVisuals.Create(transform, "PreparationShield");
             if (art == null) art = Resources.Load<EarthVisuals>("EarthVisuals");
             if (value && (!protectedNow || !animate))
                 started = animate ? Time.unscaledTimeAsDouble : double.NegativeInfinity;

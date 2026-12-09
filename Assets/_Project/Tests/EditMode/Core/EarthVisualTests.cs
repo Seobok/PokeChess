@@ -23,6 +23,35 @@ namespace PokeChess.Core.Tests
         private void Render(double tick)=>view.RenderPlayback(frame,tick,Point);
         private void Rock()=>frame.synergyRocksOne=new[]{new CombatCellView{column=3,row=3}};
         private void Shield()=>frame.units[0].shields=new[]{new CombatShieldView{id=1,group="earth",remaining=40,endTick=120}};
+        [Test]
+        public void EarthDepthRegression_BothTeamsRocksRenderAboveEveryRange()
+        {
+            frame.synergyRocksOne = new[]{new CombatCellView{column=2,row=5}};
+            frame.synergyRocksTwo = new[]{new CombatCellView{column=4,row=1}};
+            for (int pass = 0; pass < 2; pass++)
+            {
+                Render(60 + pass);
+                typeof(SkillVisualBattleView).GetMethod("SortCombatDepth",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                    .Invoke(view, new object[]{Array.Empty<RectTransform>()});
+                int lastRange = Images("Range").Where(image=>image.enabled)
+                    .Max(image=>image.transform.GetSiblingIndex());
+                Assert.That(Images("Rock").All(image=>image.transform.GetSiblingIndex()>lastRange), Is.True);
+            }
+        }
+        [Test]
+        public void EarthShieldRegression_PreparationViewReusesExistingImage()
+        {
+            var existing = new GameObject("Earth_PreparationShield", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            existing.transform.SetParent(root.transform, false);
+            var shield = root.AddComponent<EarthPreparationShieldView>();
+            shield.SetProtected(true, false, 80);
+            shield.SetProtected(true, true, 80);
+            Assert.That(Images("PreparationShield").Length, Is.EqualTo(1));
+            Assert.That(Images("PreparationShield").Single().rectTransform.sizeDelta, Is.EqualTo(Vector2.one*96));
+            shield.SetProtected(false, false, 80);
+            Assert.That(Images("PreparationShield").Single().enabled, Is.False);
+        }
         [Test] public void CurrentSheetsAreRegisteredWithAuthoredSizes() {
             var clips=new[]{art.idle,art.spawn,art.end,art.range,art.guard,art.shieldEnter,art.shieldHold,art.shieldHit,art.shieldBreak,art.shieldExpire};
             Assert.That(clips.Select(c=>c.Length),Is.EqualTo(new[]{1,8,7,1,8,8,8,8,8,8}));
