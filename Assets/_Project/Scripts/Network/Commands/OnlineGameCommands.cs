@@ -52,6 +52,7 @@ namespace PokeChess.Network.Session
 #endif
         private void RegisterGameMessages()
         {
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(GameMessageWire.Name,OnFragmentedGameMessage);
             var messages=manager.CustomMessagingManager;
             messages.RegisterNamedMessageHandler(ChallengeMessage,OnBindingChallenge);messages.RegisterNamedMessageHandler(BoundMessage,OnBound);
             messages.RegisterNamedMessageHandler(CommandMessage,OnGameCommand);messages.RegisterNamedMessageHandler(AckMessage,OnCommandAck);messages.RegisterNamedMessageHandler(OwnerStateMessage,OnOwnerState);
@@ -60,6 +61,8 @@ namespace PokeChess.Network.Session
         private void UnregisterGameMessages()
         {
             if(manager.CustomMessagingManager==null)return;
+            manager.CustomMessagingManager.UnregisterNamedMessageHandler(GameMessageWire.Name);
+            gameAssembler.Clear();
             foreach(var name in new[]{ChallengeMessage,BoundMessage,CommandMessage,AckMessage,OwnerStateMessage})manager.CustomMessagingManager.UnregisterNamedMessageHandler(name);
             manager.CustomMessagingManager.UnregisterNamedMessageHandler(CombatMessage);
             manager.CustomMessagingManager.UnregisterNamedMessageHandler(WatchMessage);

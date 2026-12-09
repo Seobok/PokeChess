@@ -15,7 +15,7 @@ namespace PokeChess.Network.Session
 
     public sealed partial class OnlineConnection : MonoBehaviour
     {
-        private const ushort ProtocolVersion = 6;
+        private const ushort ProtocolVersion = 7;
         public static bool RequireAccountAdmission { get; set; } = true;
         // Account readiness plus server-issued, nonce-bound peer admission (protocol v6).
         public static Func<bool> AccountAccessAllowed { get; set; } = () => false;

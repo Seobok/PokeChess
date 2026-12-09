@@ -65,6 +65,7 @@ namespace PokeChess.Core.Match
     {public long id,castId,spawnTick,nextTick,previousTick;public string source,skill;public int stepIndex,iteration,nextIndex,outgoingCount,column,row;public CombatCellView[] path;}
     [Serializable] public sealed class CombatFrame
     {
+        public CombatFrame ForTransmission(long nextSequence,CombatEventView[] combinedEvents){var copy=(CombatFrame)MemberwiseClone();copy.sequence=nextSequence;copy.events=combinedEvents;return copy;}
         public string matchId,battleId,one,two;public int round,tickRate=30;public long sequence,tick;
         public bool shadow,wild,complete,baseline;public string result,reason;public long overtimeTick,timeLimitTick;
         public CombatCellView[] synergyFire,synergyRocksOne,synergyRocksTwo;

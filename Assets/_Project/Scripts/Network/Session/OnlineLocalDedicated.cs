@@ -20,6 +20,22 @@ namespace PokeChess.Network.Session
         private double localConnectDeadline;
         private RemoteServerSettings remoteSettings;
         private string remotePreparedMatch;
+        private readonly PokeChess.Core.Match.GameMessageAssembler gameAssembler=new PokeChess.Core.Match.GameMessageAssembler();
+        private void OnFragmentedGameMessage(ulong sender,Unity.Netcode.FastBufferReader reader)
+        {
+            if(sender!=Unity.Netcode.NetworkManager.ServerClientId||IsHost)return;
+            try{
+                int size=reader.Length-reader.Position;if(size<1||size>PokeChess.Core.Match.GameMessageWire.HeaderSize+PokeChess.Core.Match.GameMessageWire.ChunkSize)throw new System.IO.InvalidDataException("InvalidGameFragment");
+                var packet=new byte[size];reader.ReadBytesSafe(ref packet,size);
+                bool complete=gameAssembler.Add(packet,Time.realtimeSinceStartupAsDouble,out var kind,out var raw);
+                using(var receipt=new Unity.Netcode.FastBufferWriter(12,Unity.Collections.Allocator.Temp)){receipt.WriteValueSafe(BitConverter.ToInt64(packet,6));receipt.WriteValueSafe(BitConverter.ToInt32(packet,22));manager.CustomMessagingManager.SendNamedMessage(PokeChess.Core.Match.GameMessageWire.ReceiptName,sender,receipt,Unity.Netcode.NetworkDelivery.ReliableSequenced);}
+                if(!complete)return;
+                var json=new UTF8Encoding(false,true).GetString(raw);
+                if(kind==PokeChess.Core.Match.GameMessageKind.Snapshot)ApplySnapshot(JsonUtility.FromJson<PokeChess.Core.Match.MatchStateSnapshot>(json));
+                else if(kind==PokeChess.Core.Match.GameMessageKind.Ack)ReceiveAck(JsonUtility.FromJson<PokeChess.Core.Match.CommandAck>(json));
+                else {var batch=JsonUtility.FromJson<PokeChess.Core.Match.CombatBatch>(json);if(batch?.protocol!=1||batch.frames==null||batch.frames.Length>3)throw new System.IO.InvalidDataException("InvalidCombatBatch");foreach(var frame in batch.frames)ApplyCombat(frame);}
+            }catch(Exception e){Debug.LogWarning("Game receive failed match="+StartInfo?.matchId+" reason="+e.Message);Error="GameReceiveProtocolError";SyncFeedback=Error;State=ConnectionState.Failed;manager.Shutdown();gameAssembler.Clear();}
+        }
         private async Task CancelPreparedRemoteServer()
         {
             if(remoteSettings==null||remotePreparedMatch==null||localDedicated||session==null)return;
@@ -101,10 +117,11 @@ namespace PokeChess.Network.Session
         private void UpdateLocalServer()
         {
             if(localSwitching||!localDedicated)return;
+            if(gameAssembler.Expire(Time.realtimeSinceStartupAsDouble)&&State==ConnectionState.Connected){Debug.LogWarning("Game reassembly timed out; requesting baseline match="+StartInfo?.matchId);if(PendingCommand!=null)_=RetryPendingCommandAsync();else _=RequestStateSyncAsync();}
             if(State==ConnectionState.Connecting){
                 if(manager.IsConnectedClient){identityBound=true;State=ConnectionState.Connected;nextMatchSync=0;localConnectDeadline=Time.realtimeSinceStartupAsDouble+65;SyncFeedback="Waiting for players and initial server state…";}
                 else if(Time.realtimeSinceStartupAsDouble>localConnectDeadline){Error="LocalServerConnectTimeout";SyncFeedback=Error;State=ConnectionState.Failed;manager.Shutdown();}
-            }else if(State==ConnectionState.Connected&&!manager.IsConnectedClient){Error="LocalServerConnectionLost";SyncFeedback=Error;State=ConnectionState.Failed;}
+            }else if(State==ConnectionState.Connected&&!manager.IsConnectedClient){Error="LocalServerConnectionLost"+(string.IsNullOrEmpty(manager.DisconnectReason)?"":":"+manager.DisconnectReason);Debug.LogWarning("Game connection lost match="+StartInfo?.matchId+" reason="+manager.DisconnectReason);SyncFeedback=Error;State=ConnectionState.Failed;}
             else if(State==ConnectionState.Connected&&LocalMatchState==null&&Time.realtimeSinceStartupAsDouble>localConnectDeadline){Error="LocalServerInitialStateTimeout";SyncFeedback=Error;State=ConnectionState.Failed;manager.Shutdown();}
         }
         private void StopLocalServer()
