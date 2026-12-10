@@ -208,9 +208,10 @@ namespace PokeChess.Core.Match
                 if(Match.Phase==MatchPhase.Finished)Stop(SimulationStatus.Completed);
                 else if(Match.RoundNumber!=round)
                 {
-                    if(!completedRound)throw new InvalidOperationException("Missing round record at transition.");
-                    records.Add(new SimulationRoundRecord(this));
-                    BeginRecord();
+                    if (completedRound) records.Add(new SimulationRoundRecord(this));
+                    else if (Match.Phase != MatchPhase.Preparation || !SharedDraftRules.IsDraftRound(round))
+                        throw new InvalidOperationException("Missing round record at transition.");
+                    if (Match.Phase == MatchPhase.Preparation) BeginRecord();
                 }
             }
             catch(Exception e) { Stop(SimulationStatus.Faulted,e.ToString()); }

@@ -42,11 +42,12 @@ namespace PokeChess.Client.UI
         private void Update()
         {
             UpdateNatureGuardianReveal();
+            UpdateTacticalPerksUI();
             venomHud?.Tick(Time.unscaledTimeAsDouble);
             adversityHud?.Tick(Time.unscaledTimeAsDouble);
             if(Keyboard.current?.escapeKey.wasPressedThisFrame==true){CancelEarthRockDrag();CancelNatureGuardianDrag();CancelItemDrag();HideItemHint();HideUnitInfoHint();}
             UpdateMatchHotkeys();
-            if(IsOnlineMatch){UpdateOnlineMatch();UpdateTablePresentation();return;}
+            if(IsOnlineMatch){UpdateOnlineMatch();UpdateSharedDraftUI();UpdateTablePresentation();return;}
             var keyboard=Keyboard.current;
             if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame) CancelDrag("Drag cancelled.");
             if(keyboard!=null && keyboard.spaceKey.wasPressedThisFrame) AdvanceRound();
@@ -55,7 +56,7 @@ namespace PokeChess.Client.UI
                 var source=Player.Units.FirstOrDefault(u=>u.InstanceId==dragged);
                 if(source==null || Player.PlacementRevision!=dragRevision || (Match.Phase!=MatchPhase.Preparation && (!Match.Phase.IsBattlePhase() || source.Placement.Kind!=PlacementKind.Bench)) || Player.HP==0 || Player.IsEliminated) CancelDrag("Placement changed or locked.");
             }
-            UpdateTokenFeedback();AnimateShop();UpdateRoundLoop();RenderShopEconomyUI();RenderLocalMystic();AnimateRosterSprites();UpdateTablePresentation();
+            UpdateTokenFeedback();AnimateShop();UpdateRoundLoop();UpdateSharedDraftUI();RenderShopEconomyUI();RenderLocalMystic();AnimateRosterSprites();UpdateTablePresentation();
         }
         private void OnApplicationFocus(bool focus) { if(!focus){CancelEarthRockDrag();CancelNatureGuardianDrag();CancelItemDrag();HideItemHint();if(canvasRect!=null && IsDragging) CancelDrag("Drag cancelled.");} }
         private void OnDisable() { CancelEarthRockDrag();CancelNatureGuardianDrag();combatAudio?.ResetPlayback();CancelItemDrag();HideItemHint();if(canvasRect!=null && IsDragging) CancelDrag("Drag cancelled."); }

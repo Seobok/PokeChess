@@ -25,7 +25,8 @@ namespace PokeChess.Core.Match
             var player=Match.Players.FirstOrDefault(p=>p.PlayerId==playerId);
             if(player==null)return new SurrenderCommandResult(false,"Unknown player.");
             if(player.Elimination?.Reason==EliminationReason.Surrender)return new SurrenderCommandResult(true,"Already surrendered.",player.Elimination,true);
-            if(Match.RoundNumber!=expectedRound || Match.Phase!=expectedPhase || (expectedPhase!=MatchPhase.Preparation && expectedPhase!=MatchPhase.Combat && expectedPhase!=MatchPhase.Result))
+            bool canExpireDuringDraft = expectedPhase == MatchPhase.SharedDraft && reason == EliminationReason.DisconnectTimeout;
+            if(Match.RoundNumber!=expectedRound || Match.Phase!=expectedPhase || (expectedPhase!=MatchPhase.Preparation && expectedPhase!=MatchPhase.Combat && expectedPhase!=MatchPhase.Result && !canExpireDuringDraft))
                 return new SurrenderCommandResult(false,"Stale or unavailable surrender.");
             if(player.IsEliminated || player.HP==0)return new SurrenderCommandResult(false,"Player is eliminated.");
             // Result rewards/damage are immutable; a failed settlement must be retried first.

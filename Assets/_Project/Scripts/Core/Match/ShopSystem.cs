@@ -83,7 +83,7 @@ namespace PokeChess.Core.Match
         {
             var player = ShopPlayer(match, playerId);
             var shop = player.Shop;
-            if ((long)match.RoundNumber != (long)shop.LastRefreshRound + 1)
+            if (!SharedDraftRules.IsNextBattleRound(shop.LastRefreshRound, match.RoundNumber))
                 throw new InvalidOperationException("Automatic shop refresh must run once per round, in order.");
             if (shop.IsInitialized && shop.IsLocked)
             {
@@ -100,12 +100,19 @@ namespace PokeChess.Core.Match
             var player = ShopPlayer(match, playerId, allowCombat: true);
             if (!player.Shop.IsInitialized || player.Shop.LastRefreshRound != match.RoundNumber)
                 throw new InvalidOperationException("Automatic shop refresh must complete before shop commands.");
-            bool free=SynergyProgress.IsFreeRerollAvailable(player.Synergy.FreeRerollRound, match.RoundNumber);
+            bool perkFree = player.Perks.HasFreeReroll;
+            bool mysticFree = !perkFree && SynergyProgress.IsFreeRerollAvailable(player.Synergy.FreeRerollRound, match.RoundNumber);
+            bool free = perkFree || mysticFree;
             if (!free && player.Gold < Rules.RerollGoldCost) throw new InvalidOperationException("Insufficient gold.");
             var revision = checked(player.Shop.Revision + 1);
-            var slots = Generate(match, player, out var state, out var count, free);
+            var slots = Generate(match, player, out var state, out var count, mysticFree);
             player.SetProgress(player.Gold - (free?0:Rules.RerollGoldCost), player.XP, player.Level);
-            if (free)
+            if (perkFree)
+            {
+                if (player.Perks.RoundRerolls > 0) player.Perks.RoundRerolls--;
+                else player.Perks.StoredRerolls--;
+            }
+            if (mysticFree)
             {
                 player.Synergy.FreeRerollRound = 0;
                 player.Synergy.MysticBattles = 0;

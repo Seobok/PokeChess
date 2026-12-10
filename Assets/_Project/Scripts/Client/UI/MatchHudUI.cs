@@ -154,7 +154,7 @@ namespace PokeChess.Client.UI
             else if(Match.Phase==MatchPhase.Preparation&&!RoundLoop.PreparationReady)notice="Preparing round…";
             else if(Match.Phase==MatchPhase.Result&&!RoundLoop.ResultReady)notice="Settling results…";
             else if(Match.Phase==MatchPhase.Preparation) {
-                kind="Preparation";remaining=RoundFlow.RemainingSeconds;progress=remaining.Value/RoundFlow.Rules.PreparationSeconds;
+                kind="Preparation";remaining=RoundFlow.RemainingSeconds;progress=remaining.Value/RoundFlow.PreparationDurationSeconds;
             } else if(Match.Phase==MatchPhase.Result) {
                 kind="Result";remaining=RoundFlow.RemainingSeconds;progress=RoundFlow.Rules.ResultSeconds>0?remaining.Value/RoundFlow.Rules.ResultSeconds:0;
             } else if(Match.Phase==MatchPhase.Combat) {

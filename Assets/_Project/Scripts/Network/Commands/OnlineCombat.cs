@@ -72,13 +72,14 @@ namespace PokeChess.Network.Session
             elapsed*=QAOnlineSpeed;
 #endif
             var oldRound=hostCommands.Match.RoundNumber;var oldPhase=hostCommands.Match.Phase;
+            long oldVersion=hostCommands.StateVersion;
             combatRuntime.Advance(elapsed);
             if(combatRuntime.Clock.Fault!=null){CombatError=combatRuntime.Clock.Fault.GetType().Name+": "+combatRuntime.Clock.Fault.Message;return;}
             var phase=hostCommands.Match.Phase;int round=hostCommands.Match.RoundNumber;
             if(deadlinePhase!=phase||deadlineRound!=round){deadlinePhase=phase;deadlineRound=round;
                 hostCommands.SetPhaseDeadline(phase==MatchPhase.Preparation||phase==MatchPhase.Result?manager.ServerTime.Time+combatRuntime.Clock.RemainingSeconds:(double?)null);
             }
-            if(oldRound!=round||oldPhase!=phase)BroadcastOwnerStates();
+            if(oldRound!=round||oldPhase!=phase||phase==MatchPhase.SharedDraft&&oldVersion!=hostCommands.StateVersion)BroadcastOwnerStates();
             if(now<nextCombatSend)return;nextCombatSend=now+.1;
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
             if(QAHoldCombat){foreach(var frames in combatFrames.Values)if(frames.Count>120)frames.RemoveRange(0,frames.Count-120);return;}

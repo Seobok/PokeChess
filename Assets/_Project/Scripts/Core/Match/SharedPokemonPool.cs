@@ -48,6 +48,7 @@ namespace PokeChess.Core.Match
         private readonly PokemonDefinition[] definitions;
         private readonly Dictionary<string, int> available = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly Dictionary<string, PoolHolding> holdings = new Dictionary<string, PoolHolding>(StringComparer.Ordinal);
+        private readonly HashSet<string> draftReservations = new HashSet<string>(StringComparer.Ordinal);
         public PoolRules Rules { get; }
         internal SharedPokemonPool(PokemonCatalog catalog, IEnumerable<string> shopDefinitionIds, PoolRules rules)
         {
@@ -63,6 +64,17 @@ namespace PokeChess.Core.Match
             for (int cost = 1; cost <= 5; cost++) TotalAvailable(cost);
         }
         internal PokemonDefinition Definition(string id)=>catalog.Get(id);
+        internal void ReserveDraftCopy(string id)
+        {
+            if (GetStock(id).Available <= 0 || !draftReservations.Add(id))
+                throw new InvalidOperationException("Draft stock unavailable.");
+            available[id]--;
+        }
+        internal void ReturnDraftCopy(string id)
+        {
+            if (!draftReservations.Remove(id)) throw new InvalidOperationException("Draft reservation unavailable.");
+            available[id]++;
+        }
         public IReadOnlyList<PoolStock> Stocks => Array.AsReadOnly(definitions.Select(d => GetStock(d.Id)).ToArray());
         public PoolStock GetStock(string definitionId)
         {
@@ -182,7 +194,7 @@ namespace PokeChess.Core.Match
             if (verified.Length != holdings.Count) throw new InvalidOperationException("Pool holding is missing from match ownership.");
             foreach (var definition in definitions)
             {
-                int held = 0;
+                int held = draftReservations.Contains(definition.Id) ? 1 : 0;
                 foreach (var holding in verified.Where(h => h.Origin == definition.Id)) held = checked(held + holding.Copies);
                 if (checked(available[definition.Id] + held) != Rules.SizeForCost(definition.Cost))
                     throw new InvalidOperationException("Pool conservation failed: " + definition.Id);

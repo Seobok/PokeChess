@@ -68,6 +68,14 @@ namespace PokeChess.Core.Match
             inventoryItems.AddRange(unit.ItemInstanceIds);
             unit.ClearItems();
         }
+        public TacticalPerkState Perks { get; } = new TacticalPerkState();
+        internal void ReplacePerkItem(string oldItem, string newItem)
+        {
+            int index = inventoryItems.IndexOf(oldItem);
+            if (index < 0) throw new InvalidOperationException("Item is no longer in inventory.");
+            long revision = checked(ItemRevision + 1);
+            inventoryItems[index] = newItem; ItemRevision = revision;
+        }
         public SynergyProgress Synergy { get; } = new SynergyProgress();
         public string PlayerId { get; }
         private readonly Dictionary<string, ShopEvolution> shopEvolutions = new Dictionary<string, ShopEvolution>(StringComparer.Ordinal);
@@ -123,7 +131,7 @@ namespace PokeChess.Core.Match
                 if(!ReferenceEquals(LastDamage,plan))throw new InvalidOperationException("Conflicting damage application.");
                 return;
             }
-            if((long)LastDamageRound+1!=plan.Round || HP!=plan.HPBefore)throw new InvalidOperationException("Stale damage plan.");
+            if(!SharedDraftRules.IsNextBattleRound(LastDamageRound,plan.Round) || HP!=plan.HPBefore)throw new InvalidOperationException("Stale damage plan.");
             SetHP(plan.HPAfter);LastDamage=plan;LastDamageRound=plan.Round;
         }
         public long PlacementRevision { get; private set; }
@@ -185,6 +193,8 @@ namespace PokeChess.Core.Match
         }
         internal void ApplyRankUp(RankUpPlan plan,long revision)
         {
+            foreach (var node in plan.Final)
+                if (node.Originals.Any(u => Perks.Evolved.Contains(u.InstanceId))) Perks.Evolved.Add(node.Unit.InstanceId);
             var survivors=new HashSet<UnitInstance>(plan.Final.Select(n=>n.Unit));
             var progress=plan.Final.Select(n=>new {n.Unit,Stacks=n.Originals.Sum(u=>u.BountyStacks)}).ToArray();
             int bountyGold=progress.Sum(p=>p.Stacks/5);int nextGold=checked(Gold+bountyGold);
@@ -296,6 +306,7 @@ namespace PokeChess.Core.Match
 
         internal void ApplyLevelProgress(LevelProgress change, int? automaticRound = null)
         {
+            Perks.OnLevelUp(change.LevelAfter - Level);
             SetProgress(change.GoldAfter, change.XPAfter, change.LevelAfter);
             if (automaticRound.HasValue) LastAutomaticXPRound = automaticRound.Value;
         }

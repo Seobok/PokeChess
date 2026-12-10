@@ -14,6 +14,7 @@ namespace PokeChess.Client.UI
         private readonly Dictionary<string,UnityEngine.UI.Text> onlineEffects=new Dictionary<string,UnityEngine.UI.Text>();
         private readonly Dictionary<string,float> onlineEffectUntil=new Dictionary<string,float>();
         private readonly LevelRules onlineLevelRules=new LevelRules();
+        private readonly RoundFlowRules onlineRoundFlowRules=new RoundFlowRules();
         private void ClearOnlineFighters()
         {
             foreach(var label in combatTokens.Values)if(label!=null)Destroy(label.transform.parent.gameObject);combatTokens.Clear();ClearFighterSprites();
@@ -32,7 +33,7 @@ namespace PokeChess.Client.UI
             if (synchronized && pub.hasPhaseDeadline)
             {
                 remaining = onlineService.PhaseRemainingSeconds;
-                duration = pub.phase == MatchPhase.Preparation ? 30 : RoundFlowRules.DefaultResultSeconds;
+                duration = pub.phase == MatchPhase.Preparation ? onlineRoundFlowRules.PreparationDuration(pub.round) : RoundFlowRules.DefaultResultSeconds;
             }
             else if (synchronized && hasBattle)
             {

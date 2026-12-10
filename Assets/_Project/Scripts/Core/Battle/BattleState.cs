@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokeChess.Core.Pokemon;
@@ -205,6 +205,7 @@ namespace PokeChess.Core.Battle
         public HealingSystem Healing { get; }
         public StatusEffectSystem StatusEffects { get; }
         public SynergySystem Synergies { get; internal set; }
+        public TacticalPerkBattle Tactics { get; }
         public Dictionary<int,BoardPosition[]> PreparedRocks { get; } = new Dictionary<int,BoardPosition[]>();
         public bool IsPvP { get; internal set; } = true;
         internal PokemonCatalog Catalog { get; set; }
@@ -212,7 +213,7 @@ namespace PokeChess.Core.Battle
         internal void RefreshLoadout(UnitCombatState fighter)
         {
             bool evolved = fighter.DefinitionId != fighter.PersistentUnit.DefinitionId;
-            if (evolved) fighter.ApplyEvolution(Catalog.Get(fighter.PersistentUnit.DefinitionId));
+            if (evolved) { Tactics.OnEvolution(fighter); fighter.ApplyEvolution(Catalog.Get(fighter.PersistentUnit.DefinitionId)); }
             else fighter.RefreshEquipment();
 
             var team = Units.Where(unit => unit.TeamId == fighter.TeamId && unit.IsOriginalCombatUnit).ToArray();
@@ -323,6 +324,7 @@ namespace PokeChess.Core.Battle
             unitsById = units.ToDictionary(u => u.UnitInstanceId, StringComparer.Ordinal);
             Units = Array.AsReadOnly(units);
             Items = new ItemCombatSystem(this);
+            Tactics = new TacticalPerkBattle(this);
             Movement = new CombatMovementSystem(this);
             PathProjectiles = new PathProjectileSystem(this);
         }

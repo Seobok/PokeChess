@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -161,10 +161,10 @@ namespace PokeChess.Client.UI
             status.text=onlineService.IsRecovering?onlineService.RecoveryFeedback:onlineService.PendingCommand!=null?"Command pending — retry checks the same command":!onlineService.StateSynchronized?"Synchronizing state…":onlineService.CommandFeedback??LastFeedback??"State synchronized.";
             onlineRetry.gameObject.SetActive(onlineService.PendingCommand!=null);onlineRetry.interactable=!onlineService.IsRecovering;onlineSync.interactable=!onlineService.IsRecovering&&onlineService.PendingCommand==null;
             bool economy=OnlineInputReady&&(pub.phase==MatchPhase.Preparation||pub.phase.IsBattlePhase());
-            rerollButton.interactable = economy && (owner.gold >= onlineShopRules.RerollGoldCost || SynergyProgress.IsFreeRerollAvailable(owner.freeRerollRound, owner.round));
+            rerollButton.interactable = economy && (owner.gold >= onlineShopRules.RerollGoldCost || ((owner.perks?.freeRerolls ?? 0) > 0 || SynergyProgress.IsFreeRerollAvailable(owner.freeRerollRound, owner.round)));
             xpButton.interactable = economy && owner.gold >= onlineLevelRules.PurchaseGoldCost && owner.level < onlineLevelRules.MaxLevel;
             lockButton.interactable = economy;
-            surrenderButton.interactable=OnlineInputReady;
+            surrenderButton.interactable=OnlineInputReady && pub.phase!=MatchPhase.SharedDraft;
             shopToggle.interactable=!owner.eliminated&&(pub.phase==MatchPhase.Preparation||pub.phase.IsBattlePhase());ButtonText(shopToggle,ShopExpanded?"Collapse shop":"Open shop"+(owner.locked?" / LOCKED":""));
             RenderOnlineShop(owner);RenderOnlineUnits(owner,pub);RenderOnlineHud(owner,pub);RenderOnlineCombat(owner,pub);RenderOnlineResults(owner,pub);RenderOnlineContext(owner,pub);
             RenderOnlineSynergies(pub);
@@ -179,7 +179,7 @@ namespace PokeChess.Client.UI
         private void RenderOnlineShop(OwnerMatchState owner)
         {
             RenderShopToolbar(owner.gold, owner.level, owner.xp, owner.winStreak, owner.loseStreak,
-                owner.locked, SynergyProgress.IsFreeRerollAvailable(owner.freeRerollRound, owner.round), onlineLevelRules, onlineShopRules);
+                owner.locked, ((owner.perks?.freeRerolls ?? 0) > 0 || SynergyProgress.IsFreeRerollAvailable(owner.freeRerollRound, owner.round)), onlineLevelRules, onlineShopRules);
             for(int i=0;i<shopCards.Length;i++){
                 var offer=owner.shop[i];var card=shopViews[i];bool available=!string.IsNullOrEmpty(offer.definitionId);shopCards[i].gameObject.SetActive(ShopExpanded);shopCards[i].interactable=OnlineInputReady&&available&&offer.canPurchase;
                 if(!available){card.Name.text="";card.Price.text=card.Types.text="";}
@@ -195,11 +195,12 @@ namespace PokeChess.Client.UI
         {
             foreach(var token in tokens.Values)token.gameObject.SetActive(false);
             bool combat=pub.phase.IsBattlePhase()||onlineService.Combat.IsPlaying&&onlineService.Combat.Current?.round==pub.round;
+            bool showBoard = !combat && (pub.phase == MatchPhase.Preparation || pub.phase == MatchPhase.SharedDraft);
             var observed=pub.players.FirstOrDefault(p=>p.id==onlineService.WatchingPlayerId);
-            foreach(var slot in slots){slot.Graphic.color=slot.Color;if(slot.Placement.Kind==PlacementKind.Board)slot.Rect.gameObject.SetActive(!combat&&pub.phase==MatchPhase.Preparation);}
-            if(!combat&&pub.phase==MatchPhase.Preparation&&observed!=null)foreach(var unit in observed.board){ShowOnlineToken(unit.id,unit.definitionId,unit.rank,UnitPlacement.OnBoard(new BoardPosition(unit.column,unit.row)));RenderEquippedItemIcon(tokens[unit.id],unit.items);RenderPreparationVitals(tokens[unit.id],unit.definitionId,unit.rank,observed.id==owner.playerId);}
+            foreach(var slot in slots){slot.Graphic.color=slot.Color;if(slot.Placement.Kind==PlacementKind.Board)slot.Rect.gameObject.SetActive(showBoard);}
+            if(showBoard&&observed!=null)foreach(var unit in observed.board){ShowOnlineToken(unit.id,unit.definitionId,unit.rank,UnitPlacement.OnBoard(new BoardPosition(unit.column,unit.row)));RenderEquippedItemIcon(tokens[unit.id],unit.items);RenderPreparationVitals(tokens[unit.id],unit.definitionId,unit.rank,observed.id==owner.playerId);}
             var previewBoard=!combat&&pub.phase==MatchPhase.Preparation?observed?.board:null;
-            if(guardianPreviewBoard!=previewBoard || (previewBoard==null && (guardianTiles.Values.Any(tile=>tile.gameObject.activeSelf)||textureTiles.Values.Any(tile=>tile.gameObject.activeSelf)||mountainTiles.Values.Any(tile=>tile.gameObject.activeSelf)||stormLinks.Count>0)))
+            if(guardianPreviewBoard!=previewBoard || (previewBoard==null && (guardianTiles.Values.Any(tile=>tile.gameObject.activeSelf)||textureTiles.Values.Any(tile=>tile.gameObject.activeSelf)||mountainTiles.Values.Any(tile=>tile.gameObject.activeSelf)||boardingTiles.Values.Any(tile=>tile.gameObject.activeSelf)||stormLinks.Count>0)))
             {
                 guardianPreviewBoard=previewBoard;
                 var roster=previewBoard==null?Array.Empty<UnitInstance>():previewBoard.Select(u=>

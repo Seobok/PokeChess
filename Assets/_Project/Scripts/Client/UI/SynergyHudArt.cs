@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokeChess.Core.Battle;
@@ -242,6 +242,7 @@ namespace PokeChess.Client.UI
 
         private void RenderSynergies(IReadOnlyList<SynergyCount> counts, bool visible)
         {
+            visible=visible&&synergyWindowOpen&&BoardObjectWindowsAllowed;
             synergyRoot.gameObject.SetActive(visible);
             if (!visible)
             {

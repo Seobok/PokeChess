@@ -145,9 +145,12 @@ namespace PokeChess.Client.UI
             if (automaticRoundFlow)
             {
                 var phase = Match.Phase; int round = Match.RoundNumber;
+                long viewedPlacement = ViewedPlayer.PlacementRevision;
                 bool pending = RoundLoop.NextPreparationPending; var fault = RoundFlow.Fault;
                 RoundFlow.AdvanceTime(elapsedSeconds);
                 RefreshRoundProgress(phase, round, pending, fault);
+                if (phase == MatchPhase.Preparation && Match.Phase == phase && ViewedPlayer.PlacementRevision != viewedPlacement)
+                    Render();
             }
             RenderRoundUI();
         }

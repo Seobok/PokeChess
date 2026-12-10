@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokeChess.Core.Board;
@@ -179,6 +179,7 @@ namespace PokeChess.Core.Battle
                 {var r=R(ally);r.Guarded=true;r.GuardReduction=tier==5?.10f:tier==4?.07f:.04f;r.GuardFirst=tier==5?.20f:tier==4?.15f:0;Record(SynergyTraits.Guardian,u,ally,"GUARD",tier);}
             }
             InitializeOrigins();
+            battle.Tactics.Initialize();
             InitializeBoarding();
         }
         internal void BeginTick()=>events.Clear();

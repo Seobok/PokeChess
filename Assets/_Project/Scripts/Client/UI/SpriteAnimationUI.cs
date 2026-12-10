@@ -71,6 +71,8 @@ namespace PokeChess.Client.UI
 
         private readonly Dictionary<BoardPosition, PlacementHexGraphic> mountainTiles = new Dictionary<BoardPosition, PlacementHexGraphic>();
 
+        private readonly Dictionary<BoardPosition, PlacementHexGraphic> boardingTiles = new Dictionary<BoardPosition, PlacementHexGraphic>();
+
         private void RefreshGuardianTiles(IEnumerable<UnitInstance> roster)
         {
             var board = roster.Where(u => u.Placement.Kind == PlacementKind.Board).ToArray();
@@ -79,6 +81,7 @@ namespace PokeChess.Client.UI
                 .SelectMany(u => SynergySystem.GuardianSideTiles(u.Placement.Position.Value)).Where(PokeChess.Core.Board.HexBoardBounds.Preparation.Contains);
             RefreshSideTiles(textureTiles, texture, "TextureSideTile", new Color(.72f, .52f, 1, .95f));
             RefreshSideTiles(mountainTiles, SynergySystem.PreviewMountainTiles(board), "MountainProtectionTile", new Color(.36f, .9f, .72f, .95f));
+            RefreshSideTiles(boardingTiles, SynergySystem.PreviewBoardingTiles(board), "BoardingTargetTile", new Color(.3f, .8f, 1, .95f));
         }
 
         private void RefreshSideTiles(Dictionary<BoardPosition, PlacementHexGraphic> markers, IEnumerable<BoardPosition> tiles, string name, Color color)
@@ -107,6 +110,7 @@ namespace PokeChess.Client.UI
             foreach (var tile in guardianTiles.Values) tile.color = new Color(1, .76f, .18f, alpha);
             foreach (var tile in textureTiles.Values) tile.color = new Color(.64f, .38f, 1, alpha);
             foreach (var tile in mountainTiles.Values) tile.color = new Color(.2f, .78f, .58f, alpha);
+            foreach (var tile in boardingTiles.Values) tile.color = new Color(.2f, .7f, 1, alpha);
         }
 
         private void AnimateRosterSprites()

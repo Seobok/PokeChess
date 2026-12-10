@@ -5,7 +5,7 @@ using PokeChess.Core.Pokemon;
 
 namespace PokeChess.Core.Match
 {
-    public enum MatchCommandKind { Sync, Buy, Move, Sell, Reroll, Lock, BuyXP, Surrender, ChooseItem, EquipItem, Evolve = 11, ConfigureSynergy, CombineItems }
+    public enum MatchCommandKind { Sync, Buy, Move, Sell, Reroll, Lock, BuyXP, Surrender, ChooseItem, EquipItem, Evolve = 11, ConfigureSynergy, CombineItems, PickSharedDraft, PingSharedDraft, ChooseTacticalPerk, RefitTacticalItem }
     [Serializable] public sealed class MatchCommand
     {
         public int protocol=1,round,slot,column,row,bench;
@@ -36,6 +36,7 @@ namespace PokeChess.Core.Match
         public int evolutionPoints,lastEvolutionPointRound,nextEvolutionPointRound;
         public long evolutionRevision;
         public OwnerShopEvolution[] shopEvolutions;
+        public TacticalPerkView perks;
         public int BoardCapacity => level + ItemCatalog.DeploymentBonus(
             (inventory ?? Array.Empty<string>()).Concat(
                 (units ?? Array.Empty<OwnerUnit>()).SelectMany(unit => unit.items ?? Array.Empty<string>())));
@@ -88,8 +89,8 @@ namespace PokeChess.Core.Match
                         prophecyOrigin=s.ProphecyOrigin,canPurchase=preview!=null,purchasePrice=preview?.Price ?? s.Cost,
                         purchaseQuantity=preview?.Quantity ?? 1,projectedRank=(int)(preview?.ProjectedRank ?? UnitRank.One)};
                 }).ToArray(),
-                units=p.Units.Select(u=>new OwnerUnit{id=u.InstanceId,definitionId=u.DefinitionId,synergyTargetId=u.SynergyTargetId,rank=(int)u.Rank,bountyStacks=u.BountyStacks,evolutionStage=u.EvolutionStage,placement=u.Placement.Kind,column=u.Placement.Position?.Column??-1,row=u.Placement.Position?.Row??-1,bench=u.Placement.BenchSlot??-1,items=u.ItemInstanceIds.ToArray(),saleGold=new ShopTransactionSystem(catalog).SalePrice(u)}).ToArray(),
-                inventory=p.ItemInventory.ToArray(),reward=MatchStateProjection.Reward(rounds,playerId),itemRevision=p.ItemRevision,
+                units=p.Units.Where(u=>u.Placement.Kind != PlacementKind.Unplaced).Select(u=>new OwnerUnit{id=u.InstanceId,definitionId=u.DefinitionId,synergyTargetId=u.SynergyTargetId,rank=(int)u.Rank,bountyStacks=u.BountyStacks,evolutionStage=u.EvolutionStage,placement=u.Placement.Kind,column=u.Placement.Position?.Column??-1,row=u.Placement.Position?.Row??-1,bench=u.Placement.BenchSlot??-1,items=u.ItemInstanceIds.ToArray(),saleGold=new ShopTransactionSystem(catalog).SalePrice(u)}).ToArray(),
+                perks=TacticalPerkView.From(p.Perks),inventory=p.ItemInventory.ToArray(),reward=MatchStateProjection.Reward(rounds,playerId),itemRevision=p.ItemRevision,
                 itemRewardRound=p.LastItemRewardRound,itemCandidates=Array.Empty<string>(),
                 equipmentFragments=p.Synergy.EquipmentFragments,emblemFragments=p.Synergy.EmblemFragments,venomSamples=p.Synergy.VenomSamples,venomMinimumRewardRound=p.Synergy.VenomMinimumRewardRound,resolve=p.Synergy.Resolve,freeRerollRound=p.Synergy.FreeRerollRound,freeRerollConsumedRound=p.Synergy.FreeRerollConsumedRound,mysticBattles=p.Synergy.MysticBattles,mysticTier=p.Synergy.MysticTier,synergyRewardChoices=p.Synergy.RewardChoices,prophecyOrigin=p.Synergy.ProphecyOrigin,rockTiles=SynergyPreparation.PreparationRocks(p,catalog).Select(tile=>new CombatCellView{column=tile.Column,row=tile.Row}).ToArray(),
                 adversitySettlement=p.Synergy.LastAdversitySettlement,adversityChoice=p.Synergy.LastAdversityChoice,
@@ -115,6 +116,7 @@ namespace PokeChess.Core.Match
                 else if(c.phase!=match.Phase)code="WrongPhase";
                 else if(c.playerRevision!=ledger.revision)code="StaleRevision";
                 else if(p.IsEliminated||p.HP==0)code="Eliminated";
+                else if(match.Phase==MatchPhase.SharedDraft && c.kind!=MatchCommandKind.PickSharedDraft && c.kind!=MatchCommandKind.PingSharedDraft)code="WrongPhase";
                 else if(revision==long.MaxValue||ledger.revision==long.MaxValue)code="RevisionOverflow";
                 else
                 {
@@ -122,6 +124,14 @@ namespace PokeChess.Core.Match
                     try {
                         MatchCommandResult result=null;
                         switch(c.kind){
+                            case MatchCommandKind.PickSharedDraft:
+                                changed=match.Phase==MatchPhase.SharedDraft && match.Draft.Pick(authenticatedPlayer,c.slot);
+                                code=changed?"None":"Unavailable";break;
+                            case MatchCommandKind.PingSharedDraft:
+                                changed=rounds.PingSharedDraft(authenticatedPlayer,c.round,c.slot);
+                                code=changed?"None":"Unavailable";break;
+                            case MatchCommandKind.ChooseTacticalPerk:result=executor.ChooseTacticalPerk(c.itemId,c.itemRevision);break;
+                            case MatchCommandKind.RefitTacticalItem:result=executor.RefitTacticalItem(c.itemId,c.itemRevision);break;
                             case MatchCommandKind.ConfigureSynergy:result=executor.ConfigureSynergy(c.bench,c.unitId,c.itemId,c.slot,c.column,c.row);break;
                             case MatchCommandKind.Buy:result=executor.Buy(c.slot,c.shopRevision);break;
                             case MatchCommandKind.Sell:result=executor.Sell(c.unitId,c.placementRevision);break;

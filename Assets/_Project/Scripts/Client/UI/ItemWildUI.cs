@@ -435,7 +435,7 @@ namespace PokeChess.Client.UI
             wildPreviewLabel.gameObject.SetActive(wild&&phase==MatchPhase.Preparation);
             hudNotice.gameObject.SetActive(false);
             wildPreviewLabel.text="야생 라운드 · "+(IsOnlineMatch?pub.wildPreview:WildRoundSystem.Preview(Match.RoundNumber));
-            itemInventoryPanel.gameObject.SetActive(phase!=MatchPhase.Finished);
+            itemInventoryPanel.gameObject.SetActive(phase!=MatchPhase.Finished&&inventoryWindowOpen&&BoardObjectWindowsAllowed);
             ValidateComponentRecipeHint();
             inventoryLabel.text="ITEMS ("+visibleInventory.Length+")";
             if(IsItemDragging&&(!CanDragItems()||(draggedItem==EvolutionDragId

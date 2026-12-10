@@ -23,6 +23,7 @@ namespace PokeChess.Core.Match
         public double MatchElapsedSeconds => PreparationElapsedSeconds + CombatElapsedSeconds + ResultElapsedSeconds;
         public bool IsTimerRunning => timerStarted && Fault == null && TimedPhaseReady;
         public double RemainingSeconds => Math.Max(0, Duration - phaseElapsed);
+        public double PreparationDurationSeconds => Rules.PreparationDuration(Match.RoundNumber);
         public double PendingCombatSeconds => combatAccumulator;
         public bool AwaitingMatchEnd => Match.Phase==MatchPhase.Preparation && Match.Players.Count(p=>p.HP>0 && !p.IsEliminated)<2;
 
@@ -36,7 +37,7 @@ namespace PokeChess.Core.Match
             Synchronize();
         }
 
-        private double Duration => Match.Phase == MatchPhase.Preparation ? Rules.PreparationSeconds
+        private double Duration => Match.Phase == MatchPhase.Preparation ? PreparationDurationSeconds
             : Match.Phase == MatchPhase.Result ? Rules.ResultSeconds : 0;
         private bool TimedPhaseReady => Match.Phase == MatchPhase.Preparation ? runtime.PreparationReady && !AwaitingMatchEnd
             : Match.Phase == MatchPhase.Result && runtime.ResultReady;
@@ -75,6 +76,16 @@ namespace PokeChess.Core.Match
             bool changed = Synchronize();
             if (Fault != null) return;
             if (AdvanceImmediateResult() || changed) return;
+            if (Match.Phase == MatchPhase.SharedDraft)
+            {
+                Execute(() =>
+                {
+                    Match.Draft.Advance(elapsedSeconds);
+                    return !Match.Draft.Complete || runtime.NextRound(Match.RoundNumber);
+                });
+                return;
+            }
+            if (Match.Phase == MatchPhase.Preparation) Match.Draft?.ResolvePending(sell: false);
             if (Match.Phase == MatchPhase.Combat)
             {
                 combatAccumulator = Math.Min(double.MaxValue - elapsedSeconds, combatAccumulator) + elapsedSeconds;

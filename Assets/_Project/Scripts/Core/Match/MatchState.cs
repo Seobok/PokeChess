@@ -6,7 +6,7 @@ using PokeChess.Core.Pokemon;
 
 namespace PokeChess.Core.Match
 {
-    public enum MatchPhase { Waiting, Starting, Preparation, Combat, Result, Finished }
+    public enum MatchPhase { Waiting, Starting, Preparation, Combat, Result, Finished, SharedDraft }
 
     public static class MatchPhasePolicy
     {
@@ -38,6 +38,8 @@ namespace PokeChess.Core.Match
         public IReadOnlyList<PlayerState> Players => playerView;
         public int RoundNumber { get; private set; }
         public MatchPhase Phase { get; private set; } = MatchPhase.Waiting;
+        internal SharedDraft Draft { get; set; }
+        public SharedDraftView SharedDraft => Phase == MatchPhase.SharedDraft ? Draft?.Snapshot() : null;
         internal IReadOnlyList<LocalPairBattle> CombatPairs { get; set; } = Array.Empty<LocalPairBattle>();
 
         internal void RefreshCombatUnit(UnitInstance unit)
@@ -103,10 +105,12 @@ namespace PokeChess.Core.Match
                 || (Phase == MatchPhase.Preparation && next == MatchPhase.Combat)
                 || (Phase == MatchPhase.Combat && next == MatchPhase.Result)
                 || (Phase == MatchPhase.Result && next == MatchPhase.Preparation)
+                || (Phase == MatchPhase.Result && next == MatchPhase.SharedDraft)
+                || (Phase == MatchPhase.SharedDraft && next == MatchPhase.Preparation)
                 || (Phase != MatchPhase.Waiting && Phase != MatchPhase.Finished && next == MatchPhase.Finished);
             if (!allowed) throw new InvalidOperationException("Invalid match phase transition.");
             int round = RoundNumber;
-            if (next == MatchPhase.Preparation) round = checked(round + 1);
+            if (next == MatchPhase.Preparation || next == MatchPhase.SharedDraft) round = checked(round + 1);
             RoundNumber = round;
             Phase = next;
         }

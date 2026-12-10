@@ -294,7 +294,7 @@ namespace PokeChess.Client.UI
             }
             economyPreviousGold=Player.Gold;
             RenderShopToolbar(Player.Gold, Player.Level, Player.XP, Player.WinStreak, Player.LoseStreak,
-                Player.Shop.IsLocked, SynergyProgress.IsFreeRerollAvailable(Player.Synergy.FreeRerollRound, Match.RoundNumber), commands.LevelRules, commands.ShopRules);
+                Player.Shop.IsLocked, (Player.Perks.HasFreeReroll || SynergyProgress.IsFreeRerollAvailable(Player.Synergy.FreeRerollRound, Match.RoundNumber)), commands.LevelRules, commands.ShopRules);
             for(int i=0;i<shopCards.Length;i++) {
                 var c=shopViews[i];var offer=Player.Shop.Slots[i];
                 if(offer.IsEmpty) {

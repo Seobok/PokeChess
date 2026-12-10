@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokeChess.Core.Board;
@@ -176,6 +176,7 @@ namespace PokeChess.Core.Battle
         }
         private void CleanupUnavailable()
         {
+            battle.Tactics.Advance();
             battle.Synergies.AdvancePassengers();
             foreach(var unit in ordered)
                 if(!unit.IsAlive||!unit.IsOnBoard)

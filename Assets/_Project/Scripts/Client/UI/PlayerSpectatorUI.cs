@@ -20,6 +20,7 @@ namespace PokeChess.Client.UI
             public Vector2 FirstPosition;
             public Sprite DefaultSprite;
             public UnityEngine.UI.Image Background, Avatar, Arrow, Track, HP;
+            public UnityEngine.UI.Image DraftBadge;
             public UnityEngine.UI.Text Name, State, Health, Damage, Status;
             public UnityEngine.UI.Button Button;
             public int PreviousHP, DamageValue;
@@ -84,6 +85,15 @@ namespace PokeChess.Client.UI
             row.Rect.anchorMin = row.Rect.anchorMax = new Vector2(.5f, 1);
             row.Rect.anchoredPosition = Vector2.down * (40 + row.Rect.rect.height * .5f + index * (row.Rect.rect.height + SpectatorRowGap));
             row.Background.sprite = eliminated ? spectatorEliminated : selected ? spectatorSelected : row.DefaultSprite;
+            var draft = IsOnlineMatch ? onlineService.PublicState?.sharedDraft : Match?.SharedDraft;
+            if (draft != null && draftPanel != null && row.DraftBadge == null)
+                row.DraftBadge = DraftImage("DraftPlayerBadge", row.Avatar.transform, new Vector2(19, 19), new Vector2(-11, -12));
+            if (row.DraftBadge != null)
+            {
+                row.DraftBadge.enabled = draft != null && !eliminated;
+                if (row.DraftBadge.enabled) row.DraftBadge.sprite = draftPlayerBadges[avatarIndex];
+            }
+            row.Background.color = draft?.currentPlayer == id ? Color.Lerp(Color.white, DraftColors[avatarIndex], .24f) : Color.white;
             row.Avatar.color = eliminated ? new Color(.7f, .7f, .7f, .75f) : Color.white;
             row.Arrow.gameObject.SetActive(selected && !eliminated);
             row.Button.interactable = selectable && !eliminated && !selected;

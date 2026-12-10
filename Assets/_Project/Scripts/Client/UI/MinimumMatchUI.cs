@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -93,6 +93,7 @@ namespace PokeChess.Client.UI
         }
         public void ResetMatchUI()
         {
+            ResetBoardObjectWindows();
             CancelDrag("Reset.");catalog=PokeChess.Content.GameContent.CreateCatalog();
             playtestSeed = randomizedPlaytest ? BitConverter.ToUInt64(Guid.NewGuid().ToByteArray(), 0) : 123UL;
             var rules = new MatchRules(enableWildRounds: true);
@@ -260,7 +261,7 @@ namespace PokeChess.Client.UI
                 SetShopPurchaseEffect(shopViews[i], owned, availability?.Preview?.ProjectedRank ?? UnitRank.One);
             }
             bool economy=commands.CanBuy && !busy && !RoundLoop.NextPreparationPending;
-            rerollButton.interactable=economy && (SynergyProgress.IsFreeRerollAvailable(Player.Synergy.FreeRerollRound, Match.RoundNumber) || Player.Gold>=commands.ShopRules.RerollGoldCost);
+            rerollButton.interactable=economy && (Player.Perks.HasFreeReroll || SynergyProgress.IsFreeRerollAvailable(Player.Synergy.FreeRerollRound, Match.RoundNumber) || Player.Gold>=commands.ShopRules.RerollGoldCost);
             lockButton.interactable=economy;
             xpButton.interactable=economy && Player.Level<commands.LevelRules.MaxLevel && Player.Gold>=commands.LevelRules.PurchaseGoldCost;
             RenderUnitContext();

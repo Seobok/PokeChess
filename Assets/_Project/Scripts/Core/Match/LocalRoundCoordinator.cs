@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -158,7 +158,7 @@ namespace PokeChess.Core.Match
             if(match.Rules.BoardWidth!=7 || match.Rules.BoardHeight!=4)
                 throw new ArgumentException("Local round loop requires 7x4 preparation boards.");
             if(match.Phase==MatchPhase.Preparation) {
-                foreach(var player in Survivors)EvolutionPointRules.GrantForPreparation(Match,player.PlayerId);
+                foreach(var player in Survivors) { EvolutionPointRules.GrantForPreparation(Match,player.PlayerId); TacticalPerks.Prepare(Match,player,catalog); }
                 PreparePairings(match.RoundNumber);TryFinishMatch(match.RoundNumber);
             }
         }
@@ -171,10 +171,20 @@ namespace PokeChess.Core.Match
             var plan=new RoundPairingPlan(expectedRound,ids,pairs,null,0,0);Match.CommitPairings(plan);return plan;
         }
         public LocalPairBattle GetBattleFor(string playerId) => battles.FirstOrDefault(b=>b.Pairing.Contains(playerId));
+        public bool PickSharedDraft(string playerId, int expectedRound, int cardId) =>
+            Match.RoundNumber == expectedRound && Match.Phase == MatchPhase.SharedDraft &&
+            Match.Draft.Pick(playerId, cardId);
+        public bool PingSharedDraft(string playerId, int expectedRound, int cardId) =>
+            Match.RoundNumber == expectedRound && Match.Phase == MatchPhase.SharedDraft &&
+            !Match.GetPlayer(playerId).IsEliminated && Match.Draft.ToggleInterest(playerId, cardId);
         public bool StartCombat(int expectedRound)
         {
             if(Match.Phase!=MatchPhase.Preparation || Match.RoundNumber!=expectedRound || !PreparationReady)return false;
             if(TryFinishMatch(expectedRound))return false;
+            foreach (var player in Survivors)
+                if (player.Perks.Offers.Count > 0)
+                    TacticalPerks.Choose(Match, player.PlayerId, player.Perks.Offers[0], player.Perks.Revision);
+            Match.Draft?.ResolvePending(sell: true);
             if(IsWildRound)return StartWildCombat(expectedRound);
             var plan=PreparePairings(expectedRound);
             if(plan.NoBattleRequired)return false;
@@ -211,14 +221,24 @@ namespace PokeChess.Core.Match
                 if(battle!=null)foreach(var playerId in pair.ParticipantIds) {
                     var player=Match.GetPlayer(playerId);int team=pair.PlayerOneId==playerId?1:2;
                     battle.VenomSamples[team]=player.Synergy.VenomSamples;
+                    battle.Tactics.Configure(team, TacticalPerkBattleConfig.Capture(player));
                     battle.PreparedRocks[team]=SynergyPreparation.PreparationRocks(player,catalog).Select(p=>team==1?p:HexCoordinates.MirrorCombat(p)).ToArray();
+                }
+                foreach (var id in pair.ParticipantIds)
+                {
+                    var player = Match.GetPlayer(id);
+                    player.Perks.EmptyInventoryRound = player.ItemInventory.Count == 0 ? expectedRound : 0;
                 }
                 var pairBattle=new LocalPairBattle(pair,battle,emptyResult,shadowSnapshot,one.Length,twoCount,skills,statuses);
                 pairBattle.OneSynergies=battle?.Synergies.TeamCounts(1)??SynergyPreparation.CountUnits(one,catalog);
                 pairBattle.TwoSynergies=battle?.Synergies.TeamCounts(2)??SynergyPreparation.CountUnits(two,catalog);
                 nextBattles.Add(pairBattle);
             }
-            foreach(var player in players)if(deployments[player.PlayerId].Count>0)player.ApplyPlacements(deployments[player.PlayerId]);
+            foreach (var player in players)
+            {
+                player.Perks.Evolved.Clear(); player.Perks.ComebackPending = false;
+                if(deployments[player.PlayerId].Count>0)player.ApplyPlacements(deployments[player.PlayerId]);
+            }
             Match.TransitionTo(MatchPhase.Combat);Match.CombatPairs=battles=nextBattles.AsReadOnly();LastResult=null;
             if(battles.All(b=>b.IsComplete))Finish();
             return true;
@@ -233,7 +253,7 @@ namespace PokeChess.Core.Match
                 var pair=new RoundPairing(p.PlayerId,"wild-"+WildRoundSystem.Pattern(round),isWild:true);
                 var setup=one.Select(u=>new BattleUnitSetup(u,1,DeploymentPosition(u,deployments[p.PlayerId])));
                 var battle=one.Length==0?null:WildRoundSystem.CreateBattle(Match,catalog,p,setup,TickRate);
-                if(battle!=null){battle.IsPvP=false;battle.VenomSamples[1]=p.Synergy.VenomSamples;battle.PreparedRocks[1]=SynergyPreparation.PreparationRocks(p,catalog);}
+                if(battle!=null){battle.IsPvP=false;battle.Tactics.Configure(1,TacticalPerkBattleConfig.Capture(p));battle.VenomSamples[1]=p.Synergy.VenomSamples;battle.PreparedRocks[1]=SynergyPreparation.PreparationRocks(p,catalog);}
                 var encounter = new LocalPairBattle(pair,battle,BattleResult.TeamTwoWin,oneCount:one.Length,twoCount:WildRoundSystem.EnemyCount(round),skills:skills,statuses:statuses);
                 if (battle != null)
                 {
@@ -321,7 +341,7 @@ namespace PokeChess.Core.Match
                 if(includeEconomy && p.LastEconomyRound!=Match.RoundNumber)economy.Preview(p,Match.RoundNumber,LastResult.PlayerResults[p.PlayerId].Outcome);
                 if(p.LastAutomaticXPRound!=Match.RoundNumber)
                 {
-                    if((long)p.LastAutomaticXPRound+1!=Match.RoundNumber)throw new InvalidOperationException("Automatic XP round gap.");
+                    if(!SharedDraftRules.IsNextBattleRound(p.LastAutomaticXPRound,Match.RoundNumber))throw new InvalidOperationException("Automatic XP round gap.");
                     levels.PreviewXP(p,levels.Rules.AutomaticXP);
                 }
             }
@@ -330,6 +350,7 @@ namespace PokeChess.Core.Match
                 if(includeEconomy && p.LastEconomyRound!=Match.RoundNumber)LastResult.Record(economy.Settle(p,Match.RoundNumber,LastResult.PlayerResults[p.PlayerId].Outcome));
                 if(p.LastAutomaticXPRound!=Match.RoundNumber)LastResult.Record(levels.AwardAutomaticXP(p,Match.RoundNumber));
                 SynergyPreparation.Settle(p,battles.First(b=>b.Pairing.Contains(p.PlayerId)),Match.RoundNumber,LastResult.PlayerResults[p.PlayerId].Outcome);
+                TacticalPerks.Settle(p,battles.First(b=>b.Pairing.Contains(p.PlayerId)),Match.RoundNumber);
                 playerDamage.Apply(p,damagePlans[p.PlayerId]);LastResult.Record(damagePlans[p.PlayerId]);
             }
             elimination.SettleDamage(Match);
@@ -363,15 +384,32 @@ namespace PokeChess.Core.Match
         {
             if(!refreshing)
             {
-                if(Match.Phase!=MatchPhase.Result || completedRound!=Match.RoundNumber || !ResultReady)return false;
-                // Calculate interest from the live gold balance after the intermission inputs.
-                if (!IsSettled) SettleResult();
-                if (Match.Phase == MatchPhase.Finished) return true;
+                if(completedRound!=Match.RoundNumber)return false;
+                if (Match.Phase == MatchPhase.SharedDraft)
+                {
+                    if (!Match.Draft.Complete) return false;
+                    Match.Draft.ReleaseUnclaimed();
+                }
+                else
+                {
+                    if (Match.Phase != MatchPhase.Result || !ResultReady) return false;
+                    if (!IsSettled) SettleResult();
+                    if (Match.Phase == MatchPhase.Finished) return true;
+                    if (SharedDraftRules.IsDraftRound(completedRound + 1) && Match.Pool != null)
+                    {
+                        Match.TransitionTo(MatchPhase.SharedDraft);
+                        Match.Draft = new SharedDraft(Match, catalog);
+                        battles = Array.Empty<LocalPairBattle>();
+                        return true;
+                    }
+                    Match.Draft = null;
+                }
                 Match.TransitionTo(MatchPhase.Preparation);refreshing=true;preparationRankUps.Clear();
+                if (TryFinishMatch(Match.RoundNumber)) { refreshing = false; return true; }
                 PreparePairings(Match.RoundNumber);
             }
             else if(Match.RoundNumber!=completedRound+1)return false;
-            foreach(var player in Survivors)EvolutionPointRules.GrantForPreparation(Match,player.PlayerId);
+            foreach(var player in Survivors) { EvolutionPointRules.GrantForPreparation(Match,player.PlayerId); TacticalPerks.Prepare(Match,player,catalog); }
             foreach(var player in Survivors)preparationRankUps.AddRange(new RankUpSystem(catalog).Resolve(Match,player.PlayerId,player.PlacementRevision));
             foreach(var player in Survivors)if(player.Shop.LastRefreshRound!=Match.RoundNumber)shops.RefreshForRound(Match,player.PlayerId);
             PreparePairings(Match.RoundNumber);

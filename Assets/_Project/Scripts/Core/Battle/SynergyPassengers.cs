@@ -11,6 +11,18 @@ namespace PokeChess.Core.Battle
         private readonly Dictionary<string, string> embarkedPassengers = new Dictionary<string, string>();
         private readonly HashSet<string> pendingDisembark = new HashSet<string>();
 
+        public static IEnumerable<BoardPosition> PreviewBoardingTiles(IEnumerable<UnitInstance> roster)
+        {
+            var source = roster.Where(unit => unit.Placement.Kind == PlacementKind.Board &&
+                    SynergyTraits.Family(unit.DefinitionId) == SynergyTraits.Family("lapras"))
+                .OrderByDescending(unit => unit.EvolutionStage).ThenByDescending(unit => unit.Rank)
+                .ThenBy(unit => unit.InstanceId, StringComparer.Ordinal).FirstOrDefault();
+            if (source == null) return Array.Empty<BoardPosition>();
+            var position = source.Placement.Position.Value;
+            var target = new BoardPosition(position.Column + 1, position.Row);
+            return HexBoardBounds.Preparation.Contains(target) ? new[] { target } : Array.Empty<BoardPosition>();
+        }
+
         private void InitializeBoarding()
         {
             if (!rules.Enabled) return;

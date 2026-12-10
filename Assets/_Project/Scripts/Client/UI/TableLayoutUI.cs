@@ -91,6 +91,7 @@ namespace PokeChess.Client.UI
             foreach(var button in new[]{SimulationStartButton,SimulationSpeedButton}){button.transform.SetParent(developerPanel,false);Place((RectTransform)button.transform,new Vector2(215,20),new Vector2(0,220-index++*22));}
             developerPanel.sizeDelta=new Vector2(240,Mathf.Max(475,index*22+20));
             developerPanel.gameObject.SetActive(false);
+            BuildBoardObjectDock();
             developerToggle=ActionButton("DEV",new Vector2(45,22),new Vector2(374,332),()=>{developerPanel.gameObject.SetActive(!developerPanel.gameObject.activeSelf);developerPanel.SetAsLastSibling();});
         }
         private void UpdateTablePresentation()
@@ -116,6 +117,7 @@ namespace PokeChess.Client.UI
             RenderPlacementArt();
             header.gameObject.SetActive(false);status.gameObject.SetActive(false);inventoryLabel.gameObject.SetActive(false);detailLabel.gameObject.SetActive(false);
             hudNotice.gameObject.SetActive(false);wildPreviewLabel.gameObject.SetActive(false);
+            UpdateBoardObjectDock();
         }
     }
 }

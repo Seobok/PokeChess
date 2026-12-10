@@ -36,6 +36,7 @@ namespace PokeChess.Core.Match
     {
         public BoardPosition? GuardianTile { get; private set; }
         public int VenomSamples { get; private set; }
+        public TacticalPerkBattleConfig Perks { get; private set; }
         public IReadOnlyList<BoardPosition> RockTiles { get; private set; }
         public string SourcePlayerId { get; }
         public int Round { get; }
@@ -53,7 +54,7 @@ namespace PokeChess.Core.Match
             var units=source.Units.Where(u=>u.Placement.Kind==PlacementKind.Board || deployments.ContainsKey(u.InstanceId))
                 .Select(u=>new ShadowUnitSnapshot(u,deployments.TryGetValue(u.InstanceId,out var placement) ? placement.Position.Value : u.Placement.Position.Value,
                     RankRules.Default.Apply(catalog.Get(u.DefinitionId),u.Rank))).ToArray();
-            return new ShadowBoardSnapshot(source.PlayerId,round,units){VenomSamples=source.Synergy.VenomSamples,RockTiles=Array.AsReadOnly(SynergyPreparation.PreparationRocks(source,catalog)),GuardianTile=SynergyPreparation.PreparationGuardian(source,catalog)};
+            return new ShadowBoardSnapshot(source.PlayerId,round,units){Perks=TacticalPerkBattleConfig.Capture(source),VenomSamples=source.Synergy.VenomSamples,RockTiles=Array.AsReadOnly(SynergyPreparation.PreparationRocks(source,catalog)),GuardianTile=SynergyPreparation.PreparationGuardian(source,catalog)};
         }
         public BattleState CreateBattle(string battleId,ulong seed,int tickRate,PokemonCatalog catalog,IEnumerable<BattleUnitSetup> challenger, BoardPosition? guardianOne = null)
         {
@@ -65,7 +66,7 @@ namespace PokeChess.Core.Match
             var battle=BattleStateFactory.Create(battleId,Round,seed,tickRate,catalog,entries.Concat(Units.Select(u=>u.CreateSetup(SourcePlayerId))),
                 (unit,definition)=>unit.OwnerPlayerId==SourcePlayerId ? stats[unit.InstanceId] : RankRules.Default.Apply(definition,unit.Rank),
                 guardianOne: guardianOne, guardianTwo: GuardianTile.HasValue ? HexCoordinates.MirrorCombat(GuardianTile.Value) : (BoardPosition?)null);
-            battle.VenomSamples[2]=VenomSamples;battle.PreparedRocks[2]=RockTiles.Select(HexCoordinates.MirrorCombat).ToArray();
+            battle.Tactics.Configure(2,Perks);battle.VenomSamples[2]=VenomSamples;battle.PreparedRocks[2]=RockTiles.Select(HexCoordinates.MirrorCombat).ToArray();
             return battle;
         }
     }

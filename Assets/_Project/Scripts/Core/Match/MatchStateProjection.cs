@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using PokeChess.Core.Pokemon;
 
@@ -17,6 +17,7 @@ namespace PokeChess.Core.Match
     [Serializable] public sealed class PublicPlayer
     {
         public string id,eliminationReason;public int hp,maxHP,level,placement,eliminationRound;public bool eliminated,disconnected;public double reconnectDeadline;public PublicBoardUnit[] board;
+        public string[] tacticalPerks = Array.Empty<string>();
         public PublicBenchUnit[] bench = Array.Empty<PublicBenchUnit>();
         public CombatCellView[] rockTiles = Array.Empty<CombatCellView>();
     }
@@ -29,6 +30,7 @@ namespace PokeChess.Core.Match
         public string matchId,winnerPlayerId;public int round;
         public int resultRound;public MatchPhase phase;public long revision;
         public bool wildRound;public string wildPreview;
+        public SharedDraftView sharedDraft;
         // Deadline uses the Host network clock; absent outside timed phases.
         public bool hasPhaseDeadline;public double phaseEndsAt;public PublicPlayer[] players;public PublicRoundResult[] results;
     }
@@ -54,11 +56,11 @@ namespace PokeChess.Core.Match
         }
         public static PublicMatchState Public(MatchState match,LocalRoundCoordinator rounds,long version)
         {
-            return new PublicMatchState{matchId=match.MatchId,round=match.RoundNumber,resultRound=rounds.LastResult?.Round??0,phase=match.Phase,revision=version,
+            return new PublicMatchState{matchId=match.MatchId,round=match.RoundNumber,resultRound=rounds.LastResult?.Round??0,phase=match.Phase,revision=version,sharedDraft=match.SharedDraft,
                 wildRound=WildRoundSystem.IsWild(match),wildPreview=WildRoundSystem.IsWild(match)?WildRoundSystem.Preview(match.RoundNumber):null,
                 winnerPlayerId=match.FinalResult?.WinnerPlayerId,
                 players=match.Players.Select(p=>new PublicPlayer{id=p.PlayerId,hp=p.HP,maxHP=p.Rules.StartingHP,level=p.Level,eliminated=p.IsEliminated,
-                    placement=match.FinalResult?.Standings.FirstOrDefault(r=>r.PlayerId==p.PlayerId)?.Placement??p.FinalPlacement??0,eliminationReason=p.Elimination?.Reason.ToString(),eliminationRound=p.Elimination?.Round??0,
+                    tacticalPerks=p.Perks.Selected.ToArray(),placement=match.FinalResult?.Standings.FirstOrDefault(r=>r.PlayerId==p.PlayerId)?.Placement??p.FinalPlacement??0,eliminationReason=p.Elimination?.Reason.ToString(),eliminationRound=p.Elimination?.Round??0,
                     rockTiles=match.Phase==MatchPhase.Preparation&&!p.IsEliminated
                         ?rounds.BoardRocks(p).Select(tile=>new CombatCellView{column=tile.Column,row=tile.Row}).ToArray():Array.Empty<CombatCellView>(),
                     bench=p.Units.Where(u=>u.Placement.Kind==PlacementKind.Bench).OrderBy(u=>u.Placement.BenchSlot.Value)

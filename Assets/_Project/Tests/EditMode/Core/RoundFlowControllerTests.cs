@@ -37,6 +37,51 @@ namespace PokeChess.Core.Tests
             => SharedPoolSystem.RegisterUnit(match, catalog.CreateUnit(id, "test", owner, UnitRank.One, 0, placement), "test");
 
         [Test]
+        public void SharedDraftSkipsEconomyAndContinuesToNextBattle()
+        {
+            var host = new HostCommandProcessor(match, catalog, loop);
+            var runtime = new OnlineCombatRuntime(loop, host, new RoundFlowRules(resultSeconds: 0));
+            for (int round = 1; round <= 5; round++)
+            {
+                runtime.Advance(runtime.Clock.RemainingSeconds);
+                Assert.That(match.RoundNumber, Is.EqualTo(round + 1));
+            }
+            Assert.That(match.Phase, Is.EqualTo(MatchPhase.SharedDraft));
+            Assert.That(One.EvolutionPoints, Is.EqualTo(1));
+            var view = host.PublicSnapshot().sharedDraft;
+            Assert.That(view.cards.Length, Is.EqualTo(1), "The fixture has only one eligible species.");
+            Assert.That(view.currentPlayer, Is.Null);
+            int gold = One.Gold;
+            runtime.Advance(9);
+            string first = host.PublicSnapshot().sharedDraft.currentPlayer;
+            Assert.That(first, Is.Not.Null);
+            string second = match.Players.Single(player => player.PlayerId != first).PlayerId;
+            MatchCommand MakePick(string playerId) => new MatchCommand
+            {
+                matchId = match.MatchId, round = 6, phase = MatchPhase.SharedDraft, playerId = playerId,
+                commandId = "pick-" + playerId, sequence = 1, playerRevision = host.Snapshot(playerId).playerRevision,
+                kind = MatchCommandKind.PickSharedDraft, slot = view.cards[0].id
+            };
+            Assert.That(host.Process(second, MakePick(second)).accepted, Is.False);
+            var command = MakePick(first);
+            Assert.That(host.Process(first, command).accepted, Is.True);
+            Assert.That(host.Process(first, command).accepted, Is.True);
+            Assert.That(match.GetPlayer(first).ItemInventory.Count, Is.EqualTo(1));
+            match.Pool.AssertConservation(match);
+            runtime.Advance(0);
+            Assert.That(match.RoundNumber, Is.EqualTo(7));
+            Assert.That(One.Gold, Is.EqualTo(gold));
+            Assert.That(One.LastEconomyRound, Is.EqualTo(5));
+            Assert.That(One.LastAutomaticXPRound, Is.EqualTo(5));
+            Assert.That(One.Shop.LastRefreshRound, Is.EqualTo(7));
+            runtime.Advance(30);
+            Assert.That(runtime.Clock.Fault, Is.Null);
+            Assert.That(One.LastEconomyRound, Is.EqualTo(7));
+            Assert.That(One.LastAutomaticXPRound, Is.EqualTo(7));
+            match.Pool.AssertConservation(match);
+        }
+
+        [Test]
         public void DefaultClockWaitsFiveSecondsAfterCombatBeforeFullPreparation()
         {
             AddFighters();
@@ -438,19 +483,23 @@ namespace PokeChess.Core.Tests
         {
             CreateFixture(startingHP:1000);
             AddFighters();
-            for (int round = 1; round <= 10; round++)
+            int priorBattle = 0;
+            for (int battle = 0; battle < 10; battle++)
             {
-                flow.AdvanceTime(30);
+                int round = match.RoundNumber;
+                flow.AdvanceTime(flow.RemainingSeconds);
                 FinishCombat();
-                Assert.That(One.LastEconomyRound, Is.EqualTo(round - 1));
+                Assert.That(One.LastEconomyRound, Is.EqualTo(priorBattle));
                 Assert.That(One.LastAutomaticXPRound, Is.EqualTo(round));
                 flow.AdvanceTime(3);
                 Assert.That(One.LastEconomyRound, Is.EqualTo(round));
                 Assert.That(match.RoundNumber, Is.EqualTo(round + 1));
-                Assert.That(One.Shop.LastRefreshRound, Is.EqualTo(round + 1));
-                Assert.That(flow.RemainingSeconds, Is.EqualTo(30));
+                if (match.Phase == MatchPhase.SharedDraft) flow.AdvanceTime(60);
+                Assert.That(One.Shop.LastRefreshRound, Is.EqualTo(match.RoundNumber));
+                Assert.That(flow.RemainingSeconds, Is.EqualTo(flow.Rules.PreparationDuration(match.RoundNumber)));
                 Assert.That(One.GetUnit("A").Placement.Position.Value, Is.EqualTo(new BoardPosition(2, 0)));
                 match.Pool.AssertConservation(match);
+                priorBattle = round;
             }
         }
 

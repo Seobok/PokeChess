@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokeChess.Core.Board;
@@ -41,6 +41,7 @@ namespace PokeChess.Core.Battle
         }
         private void Contaminate(UnitCombatState source,UnitCombatState target,bool direct, BoardPosition? transferFrom = null) {
             if(Tier(source,SynergyTraits.Venom)==0||source.TeamId==target.TeamId)return;
+            battle.Tactics.Contaminate(source, target);
             bool refreshed = IsContaminated(target);
             bool first=direct&&firstContamination.Add(target.UnitInstanceId);
             contamination[target.UnitInstanceId]=new Contamination{Source=source,End=battle.CurrentTick+T(5)};

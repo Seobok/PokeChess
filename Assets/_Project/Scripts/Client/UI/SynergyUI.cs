@@ -58,8 +58,18 @@ namespace PokeChess.Client.UI
         }
         private void BuildSynergyStackPanel()
         {
-            synergyStacks = Rect("SynergyStacks", itemInventoryPanel, Vector2.zero, new Vector2(0, -4));
-            synergyStacks.anchorMin = synergyStacks.anchorMax = new Vector2(.5f, 0);
+            var scrollRoot=Rect("SynergyEffects",synergyRoot,new Vector2(134,140),new Vector2(0,-8));
+            scrollRoot.anchorMin=scrollRoot.anchorMax=new Vector2(.5f,0);scrollRoot.pivot=new Vector2(.5f,1);
+            var viewport=Rect("Viewport",scrollRoot,new Vector2(134,140),Vector2.zero);
+            viewport.anchorMin=viewport.anchorMax=new Vector2(.5f,1);viewport.pivot=new Vector2(.5f,1);
+            var hit=viewport.gameObject.AddComponent<UnityEngine.UI.Image>();hit.color=new Color(0,0,0,.01f);
+            viewport.gameObject.AddComponent<UnityEngine.UI.Mask>().showMaskGraphic=false;
+            synergyStacks = Rect("SynergyStacks", viewport, new Vector2(134,140),Vector2.zero);
+            synergyStacks.anchorMin = synergyStacks.anchorMax = new Vector2(.5f, 1);
+            synergyStacks.pivot=new Vector2(.5f,1);
+            var scroll=scrollRoot.gameObject.AddComponent<UnityEngine.UI.ScrollRect>();
+            scroll.viewport=viewport;scroll.content=synergyStacks;scroll.horizontal=false;
+            scroll.movementType=UnityEngine.UI.ScrollRect.MovementType.Clamped;scroll.scrollSensitivity=24;
             venomStack = BuildSynergyStackRow("Venom", out venomStackTitle);
             venomStackResearch = ItemLabel("Research", venomStack, "", 11, new Vector2(83, 17), new Vector2(0, -9));
             adversityStack = BuildSynergyStackRow("Adversity", out adversityStackTitle);
@@ -95,6 +105,7 @@ namespace PokeChess.Client.UI
         {
             var row = HudImage(name, synergyStacks, new Vector2(134, 39), Vector2.zero,
                 new Color(.06f, .11f, .22f, .98f)).rectTransform;
+            row.anchorMin=row.anchorMax=new Vector2(.5f,1);
             title = ItemLabel("Title", row, "", 11, new Vector2(130, 17), new Vector2(0, 10));
             title.fontStyle = FontStyle.Bold;
             return row;
@@ -111,6 +122,8 @@ namespace PokeChess.Client.UI
             SetStackRow(mysticStack, mystic, ref offset);
             SetStackRow(stormStack, storm, ref offset);
             SetStackRow(torrentStack, torrentTier > 0, ref offset);
+            // Rows keep their individual heights; content height controls vertical overflow.
+            synergyStacks.sizeDelta=new Vector2(134,Mathf.Max(140,offset));
             if (torrentTier > 0)
             {
                 long first = BattleSimulation.ToTicks(4, torrentRate);

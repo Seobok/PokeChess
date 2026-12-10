@@ -66,6 +66,10 @@ namespace PokeChess.Core.Match
         }
         public MatchCommandResult PreviewBuy(int slot,long revision) => Run(()=>new MatchCommandResult("Available.",preview:trades.PreviewBuy(match,playerId,slot,revision)));
         public MatchCommandResult Buy(int slot,long revision) => Run(()=>new MatchCommandResult("Purchase accepted.",purchase:trades.BuyWithRankUp(match,playerId,slot,revision)));
+        public MatchCommandResult ChooseTacticalPerk(string id, long revision) => Run(() => {
+            TacticalPerks.Choose(match,playerId,id,revision);return new MatchCommandResult(TacticalPerks.Get(id).Name+" 선택 완료"); });
+        public MatchCommandResult RefitTacticalItem(string id, long revision) => Run(() => {
+            TacticalPerks.RefitItem(match,playerId,id,revision);return new MatchCommandResult("도구 재정비 완료"); });
         public MatchCommandResult ConfigureSynergy(int mode,string unit,string value,int slot=0,int column=0,int row=0) => Run(()=>{SynergyPreparation.Configure(match,synergyCatalog,playerId,mode,unit,value,slot,column,row);return new MatchCommandResult("시너지 설정을 저장했습니다.");});
         public MatchCommandResult Reroll(long revision) => Run(()=> { CheckShopRevision(revision);shops.Reroll(match,playerId);return new MatchCommandResult("Shop refreshed."); });
         public MatchCommandResult Lock(bool locked,long revision) => Run(()=> { CheckShopRevision(revision);shops.SetLocked(match,playerId,locked);return new MatchCommandResult(locked ? "Shop locked for the next round." : "Shop unlocked."); });

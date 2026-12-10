@@ -58,7 +58,7 @@ namespace PokeChess.Core.Match
                     throw new InvalidOperationException("Conflicting damage replay.");
                 return prior;
             }
-            if((long)player.LastDamageRound+1!=round)throw new InvalidOperationException("Player damage round gap or stale request.");
+            if(!SharedDraftRules.IsNextBattleRound(player.LastDamageRound,round))throw new InvalidOperationException("Player damage round gap or stale request.");
             return new PlayerDamageResult(player,round,outcome,opponentSurvivors,Rules);
         }
         public PlayerDamageResult Apply(PlayerState player,int round,RoundOutcome outcome,int opponentSurvivors)

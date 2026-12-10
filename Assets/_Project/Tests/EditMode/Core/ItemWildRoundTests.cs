@@ -256,6 +256,9 @@ namespace PokeChess.Core.Tests
             Assert.That(player.ItemInventory, Is.EqualTo(items));
             Assert.That(player.ItemRevision, Is.EqualTo(revision));
             Assert.That(f.rounds.NextRound(3), Is.True);
+            // Isolate wild reward idempotency from the round-four perk's independent item grant.
+            var perk = player.Perks.Offers.First(id => id != TacticalPerks.Supply && id != TacticalPerks.Refit);
+            TacticalPerks.Choose(f.match, player.PlayerId, perk, player.Perks.Revision);
             Assert.That(f.rounds.StartCombat(4), Is.True);
             Assert.That(player.ItemInventory, Is.EqualTo(items));
         }

@@ -98,7 +98,18 @@ namespace PokeChess.Core.Match
         public int TickRate=>rounds.TickRate;
         public OnlineCombatRuntime(LocalRoundCoordinator rounds,HostCommandProcessor commands,RoundFlowRules rules=null)
         {this.rounds=rounds;this.commands=commands;Clock=new RoundFlowController(this,rules);}
-        public void Advance(double seconds){Clock.AdvanceTime(seconds);CaptureCommandEffects();Clock.RefreshState();}
+        public void Advance(double seconds)
+        {
+            var phase = Match.Phase;
+            int draftRevision = Match.Draft?.Revision ?? 0;
+            long placements = Match.Draft == null ? 0 : Match.Players.Sum(player => player.PlacementRevision);
+            Clock.AdvanceTime(seconds);
+            if (phase == Match.Phase && Match.Draft != null &&
+                (draftRevision != Match.Draft.Revision || placements != Match.Players.Sum(player => player.PlacementRevision)))
+                commands.NotifyHostStateChanged();
+            CaptureCommandEffects();
+            Clock.RefreshState();
+        }
         public bool StartCombat(int round)
         {
             if(!rounds.StartCombat(round))return false;

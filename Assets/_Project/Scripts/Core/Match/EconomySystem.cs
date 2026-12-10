@@ -13,7 +13,7 @@ namespace PokeChess.Core.Match
             if (player == null) throw new ArgumentNullException(nameof(player));
             if (roundNumber <= 0) throw new ArgumentOutOfRangeException(nameof(roundNumber));
             if (!Enum.IsDefined(typeof(RoundOutcome), outcome)) throw new ArgumentOutOfRangeException(nameof(outcome));
-            if ((long)roundNumber != (long)player.LastEconomyRound + 1)
+            if (!SharedDraftRules.IsNextBattleRound(player.LastEconomyRound, roundNumber))
                 throw new InvalidOperationException("Economy rounds must be settled once, in order.");
             int wins = outcome == RoundOutcome.Win ? checked(player.WinStreak + 1) : 0;
             int losses = outcome == RoundOutcome.Loss ? checked(player.LoseStreak + 1) : 0;

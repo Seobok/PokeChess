@@ -21,7 +21,17 @@ namespace PokeChess.Core.Tests
             m.TransitionTo(MatchPhase.Starting);m.TransitionTo(MatchPhase.Preparation);
             foreach(var p in m.Players)new ShopSystem().RefreshForRound(m,p.PlayerId);
             var rounds=new LocalRoundCoordinator(m,c);
-            while(m.RoundNumber<round){Assert.That(rounds.StartCombat(m.RoundNumber),Is.True);Assert.That(rounds.NextRound(m.RoundNumber),Is.True);}
+            while (m.RoundNumber < round)
+            {
+                Assert.That(rounds.StartCombat(m.RoundNumber), Is.True);
+                Assert.That(rounds.NextRound(m.RoundNumber), Is.True);
+                if (m.Phase != MatchPhase.SharedDraft) continue;
+                FinishDraft((m, c, rounds));
+                // Keep unit setup local to each evolution test.
+                foreach (var player in m.Players)
+                    foreach (var unit in player.Units.ToArray())
+                        new ShopTransactionSystem(c).Sell(m, player.PlayerId, unit.InstanceId);
+            }
             // This fixture intentionally stocks only Cost 1. Isolate form replacement from cost odds.
             foreach(var p in m.Players){p.SetProgress(p.Gold,0,1);new ShopSystem().Reroll(m,p.PlayerId);}
             return(m,c,rounds);
@@ -31,16 +41,33 @@ namespace PokeChess.Core.Tests
         private static UnitInstance Evolve(MatchState m,PokemonCatalog c,string id="a")
         {var p=m.GetPlayer("p1");return new EvolutionSystem(c).Evolve(m,"p1",id,p.EvolutionRevision,p.PlacementRevision);}
 
-        [Test] public void PreparationGrantsAtFiveAndTenOnceToEveryLivingPlayer()
+        private static void FinishDraft((MatchState m, PokemonCatalog c, LocalRoundCoordinator rounds) fixture)
+        {
+            if (fixture.m.Phase != MatchPhase.SharedDraft) return;
+            var flow = new RoundFlowController(fixture.rounds);
+            flow.AdvanceTime(60);
+            Assert.That(flow.Fault, Is.Null);
+            Assert.That(fixture.m.Phase, Is.EqualTo(MatchPhase.Preparation));
+        }
+
+        [Test] public void PreparationGrantsAtFiveAndElevenOnceToEveryLivingPlayer()
         {
             var f=Fixture(4);foreach(var p in f.m.Players)Assert.That(p.EvolutionPoints,Is.Zero);
             f.rounds.StartCombat(4);f.rounds.NextRound(4);
             foreach(var p in f.m.Players){Assert.That(p.EvolutionPoints,Is.EqualTo(1));Assert.That(p.LastEvolutionPointRound,Is.EqualTo(5));}
             Assert.That(EvolutionPointRules.GrantForPreparation(f.m,"p1"),Is.False);
             new LocalRoundCoordinator(f.m,f.c);Assert.That(f.m.GetPlayer("p1").EvolutionPoints,Is.EqualTo(1));
-            while(f.m.RoundNumber<10){f.rounds.StartCombat(f.m.RoundNumber);f.rounds.NextRound(f.m.RoundNumber);}
+            while(f.m.RoundNumber<11)
+            {
+                Assert.That(f.rounds.StartCombat(f.m.RoundNumber), Is.True);
+                int ticks = 0;
+                while(f.m.Phase == MatchPhase.Combat && ticks++ < 1500) f.rounds.Step();
+                Assert.That(f.m.Phase, Is.EqualTo(MatchPhase.Result));
+                Assert.That(f.rounds.NextRound(f.m.RoundNumber), Is.True);
+                FinishDraft(f);
+            }
             foreach(var p in f.m.Players)Assert.That(p.EvolutionPoints,Is.EqualTo(2));
-            Assert.That(EvolutionPointRules.NextGrantRound(10),Is.EqualTo(15));
+            Assert.That(EvolutionPointRules.NextGrantRound(11),Is.EqualTo(17));
         }
         [Test] public void EliminatedPlayersCannotReceivePoints()
         {var f=Fixture(4);f.m.GetPlayer("p1").SetHP(0);f.m.TransitionTo(MatchPhase.Combat);f.m.TransitionTo(MatchPhase.Result);f.m.TransitionTo(MatchPhase.Preparation);Assert.That(EvolutionPointRules.GrantForPreparation(f.m,"p1"),Is.False);}
@@ -87,7 +114,7 @@ namespace PokeChess.Core.Tests
         {
             var f=Fixture();Add(f.m,f.c);var p=f.m.GetPlayer("p1");new ShopSystem().SetLocked(f.m,"p1",true);Evolve(f.m,f.c);
             // Empty both boards so advancing the fixture stays deterministic.
-            f.rounds.StartCombat(5);f.rounds.NextRound(5);
+            f.rounds.StartCombat(5);f.rounds.NextRound(5);FinishDraft(f);
             Assert.That(p.Shop.IsLocked,Is.True);
             Assert.That(p.Shop.Slots.All(s=>s.DefinitionId=="ivysaur"&&s.EvolutionStage==1),Is.True);
             var unit=new ShopTransactionSystem(f.c).Buy(f.m,"p1",0,p.Shop.Revision);Assert.That(unit.DefinitionId,Is.EqualTo("ivysaur"));Assert.That(unit.EvolutionStage,Is.EqualTo(1));
@@ -105,7 +132,7 @@ namespace PokeChess.Core.Tests
         [TestCase(PlacementKind.Board)] [TestCase(PlacementKind.Bench)]
         public void EvolutionAlsoUpdatesSameFormBoardAndBenchCopiesWithOnePoint(PlacementKind selectedPlacement)
         {
-            var f=Fixture(10);var p=f.m.GetPlayer("p1");p.SetProgress(100,0,2);
+            var f=Fixture(11);var p=f.m.GetPlayer("p1");p.SetProgress(100,0,2);
             var selected=Add(f.m,f.c,placement:selectedPlacement==PlacementKind.Board?UnitPlacement.OnBoard(new BoardPosition(0,0)):UnitPlacement.OnBench(0));
             var copy=Add(f.m,f.c,"copy",UnitRank.Two,UnitPlacement.OnBench(1),new[]{"item:choice-scarf:99:p1"});
             var field=Add(f.m,f.c,"field",placement:UnitPlacement.OnBoard(new BoardPosition(1,0)));
@@ -127,7 +154,7 @@ namespace PokeChess.Core.Tests
         }
         [Test] public void FinalEvolutionDoesNotRegressWhenAnotherBaseUnitEvolves()
         {
-            var f=Fixture(15);Add(f.m,f.c);Evolve(f.m,f.c);Evolve(f.m,f.c);Add(f.m,f.c,"b",placement:UnitPlacement.OnBench(1));
+            var f=Fixture(17);Add(f.m,f.c);Evolve(f.m,f.c);Evolve(f.m,f.c);Add(f.m,f.c,"b",placement:UnitPlacement.OnBench(1));
             Assert.That(f.m.GetPlayer("p1").GetUnit("a").DefinitionId,Is.EqualTo("venusaur"));
             Evolve(f.m,f.c,"b");Assert.That(f.m.GetPlayer("p1").ShopEvolutions["bulbasaur"].DefinitionId,Is.EqualTo("venusaur"));
             Assert.That(f.m.GetPlayer("p1").Shop.Slots.All(s=>s.DefinitionId=="venusaur"&&s.EvolutionStage==2),Is.True);
@@ -191,7 +218,7 @@ namespace PokeChess.Core.Tests
             var m=MatchStateFactory.CreateWithPool("additional-evolution",new[]{"p1","p2"},c,new[]{root},matchSeed:123);
             m.TransitionTo(MatchPhase.Starting);m.TransitionTo(MatchPhase.Preparation);
             foreach(var player in m.Players)new ShopSystem().RefreshForRound(m,player.PlayerId);
-            while(m.RoundNumber<10)
+            while(m.RoundNumber<11)
             {
                 m.TransitionTo(MatchPhase.Combat);m.TransitionTo(MatchPhase.Result);m.TransitionTo(MatchPhase.Preparation);
                 EvolutionPointRules.GrantForPreparation(m,"p1");
