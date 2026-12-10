@@ -34,7 +34,9 @@ namespace PokeChess.Core.Match
         private readonly Dictionary<string, int> interests = new Dictionary<string, int>();
         private int turn = -2;
         private double remaining = RevealSeconds;
+        private double finalCaptureRemaining;
         internal int Revision { get; private set; }
+        internal bool ReadyToLeave => Complete && finalCaptureRemaining <= 0;
         internal bool Complete => turn >= order.Length || cards.All(card => card.pickedBy != null) ||
             match.Players.Count(player => !player.IsEliminated && player.HP > 0) < 2;
         private string Current => turn >= 0 && !Complete ? order[turn] : null;
@@ -56,11 +58,17 @@ namespace PokeChess.Core.Match
             cards = cards.Select(card => new SharedDraftCard { id = card.id, cost = card.cost,
                 definitionId = card.definitionId, itemId = card.itemId, pickedBy = card.pickedBy,
                 interestedPlayers = order.Where(playerId => interests.TryGetValue(playerId, out int id) && id == card.id).ToArray() }).ToArray(),
-            order = (string[])order.Clone(), currentPlayer = Current, revealing = turn == -2, remainingSeconds = remaining
+            order = (string[])order.Clone(), currentPlayer = Current, revealing = turn == -2,
+            remainingSeconds = Complete ? finalCaptureRemaining : remaining
         };
 
         internal void Advance(double seconds)
         {
+            if (Complete)
+            {
+                finalCaptureRemaining = Math.Max(0, finalCaptureRemaining - seconds);
+                return;
+            }
             while (!Complete && seconds >= remaining)
             {
                 seconds -= remaining;
@@ -118,6 +126,7 @@ namespace PokeChess.Core.Match
             foreach (var interested in interests.Where(entry => entry.Value == id || entry.Key == playerId).Select(entry => entry.Key).ToArray())
                 interests.Remove(interested);
             AdvanceTurn();
+            if (Complete) finalCaptureRemaining = SharedDraftRules.FinalCaptureSeconds;
             return true;
         }
 
@@ -179,6 +188,7 @@ namespace PokeChess.Core.Match
     {
         internal const int InspectionSeconds = 8;
         internal const int TurnSeconds = 5;
+        internal const double FinalCaptureSeconds = .85;
 
         internal static bool IsDraftRound(int round) => round >= 6 && round % 6 == 0;
         internal static bool IsNextBattleRound(int previous, int current) =>

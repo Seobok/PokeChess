@@ -60,7 +60,7 @@ namespace PokeChess.Client.UI
             unitPortraitLibrary = PokemonAnimationLibrary.Load();
             LoadUnitOverheadSprites();
 
-            detailPopup = UiPrefab.Instantiate("UnitPopup", canvasRect, itemFont);
+            detailPopup = UiPrefab.Instantiate("UnitPopup", MatchLayer(MatchUiLayer.Popup), itemFont);
             unitInfoRoot = UiPrefab.Get<RectTransform>(detailPopup, "UnitInfoIcons");
             unitInfoRoot.GetComponent<UnityEngine.UI.Image>().raycastTarget = true;
             AddSynergyRowEvent(unitInfoRoot.gameObject.AddComponent<EventTrigger>(), EventTriggerType.PointerExit,
@@ -106,7 +106,7 @@ namespace PokeChess.Client.UI
             unitItemIcons = UiPrefab.Get<RectTransform>(unitInfoRoot, "Footer/EquippedItemSlot");
             unitOwnedBall = UiPrefab.Get<UnityEngine.UI.Image>(unitInfoRoot, "Footer/OwnedBall");
             unitInfoItems = UiPrefab.Get<UnityEngine.UI.Text>(unitInfoRoot, "Footer/FooterText");
-            unitInfoTooltip = UiPrefab.Instantiate("UnitInfoTooltip", canvasRect, itemFont);
+            unitInfoTooltip = UiPrefab.Instantiate("UnitInfoTooltip", MatchLayer(MatchUiLayer.Tooltip), itemFont);
             unitInfoTooltipText = UiPrefab.Get<UnityEngine.UI.Text>(unitInfoTooltip, "Hint");
             BuildSkillTooltip();
         }
@@ -224,18 +224,25 @@ namespace PokeChess.Client.UI
             UpdateItemRecipePreview(ItemCatalog.Get(key), point);
             itemRecipePreview.GetComponent<UnityEngine.UI.Image>().raycastTarget = true;
         }
+        private static IEnumerable<(string Id, string Name)> UnitSynergyEntries(PokemonDefinition definition)
+        {
+            foreach (string trait in definition.TraitIds)
+                yield return (trait, TraitName(trait));
+            for (int i = 0; i < UniqueSynergies.Length; i++)
+                if (UniqueSynergies[i].species.Any(id => SynergyTraits.Family(id) == SynergyTraits.Family(definition.Id)))
+                    yield return ("unique-" + i, UniqueSynergies[i].name);
+        }
+
         private void RenderUnitTraitLabels(PokemonDefinition definition, bool summon)
         {
             if (ReferenceEquals(unitTraitDefinition, definition) && unitTraitsAreSummon == summon) return;
             HideUnitTraitHint();
             unitTraitDefinition = definition;
             unitTraitsAreSummon = summon;
-            var uniqueTraits = UniqueSynergies.Select((data, index) => (data, index))
-                .Where(entry => entry.data.species.Any(id => SynergyTraits.Family(id) == SynergyTraits.Family(definition.Id))).ToArray();
-            unitTraitIds = summon ? NatureUnitTrait : definition.TraitIds
-                .Concat(uniqueTraits.Select(entry => "unique-" + entry.index)).ToArray();
-            var names = unitTraitIds.Select(id => id.StartsWith("unique-", StringComparison.Ordinal)
-                ? UniqueSynergies[int.Parse(id.Substring(7))].name : summon ? "자연 소환수" : TraitName(id)).ToArray();
+            var traits = summon ? NatureUnitTrait.Select(id => (Id: id, Name: "자연 소환수")).ToArray()
+                : UnitSynergyEntries(definition).ToArray();
+            unitTraitIds = traits.Select(trait => trait.Id).ToArray();
+            var names = traits.Select(trait => trait.Name).ToArray();
 
             int count = unitTraitIds.Count;
             float totalWidth = unitInfoTraits.rectTransform.rect.width;

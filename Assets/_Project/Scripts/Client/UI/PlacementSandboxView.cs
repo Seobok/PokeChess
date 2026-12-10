@@ -12,6 +12,33 @@ namespace PokeChess.Client.UI
 {
     public sealed partial class PlacementSandboxView : MonoBehaviour
     {
+        // Board content starts on PlacementCanvas. Higher roles sort independently,
+        // so raising a sibling within one role cannot cover a higher role.
+        private enum MatchUiLayer { Hud = 10, Popup = 20, Tooltip = 30, Drag = 40, Modal = 50 }
+        private readonly Dictionary<MatchUiLayer, RectTransform> matchUiLayers = new();
+
+        private void ConfigureMatchSorting(Canvas canvas, MatchUiLayer layer)
+        {
+            var root = canvasRect.GetComponent<Canvas>();
+            canvas.overrideSorting = true;
+            canvas.sortingLayerID = root.sortingLayerID;
+            canvas.sortingOrder = root.sortingOrder + (int)layer;
+        }
+
+        private RectTransform MatchLayer(MatchUiLayer layer)
+        {
+            if (matchUiLayers.TryGetValue(layer, out var root)) return root;
+            root = Rect(layer + "Layer", canvasRect, Vector2.zero, Vector2.zero);
+            root.anchorMin = Vector2.zero;
+            root.anchorMax = Vector2.one;
+            root.offsetMin = root.offsetMax = Vector2.zero;
+            ConfigureMatchSorting(root.gameObject.AddComponent<Canvas>(), layer);
+            if (layer != MatchUiLayer.Drag)
+                root.gameObject.AddComponent<UnityEngine.UI.GraphicRaycaster>();
+            matchUiLayers.Add(layer, root);
+            return root;
+        }
+
         public PokeChess.Client.Data.SkillVisualCatalog SkillVisuals;
         private sealed class Slot
         {
@@ -104,7 +131,7 @@ namespace PokeChess.Client.UI
             BuildMinimumUI();
             foreach (var label in placementArt.GetComponentsInChildren<UnityEngine.UI.Text>(true))
                 if (label.font == null) label.font = itemFont;
-            ghost=Rect("DragPreview",canvasRect,new Vector2(66,48),Vector2.zero);
+            ghost=Rect("DragPreview",MatchLayer(MatchUiLayer.Drag),new Vector2(66,48),Vector2.zero);
             ghost.gameObject.AddComponent<UnityEngine.UI.Image>().color=new Color(1,.78f,.36f,.85f);
             var group=ghost.gameObject.AddComponent<CanvasGroup>();group.blocksRaycasts=false;group.interactable=false;
             ghostLabel=Label("Name",ghost,"",20,ghost.sizeDelta,Vector2.zero);ghostLabel.color=Color.black;ghost.gameObject.SetActive(false);

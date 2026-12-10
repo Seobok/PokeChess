@@ -34,6 +34,7 @@ namespace PokeChess.Client.UI
             resultDetailsButton.transform.SetParent(resultRoot,false);
             resultDetails=Label("ResultBreakdown",resultRoot,"",13,new Vector2(560,110),new Vector2(0,-150));
             eliminationRoot=Panel("EliminationNotice",new Vector2(550,235),new Vector2(0,110));
+            eliminationRoot.SetParent(MatchLayer(MatchUiLayer.Modal), false);
             eliminationInfo=Label("EliminationText",eliminationRoot,"",22,new Vector2(510,160),new Vector2(0,25));
             continueWatchingButton=ActionButton("Continue watching",new Vector2(230,32),new Vector2(0,-82),()=>{eliminationDismissed=true;if(IsOnlineMatch)RenderOnlineMatch();else RenderRoundUI();});
             continueWatchingButton.transform.SetParent(eliminationRoot,false);eliminationRoot.gameObject.SetActive(false);

@@ -20,6 +20,7 @@ namespace PokeChess.Client.UI
             evolveButton = ActionButton("Evolve", new Vector2(106,32), new Vector2(544,72), EvolveSelected);
             evolveButton.GetComponentInChildren<UnityEngine.UI.Text>().font = itemFont;
             evolutionHintPanel = Panel("EvolutionPreview", new Vector2(320,115), new Vector2(205,207));
+            evolutionHintPanel.SetParent(MatchLayer(MatchUiLayer.Tooltip), false);
             evolutionHintPanel.GetComponent<UnityEngine.UI.Image>().raycastTarget = false;
             evolutionHint = ItemLabel("EvolutionHint", evolutionHintPanel, "", 12,
                 new Vector2(302,100), Vector2.zero);

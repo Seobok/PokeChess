@@ -34,7 +34,7 @@ namespace PokeChess.Client.UI
 
         private void BuildBoardObjectDock()
         {
-            boardObjectDock=Rect("BoardObjectDock",canvasRect,Vector2.zero,Vector2.zero);
+            boardObjectDock=Rect("BoardObjectDock",MatchLayer(MatchUiLayer.Hud),Vector2.zero,Vector2.zero);
             var order=new[]{BoardObjectWindow.Synergies,BoardObjectWindow.TacticalPerks,BoardObjectWindow.Inventory};
             for(int row=0;row<order.Length;row++)
             {
@@ -66,7 +66,7 @@ namespace PokeChess.Client.UI
             var pendingText=Label("Mark",boardPerkPendingBadge,"!",16,new Vector2(16,20),Vector2.zero);
             pendingText.fontStyle=FontStyle.Bold;pendingText.color=ShopInk;pendingText.raycastTarget=false;
             boardPerkPendingBadge.gameObject.SetActive(false);
-            boardObjectTooltip=Rect("ObjectTooltip",boardObjectDock,new Vector2(178,30),Vector2.zero);
+            boardObjectTooltip=Rect("ObjectTooltip",MatchLayer(MatchUiLayer.Tooltip),new Vector2(178,30),Vector2.zero);
             var tooltip=boardObjectTooltip.gameObject.AddComponent<UnityEngine.UI.Image>();
             tooltip.sprite=ShopSprite("ActionButton");tooltip.type=UnityEngine.UI.Image.Type.Sliced;tooltip.pixelsPerUnitMultiplier=1.6f;tooltip.raycastTarget=false;
             boardObjectTooltipText=Label("Caption",boardObjectTooltip,"",13,new Vector2(166,26),Vector2.zero);
@@ -104,14 +104,14 @@ namespace PokeChess.Client.UI
             itemInventoryPanel.gameObject.SetActive(visible&&inventoryWindowOpen);
             synergyRoot.gameObject.SetActive(visible&&synergyWindowOpen);
             boardPerkPendingBadge.gameObject.SetActive(visible&&displayedPerks?.offers!=null&&displayedPerks.offers.Length>0);
-            if(!visible)return;
+            if(!visible)
+            {
+                boardObjectTooltip.gameObject.SetActive(false);
+                return;
+            }
             if(!perksExpanded)
             {
                 boardObjectDock.SetAsLastSibling();
-                // Detail popups must stay above the dock's icons and pointer targets.
-                if(synergyTooltip!=null&&synergyTooltip.gameObject.activeInHierarchy)synergyTooltip.SetAsLastSibling();
-                if(synergySettings!=null&&synergySettings.gameObject.activeInHierarchy)synergySettings.SetAsLastSibling();
-                if(synergyTargetPanel!=null&&synergyTargetPanel.gameObject.activeInHierarchy)synergyTargetPanel.SetAsLastSibling();
             }
             for(int i=0;i<boardObjectButtons.Length;i++)
             {

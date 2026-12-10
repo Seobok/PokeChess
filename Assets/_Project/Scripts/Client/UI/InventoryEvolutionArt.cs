@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using PokeChess.Core.Pokemon;
@@ -43,7 +43,7 @@ namespace PokeChess.Client.UI
             inventoryMoonStoneSlot = InventorySprite("InventoryMoonStoneSlot");
             inventoryMoonStone = InventorySprite("InventoryMoonStone");
 
-            itemInventoryPanel = UiPrefab.Instantiate("ItemIcons", canvasRect, itemFont);
+            itemInventoryPanel = UiPrefab.Instantiate("ItemIcons", MatchLayer(MatchUiLayer.Hud), itemFont);
             inventoryPageText = UiPrefab.Get<UnityEngine.UI.Text>(itemInventoryPanel, "PageBadge/Page");
             for (int i = 0; i < inventoryChoices.Length; i++)
             {
@@ -75,7 +75,7 @@ namespace PokeChess.Client.UI
             evolutionBoardHovered = InventorySprite("EvolutionBoardHovered");
             evolutionBenchTarget = InventorySprite("EvolutionBenchTarget");
             evolutionBenchHovered = InventorySprite("EvolutionBenchHovered");
-            evolutionDragPreview = UiPrefab.Instantiate("MoonStonePreview", canvasRect, itemFont);
+            evolutionDragPreview = UiPrefab.Instantiate("MoonStonePreview", MatchLayer(MatchUiLayer.Drag), itemFont);
             primaryEvolutionCard = BindEvolutionCard("CurrentEvolution", true);
             nextEvolutionCard = BindEvolutionCard("NextEvolution", false);
         }

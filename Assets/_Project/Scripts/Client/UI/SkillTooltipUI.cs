@@ -10,7 +10,7 @@ namespace PokeChess.Client.UI
 
         private void BuildSkillTooltip()
         {
-            skillTooltip = UiPrefab.Instantiate("SkillTooltip", canvasRect, itemFont);
+            skillTooltip = UiPrefab.Instantiate("SkillTooltip", MatchLayer(MatchUiLayer.Tooltip), itemFont);
             skillTooltipTitle = UiPrefab.Get<UnityEngine.UI.Text>(skillTooltip, "Header/Title");
             skillTooltipIcon = UiPrefab.Get<UnityEngine.UI.Image>(skillTooltip, "Header/Icon");
             skillTooltipDescription = UiPrefab.Get<UnityEngine.UI.Text>(skillTooltip, "Description");

@@ -17,7 +17,7 @@ namespace PokeChess.Client.UI
         public UnityEngine.UI.Button NewMatchButton => newMatchButton;
         private void BuildFinalResultUI()
         {
-            finalPresentation = UiPrefab.Instantiate("FinalResult", canvasRect);
+            finalPresentation = UiPrefab.Instantiate("FinalResult", MatchLayer(MatchUiLayer.Modal));
             finalBackdrop = UiPrefab.Get<RectTransform>(finalPresentation, "FinalBackdrop");
             finalRoot = UiPrefab.Get<RectTransform>(finalPresentation, "MatchFinalResult");
             finalInfo = UiPrefab.Get<UnityEngine.UI.Text>(finalRoot, "FinalStandings");

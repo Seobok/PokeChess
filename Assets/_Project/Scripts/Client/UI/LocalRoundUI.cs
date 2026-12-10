@@ -54,6 +54,7 @@ namespace PokeChess.Client.UI
             }
             combatInfo=Label("CombatTime",combatRoot,"",15,new Vector2(170,24),new Vector2(-230,280));
             resultRoot=Panel("RoundResult",new Vector2(600,280),new Vector2(0,105));
+            resultRoot.SetParent(MatchLayer(MatchUiLayer.Popup), false);
             resultInfo=Label("Summary",resultRoot,"",17,new Vector2(565,260),Vector2.zero);
             combatRoot.gameObject.SetActive(false);resultRoot.gameObject.SetActive(false);
             BuildFinalResultUI();BuildResultPresentation();

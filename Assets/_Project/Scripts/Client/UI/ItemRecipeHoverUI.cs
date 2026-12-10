@@ -46,7 +46,7 @@ namespace PokeChess.Client.UI
 
         private void BuildComponentRecipeHint()
         {
-            componentRecipes = HudImage("ComponentRecipes", canvasRect, new Vector2(230, 0), Vector2.zero,
+            componentRecipes = HudImage("ComponentRecipes", MatchLayer(MatchUiLayer.Tooltip), new Vector2(230, 0), Vector2.zero,
                 new Color(.045f, .085f, .15f, .98f)).rectTransform;
             componentRecipes.GetComponent<UnityEngine.UI.Image>().raycastTarget = true;
             StyleItemSurface(componentRecipes.GetComponent<UnityEngine.UI.Image>(), itemIcons.tooltipPanel);

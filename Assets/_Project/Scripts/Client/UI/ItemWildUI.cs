@@ -39,12 +39,12 @@ namespace PokeChess.Client.UI
             itemIcons = Resources.Load<ItemIconLibrary>("ItemIcons");
 
             BindInventoryArt();
-            itemDragGhost = UiPrefab.Instantiate("ItemDragPreview", canvasRect, itemFont);
+            itemDragGhost = UiPrefab.Instantiate("ItemDragPreview", MatchLayer(MatchUiLayer.Drag), itemFont);
             itemDragName = UiPrefab.Get<UnityEngine.UI.Text>(itemDragGhost, "ItemName");
             BindEvolutionDragPreview();
-            itemTooltip = UiPrefab.Instantiate("ItemTooltip", canvasRect, itemFont);
+            itemTooltip = UiPrefab.Instantiate("ItemTooltip", MatchLayer(MatchUiLayer.Tooltip), itemFont);
             itemTooltipLabel = UiPrefab.Get<UnityEngine.UI.Text>(itemTooltip, "Description");
-            itemRecipePreview = UiPrefab.Instantiate("ItemRecipePreview", canvasRect, itemFont);
+            itemRecipePreview = UiPrefab.Instantiate("ItemRecipePreview", MatchLayer(MatchUiLayer.Tooltip), itemFont);
             itemRecipeIcon = UiPrefab.Get<UnityEngine.UI.Image>(itemRecipePreview, "ResultIcon");
             itemRecipeName = UiPrefab.Get<UnityEngine.UI.Text>(itemRecipePreview, "ResultName");
             itemRecipeDescription = UiPrefab.Get<UnityEngine.UI.Text>(itemRecipePreview, "Description");
@@ -55,7 +55,7 @@ namespace PokeChess.Client.UI
         public bool IsItemDragging=>draggedItem!=null;
         public void ShowItemHint(int slot)
         {
-            if(IsItemDragging||slot<0||slot>=inventoryChoices.Length)return;
+            if(IsItemDragging||draftPanel?.gameObject.activeSelf==true||slot<0||slot>=inventoryChoices.Length)return;
             HideItemHint();
             if(slot==0){itemTooltipLabel.text="진화 포인트 · "+CurrentEvolutionPoints+" EP\n내 유닛에 드래그 · 필드·대기열의 같은 종류도 진화\n한 단계당 1 EP · 상점의 같은 계열도 즉시 진화";itemTooltip.gameObject.SetActive(true);itemTooltip.SetAsLastSibling();return;}
             int index=InventoryIndex(slot);if(index<0||index>=visibleInventory.Length)return;
@@ -375,7 +375,7 @@ namespace PokeChess.Client.UI
                     {
                         if (image == null)
                         {
-                            image = InventoryImage("ItemRewardEffect", canvasRect, new Vector2(64, 64), start, null);
+                            image = InventoryImage("ItemRewardEffect", MatchLayer(MatchUiLayer.Hud), new Vector2(64, 64), start, null);
                             image.raycastTarget = false;
                             image.preserveAspect = true;
                         }

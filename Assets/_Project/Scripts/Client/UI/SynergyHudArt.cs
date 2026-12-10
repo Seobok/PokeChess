@@ -94,7 +94,7 @@ namespace PokeChess.Client.UI
             synergyPortraitDeployed = SynergySprite("PortraitDeployed");
             synergyHex = SynergySprite("TargetHex");
 
-            synergyRoot = UiPrefab.Instantiate("Synergies", canvasRect, itemFont);
+            synergyRoot = UiPrefab.Instantiate("Synergies", MatchLayer(MatchUiLayer.Hud), itemFont);
             synergyPanelIcons = synergyRoot.GetComponent<SynergyPanelIcons>();
             for (int i = 0; i < synergyRows.Length; i++)
             {
@@ -128,7 +128,7 @@ namespace PokeChess.Client.UI
             synergyNext = BindSynergyPageButton("NextPage", 1);
             UiPrefab.Get<UnityEngine.UI.Text>(synergyRoot, "SynergyProgress").gameObject.SetActive(false);
 
-            synergyTooltip = UiPrefab.Instantiate("SynergyHelp", canvasRect, itemFont);
+            synergyTooltip = UiPrefab.Instantiate("SynergyHelp", MatchLayer(MatchUiLayer.Tooltip), itemFont);
             synergyRoot.GetComponent<UnityEngine.UI.Image>().raycastTarget = true;
             synergyTooltip.GetComponent<UnityEngine.UI.Image>().raycastTarget = true;
             AddSynergyRowEvent(synergyRoot.gameObject.AddComponent<EventTrigger>(), EventTriggerType.PointerExit, EndSynergyHover);
@@ -139,7 +139,7 @@ namespace PokeChess.Client.UI
                 synergyThresholdRows[i] = UiPrefab.Get<UnityEngine.UI.Image>(synergyTooltip, $"Threshold_{i}");
             synergyMemberLabel = UiPrefab.Get<UnityEngine.UI.Text>(synergyTooltip, "Members");
 
-            synergyTargetPanel = UiPrefab.Instantiate("SynergyTargetPanel", canvasRect, itemFont);
+            synergyTargetPanel = UiPrefab.Instantiate("SynergyTargetPanel", MatchLayer(MatchUiLayer.Popup), itemFont);
             synergyTargetTitle = UiPrefab.Get<UnityEngine.UI.Text>(synergyTargetPanel, "Header/Title");
             synergySourcePortrait = UiPrefab.Get<UnityEngine.UI.Image>(synergyTargetPanel, "SourcePortrait");
             synergyTargetSource = UiPrefab.Get<UnityEngine.UI.Text>(synergyTargetPanel, "Source");

@@ -139,8 +139,7 @@ namespace PokeChess.Client.UI
                 new Color(.06f, .11f, .22f, .98f));
             var tooltip = backdrop.rectTransform;
             var tooltipCanvas = tooltip.gameObject.AddComponent<Canvas>();
-            tooltipCanvas.overrideSorting = true;
-            tooltipCanvas.sortingOrder = canvasRect.GetComponent<Canvas>().sortingOrder + 1;
+            ConfigureMatchSorting(tooltipCanvas, MatchUiLayer.Tooltip);
             var label = Label("Bonuses", tooltip, text, 13, new Vector2(198, 95), Vector2.zero);
             label.font = itemFont;
             tooltip.gameObject.SetActive(false);

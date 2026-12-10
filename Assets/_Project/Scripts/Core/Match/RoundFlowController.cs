@@ -81,7 +81,7 @@ namespace PokeChess.Core.Match
                 Execute(() =>
                 {
                     Match.Draft.Advance(elapsedSeconds);
-                    return !Match.Draft.Complete || runtime.NextRound(Match.RoundNumber);
+                    return !Match.Draft.ReadyToLeave || runtime.NextRound(Match.RoundNumber);
                 });
                 return;
             }

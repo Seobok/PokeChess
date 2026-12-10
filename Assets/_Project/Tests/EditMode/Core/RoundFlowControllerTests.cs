@@ -69,6 +69,9 @@ namespace PokeChess.Core.Tests
             Assert.That(match.GetPlayer(first).ItemInventory.Count, Is.EqualTo(1));
             match.Pool.AssertConservation(match);
             runtime.Advance(0);
+            Assert.That(match.Phase, Is.EqualTo(MatchPhase.SharedDraft));
+            Assert.That(host.PublicSnapshot().sharedDraft.cards[0].pickedBy, Is.EqualTo(first));
+            runtime.Advance(1);
             Assert.That(match.RoundNumber, Is.EqualTo(7));
             Assert.That(One.Gold, Is.EqualTo(gold));
             Assert.That(One.LastEconomyRound, Is.EqualTo(5));

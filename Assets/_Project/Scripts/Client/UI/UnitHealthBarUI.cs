@@ -87,7 +87,8 @@ namespace PokeChess.Client.UI
             RenderUnitRank(unit, rank, evolutionStage);
         }
 
-        private void RenderEquippedItemIcon(Transform unit, IEnumerable<string> items, bool visible = true)
+        private void RenderEquippedItemIcon(Transform unit, IEnumerable<string> items, bool visible = true,
+            float? barHeight = null, bool usesDefinitionIds = false)
         {
             var row = unit.Find("EquippedItems") as RectTransform;
             int count = 0;
@@ -105,7 +106,7 @@ namespace PokeChess.Client.UI
                         icon = UnitHudImage("Item", frame.transform, new Vector2(12, 12), Vector2.zero, null);
                         icon.preserveAspect = true;
                     }
-                    string definition = ItemCatalog.DefinitionId(item);
+                    string definition = usesDefinitionIds ? item : ItemCatalog.DefinitionId(item);
                     icon.sprite = itemIcons?.Get(definition);
                     icon.enabled = icon.sprite != null;
                     var fallback = frame.transform.Find("Fallback")?.GetComponent<UnityEngine.UI.Text>();
@@ -126,7 +127,7 @@ namespace PokeChess.Client.UI
             for (int i = count; i < row.childCount; i++) row.GetChild(i).gameObject.SetActive(false);
             row.gameObject.SetActive(count > 0);
             if (count == 0) return;
-            row.anchoredPosition = EquippedItemPosition(UnitBarHeight(unit));
+            row.anchoredPosition = EquippedItemPosition(barHeight ?? UnitBarHeight(unit));
             row.SetAsLastSibling();
         }
 

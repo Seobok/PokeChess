@@ -31,7 +31,7 @@ namespace PokeChess.Client.UI
             earthPreparation.SetDraggedRock(slot, true, true);
             if (earthRockGhost == null)
             {
-                earthRockGhost = EarthVisuals.Create(canvasRect, "DragGhost");
+                earthRockGhost = EarthVisuals.Create(MatchLayer(MatchUiLayer.Drag), "DragGhost");
                 earthRockGhost.rectTransform.pivot = EarthVisuals.RockPivot;
             }
             earthRockGhost.sprite=art.idle[0];earthRockGhost.enabled=true;

@@ -72,7 +72,7 @@ namespace PokeChess.Client.UI
         {
             perksToggle = ActionButton("전술 특전", new Vector2(110, 28), new Vector2(360, 285), () => perksExpanded = !perksExpanded);
             StylePerkButton(perksToggle);
-            perksShade = Rect("TacticalPerkBackdrop", canvasRect, Vector2.zero, Vector2.zero);
+            perksShade = Rect("TacticalPerkBackdrop", MatchLayer(MatchUiLayer.Modal), Vector2.zero, Vector2.zero);
             perksShade.anchorMin = Vector2.zero; perksShade.anchorMax = Vector2.one;
             perksShade.offsetMin = perksShade.offsetMax = Vector2.zero;
             var shade = perksShade.gameObject.AddComponent<UnityEngine.UI.Image>();
@@ -80,6 +80,7 @@ namespace PokeChess.Client.UI
             shade.raycastTarget = true;
 
             perksPanel = Panel("TacticalPerks", new Vector2(924, 408), Vector2.zero);
+            perksPanel.SetParent(MatchLayer(MatchUiLayer.Modal), false);
             var frame = perksPanel.GetComponent<UnityEngine.UI.Image>();
             frame.sprite = ShopSprite("EconomyFrame"); frame.color = Color.white;
             frame.type = UnityEngine.UI.Image.Type.Sliced; frame.pixelsPerUnitMultiplier = 1.8f;

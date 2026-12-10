@@ -43,7 +43,7 @@ namespace PokeChess.Client.UI
             BindSynergyHud();
             BuildSynergyStackPanel();
             venomHud = new VenomHud(canvasRect, venomStack, itemFont);
-            synergySettings = UiPrefab.Instantiate("SynergySettings", canvasRect);
+            synergySettings = UiPrefab.Instantiate("SynergySettings", MatchLayer(MatchUiLayer.Popup));
             UiPrefab.Bind(synergySettings, "바위 1 위치 변경", () => ConfigureSynergyChoice(1, 0));
             UiPrefab.Bind(synergySettings, "바위 2 위치 변경", () => ConfigureSynergyChoice(1, 1));
             adversityChoices = new[]
