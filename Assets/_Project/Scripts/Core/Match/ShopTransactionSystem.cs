@@ -115,8 +115,11 @@ namespace PokeChess.Core.Match
         {
             var checkout=PrepareBuy(match,playerId,slotIndex,expectedRevision);var player=checkout.Player;
             RankUpSystem.Commit(match,player,checkout.Plan,checkout.Holdings);
-            player.SetProgress(player.Gold-checkout.Price,player.XP,player.Level);
+            int refund = player.Perks.PlannedRefund ? 2 : 0;
+            player.SetProgress(player.Gold - checkout.Price + refund, player.XP, player.Level);
+            player.Perks.PlannedRefund = false;
             player.Shop.ClearSlots(checkout.Slots,checkout.ShopRevision);match.CommitUnitSequence(checkout.Sequence);
+            player.Perks.PlannedRefundGoldGranted += refund;
             return new PurchaseResult(checkout.Plan.PurchaseSurvivor,checkout.Plan.Events,checkout.Plan.PendingPreparationMerge,checkout.Slots);
         }
         public int SalePrice(UnitInstance unit)

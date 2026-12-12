@@ -79,7 +79,12 @@ namespace PokeChess.Core.Match
             // Keep the owned instance, rank, placement, items and pool ledger intact.
             foreach (var evolved in player.CommitEvolution(unit, target, root, stage, cost))
             {
-                if (player.Perks.Has(TacticalPerks.Evolution)) player.Perks.Evolved.Add(evolved.InstanceId);
+                if (player.Perks.Has(TacticalPerks.Evolution) &&
+                    (player.Perks.EvolutionBattles.ContainsKey(evolved.InstanceId) || player.Perks.EvolutionBattles.Count < 3))
+                {
+                    player.Perks.Evolved.Add(evolved.InstanceId);
+                    player.Perks.EvolutionBattles[evolved.InstanceId] = 2;
+                }
                 match.RefreshCombatUnit(evolved);
             }
             return unit;

@@ -183,7 +183,7 @@ namespace PokeChess.Core.Match
             if(TryFinishMatch(expectedRound))return false;
             foreach (var player in Survivors)
                 if (player.Perks.Offers.Count > 0)
-                    TacticalPerks.Choose(Match, player.PlayerId, player.Perks.Offers[0], player.Perks.Revision);
+                    TacticalPerks.Choose(Match, player.PlayerId, player.Perks.Offers.First(id => TacticalPerks.Get(id).RequiredTrait == null), player.Perks.Revision);
             Match.Draft?.ResolvePending(sell: true);
             if(IsWildRound)return StartWildCombat(expectedRound);
             var plan=PreparePairings(expectedRound);
@@ -227,7 +227,11 @@ namespace PokeChess.Core.Match
                 foreach (var id in pair.ParticipantIds)
                 {
                     var player = Match.GetPlayer(id);
-                    player.Perks.EmptyInventoryRound = player.ItemInventory.Count == 0 ? expectedRound : 0;
+                    player.Perks.EmptyInventoryRound = !player.ItemInventory.Any(item => ItemCatalog.DefinitionId(item) != null) ? expectedRound : 0;
+                    player.Perks.EquippedRound = (battle?.Units.Any(u => u.OwnerPlayerId == id && u.IsOriginalCombatUnit &&
+                        u.ItemInstanceIds.Any(TacticalPerks.IsCompletedEquipment)) ?? false) ? expectedRound : 0;
+                    if (battle != null && player.Perks.ComebackPending && SynergyPreparation.Count(player,catalog)
+                        .Any(c => c.TraitId == SynergyTraits.Adversity && c.Tier > 0)) player.Perks.ComebackGrants++;
                 }
                 var pairBattle=new LocalPairBattle(pair,battle,emptyResult,shadowSnapshot,one.Length,twoCount,skills,statuses);
                 pairBattle.OneSynergies=battle?.Synergies.TeamCounts(1)??SynergyPreparation.CountUnits(one,catalog);
@@ -236,7 +240,13 @@ namespace PokeChess.Core.Match
             }
             foreach (var player in players)
             {
-                player.Perks.Evolved.Clear(); player.Perks.ComebackPending = false;
+                foreach (var id in player.Perks.Evolved.ToArray())
+                {
+                    if (!player.Perks.EvolutionBattles.TryGetValue(id, out int remaining) || remaining <= 1)
+                        player.Perks.Evolved.Remove(id);
+                    if (remaining > 0) player.Perks.EvolutionBattles[id] = remaining - 1;
+                }
+                player.Perks.ComebackPending = false;
                 if(deployments[player.PlayerId].Count>0)player.ApplyPlacements(deployments[player.PlayerId]);
             }
             Match.TransitionTo(MatchPhase.Combat);Match.CombatPairs=battles=nextBattles.AsReadOnly();LastResult=null;

@@ -17,6 +17,7 @@ namespace PokeChess.Client.UI
         private string synergyHovered;
         private int synergyRockChoice;
         private RectTransform synergyStacks, venomStack, adversityStack, mysticStack, stormStack, stormBattleHud;
+        private RectTransform comebackStack;
         private RectTransform torrentStack, torrentWater;
         private UnityEngine.UI.Text torrentTideLabel;
         private UnityEngine.UI.Text stormPreparationLabel;
@@ -73,6 +74,11 @@ namespace PokeChess.Client.UI
             venomStack = BuildSynergyStackRow("Venom", out venomStackTitle);
             venomStackResearch = ItemLabel("Research", venomStack, "", 11, new Vector2(83, 17), new Vector2(0, -9));
             adversityStack = BuildSynergyStackRow("Adversity", out adversityStackTitle);
+            comebackStack = BuildSynergyStackRow("ComebackPending", out var comebackTitle);
+            comebackStack.sizeDelta = new Vector2(134, 28);
+            comebackTitle.rectTransform.anchoredPosition = Vector2.zero;
+            comebackTitle.color = new Color32(255, 211, 145, 255);
+            comebackTitle.text = "역경 · 다음 PvP 발동 대기";
             mysticStack = BuildSynergyStackRow("Mystic", out mysticStackTitle);
             stormStack = BuildSynergyStackRow("Storm", out var stormTitle);
             stormTitle.gameObject.SetActive(false);
@@ -115,10 +121,14 @@ namespace PokeChess.Client.UI
             int resolve, int equipment, int emblem, int mysticTier, int mysticBattles, bool freeReroll, bool storm = false, bool stormCombat = false, int torrentTier = 0, double torrentTick = 0, int torrentRate = 30)
         {
             bool mystic = mysticTier > 0 || freeReroll;
+            bool comeback = adversity && (IsOnlineMatch
+                ? onlineService.LocalMatchState?.perks?.comebackPending == true
+                : Player.Perks.ComebackPending);
             synergyStacks.gameObject.SetActive(venom || adversity || mystic || storm || torrentTier > 0);
             float offset = 0;
             SetStackRow(venomStack, venom, ref offset);
             SetStackRow(adversityStack, adversity, ref offset);
+            SetStackRow(comebackStack, comeback, ref offset);
             SetStackRow(mysticStack, mystic, ref offset);
             SetStackRow(stormStack, storm, ref offset);
             SetStackRow(torrentStack, torrentTier > 0, ref offset);

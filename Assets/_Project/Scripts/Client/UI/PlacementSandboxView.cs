@@ -14,7 +14,7 @@ namespace PokeChess.Client.UI
     {
         // Board content starts on PlacementCanvas. Higher roles sort independently,
         // so raising a sibling within one role cannot cover a higher role.
-        private enum MatchUiLayer { Hud = 10, Popup = 20, Tooltip = 30, Drag = 40, Modal = 50 }
+        private enum MatchUiLayer { Hud = 10, BenchRank = 15, Popup = 20, Tooltip = 30, Drag = 40, Modal = 50 }
         private readonly Dictionary<MatchUiLayer, RectTransform> matchUiLayers = new();
 
         private void ConfigureMatchSorting(Canvas canvas, MatchUiLayer layer)

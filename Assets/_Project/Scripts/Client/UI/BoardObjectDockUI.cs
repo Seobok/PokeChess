@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using PokeChess.Core.Match;
 using PokeChess.Core.Pokemon;
 using UnityEngine;
@@ -9,7 +10,7 @@ namespace PokeChess.Client.UI
 
     public sealed partial class PlacementSandboxView
     {
-        private RectTransform boardObjectDock, boardObjectTooltip;
+        private RectTransform boardObjectTooltip;
         private UnityEngine.UI.Text boardObjectTooltipText;
         private readonly UnityEngine.UI.Button[] boardObjectButtons=new UnityEngine.UI.Button[3];
         private readonly PlacementHexGraphic[] boardObjectEdges=new PlacementHexGraphic[3];
@@ -34,13 +35,12 @@ namespace PokeChess.Client.UI
 
         private void BuildBoardObjectDock()
         {
-            boardObjectDock=Rect("BoardObjectDock",MatchLayer(MatchUiLayer.Hud),Vector2.zero,Vector2.zero);
             var order=new[]{BoardObjectWindow.Synergies,BoardObjectWindow.TacticalPerks,BoardObjectWindow.Inventory};
             for(int row=0;row<order.Length;row++)
             {
                 var window=order[row];int index=(int)window;
                 var position=TablePoint(new BoardPosition(0,3-row))-new Vector2(72,0);
-                var rect=Rect(window+"Object",boardObjectDock,BoardCellSize,position);
+                var rect=Rect(window+"Object",canvasRect,BoardCellSize,position);
                 var shadow=Rect("Shadow",rect,BoardCellSize,new Vector2(0,-3)).gameObject.AddComponent<PlacementHexGraphic>();
                 shadow.color=new Color(0,0,0,.4f);shadow.raycastTarget=false;
                 var edge=boardObjectEdges[index]=rect.gameObject.AddComponent<PlacementHexGraphic>();
@@ -94,24 +94,38 @@ namespace PokeChess.Client.UI
         }
 
         private void ResetBoardObjectWindows()
-        { inventoryWindowOpen=synergyWindowOpen=true;perksExpanded=false;hoveredBoardObject=-1; }
+        { inventoryWindowOpen=synergyWindowOpen=true;perksExpanded=false;hoveredBoardObject=-1;ResetPerkCelebration(); }
+
+        private IEnumerable<RectTransform> BoardObjectDepth(Transform parent)
+        {
+            if (!BoardObjectWindowsAllowed) yield break;
+            foreach (var button in boardObjectButtons)
+            {
+                if (button == null) continue;
+                var rect = (RectTransform)button.transform;
+                if (rect.parent != parent) rect.SetParent(parent, false);
+                rect.gameObject.SetActive(true);
+                yield return rect;
+            }
+        }
 
         private void UpdateBoardObjectDock()
         {
-            if(boardObjectDock==null)return;
+            if(boardObjectTooltip==null)return;
             bool visible=BoardObjectWindowsAllowed;
-            boardObjectDock.gameObject.SetActive(visible);
+            foreach(var button in boardObjectButtons)
+            {
+                if (visible && !combatRoot.gameObject.activeSelf && button.transform.parent != canvasRect)
+                    button.transform.SetParent(canvasRect, false);
+                button.gameObject.SetActive(visible);
+            }
             itemInventoryPanel.gameObject.SetActive(visible&&inventoryWindowOpen);
             synergyRoot.gameObject.SetActive(visible&&synergyWindowOpen);
-            boardPerkPendingBadge.gameObject.SetActive(visible&&displayedPerks?.offers!=null&&displayedPerks.offers.Length>0);
+            boardPerkPendingBadge.gameObject.SetActive(visible && (PerkCelebrationPlaying || (displayedPerks != null && ((displayedPerks.offers?.Length ?? 0) > 0 || displayedPerks.componentChoices > 0))));
             if(!visible)
             {
                 boardObjectTooltip.gameObject.SetActive(false);
                 return;
-            }
-            if(!perksExpanded)
-            {
-                boardObjectDock.SetAsLastSibling();
             }
             for(int i=0;i<boardObjectButtons.Length;i++)
             {

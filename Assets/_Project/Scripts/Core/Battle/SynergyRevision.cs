@@ -115,6 +115,7 @@ namespace PokeChess.Core.Battle
                 Deal(u,target,value);previous=target;value*=rules.Origins.StormChainRatio;
                 target=Enemies(u).Where(e=>!visited.Contains(e.UnitInstanceId)).OrderBy(e=>HexCoordinates.Distance(previous.Position,e.Position)).ThenBy(e=>e.UnitInstanceId,StringComparer.Ordinal).FirstOrDefault();
             }
+            battle.Tactics.OnStorm(u);
             if(tier<4)return;
             int energy=StormEnergy(u.TeamId)+1;
             if(tier>=6&&energy>=4) {

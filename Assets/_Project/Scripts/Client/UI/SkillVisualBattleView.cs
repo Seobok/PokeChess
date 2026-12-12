@@ -51,6 +51,7 @@ namespace PokeChess.Client.UI
         private readonly List<Visual> visuals=new List<Visual>();
         private int rate=30;
         private float pixelScale=1.5f;
+        private readonly TacticalPerkCombatEffects perkEffects = new TacticalPerkCombatEffects();
         private const float SkillEffectSizeMultiplier = 1.5f;
         internal (float amount, float alpha) NatureHealHighlight(string unit) => nature.HealHighlight(unit, lastTick, rate);
         internal (float amount, float alpha) TorrentManaHighlight(string unit) => torrent.ManaHighlight(unit, lastTick, rate);
@@ -129,6 +130,9 @@ namespace PokeChess.Client.UI
         private void CaptureLocal(BattleState battle)
         {
             if(localRuntime==null||point==null)return;
+            foreach (var perk in battle.Tactics.ActivationsThisTick)
+                perkEffects.Signal(transform, perk.Kind, perk.SourceId, perk.TargetId, perk.Tick,
+                    point(perk.Source.Column, perk.Source.Row), point(perk.Target.Column, perk.Target.Row), perk.Value, perk.Target.Row);
             earthTiles=battle.Synergies.RockTiles(1).Select(p=>(1,p.Column,p.Row)).Concat(battle.Synergies.RockTiles(2).Select(p=>(2,p.Column,p.Row))).ToArray();
             earthComplete=battle.Result!=BattleResult.InProgress;
             foreach (var e in battle.Synergies.EventsThisTick)
@@ -265,6 +269,10 @@ namespace PokeChess.Client.UI
         public void PlaybackEvent(CombatEventView e,CombatFrame frame,Func<int,int,Vector2> project,float scale=1.5f)
         {
             Context(frame.battleId);point=project;pixelScale=scale;rate=frame.tickRate;
+            if (e.kind == "TacticalPerk" && e.synergyCell != null && e.synergyDestination != null)
+                perkEffects.Signal(transform, e.detail, e.source, e.target, e.tick,
+                    point(e.synergyCell.column, e.synergyCell.row),
+                    point(e.synergyDestination.column, e.synergyDestination.row), e.value, e.synergyDestination.row);
             if (e.kind == "SynergyTile" && e.synergyCell != null && e.detail?.StartsWith("passenger:", StringComparison.Ordinal) == true)
             {
                 var destination = e.synergyDestination ?? e.synergyCell;
@@ -495,6 +503,7 @@ namespace PokeChess.Client.UI
         private void Render(double tick)
         {
             lastTick=tick;
+            perkEffects.Render(tick, rate);
             flame.Render(transform,flameTiles,point,tick,rate);
             torrent.Render(transform,units,point,tick,rate);
             earth.Render(transform,units,earthTiles,earthComplete,tick,rate,point);
@@ -753,6 +762,7 @@ namespace PokeChess.Client.UI
         }
         private void ResetVisuals()
         {
+            perkEffects.Clear();
             foreach(var bolt in bolts.ToArray())RemoveBolt(bolt);
             foreach(var actor in GetComponentsInChildren<PokemonSpriteView>()){actor.SetSkillLungeOffset(Vector2.zero);actor.SetSkillHidden(false);actor.SetSkillScale(1);}
             lunges.Clear();

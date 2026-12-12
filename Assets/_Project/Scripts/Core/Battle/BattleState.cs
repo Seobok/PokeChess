@@ -41,6 +41,7 @@ namespace PokeChess.Core.Battle
         public int EvolutionStage { get; private set; }
         public PokemonStats Stats { get; private set; }
         private PokemonStats baseStats;
+        internal float BaseMaxEnergy => baseStats.MaxEnergy;
         internal float BaseAttack => baseStats.Attack;
         private bool canEvolve;
         private float maxHpMultiplier = 1;

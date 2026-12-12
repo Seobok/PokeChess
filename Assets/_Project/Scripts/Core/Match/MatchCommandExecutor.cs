@@ -66,6 +66,10 @@ namespace PokeChess.Core.Match
         }
         public MatchCommandResult PreviewBuy(int slot,long revision) => Run(()=>new MatchCommandResult("Available.",preview:trades.PreviewBuy(match,playerId,slot,revision)));
         public MatchCommandResult Buy(int slot,long revision) => Run(()=>new MatchCommandResult("Purchase accepted.",purchase:trades.BuyWithRankUp(match,playerId,slot,revision)));
+        public MatchCommandResult ChooseTacticalComponent(string id, long revision) => Run(() => {
+            TacticalPerks.ChooseComponent(match,playerId,id,revision);return new MatchCommandResult("보급 재료 수령 완료"); });
+        public MatchCommandResult ReplaceTacticalOffer(string id, long revision) => Run(() => {
+            TacticalPerks.ReplaceOffer(match,playerId,id,revision);return new MatchCommandResult("특전 후보 교체 완료"); });
         public MatchCommandResult ChooseTacticalPerk(string id, long revision) => Run(() => {
             TacticalPerks.Choose(match,playerId,id,revision);return new MatchCommandResult(TacticalPerks.Get(id).Name+" 선택 완료"); });
         public MatchCommandResult RefitTacticalItem(string id, long revision) => Run(() => {

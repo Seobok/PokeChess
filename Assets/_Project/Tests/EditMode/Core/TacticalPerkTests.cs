@@ -84,6 +84,32 @@ namespace PokeChess.Core.Tests
         public void InvalidExtraSelectionTimeIsRejected(double value) =>
             Assert.Throws<ArgumentOutOfRangeException>(()=>new RoundFlowRules(tacticalPerkExtraSeconds:value));
 
+        [Test] public void TierScheduleAndReplacementAreSharedAndConstrained()
+        {
+            var schedules = Enumerable.Range(1, 128).Select(seed =>
+                new[] { 4, 10, 16 }.Select(round => TacticalPerks.TierForRound((ulong)seed, round)).ToArray()).ToArray();
+            Assert.That(schedules.All(s => s.Distinct().Count() == 3), Is.True);
+            Assert.That(schedules.Select(s => string.Join(",", s)).Distinct().Count(), Is.EqualTo(6));
+            foreach (var group in TacticalPerks.All.GroupBy(p => p.Tier))
+            {
+                Assert.That(group.Count(), Is.EqualTo(10));
+                Assert.That(group.Count(p => p.RequiredTrait != null), Is.EqualTo(2));
+            }
+            var fixture = Match();
+            foreach (var player in fixture.match.Players) TacticalPerks.Prepare(fixture.match, player, fixture.catalog);
+            var state = fixture.match.GetPlayer("p1").Perks;
+            var old = state.Offers[0];
+            var tier = TacticalPerks.Get(old).Tier;
+            Assert.That(state.Offers.All(id => TacticalPerks.Get(id).RequiredTrait == null), Is.True);
+            Assert.That(state.ReplacementPool.Count(id => TacticalPerks.Get(id).RequiredTrait != null), Is.EqualTo(2));
+            TacticalPerks.ReplaceOffer(fixture.match, "p1", old, state.Revision);
+            Assert.That(state.Offers, Does.Not.Contain(old));
+            Assert.That(state.Offers.All(id => TacticalPerks.Get(id).Tier == tier), Is.True);
+            Assert.That(fixture.match.GetPlayer("p2").Perks.Offers.All(id => TacticalPerks.Get(id).Tier == tier), Is.True);
+            Assert.Throws<InvalidOperationException>(() =>
+                TacticalPerks.ReplaceOffer(fixture.match, "p1", state.Offers[0], state.Revision));
+        }
+
         [Test] public void OffersAreDeterministicUniqueFilteredAndRetrySafe()
         {
             var f=Match();var other=Match();var p=f.match.GetPlayer("p1");
@@ -100,9 +126,9 @@ namespace PokeChess.Core.Tests
         [Test] public void PartnersBuffOnlyIsolatedPairsAndExilesOnlyLonelyUnits()
         {
             var b=Battle(new[]{TacticalPerks.Partners,TacticalPerks.Exiles},new[]{new BoardPosition(0,0),new BoardPosition(1,0),new BoardPosition(5,2)});
-            Assert.That(U(b).EffectiveStats.AttackSpeed,Is.EqualTo(1.1).Within(.001));
-            Assert.That(U(b).EffectiveStats.Armor,Is.EqualTo(10));Assert.That(U(b).CurrentShield,Is.Zero);
-            Assert.That(U(b,"u2").CurrentShield,Is.EqualTo(150));
+            Assert.That(U(b).EffectiveStats.AttackSpeed,Is.EqualTo(1.08).Within(.001));
+            Assert.That(U(b).EffectiveStats.Armor,Is.EqualTo(8));Assert.That(U(b).CurrentShield,Is.Zero);
+            Assert.That(U(b,"u2").CurrentShield,Is.EqualTo(120));
             var crowded=Battle(new[]{TacticalPerks.Partners},new[]{new BoardPosition(0,0),new BoardPosition(1,0),new BoardPosition(2,0)});
             Assert.That(U(crowded).EffectiveStats.Armor,Is.Zero);
         }
@@ -110,15 +136,15 @@ namespace PokeChess.Core.Tests
         {
             int row=team==1?0:7;
             var b=Battle(new[]{TacticalPerks.Backup},Enumerable.Range(0,4).Select(i=>new BoardPosition(i,row)).ToArray(),team:team);
-            Assert.That(U(b).EffectiveStats.AttackSpeed,Is.EqualTo(1.1).Within(.001));
+            Assert.That(U(b).EffectiveStats.AttackSpeed,Is.EqualTo(1.08).Within(.001));
         }
         [Test] public void RegularAndCelebrationRerollsDoNotConsumeMysticOrGold()
         {
             var f=Match();Choose(f.match,TacticalPerks.Regular);Choose(f.match,TacticalPerks.Celebration);var p=f.match.GetPlayer("p1");
             p.Synergy.FreeRerollRound=4;int gold=p.Gold;new ShopSystem().Reroll(f.match,"p1");
             Assert.That(p.Gold,Is.EqualTo(gold));Assert.That(p.Synergy.FreeRerollRound,Is.EqualTo(4));
-            new LevelSystem().GrantXP(p,500);Assert.That(p.Perks.CelebrationGranted,Is.EqualTo(8));Assert.That(p.Perks.StoredRerolls,Is.EqualTo(8));
-            new ShopSystem().Reroll(f.match,"p1");Assert.That(p.Perks.StoredRerolls,Is.EqualTo(7));Assert.That(p.Synergy.FreeRerollRound,Is.EqualTo(4));
+            new LevelSystem().GrantXP(p,500);Assert.That(p.Perks.CelebrationGranted,Is.EqualTo(3));Assert.That(p.Perks.StoredRerolls,Is.EqualTo(4));
+            new ShopSystem().Reroll(f.match,"p1");Assert.That(p.Perks.StoredRerolls,Is.EqualTo(3));Assert.That(p.Synergy.FreeRerollRound,Is.EqualTo(4));
         }
         [Test] public void RefitChangesOnlyEligibleInventoryOncePerPreparationAndChecksRevision()
         {
@@ -133,13 +159,13 @@ namespace PokeChess.Core.Tests
         [Test] public void EvolutionMomentAddsManaAndTimedShieldOnlyToMarkedIndividuals()
         {
             var b=Battle(new[]{TacticalPerks.Evolution},new[]{new BoardPosition(0,0),new BoardPosition(3,0)},evolved:new[]{"u0"});
-            Assert.That(U(b).CurrentEnergy,Is.EqualTo(15));Assert.That(U(b).CurrentShield,Is.EqualTo(100));Assert.That(U(b,"u1").CurrentShield,Is.Zero);
-            b.CurrentTick=180;Assert.That(U(b).CurrentShield,Is.Zero);
+            Assert.That(U(b).CurrentEnergy,Is.EqualTo(15));Assert.That(U(b).CurrentShield,Is.EqualTo(120));Assert.That(U(b,"u1").CurrentShield,Is.Zero);
+            b.CurrentTick=240;Assert.That(U(b).CurrentShield,Is.Zero);
         }
         [Test] public void PatienceBuffEndsOnEvolutionWithoutCompoundingOnSecondEvolution()
         {
             var b=Battle(new[]{TacticalPerks.Patience},new[]{new BoardPosition(0,0)},new[]{"bulbasaur"});var u=U(b);
-            Assert.That(u.Stats.MaxHP,Is.EqualTo(1150).Within(.01));Assert.That(u.EffectiveStats.Attack,Is.EqualTo(110).Within(.01));
+            Assert.That(u.Stats.MaxHP,Is.EqualTo(1180).Within(.01));Assert.That(u.EffectiveStats.Attack,Is.EqualTo(112).Within(.01));
             b.Tactics.OnEvolution(u);u.PersistentUnit.ApplyEvolution("ivysaur",1);u.ApplyEvolution(b.Catalog.Get("ivysaur"));
             Assert.That(u.Stats.MaxHP,Is.EqualTo(1000).Within(.01));Assert.That(u.EffectiveStats.Attack,Is.EqualTo(100));
             b.Tactics.OnEvolution(u);Assert.That(u.Stats.MaxHP,Is.EqualTo(1000).Within(.01));
@@ -149,7 +175,7 @@ namespace PokeChess.Core.Tests
             var b=Battle(new[]{TacticalPerks.Shelter},new[]{new BoardPosition(0,0),new BoardPosition(2,0)},new[]{"bulbasaur","a"});
             var u=b.Units.First(x=>x.TeamId==1&&b.Synergies.RockTiles(1).Any(p=>HexCoordinates.Distance(p,x.Position)==1));
             b.CurrentTick=181;b.Shields.BeginTick();u.SetVitals(350,0);b.Tactics.Advance();
-            Assert.That(u.CurrentShield,Is.EqualTo(120));b.CurrentTick+=121;b.Shields.BeginTick();b.Tactics.Advance();Assert.That(u.CurrentShield,Is.Zero);
+            Assert.That(u.CurrentShield,Is.EqualTo(100));b.CurrentTick+=121;b.Shields.BeginTick();b.Tactics.Advance();Assert.That(u.CurrentShield,Is.Zero);
         }
         [Test] public void ResearchCountsUniqueOriginalEnemiesNotRepeatedApplicationsOrSummons()
         {
@@ -161,7 +187,7 @@ namespace PokeChess.Core.Tests
         {
             var pos=new[]{new BoardPosition(0,0),new BoardPosition(3,0)};
             var b=Battle(new[]{TacticalPerks.Comeback},pos,new[]{"d","e"},comeback:true);
-            Assert.That(U(b).CurrentShield,Is.EqualTo(120));
+            Assert.That(U(b).CurrentShield,Is.EqualTo(160));
             var inactive=Battle(new[]{TacticalPerks.Comeback},pos,comeback:true);Assert.That(U(inactive).CurrentShield,Is.Zero);
         }
         [Test] public void HostChoiceIsIdempotentAndOwnerOffersArePrivate()
@@ -181,9 +207,15 @@ namespace PokeChess.Core.Tests
             p.Perks.EmptyInventoryRound=4;
             p.Synergy.LastAdversitySettlement=new AdversitySettlement{round=4,resolveDelta=-3,gold=3};
             var entries=new[]{new BattleUnitSetup(f.catalog.CreateUnit("source","b","p1",UnitRank.One,0,UnitPlacement.Unplaced),1,new BoardPosition(0,0))}
+                .Concat(new[] {
+                    new BattleUnitSetup(f.catalog.CreateUnit("adversity1","d","p1",UnitRank.One,0,UnitPlacement.Unplaced),1,new BoardPosition(1,0)),
+                    new BattleUnitSetup(f.catalog.CreateUnit("adversity2","e","p1",UnitRank.One,0,UnitPlacement.Unplaced),1,new BoardPosition(2,0))
+                })
                 .Concat(Enumerable.Range(0,4).Select(i=>new BattleUnitSetup(f.catalog.CreateUnit("target"+i,"enemy","p2",UnitRank.One,0,UnitPlacement.Unplaced),2,new BoardPosition(i,7))));
             var b=BattleStateFactory.Create("settle-perks",4,12,30,f.catalog,entries);
             var pair=new LocalPairBattle(new RoundPairing("p1","p2"),b,BattleResult.Draw);
+            b.Synergies.Initialize();
+            pair.Surrender("p1");
             foreach(var enemy in b.Units.Where(u=>u.TeamId==2))b.Tactics.Contaminate(U(b,"source"),enemy);
             var progress=new LevelSystem().PreviewXP(p,2);
             TacticalPerks.Settle(p,pair,4);TacticalPerks.Settle(p,pair,4);
@@ -221,7 +253,7 @@ namespace PokeChess.Core.Tests
         {
             var b=Battle(new[]{TacticalPerks.Partners},new[]{new BoardPosition(0,0),new BoardPosition(1,0)},new[]{"lapras","plain0"});
             Assert.That(U(b,"u1").IsEmbarked,Is.True);
-            Assert.That(U(b).EffectiveStats.Armor,Is.EqualTo(10));
+            Assert.That(U(b).EffectiveStats.Armor,Is.EqualTo(8));
         }
         [Test] public void ThreePlayerMatchAutoSelectsAllThreePerksAndPreservesSharedPool()
         {

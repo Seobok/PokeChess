@@ -101,7 +101,8 @@ namespace PokeChess.Client.UI
                 label.color=unit.owner==onlineService.WatchingPlayerId?new Color(.6f,.9f,1):new Color(1,.65f,.6f);label.transform.SetAsLastSibling();
                 onlineEffects[unit.id].gameObject.SetActive(onlineEffectUntil.TryGetValue(unit.id,out var end)&&end>Time.unscaledTime);
             }
-            visuals.SortCombatDepth(combatTokens.Values.Select(label=>(RectTransform)label.transform.parent));
+            visuals.SortCombatDepth(combatTokens.Values.Select(label=>(RectTransform)label.transform.parent)
+                .Concat(BoardObjectDepth(combatRoot)));
             foreach(var shot in combatShots.Values)shot.gameObject.SetActive(false);
             foreach(var projectile in frame.projectiles){
                 if(!combatShots.TryGetValue(projectile.id,out var shot)){shot=Rect("Projectile_"+projectile.id,combatRoot,new Vector2(7,7),Vector2.zero);shot.gameObject.AddComponent<UnityEngine.UI.Image>().color=new Color(1,.8f,.15f);shot.GetComponent<UnityEngine.UI.Image>().raycastTarget=false;combatShots[projectile.id]=shot;}

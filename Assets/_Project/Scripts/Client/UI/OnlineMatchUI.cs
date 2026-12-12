@@ -170,7 +170,8 @@ namespace PokeChess.Client.UI
             RenderOnlineSynergies(pub);
             if (guardianPreviewBoard != null)
                 SkillVisualBattleView.SortBoardDepth(canvasRect,
-                    guardianPreviewBoard.Select(unit => tokens[unit.id]).Concat(earthPreparation.VisibleRocks).Concat(VisibleNatureGuardian()));
+                    guardianPreviewBoard.Select(unit => tokens[unit.id]).Concat(earthPreparation.VisibleRocks).Concat(VisibleNatureGuardian())
+                        .Concat(BoardObjectDepth(canvasRect)));
             RenderItemWildUI();
             RenderEvolutionUI();
             RenderUnitCryAudio();
@@ -211,7 +212,7 @@ namespace PokeChess.Client.UI
             }
             AnimateGuardianTiles();
             AnimateStormLinks();
-            foreach(var unit in observed?.bench ?? Array.Empty<PublicBenchUnit>()){ShowOnlineToken(unit.id,unit.definitionId,unit.rank,UnitPlacement.OnBench(unit.bench));RenderEquippedItemIcon(tokens[unit.id],unit.items);RenderPreparationVitals(tokens[unit.id],unit.definitionId,unit.rank,observed.id==owner.playerId);}
+            foreach(var unit in observed?.bench ?? Array.Empty<PublicBenchUnit>()){ShowOnlineToken(unit.id,unit.definitionId,unit.rank,UnitPlacement.OnBench(unit.bench));RenderEquippedItemIcon(tokens[unit.id],unit.items);RenderPreparationVitals(tokens[unit.id],unit.definitionId,unit.rank,observed.id==owner.playerId,onBench:true);}
         }
         private void ShowOnlineToken(string id,string definition,int rank,UnitPlacement placement)
         {

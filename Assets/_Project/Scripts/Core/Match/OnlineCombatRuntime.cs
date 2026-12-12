@@ -150,6 +150,15 @@ namespace PokeChess.Core.Match
             Action<string,string,string,string,float,float,float> add=(kind,source,target,detail,value,hp,shield)=>{
                 eventSequences.TryGetValue(pair,out var sequence);eventSequences[pair]=++sequence;
                 events.Add(new CombatEventView{sequence=sequence,tick=tick,kind=kind,source=source,target=target,detail=detail,value=value,hpAfter=hp,shieldAfter=shield});};
+            if (battle != null && (baseline || !lastTicks.TryGetValue(pair, out var perkTick) || perkTick != tick))
+                foreach (var perk in battle.Tactics.ActivationsThisTick)
+                {
+                    add("TacticalPerk", perk.SourceId, perk.TargetId, perk.Kind, perk.Value, 0, 0);
+                    var entry = events[events.Count - 1];
+                    entry.tick = perk.Tick;
+                    entry.synergyCell = Cell(perk.Source);
+                    entry.synergyDestination = Cell(perk.Target);
+                }
             if(baseline) {
                 add("BattleStarted",null,null,null,0,0,0);
                 if(battle!=null)foreach(var e in battle.Synergies.EventsThisTick)

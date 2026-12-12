@@ -5,7 +5,7 @@ using PokeChess.Core.Pokemon;
 
 namespace PokeChess.Core.Match
 {
-    public enum MatchCommandKind { Sync, Buy, Move, Sell, Reroll, Lock, BuyXP, Surrender, ChooseItem, EquipItem, Evolve = 11, ConfigureSynergy, CombineItems, PickSharedDraft, PingSharedDraft, ChooseTacticalPerk, RefitTacticalItem }
+    public enum MatchCommandKind { Sync, Buy, Move, Sell, Reroll, Lock, BuyXP, Surrender, ChooseItem, EquipItem, Evolve = 11, ConfigureSynergy, CombineItems, PickSharedDraft, PingSharedDraft, ChooseTacticalPerk, RefitTacticalItem, ReplaceTacticalOffer, ChooseTacticalComponent }
     [Serializable] public sealed class MatchCommand
     {
         public int protocol=1,round,slot,column,row,bench;
@@ -130,6 +130,8 @@ namespace PokeChess.Core.Match
                             case MatchCommandKind.PingSharedDraft:
                                 changed=rounds.PingSharedDraft(authenticatedPlayer,c.round,c.slot);
                                 code=changed?"None":"Unavailable";break;
+                            case MatchCommandKind.ChooseTacticalComponent:result=executor.ChooseTacticalComponent(c.itemId,c.itemRevision);break;
+                            case MatchCommandKind.ReplaceTacticalOffer:result=executor.ReplaceTacticalOffer(c.itemId,c.itemRevision);break;
                             case MatchCommandKind.ChooseTacticalPerk:result=executor.ChooseTacticalPerk(c.itemId,c.itemRevision);break;
                             case MatchCommandKind.RefitTacticalItem:result=executor.RefitTacticalItem(c.itemId,c.itemRevision);break;
                             case MatchCommandKind.ConfigureSynergy:result=executor.ConfigureSynergy(c.bench,c.unitId,c.itemId,c.slot,c.column,c.row);break;

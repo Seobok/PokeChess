@@ -127,13 +127,15 @@ namespace PokeChess.Client.UI
                 if(sprite.ShowIdle(Time.unscaledTimeAsDouble))
                 {
                     tokenLabels[unit.InstanceId].text="";
-                    RenderPreparationVitals(token,unit.DefinitionId,(int)unit.Rank,localViewedPlayerId=="p1");
+                    RenderPreparationVitals(token,unit.DefinitionId,(int)unit.Rank,localViewedPlayerId=="p1",
+                        onBench: unit.Placement.Kind==PlacementKind.Bench);
                 }
             }
             if(Match.Phase==MatchPhase.Preparation)
                 SkillVisualBattleView.SortBoardDepth(canvasRect,ViewedPlayer.Units
                     .Where(u=>u.Placement.Kind==PokeChess.Core.Pokemon.PlacementKind.Board&&tokens.ContainsKey(u.InstanceId))
-                    .Select(u=>tokens[u.InstanceId]).Concat(earthPreparation.VisibleRocks).Concat(VisibleNatureGuardian()));
+                    .Select(u=>tokens[u.InstanceId]).Concat(earthPreparation.VisibleRocks).Concat(VisibleNatureGuardian())
+                    .Concat(BoardObjectDepth(canvasRect)));
             for (int slot = 0; slot < Player.Shop.Slots.Count; slot++)
                 RenderShopPortrait(slot, Player.Shop.Slots[slot].DefinitionId);
         }

@@ -57,12 +57,20 @@ namespace PokeChess.Client.UI
             return Mathf.Ceil(Mathf.Max(UnitHealthHeight, (character?.StableOverheadHeight ?? 0) + clearance));
         }
 
-        private void RenderUnitRank(Transform unit, int rank, int evolutionStage, bool visible = true)
+        private void RenderUnitRank(Transform unit, int rank, int evolutionStage, bool visible = true, bool onBench = false)
         {
             LoadUnitOverheadSprites();
             var badge = unit.Find("RankIndicator")?.GetComponent<UnityEngine.UI.Image>() ??
                 UnitHudImage("RankIndicator", unit, new Vector2(19, 17), Vector2.zero, null);
             badge.sprite = unitRankSprites[Mathf.Clamp(rank, 1, 3) - 1];
+            badge.raycastTarget = false;
+            var badgeCanvas = badge.GetComponent<Canvas>();
+            if (onBench && badgeCanvas == null)
+            {
+                badgeCanvas = badge.gameObject.AddComponent<Canvas>();
+                ConfigureMatchSorting(badgeCanvas, MatchUiLayer.BenchRank);
+            }
+            else if (badgeCanvas != null) badgeCanvas.overrideSorting = onBench;
             badge.rectTransform.anchoredPosition = new Vector2(-38, UnitBarHeight(unit) - 3);
             badge.gameObject.SetActive(visible && rank > 0);
             if (!badge.gameObject.activeSelf) return;
@@ -71,20 +79,21 @@ namespace PokeChess.Client.UI
             badge.transform.SetAsLastSibling();
         }
 
-        private void RenderPreparationVitals(Transform unit, string definition, int rank, bool friendly)
+        private void RenderPreparationVitals(Transform unit, string definition, int rank, bool friendly, bool onBench = false)
         {
             var stats = RankRules.Default.Apply(catalog.Get(definition), (UnitRank)rank);
-            RenderPreparationVitals(unit, stats, rank, PokeChess.Content.GameContent.Stage(definition), friendly);
+            RenderPreparationVitals(unit, stats, rank, PokeChess.Content.GameContent.Stage(definition), friendly, onBench);
         }
 
-        private void RenderPreparationVitals(Transform unit, PokemonStats stats, int rank, int evolutionStage, bool friendly)
+        private void RenderPreparationVitals(Transform unit, PokemonStats stats, int rank, int evolutionStage, bool friendly,
+            bool onBench = false)
         {
             bool earth = earthPreviewTiles.Any(tile => EarthVisuals.Cells(tile, true).Any(cell =>
                 Vector2.SqrMagnitude(((RectTransform)unit).anchoredPosition - FindSlot(UnitPlacement.OnBoard(cell)).Rect.anchoredPosition) < 1));
             double maxHP = stats.MaxHP * (earth && earthPreviewTier >= 4 ? 1.10 : 1);
             RenderUnitHealthBar(unit, maxHP, maxHP, friendly, earth ? 160 : 0);
             RenderUnitEnergyBar(unit, stats.StartingEnergy, stats.MaxEnergy, true);
-            RenderUnitRank(unit, rank, evolutionStage);
+            RenderUnitRank(unit, rank, evolutionStage, onBench: onBench);
         }
 
         private void RenderEquippedItemIcon(Transform unit, IEnumerable<string> items, bool visible = true,

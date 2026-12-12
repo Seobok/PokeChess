@@ -106,6 +106,7 @@ namespace PokeChess.Core.Battle
                 battle.BeginSkillTick();
                 battle.SkillTimeline.BeginTick();
                 battle.Synergies.BeginTick();
+                battle.Tactics.BeginTick();
                 battle.StatusEffects.BeginTick();
                 battle.Energy.BeginTick();
                 battle.Items.BeginTick();
@@ -475,6 +476,7 @@ namespace PokeChess.Core.Battle
                 {
                     battle.Synergies.OnSkillCompleted(unit);
                     battle.Items.OnSkillCompleted(unit);
+                    battle.Tactics.OnSkillCompleted(unit);
                 }
                 var cast=runtime.SkillCast;
                 if(cast!=null&&!cast.Finished) {

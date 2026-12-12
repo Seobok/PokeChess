@@ -160,7 +160,10 @@ namespace PokeChess.Core.Tests
                 var first=panel.Find("PerkChoice0/CardFrame").GetComponent<TacticalPerkCardGraphic>();
                 var second=panel.Find("PerkChoice1/CardFrame").GetComponent<TacticalPerkCardGraphic>();
                 var badge=panel.Find("PerkChoice1/CategoryBadge").GetComponent<TacticalPerkCardGraphic>();
-                Assert.That(first.BorderColor,Is.EqualTo(second.BorderColor));
+                Assert.That(first.BorderColor,Is.Not.EqualTo(second.BorderColor));
+                Assert.That(panel.Find("PerkChoice0/Category").GetComponent<UnityEngine.UI.Text>().text,Is.EqualTo("브론즈"));
+                Assert.That(panel.Find("PerkChoice1/Category").GetComponent<UnityEngine.UI.Text>().text,Is.EqualTo("골드"));
+                Assert.That(panel.Find("PerkChoice2/Category").GetComponent<UnityEngine.UI.Text>().text,Is.EqualTo("실버"));
                 var style=new TacticalPerkCardStyle {BorderColor=new Color(.75f,.55f,.2f),BadgeColor=new Color(.2f,.45f,.35f),BadgeTextColor=Color.white};
                 view.SetTacticalPerkCardStyle(1,style);
                 Invoke(view,"UpdateTacticalPerksUI");
@@ -182,16 +185,28 @@ namespace PokeChess.Core.Tests
             try
             {
                 var view=root.AddComponent<PlacementSandboxView>();if(view.Match==null)Invoke(view,"Awake");
-                view.Player.Perks.SetOffers(view.Match.RoundNumber,new[]{TacticalPerks.Partners,TacticalPerks.Evolution,TacticalPerks.Refit});
+                var perks = view.Player.Perks;
+                perks.SetOffers(view.Match.RoundNumber,new[]{TacticalPerks.Evolution,TacticalPerks.Supply,TacticalPerks.CustomSupply});
+                perks.ReplacementPool = TacticalPerks.All.Where(p=>p.Tier==TacticalPerkTier.Gold && p.RequiredTrait==null).Select(p=>p.Id).ToArray();
                 Invoke(view,"UpdateTacticalPerksUI");Capture(root,"selection");
                 var panel=root.GetComponentsInChildren<RectTransform>(true).Single(r=>r.name=="TacticalPerks");
                 var hover=panel.Find("PerkChoice1/Select").GetComponent<UnityEngine.EventSystems.EventTrigger>();
                 hover.triggers.First(e=>e.eventID==UnityEngine.EventSystems.EventTriggerType.PointerEnter).callback
                     .Invoke(new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current));
                 Invoke(view,"UpdateTacticalPerksUI");Capture(root,"selection-hover");
+                var replace = panel.Find("PerkChoice0/교체").GetComponent<UnityEngine.UI.Button>();
+                Assert.That(replace.gameObject.activeInHierarchy,Is.True);
+                replace.onClick.Invoke();
+                Assert.That(perks.Offers,Does.Not.Contain(TacticalPerks.Evolution));
+                Assert.That(replace.gameObject.activeInHierarchy,Is.False);
                 panel.Find("PerkChoice2/Select").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
                 typeof(PlacementSandboxView).GetField("perksExpanded",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(view,true);
                 Invoke(view,"UpdateTacticalPerksUI");Capture(root,"owned");
+                var picker = panel.Find("PerkComponentPicker");
+                Assert.That(picker.gameObject.activeInHierarchy,Is.True);
+                picker.GetChild(0).GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                Assert.That(view.Player.ItemInventory.Count,Is.EqualTo(1));
+                Assert.That(picker.gameObject.activeInHierarchy,Is.False);
             }
             finally { Object.DestroyImmediate(root); }
         }

@@ -34,6 +34,92 @@ namespace PokeChess.Client.UI
         private readonly UnityEngine.UI.Text[] perkChoiceTitles = new UnityEngine.UI.Text[3];
         private readonly UnityEngine.UI.Text[] perkChoiceDescriptions = new UnityEngine.UI.Text[3];
         private TacticalPerkView displayedPerks;
+        private readonly CanvasGroup[] perkRevealGroups = new CanvasGroup[3];
+        private string perkRevealRoundKey;
+        private float perkRevealStarted = float.NegativeInfinity;
+        private string[] previousPerkOffers = Array.Empty<string>();
+        private int foldingPerkSlot = -1;
+        private string foldingPerkOutgoing;
+        private float perkFoldStarted;
+        private const float PerkFoldHalfSeconds = .16f;
+
+        private void TrackPerkReplacement(string roundKey, string[] offers, bool replaced, bool visible)
+        {
+            if (!visible || roundKey != perkRevealRoundKey || offers.Length == 0)
+            {
+                previousPerkOffers = Array.Empty<string>();
+                foldingPerkSlot = -1;
+            }
+            if (!visible || previousPerkOffers.SequenceEqual(offers)) return;
+
+            if (Application.isPlaying && replaced && previousPerkOffers.Length == offers.Length)
+            {
+                int slot = -1;
+                for (int i = 0; i < offers.Length; i++)
+                {
+                    if (previousPerkOffers[i] == offers[i]) continue;
+                    if (slot >= 0) { slot = -1; break; }
+                    slot = i;
+                }
+                if (slot >= 0)
+                {
+                    foldingPerkSlot = slot;
+                    foldingPerkOutgoing = previousPerkOffers[slot];
+                    perkFoldStarted = Time.unscaledTime;
+                    hoveredPerk = -1;
+                }
+            }
+            previousPerkOffers = offers.ToArray();
+        }
+
+        private bool UpdatePerkCardReveal(int slot, bool choosing, TacticalPerkTier tier)
+        {
+            float age = choosing ? Time.unscaledTime - perkRevealStarted - slot * .09f : float.PositiveInfinity;
+            var group = perkRevealGroups[slot];
+            group.alpha = Mathf.Clamp01(age / .10f);
+            bool revealed = age >= .10f;
+            group.blocksRaycasts = group.interactable = revealed;
+            Color light = tier switch
+            {
+                TacticalPerkTier.Bronze => new Color32(250, 156, 87, 255),
+                TacticalPerkTier.Silver => new Color32(133, 195, 255, 255),
+                _ => new Color32(255, 203, 47, 255)
+            };
+            float sweep = age / .42f;
+            perkCardFrames[slot].SetRevealSweep(sweep >= 0 && sweep < 1 ? sweep : -1, light, tier == TacticalPerkTier.Gold);
+            return revealed;
+        }
+        private RectTransform perkComponentPicker;
+
+        private void ChoosePerkComponent(string id)
+        {
+            long revision = displayedPerks.revision;
+            if (IsOnlineMatch)
+                SendOnlineCommand(MatchCommandKind.ChooseTacticalComponent, c => { c.itemId = id; c.itemRevision = revision; });
+            else
+            {
+                Feedback(new MatchCommandExecutor(Match, catalog, Player.PlayerId).ChooseTacticalComponent(id, revision).Message);
+                Render();
+                UpdateTacticalPerksUI();
+            }
+        }
+
+        private readonly UnityEngine.UI.Button[] perkReplaceButtons = new UnityEngine.UI.Button[3];
+
+        private void ReplaceDisplayedPerk(int index)
+        {
+            if (displayedPerks == null || displayedPerks.replaced || index >= displayedPerks.offers.Length) return;
+            string id = displayedPerks.offers[index];
+            long revision = displayedPerks.revision;
+            if (IsOnlineMatch)
+                SendOnlineCommand(MatchCommandKind.ReplaceTacticalOffer, c => { c.itemId = id; c.itemRevision = revision; });
+            else
+            {
+                Feedback(new MatchCommandExecutor(Match, catalog, Player.PlayerId).ReplaceTacticalOffer(id, revision).Message);
+                UpdateTacticalPerksUI();
+            }
+        }
+
         private bool perksExpanded;
         private string lastPerkOfferKey;
         private int refitMaterialIndex;
@@ -118,7 +204,8 @@ namespace PokeChess.Client.UI
                 colors.pressedColor = new Color(.89f, .94f, 1);
                 colors.fadeDuration = .08f; button.colors = colors;
                 perkChoices[i] = button;
-                var badge = Rect("CategoryBadge", button.transform, new Vector2(160, 24), new Vector2(0, 100));
+                perkRevealGroups[i] = button.gameObject.AddComponent<CanvasGroup>();
+                var badge = Rect("CategoryBadge", button.transform, new Vector2(132, 24), new Vector2(-15, 100));
                 perkCardBadges[i] = badge.gameObject.AddComponent<TacticalPerkCardGraphic>();
                 perkCardBadges[i].BadgeOnly = true; perkCardBadges[i].raycastTarget = false;
                 perkCategories[i] = Label("Category", button.transform, "", 12, new Vector2(116, 24), new Vector2(13, 100));
@@ -134,11 +221,25 @@ namespace PokeChess.Client.UI
                 perkChoiceDescriptions[i].supportRichText = true;
                 var select = ActionButton("Select", new Vector2(228, 30), new Vector2(0, -102), () => ChooseDisplayedPerk(index));
                 select.transform.SetParent(button.transform, false);
+                var replace = ActionButton("교체", new Vector2(66, 25), new Vector2(101, 100), () => ReplaceDisplayedPerk(index));
+                replace.transform.SetParent(button.transform, false);
+                StylePerkButton(replace);
+                perkReplaceButtons[i] = replace;
                 StylePerkButton(select, true); ButtonText(select, "선택");
                 perkSelectButtons[i] = select;
                 BindPerkHover(button.gameObject, index);
                 BindPerkHover(select.gameObject, index);
             }
+            perkComponentPicker = Rect("PerkComponentPicker", perksPanel, new Vector2(850, 32), new Vector2(0, -148));
+            for (int i = 0; i < TacticalPerks.Components.Count; i++)
+            {
+                string component = TacticalPerks.Components[i];
+                var choice = ActionButton(ItemCatalog.Get(component).Name, new Vector2(102, 28),
+                    new Vector2((i - 3.5f) * 105, 0), () => ChoosePerkComponent(component));
+                choice.transform.SetParent(perkComponentPicker, false);
+                StylePerkButton(choice, true);
+            }
+            perkComponentPicker.gameObject.SetActive(false);
             perksOwned = Label("Owned", perksPanel, "", 13, new Vector2(850, 24), new Vector2(0, -144));
             perksOwned.color = new Color(.84f, .90f, .98f);
             perksHint = Label("Hint", perksPanel, "", 12, new Vector2(850, 24), new Vector2(0, -167));
@@ -161,18 +262,6 @@ namespace PokeChess.Client.UI
             AddSynergyRowEvent(events, UnityEngine.EventSystems.EventTriggerType.PointerExit, _ => { if (hoveredPerk == index) hoveredPerk = -1; });
         }
 
-        private static string PerkCategory(string id)
-        {
-            switch (id)
-            {
-                case TacticalPerks.Partners: case TacticalPerks.Exiles: case TacticalPerks.Backup: return "배치 특전";
-                case TacticalPerks.Regular: case TacticalPerks.Celebration: return "경제 특전";
-                case TacticalPerks.Supply: case TacticalPerks.Refit: return "장비 특전";
-                case TacticalPerks.Evolution: case TacticalPerks.Patience: return "진화 특전";
-                default: return "계열 특전";
-            }
-        }
-
         private Sprite PerkIcon(string id)
         {
             switch (id)
@@ -187,24 +276,7 @@ namespace PokeChess.Client.UI
 
         private static string PerkCardDescription(string id)
         {
-            string text;
-            switch (id)
-            {
-                case TacticalPerks.Partners: text = "전투 시작 시 서로에게만 인접한\n아군 두 마리\n\n공격속도 +10%\n방어·특수방어 +10"; break;
-                case TacticalPerks.Exiles: text = "전투 시작 시 인접 아군이 없으면\n\n최대 HP 15% 보호막\n지속 8초"; break;
-                case TacticalPerks.Backup: text = "전투 시작 시 후방 두 줄에\n아군 4마리 이상 배치\n\n아군 전체 공격속도 +10%"; break;
-                case TacticalPerks.Regular: text = "선택 즉시 및 PvP 준비마다\n무료 리롤 1회\n\n미사용분은 다음 준비에 소멸"; break;
-                case TacticalPerks.Celebration: text = "선택 이후 레벨업할 때마다\n무료 리롤 2회\n\n총 8회까지 지급 · 미사용분 보관"; break;
-                case TacticalPerks.Supply: text = "능력치 재료 1개 획득\n\nPvP 시작 시 보관함이 비어 있으면\n전투 종료 후 XP +2"; break;
-                case TacticalPerks.Refit: text = "능력치 재료 1개 획득\n\n준비마다 보관함 재료 1개를\n다른 능력치 재료로 변경\n변함없는돌·완성품 제외"; break;
-                case TacticalPerks.Evolution: text = "선택 후 EP로 진화한 개체\n\n다음 PvP: 시작 마나 +15\n최대 HP 10% 보호막 · 6초\n전투 중 진화는 다음 PvP 적용"; break;
-                case TacticalPerks.Patience: text = "진화 가능한 기본형 아군\n\n최대 HP +15% · 공격력 +10%\n주문력 +10\n진화하면 효과 종료"; break;
-                case TacticalPerks.Shelter: text = "전투 시작 시 바위에 인접한 아군\n\n처음 HP 40% 이하가 되면\n최대 HP 12% 보호막 · 4초\n대지 활성화 시 적용"; break;
-                case TacticalPerks.Research: text = "서로 다른 일반 적 4마리 이상 오염\n\nPvP 종료 후 표본 +2\n맹독 활성화 · 소환수 제외"; break;
-                case TacticalPerks.Comeback: text = "역경 투지 정산 후 다음 PvP\n\n아군 전체 최대 HP 12% 보호막\n지속 6초 · 역경 활성화 필요"; break;
-                default: text = TacticalPerks.Get(id).Description; break;
-            }
-            return Regex.Replace(text, @"[+]?\d+(?:%|회|초|개|마리)?", "<color=#0068AC><b>$0</b></color>");
+            return TacticalPerks.Get(id).Description;
         }
 
         private void UpdateTacticalPerksUI()
@@ -216,18 +288,32 @@ namespace PokeChess.Client.UI
             int round = IsOnlineMatch ? owner?.round ?? 0 : Match.RoundNumber;
             bool eliminated = IsOnlineMatch ? owner == null || owner.eliminated || owner.hp == 0 : Player.IsEliminated || Player.HP == 0;
             displayedPerks = IsOnlineMatch ? owner?.perks : TacticalPerkView.From(Player.Perks);
+            UpdatePerkCelebration(displayedPerks);
+            if (PerkCelebrationBursting)
+            {
+                perksPanel.SetAsLastSibling();
+                perkCelebration.rectTransform.SetAsLastSibling();
+                return;
+            }
             bool visible = !eliminated && phase != MatchPhase.Finished && displayedPerks != null;
-            perksToggle.gameObject.SetActive(visible&&boardObjectDock==null);
+            perksToggle.gameObject.SetActive(visible&&boardObjectTooltip==null);
             if (!visible) { perksPanel.gameObject.SetActive(false); perksShade.gameObject.SetActive(false); return; }
             var offers = displayedPerks.offers ?? Array.Empty<string>();
             var selected = displayedPerks.selected ?? Array.Empty<string>();
-            string key = (IsOnlineMatch ? owner.matchId : Match.MatchId) + ":" + displayedPerks.selectionRound + ":" + string.Join(",", offers);
+            string revealRoundKey = (IsOnlineMatch ? owner.matchId : Match.MatchId) + ":" + displayedPerks.selectionRound;
+            string key = revealRoundKey + ":" + string.Join(",", offers);
             if (offers.Length > 0 && key != lastPerkOfferKey) { hoveredPerk = -1; perksExpanded = true; CancelDrag("전술 특전을 선택하세요."); }
             lastPerkOfferKey = key;
             bool open = perksExpanded && phase != MatchPhase.SharedDraft;
+            TrackPerkReplacement(revealRoundKey, offers, displayedPerks.replaced, open);
             perksPanel.gameObject.SetActive(open); perksShade.gameObject.SetActive(open);
             ButtonText(perksToggle, offers.Length > 0 ? "특전 선택!" : $"전술 특전 {selected.Length}/3");
             if (!perksPanel.gameObject.activeSelf) return;
+            if (offers.Length > 0 && phase == MatchPhase.Preparation && perkRevealRoundKey != revealRoundKey)
+            {
+                perkRevealRoundKey = revealRoundKey;
+                perkRevealStarted = Application.isPlaying ? Time.unscaledTime : float.NegativeInfinity;
+            }
             perksShade.SetAsLastSibling(); perksPanel.SetAsLastSibling();
             
             perksTimerFrame.gameObject.SetActive(offers.Length > 0);
@@ -238,37 +324,58 @@ namespace PokeChess.Client.UI
             perksTimerFill.fillAmount = HudTimerProgress;
             perksTimerFill.color = seconds <= 5 ? new Color(1, .63f, .55f) : Color.white;
             perksTitle.text = offers.Length > 0 ? $"전술 특전 선택   {selected.Length + 1} / 3" : "보유 전술 특전";
-            perksHelp.text = offers.Length > 0 ? "이번 경기의 전략이 될 특전 하나를 선택하세요." : "";
+            perksHelp.text = offers.Length > 0 ? "특전 하나를 선택하세요. 이번 선택에서 후보 한 장을 교체할 수 있습니다." : "";
             var cards = offers.Length > 0 ? offers : selected;
+            float foldAge = Time.unscaledTime - perkFoldStarted;
+            if (foldAge >= 2 * PerkFoldHalfSeconds) foldingPerkSlot = -1;
             for (int i = 0; i < 3; i++)
             {
                 perkChoices[i].gameObject.SetActive(i < cards.Length);
                 if (i >= cards.Length) continue;
-                var definition = TacticalPerks.Get(cards[i]);
+                bool folding = i == foldingPerkSlot;
+                bool foldingOut = folding && foldAge < PerkFoldHalfSeconds;
+                float unfold = folding ? Mathf.Clamp01(Mathf.Abs(foldAge - PerkFoldHalfSeconds) / PerkFoldHalfSeconds) : 1;
+                float width = Mathf.SmoothStep(.06f, 1, unfold);
+                perkChoices[i].transform.localScale = new Vector3(width, 1, 1);
+                var definition = TacticalPerks.Get(foldingOut ? foldingPerkOutgoing : cards[i]);
                 perkChoiceTitles[i].text = definition.Name;
                 perkChoiceDescriptions[i].text = PerkCardDescription(definition.Id);
-                perkCategories[i].text = PerkCategory(definition.Id);
+                perkCategories[i].text = definition.Tier == TacticalPerkTier.Bronze ? "브론즈" :
+                    definition.Tier == TacticalPerkTier.Silver ? "실버" : "골드";
                 perkIcons[i].sprite = PerkIcon(definition.Id);
                 ((RectTransform)perkChoices[i].transform).anchoredPosition = new Vector2((i - (cards.Length - 1) * .5f) * 288, 0);
                 bool choosing = offers.Length > 0 && phase == MatchPhase.Preparation;
+                UpdatePerkCardReveal(i, choosing, definition.Tier);
+                if (folding)
+                {
+                    perkRevealGroups[i].blocksRaycasts = false;
+                    perkRevealGroups[i].interactable = false;
+                }
+                perkReplaceButtons[i].gameObject.SetActive(choosing && (displayedPerks.replaceable?.Contains(definition.Id) ?? false));
                 perkChoices[i].interactable = choosing;
                 perkSelectButtons[i].interactable = choosing;
                 ButtonText(perkSelectButtons[i], choosing ? "선택" : "적용 중");
-                bool hovered = choosing && hoveredPerk == i;
+                bool hovered = choosing && !folding && hoveredPerk == i;
                 var style = PerkStyle(i);
-                perkCardFrames[i].SetColors(hovered ? Color.Lerp(style.BorderColor, Color.white, .2f) : style.BorderColor,
+                Color tint = PerkTierColor(definition.Tier);
+                Color border = perkCardStyleOverrides[i] != null ? style.BorderColor : tint;
+                Color badge = perkCardStyleOverrides[i] != null ? style.BadgeColor : Color.Lerp(tint, style.SurfaceColor, .65f);
+                perkCardFrames[i].SetColors(hovered ? Color.Lerp(border, Color.white, .2f) : border,
                     hovered ? style.HoverSurfaceColor : style.SurfaceColor);
-                perkCardBadges[i].SetColors(style.BorderColor, style.BadgeColor);
+                perkCardBadges[i].SetColors(border, badge);
                 perkCategories[i].color = style.BadgeTextColor;
                 perkSelectButtons[i].image.color = hovered ? new Color(.53f, .77f, 1) : choosing ? new Color(.78f, .90f, 1) : Color.white;
                 var selectColors = perkSelectButtons[i].colors;
                 selectColors.disabledColor = Color.white;
                 perkSelectButtons[i].colors = selectColors;
             }
+            bool canClaim = displayedPerks.componentChoices > 0 &&
+                (phase == MatchPhase.Preparation || phase == MatchPhase.Result);
+            perkComponentPicker.gameObject.SetActive(canClaim);
             perksOwned.text = "";
-            perksHint.text = offers.Length > 0 ? "준비 시간이 끝나면 첫 번째 특전이 자동 선택됩니다."
-                : "";
-            bool refit = selected.Contains(TacticalPerks.Refit);
+            perksHint.text = offers.Length > 0 ? "준비 시간이 끝나면 첫 번째 범용 특전이 자동 선택됩니다."
+                : canClaim ? "맞춤 보급 · 받을 재료를 선택하세요." : "";
+            bool refit = selected.Contains(TacticalPerks.Refit) && displayedPerks.refitPreparations <= 2;
             refitPerkButton.gameObject.SetActive(refit);
             var inventory = IsOnlineMatch ? owner.inventory : Player.ItemInventory.ToArray();
             var materials = inventory.Where(TacticalPerksUIComponent).ToArray();
@@ -279,19 +386,24 @@ namespace PokeChess.Client.UI
             refitPerkButton.interactable = refit && phase == MatchPhase.Preparation && displayedPerks.refitRound != round && hasMaterial;
             ButtonText(refitPerkButton, displayedPerks.refitRound == round ? "이번 준비 재정비 완료" : hasMaterial ? ItemCatalog.DisplayName(materials[refitMaterialIndex]) + " 재정비" : "재정비할 재료 없음");
         }
-        private static bool TacticalPerksUIComponent(string id) => new[] { "x-attack", "x-defense", "x-special", "x-sp-def", "x-speed", "dire-hit", "guard-spec", "pp-ether" }.Contains(ItemCatalog.DefinitionId(id));
+        private static bool TacticalPerksUIComponent(string id) => TacticalPerks.Components.Contains(ItemCatalog.DefinitionId(id));
         private void ChooseDisplayedPerk(int index)
         {
-            if (displayedPerks == null || index >= displayedPerks.offers.Length) return;
+            if (displayedPerks == null || index == foldingPerkSlot || index >= displayedPerks.offers.Length || (IsOnlineMatch && !OnlineInputReady)) return;
             string id = displayedPerks.offers[index];
+            var revision = displayedPerks.revision;
+            QueuePerkCelebration(id, index);
             if (IsOnlineMatch)
-                SendOnlineCommand(MatchCommandKind.ChooseTacticalPerk, c => { c.itemId = id; c.itemRevision = displayedPerks.revision; });
+                SendOnlineCommand(MatchCommandKind.ChooseTacticalPerk, c => { c.itemId = id; c.itemRevision = revision; });
             else
             {
                 var result = new MatchCommandExecutor(Match, catalog, Player.PlayerId).ChooseTacticalPerk(id, displayedPerks.revision);
-                Feedback(result.Message); Render();
+                if (!Player.Perks.Has(id)) pendingCelebrationId = null;
+                else if (!Application.isPlaying) perksExpanded = false;
+                Feedback(result.Message);
+                Render();
+                UpdateTacticalPerksUI();
             }
-            perksExpanded = false;
         }
         private void RefitDisplayedPerkItem()
         {

@@ -265,7 +265,8 @@ namespace PokeChess.Client.UI
                     label.text = string.Empty;
                     label.transform.parent.gameObject.SetActive(unit.IsOnBoard&&RenderFighterSprite(ownPair,unit,label));
                 }
-                visuals.SortCombatDepth(combatTokens.Values.Select(label=>(RectTransform)label.transform.parent));
+                visuals.SortCombatDepth(combatTokens.Values.Select(label=>(RectTransform)label.transform.parent)
+                    .Concat(BoardObjectDepth(combatRoot)));
             }
             RenderResultPresentation();
             RenderUnitContext();
