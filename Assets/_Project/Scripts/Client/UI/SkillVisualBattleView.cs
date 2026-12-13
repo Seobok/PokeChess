@@ -18,7 +18,7 @@ namespace PokeChess.Client.UI
             public double Start,End=double.PositiveInfinity;
             public string Follow;
             public string Unit;
-            public Vector2 From,To;
+            public Vector2 From,To,GroundFrom,GroundTo;
             public bool MoveAlongArea;
             public bool Continuous,Used;
             public bool Snapshot;
@@ -448,13 +448,37 @@ namespace PokeChess.Client.UI
                             distanceDelay=Math.Max(0,HexCoordinates.Distance(new PokeChess.Core.Pokemon.BoardPosition(source.Column,source.Row),new PokeChess.Core.Pokemon.BoardPosition(c,r))-1)*entry.AreaDistanceDelaySeconds;
                     }
                     var visual=Create(entry,tick+Math.Max(0,entry.DelaySeconds+distanceDelay)*rate);visual.Follow=follow;
-                    if(entry.DropFromAboveCells>0){visual.MoveAlongArea=true;visual.From=position+Vector2.up*entry.DropFromAboveCells*Vector2.Distance(point(0,0),point(1,0));visual.To=position;}
-                    if((entry.Placement==SkillVisualPlacement.TargetToCaster||entry.Placement==SkillVisualPlacement.CasterToTarget)&&source!=null&&destination!=null){visual.MoveAlongArea=true;visual.From=entry.Placement==SkillVisualPlacement.TargetToCaster?destination.Position:source.Position;visual.To=entry.Placement==SkillVisualPlacement.TargetToCaster?source.Position:destination.Position;}
-                    if(entry.Placement==SkillVisualPlacement.AreaPath){visual.MoveAlongArea=true;visual.From=source.Position;visual.To=pathCells.Last();}
+                    if(entry.DropFromAboveCells>0)
+                    {
+                        visual.MoveAlongArea=true;
+                        visual.From=position+Vector2.up*entry.DropFromAboveCells*Vector2.Distance(point(0,0),point(1,0));
+                        visual.To=visual.GroundFrom=visual.GroundTo=position;
+                    }
+                    if((entry.Placement==SkillVisualPlacement.TargetToCaster||entry.Placement==SkillVisualPlacement.CasterToTarget)&&source!=null&&destination!=null)
+                    {
+                        var from = entry.Placement==SkillVisualPlacement.TargetToCaster ? destination : source;
+                        var to = from == source ? destination : source;
+                        visual.MoveAlongArea=true;
+                        visual.From=from.Position;
+                        visual.To=to.Position;
+                        visual.GroundFrom=from.GroundPosition;
+                        visual.GroundTo=to.GroundPosition;
+                    }
+                    if(entry.Placement==SkillVisualPlacement.AreaPath)
+                    {
+                        visual.MoveAlongArea=true;
+                        visual.From=source.Position;
+                        visual.GroundFrom=source.GroundPosition;
+                        visual.GroundTo=visual.To=pathCells.Last();
+                    }
                     visual.Unit=entry.Placement==SkillVisualPlacement.Caster?caster:target;
                     if(entry.Placement==SkillVisualPlacement.AreaCells&&areaCenter.HasValue&&position==areaCenter.Value)
                         visual.Image.rectTransform.sizeDelta*=entry.AreaCenterScale;
-                    visual.Image.rectTransform.anchoredPosition=position+entry.Offset*OffsetScale(entry);
+                    var anchor = entry.Placement == SkillVisualPlacement.Caster ? source :
+                        entry.Placement == SkillVisualPlacement.Target ? destination : null;
+                    CombatDepthAnchor.Place(visual.Image.rectTransform, position, entry.Offset*OffsetScale(entry));
+                    if (anchor != null)
+                        CombatDepthAnchor.SetGround(visual.Image.rectTransform, anchor.GroundPosition);
                     if(entry.Placement==SkillVisualPlacement.Target&&source!=null&&entry.TowardCasterCells>0) {
                         var toward=source.Position-position;
                         float shift=Math.Min(toward.magnitude*.5f,entry.TowardCasterCells*Vector2.Distance(point(0,0),point(1,0)));
@@ -475,11 +499,68 @@ namespace PokeChess.Client.UI
         internal static Vector2 GroundOffset(Func<int,int,Vector2> project)
             =>Vector2.down*(Vector2.Distance(project(0,0),project(1,0))*.22f);
 
+        private RectTransform combatHud;
+        private readonly HashSet<RectTransform> worldUnits = new HashSet<RectTransform>();
+        private readonly List<(RectTransform rect, CombatDepthAnchor anchor, CombatDepthLayer layer,
+            int depth, int tie, int index)> depthOrder = new();
+
+        internal RectTransform BindUnitHud(RectTransform fighter, string unitId)
+        {
+            if (combatHud == null)
+            {
+                combatHud = new GameObject("CombatUnitHud", typeof(RectTransform)).GetComponent<RectTransform>();
+                combatHud.SetParent(transform, false);
+                combatHud.sizeDelta = Vector2.zero;
+                CombatDepthAnchor.SetLayer(combatHud, CombatDepthLayer.Hud);
+            }
+            var unit = Find(unitId);
+            CombatDepthAnchor.SetGround(fighter, unit?.GroundPosition ?? fighter.anchoredPosition);
+            return CombatDepthAnchor.BindHud(fighter, combatHud);
+        }
+
         internal void SortCombatDepth(IEnumerable<RectTransform> fighters)
         {
-            var ground=visuals.Where(v=>v.Image.enabled&&v.Entry.Trigger==SkillVisualTrigger.GroundActive)
-                .Select(v=>v.Image.rectTransform);
-            SortBoardDepth(transform,fighters.Concat(earth.VisibleRocks),ground.Concat(flame.VisibleLayers).Concat(torrent.VisibleLayers),earth.VisibleRanges);
+            worldUnits.Clear();
+            worldUnits.UnionWith(fighters);
+            worldUnits.UnionWith(earth.VisibleRocks);
+            foreach (var range in earth.VisibleRanges)
+                CombatDepthAnchor.SetLayer(range, CombatDepthLayer.Ground);
+            ApplyCombatDepth();
+        }
+
+        private void ApplyCombatDepth()
+        {
+            depthOrder.Clear();
+            for (int i = 0; i < transform.childCount; i++)
+            {
+                if (transform.GetChild(i) is not RectTransform rect || !rect.gameObject.activeSelf) continue;
+                rect.TryGetComponent<CombatDepthAnchor>(out var anchor);
+                var layer = anchor != null ? anchor.Layer : CombatDepthLayer.World;
+                int y = (int)layer <= (int)CombatDepthLayer.World
+                    ? Mathf.RoundToInt((anchor?.GroundY ?? rect.anchoredPosition.y) * 100) : 0;
+                int tie = worldUnits.Contains(rect) ? 0 : 1;
+                depthOrder.Add((rect, anchor, layer, y, tie, i));
+            }
+            depthOrder.Sort((a, b) =>
+            {
+                int result = a.layer.CompareTo(b.layer);
+                if (result != 0) return result;
+                result = b.depth.CompareTo(a.depth);
+                if (result != 0) return result;
+                result = a.tie.CompareTo(b.tie);
+                return result != 0 ? result : a.index.CompareTo(b.index);
+            });
+            int hudIndex = 0;
+            for (int i = 0; i < depthOrder.Count; i++)
+            {
+                var entry = depthOrder[i];
+                if (entry.rect.GetSiblingIndex() != i) entry.rect.SetSiblingIndex(i);
+                if (worldUnits.Contains(entry.rect) && entry.anchor != null)
+                {
+                    if (CombatDepthAnchor.HudFor(entry.rect) != entry.rect)
+                        entry.anchor.SyncHud(entry.rect, hudIndex++);
+                }
+            }
         }
 
         internal static void SortBoardDepth(Transform parent,IEnumerable<RectTransform> fighters,IEnumerable<RectTransform> foreground=null,IEnumerable<RectTransform> background=null)
@@ -503,7 +584,7 @@ namespace PokeChess.Client.UI
         private void Render(double tick)
         {
             lastTick=tick;
-            perkEffects.Render(tick, rate);
+            perkEffects.Render(tick, rate, Find);
             flame.Render(transform,flameTiles,point,tick,rate);
             torrent.Render(transform,units,point,tick,rate);
             earth.Render(transform,units,earthTiles,earthComplete,tick,rate,point);
@@ -528,6 +609,7 @@ namespace PokeChess.Client.UI
                 var end=target.Position+bolt.Entry.Offset;
                 var start=bolt.Entry.OverheadLightning?end+Vector2.up*cellWidth*3:source.Position+bolt.Entry.Offset;
                 if(bolt.Entry.OverheadLightning)fade*=elapsed<.07||elapsed>=.12&&elapsed<.19?1:.2f;
+                CombatDepthAnchor.SetGround(bolt.Graphic.rectTransform, target.GroundPosition);
                 bolt.Graphic.Sample(start,end,elapsed,
                     Vector2.Distance(point(0,0),point(1,0)),bolt.Entry.LightningWidth * SkillEffectSizeMultiplier,bolt.Entry.Opacity*fade,bolt.Seed,
                     bolt.Entry.LightningGlow,bolt.Entry.LightningCore,bolt.Entry.StraightBeam,bolt.Entry.OverheadLightning);
@@ -540,7 +622,9 @@ namespace PokeChess.Client.UI
                 foreach(var unit in units.Where(u=>u.Alive))
                 foreach(var shield in unit.Shields.Where(s=>s.remaining>0&&s.endTick>tick&&s.group!=null&&entry.Matches(entry.Trigger,s.group.Split(':')[0],null,-1,0))) {
                     var visual=Continuous("shield:"+index+":"+unit.Id+":"+shield.id,entry,shield.endTick-entry.DurationSeconds*rate);
-                    visual.End=shield.endTick;visual.Image.rectTransform.anchoredPosition=unit.Position+entry.Offset*OffsetScale(entry);
+                    visual.End=shield.endTick;
+                    CombatDepthAnchor.Place(visual.Image.rectTransform, unit.Position, entry.Offset*OffsetScale(entry));
+                    CombatDepthAnchor.SetGround(visual.Image.rectTransform, unit.GroundPosition);
                 }
                 if(entry.Trigger==SkillVisualTrigger.PathProjectileFlight)
                 foreach(var p in paths.Where(p=>p.path!=null&&p.nextIndex<p.path.Length&&entry.Matches(entry.Trigger,p.skill,null,p.stepIndex,p.iteration))) {
@@ -548,7 +632,7 @@ namespace PokeChess.Client.UI
                     var from=p.nextIndex==0?point(p.column,p.row):point(p.path[p.nextIndex-1].column,p.path[p.nextIndex-1].row);
                     var to=point(p.path[p.nextIndex].column,p.path[p.nextIndex].row);
                     float t=Mathf.Clamp01((float)((tick-p.previousTick)/Math.Max(1,p.nextTick-p.previousTick)));
-                    visual.Image.rectTransform.anchoredPosition=Vector2.Lerp(from,to,t)+entry.Offset*OffsetScale(entry);
+                    CombatDepthAnchor.Place(visual.Image.rectTransform, Vector2.Lerp(from,to,t), entry.Offset*OffsetScale(entry));
                     if(entry.AlignToDirection)visual.Image.rectTransform.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(to.y-from.y,to.x-from.x)*Mathf.Rad2Deg);
                 }
                 if(entry.Trigger==SkillVisualTrigger.GroundActive)
@@ -556,7 +640,8 @@ namespace PokeChess.Client.UI
                     var center=new PokeChess.Core.Pokemon.BoardPosition(ground.column,ground.row);
                     foreach(var cell in SkillGeometry.Cells(SkillAreaShape.Radius,center,center,ground.radius)) {
                         var visual=Continuous("ground:"+index+":"+ground.id+":"+cell.Column+":"+cell.Row,entry,ground.startTick);visual.End=ground.endTick;
-                        visual.Image.rectTransform.anchoredPosition=point(cell.Column,cell.Row)+GroundOffset(point)+entry.Offset*OffsetScale(entry);
+                        CombatDepthAnchor.Place(visual.Image.rectTransform, point(cell.Column,cell.Row),
+                            GroundOffset(point)+entry.Offset*OffsetScale(entry));
                     }
                 }
                 if(entry.Trigger==SkillVisualTrigger.ProjectileFlight)
@@ -564,7 +649,7 @@ namespace PokeChess.Client.UI
                     var visual=Continuous("projectile:"+index+":"+p.id,entry,p.spawnTick);
                     var from=point(p.column,p.row);var to=point(p.targetColumn,p.targetRow);
                     float t=Mathf.Clamp01((float)((tick-p.spawnTick)/Math.Max(1,p.arrivalTick-p.spawnTick)));
-                    visual.Image.rectTransform.anchoredPosition=Vector2.Lerp(from,to,t)+entry.Offset*OffsetScale(entry);
+                    CombatDepthAnchor.Place(visual.Image.rectTransform, Vector2.Lerp(from,to,t), entry.Offset*OffsetScale(entry));
                     if(entry.AlignToDirection)visual.Image.rectTransform.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(to.y-from.y,to.x-from.x)*Mathf.Rad2Deg);
                 }
                 if(entry.Trigger==SkillVisualTrigger.BeforeEffect)
@@ -579,6 +664,7 @@ namespace PokeChess.Client.UI
                     float progress=(float)(1-remaining/length);
                     var rect=visual.Image.rectTransform;
                     rect.anchoredPosition=Vector2.Lerp(unit.Position,target.Position,progress)+entry.Offset*OffsetScale(entry);
+                    CombatDepthAnchor.SetGround(rect, Vector2.Lerp(unit.GroundPosition,target.GroundPosition,progress));
                     Vector2 direction=target.Position-unit.Position;
                     rect.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg);
                     visual.Image.sprite=entry.Frames[Math.Min(entry.Frames.Length-1,(int)(progress*entry.Frames.Length))];
@@ -594,7 +680,11 @@ namespace PokeChess.Client.UI
                     var visual=Continuous("status:"+index+":"+unit.Id,entry,status.startTick+Math.Max(0,entry.DelaySeconds)*rate);
                     visual.Unit=anchor.Id;
                     visual.End=status.endTick;
-                    if(entry.FollowUnit||visual.Image.sprite==null)visual.Image.rectTransform.anchoredPosition=anchor.Position+entry.Offset*OffsetScale(entry);
+                    if(entry.FollowUnit||visual.Image.sprite==null)
+                    {
+                        visual.Image.rectTransform.anchoredPosition=anchor.Position+entry.Offset*OffsetScale(entry);
+                        CombatDepthAnchor.SetGround(visual.Image.rectTransform, anchor.GroundPosition);
+                    }
                 }
             }
             foreach(var key in continuous.Where(p=>!p.Value.Used).Select(p=>p.Key).ToArray())
@@ -614,8 +704,13 @@ namespace PokeChess.Client.UI
                 if(visual.Continuous&&entry.Trigger==SkillVisualTrigger.BeforeEffect)continue;
                 double seconds=(tick-visual.Start)/Math.Max(1,rate);
                 if(!visual.Continuous&&entry.DurationSeconds>0&&seconds>=entry.DurationSeconds){Remove(visual);continue;}
-                if(visual.MoveAlongArea)visual.Image.rectTransform.anchoredPosition=Vector2.Lerp(visual.From,visual.To,
-                    Mathf.Clamp01((float)(seconds/Math.Max(.001f,entry.DurationSeconds))))+entry.Offset*OffsetScale(entry);
+                if(visual.MoveAlongArea)
+                {
+                    var progress = Mathf.Clamp01((float)(seconds/Math.Max(.001f,entry.DurationSeconds)));
+                    var rect = visual.Image.rectTransform;
+                    rect.anchoredPosition=Vector2.Lerp(visual.From,visual.To,progress)+entry.Offset*OffsetScale(entry);
+                    CombatDepthAnchor.SetGround(rect, Vector2.Lerp(visual.GroundFrom,visual.GroundTo,progress));
+                }
                 int frame=(int)(Math.Max(0,seconds)*entry.FramesPerSecond);
                 if(!visual.Continuous&&entry.Playback==SkillVisualPlayback.Once&&frame>=entry.Frames.Length){Remove(visual);continue;}
                 if(entry.Playback==SkillVisualPlayback.Loop)frame=(int)(Math.Max(0,seconds-entry.IntroFrames.Length/entry.FramesPerSecond)*entry.FramesPerSecond)%entry.Frames.Length;
@@ -638,7 +733,11 @@ namespace PokeChess.Client.UI
                 if(visual.Follow!=null)
                 {
                     var unit=Find(visual.Follow);
-                    if(unit!=null)visual.Image.rectTransform.anchoredPosition=unit.Position+entry.Offset*OffsetScale(entry);
+                    if(unit!=null)
+                    {
+                        visual.Image.rectTransform.anchoredPosition=unit.Position+entry.Offset*OffsetScale(entry);
+                        CombatDepthAnchor.SetGround(visual.Image.rectTransform, unit.GroundPosition);
+                    }
                 }
             }
             var enabledVisuals=visuals.Where(v=>v.Image.enabled&&!string.IsNullOrEmpty(v.Entry.ExclusiveGroup)).ToArray();
@@ -712,6 +811,7 @@ namespace PokeChess.Client.UI
         public void CaptureAfterimages()
         {
             // Capture after the unit views have selected this frame's sprite, tint and ground offset.
+            bool created = false;
             foreach(var request in afterimages.ToArray())
             {
                 if(lastTick-request.Tick>=request.Entry.FadeSeconds*rate+request.TravelTicks){afterimages.Remove(request);continue;}
@@ -727,16 +827,18 @@ namespace PokeChess.Client.UI
                     var visual=Create(request.Entry,start);visual.Snapshot=true;visual.Tint=source.color;visual.Strength=.35f+.65f*progress;
                     visual.Image.sprite=source.sprite;visual.Image.rectTransform.sizeDelta=source.rectTransform.sizeDelta;
                     visual.Image.rectTransform.pivot=source.rectTransform.pivot;
-                    visual.Image.rectTransform.anchoredPosition=Vector2.Lerp(request.Path[segment],request.Path[segment+1],along-segment)+
+                    var ground = Vector2.Lerp(request.Path[segment],request.Path[segment+1],along-segment);
+                    visual.Image.rectTransform.anchoredPosition=ground+
                         Vector2.up*(4*progress*(1-progress)*request.Height)+source.rectTransform.anchoredPosition-actor.SkillLungeOffset;
+                    CombatDepthAnchor.SetGround(visual.Image.rectTransform, ground);
                     visual.Image.color=new Color(source.color.r,source.color.g,source.color.b,source.color.a*request.Entry.Opacity*visual.Strength);
                     visual.Image.enabled=true;
-                    // Keep the living sprite and its status/HUD children above the ghost.
-                    visual.Image.transform.SetSiblingIndex(actor.transform.parent.GetSiblingIndex());
+                    created = true;
                     request.Captured++;
                 }
                 if(request.Captured>=count)afterimages.Remove(request);
             }
+            if(created)ApplyCombatDepth();
         }
         private float OffsetScale(SkillVisualEntry entry)=>entry.SizeMode==SkillVisualSize.Pixels?pixelScale:1;
         private SkillVisualUnit Find(string id)=>id==null?null:units.FirstOrDefault(u=>u.Id==id);
@@ -751,6 +853,8 @@ namespace PokeChess.Client.UI
             var image=node.GetComponent<UnityEngine.UI.Image>();image.raycastTarget=false;image.enabled=false;
             float size=entry.SizeMode==SkillVisualSize.Pixels?entry.Size*pixelScale:entry.Size*Vector2.Distance(point(0,0),point(1,0));
             image.rectTransform.sizeDelta=Vector2.one*size*SkillEffectSizeMultiplier;
+            if(entry.Trigger==SkillVisualTrigger.GroundActive)
+                CombatDepthAnchor.SetLayer(image.rectTransform, CombatDepthLayer.Ground);
             var visual=new Visual{Entry=entry,Image=image,Start=start,End=entry.DurationSeconds>0?start+entry.DurationSeconds*rate:double.PositiveInfinity};visuals.Add(visual);return visual;
         }
         private void Remove(Visual visual)

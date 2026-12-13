@@ -23,6 +23,7 @@ namespace PokeChess.Client.UI
             combatLayer = UiPrefab.Get<RectTransform>(parent, "CombatPlayback");
             combatCaption = UiPrefab.Get<UnityEngine.UI.Text>(combatLayer, "CombatCaption");
             combatResults = UiPrefab.Get<UnityEngine.UI.Text>(parent, "CombatResults");
+            CombatDepthAnchor.SetLayer(combatCaption.rectTransform, CombatDepthLayer.Overlay);
         }
         private static Vector2 ReplayPoint(int column,int row)=>new Vector2(-190+column*60+(row%2)*30,35-row*22);
         private void UpdateOnlineCombatUI(OnlineConnection service)
@@ -54,24 +55,27 @@ namespace PokeChess.Client.UI
                 if(!combatFighters.TryGetValue(u.id,out var f)){
                     var node=Rect("Fighter "+u.id,combatLayer,new Vector2(40,36),Vector2.zero);
                     var spriteNode=Rect("Sprite",node,new Vector2(32,32),Vector2.zero);var sprite=spriteNode.gameObject.AddComponent<PokemonSpriteView>();sprite.Initialize(u.definitionId,u.id);
-                    f=new Fighter{root=node,sprite=sprite,label=Label("Vitals",node,"",new Vector2(70,22),new Vector2(0,-14),8),popup=Label("Effect",node,"",new Vector2(65,17),new Vector2(0,20),10)};
+                    var hud=visuals.BindUnitHud(node,u.id);
+                    f=new Fighter{root=node,sprite=sprite,label=Label("Vitals",hud,"",new Vector2(70,22),new Vector2(0,-14),8),popup=Label("Effect",hud,"",new Vector2(65,17),new Vector2(0,20),10)};
                     f.label.raycastTarget=f.popup.raycastTarget=false;combatFighters.Add(u.id,f);
                 }
                 f.root.gameObject.SetActive(u.onBoard||u.hp<=0);var position=ReplayPoint(u.column,u.row);Vector2 facing=Vector2.zero;
                 if(u.action==CombatActionState.Moving){var destination=ReplayPoint(u.moveColumn,u.moveRow);facing=destination-position;position=Vector2.Lerp(position,destination,(float)((renderTick-u.startTick)/Math.Max(1,u.endTick-u.startTick)));}
                 else {var target=frame.units.FirstOrDefault(v=>v.id==u.target);if(target!=null)facing=ReplayPoint(target.column,target.row)-position;}
                 position=ThrowPresentation.Playback(frame,u.id,renderTick,position,ReplayPoint);
-                f.root.anchoredPosition=position;f.sprite.ShowPlayback(u,renderTick,frame.tickRate,facing,battleComplete:frame.complete);
+                f.root.anchoredPosition=position;
+                visuals.BindUnitHud(f.root,u.id);
+                f.sprite.ShowPlayback(u,renderTick,frame.tickRate,facing,battleComplete:frame.complete);
                 BruiserVisuals.Render(f.root, null, u.hp > 0 && u.onBoard, u.bruiserHealth, u.bruiserSurvivalEndTick, renderTick, 30);
                 f.label.text="R"+u.rank+" / "+Math.Ceiling(u.hp)+"HP"+(u.shield>0?" S"+Math.Ceiling(u.shield):"")+"\n"+Math.Floor(u.energy)+"E"+(u.statuses.Length>0?" / "+string.Join("/",u.statuses):"");
                 f.label.color=u.team==1?new Color(.5f,.85f,1):new Color(1,.65f,.55f);f.popup.gameObject.SetActive(Time.unscaledTimeAsDouble<f.popupUntil);
             }
-            visuals.SortCombatDepth(combatFighters.Values.Select(f=>f.root));
             foreach(var id in combatProjectiles.Keys.Where(id=>!frame.projectiles.Any(p=>p.id==id)).ToArray()){Destroy(combatProjectiles[id].gameObject);combatProjectiles.Remove(id);}
             foreach(var p in frame.projectiles){if(!combatProjectiles.TryGetValue(p.id,out var marker)){marker=Rect("Projectile "+p.id,combatLayer,new Vector2(5,5),Vector2.zero);var image=marker.gameObject.AddComponent<UnityEngine.UI.Image>();image.color=Color.yellow;image.raycastTarget=false;combatProjectiles[p.id]=marker;}
                 marker.gameObject.SetActive(renderTick < p.arrivalTick && !SkillVisualBattleView.UsesProjectileVisual(SkillVisuals,p.skillId,p.stepIndex,p.iteration));
                 var target=frame.units.FirstOrDefault(u=>u.id==p.target);var end=target==null?ReplayPoint(p.targetColumn,p.targetRow):ReplayPoint(target.column,target.row);
                 marker.anchoredPosition=Vector2.Lerp(ReplayPoint(p.column,p.row),end,(float)((renderTick-p.spawnTick)/Math.Max(1,p.arrivalTick-p.spawnTick)));}
+            visuals.SortCombatDepth(combatFighters.Values.Select(f=>f.root));
         }
         private void ReplayEffect(CombatEventView effect)
         {

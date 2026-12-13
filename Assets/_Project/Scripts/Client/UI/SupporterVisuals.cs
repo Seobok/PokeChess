@@ -89,12 +89,17 @@ namespace PokeChess.Client.UI
                 DrawBarrier(root, ref recipient.End, "End", visible && !shielded ? recipient.EndClip : null,
                     (tick - recipient.EndTick) / rate, false, body);
 
-                var bar = root.Find("Fighter_" + unit.Id)?.Find("EnergyBar") as RectTransform;
-                var manaPoint = unit.Position + (bar != null ? bar.anchoredPosition : Vector2.up * 43);
+                var bar = CombatDepthAnchor.HudFor(root.Find("Fighter_" + unit.Id))?.Find("HealthBar") as RectTransform;
+                var meter = bar?.Find("EnergyBar") as RectTransform;
+                var manaPoint = unit.Position + (meter != null ? bar.anchoredPosition + meter.anchoredPosition : Vector2.up * 43);
                 double manaAge = (tick - recipient.ManaTick) / rate;
                 if (recipient.ManaTick == recipient.AppliedTick) manaAge -= recipient.ArrivalDelay;
                 Draw(root, ref recipient.Mana, "Mana", visible && recipient.ManaTick >= 0 ? Frame(art.mana, manaAge) : null,
                     manaPoint, 48);
+                CombatDepthAnchor.SetGround(recipient.Arrival?.rectTransform, unit.GroundPosition);
+                CombatDepthAnchor.SetGround(recipient.Hold?.rectTransform, unit.GroundPosition);
+                CombatDepthAnchor.SetGround(recipient.End?.rectTransform, unit.GroundPosition);
+                CombatDepthAnchor.SetGround(recipient.Mana?.rectTransform, unit.GroundPosition);
             }
 
             foreach (var entry in transfers)
@@ -115,6 +120,7 @@ namespace PokeChess.Client.UI
                 int frame = Mathf.Min(art.transfer.Length - 1, (int)(progress * art.transfer.Length));
                 Draw(root, ref flight.Image, "Transfer", art.transfer[frame], at, 40,
                     Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+                CombatDepthAnchor.SetGround(flight.Image?.rectTransform, Vector2.Lerp(from.GroundPosition,to.GroundPosition,progress));
             }
         }
 

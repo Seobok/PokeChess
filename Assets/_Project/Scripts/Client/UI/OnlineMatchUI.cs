@@ -47,7 +47,7 @@ namespace PokeChess.Client.UI
         public void ShowLocalMatch(){if(IsOnlineMatch)return;enabled=true;canvasRect.gameObject.SetActive(true);Render();}
         private void SetLocalControls(bool active)
         {
-            string[] names={"DebugTitle","DebugState","P01-P04 demo","P05-P08 demo","P09-P12 demo","Reset match","Rank demo","Full bench","Fixed foe","4 players","6 players","8 players","3 players","5 players","7 players","DEV: Start battle","Auto play 20","Fast simulation","Save report"};
+            string[] names={"DebugTitle","DebugState","P01-P04 demo","P05-P08 demo","P09-P12 demo","Reset match","Rank demo","Full bench","Fixed foe","4 players","6 players","8 players","3 players","5 players","7 players","DEV: Start battle","Auto play 20","Fast simulation","Save report","도구 재정비 체험","맞춤 보급 체험","공동 선택 체험"};
             foreach(var name in names){var node=canvasRect.GetComponentsInChildren<RectTransform>(true).FirstOrDefault(t=>t.name==name);if(node!=null)node.gameObject.SetActive(active);}
             roundButton.gameObject.SetActive(active);
             SimulationStartButton.gameObject.SetActive(active);SimulationSpeedButton.gameObject.SetActive(active);simulationPanel.gameObject.SetActive(false);simulationInfo.gameObject.SetActive(false);
@@ -180,7 +180,7 @@ namespace PokeChess.Client.UI
         private void RenderOnlineShop(OwnerMatchState owner)
         {
             RenderShopToolbar(owner.gold, owner.level, owner.xp, owner.winStreak, owner.loseStreak,
-                owner.locked, ((owner.perks?.freeRerolls ?? 0) > 0 || SynergyProgress.IsFreeRerollAvailable(owner.freeRerollRound, owner.round)), onlineLevelRules, onlineShopRules);
+                owner.locked, ((owner.perks?.freeRerolls ?? 0) > 0 || SynergyProgress.IsFreeRerollAvailable(owner.freeRerollRound, owner.round)), onlineLevelRules, onlineShopRules, owner.perks?.plannedRefund == true);
             for(int i=0;i<shopCards.Length;i++){
                 var offer=owner.shop[i];var card=shopViews[i];bool available=!string.IsNullOrEmpty(offer.definitionId);shopCards[i].gameObject.SetActive(ShopExpanded);shopCards[i].interactable=OnlineInputReady&&available&&offer.canPurchase;
                 if(!available){card.Name.text="";card.Price.text=card.Types.text="";}

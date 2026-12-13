@@ -167,6 +167,7 @@ namespace PokeChess.Client.UI
             layer.Image.color = Color.white;
             layer.Image.rectTransform.sizeDelta = Vector2.one * width * 1.2f;
             layer.Image.rectTransform.anchoredPosition = unit.Position + Vector2.up * width * .25f;
+            CombatDepthAnchor.SetGround(layer.Image.rectTransform, unit.GroundPosition);
             layer.Image.rectTransform.localRotation = Quaternion.identity;
             layer.Image.transform.SetAsLastSibling();
         }
@@ -227,6 +228,7 @@ namespace PokeChess.Client.UI
                 fx.Guard.color = Color.white;
                 fx.Guard.rectTransform.sizeDelta = Vector2.one * width;
                 fx.Guard.rectTransform.anchoredPosition = unit.Position + Vector2.up * width * .25f;
+                CombatDepthAnchor.SetGround(fx.Guard.rectTransform, unit.GroundPosition);
                 fx.Guard.rectTransform.localRotation = Quaternion.identity;
                 fx.Guard.transform.SetAsLastSibling();
             }

@@ -70,6 +70,7 @@ namespace PokeChess.Client.UI
                 if (!GuardianVisuals.Draw(image, clip, (tick - entry.Value.tick) / rate, mark || hold)) continue;
                 image.rectTransform.sizeDelta = Vector2.one * (mark ? 36 : 64) * scale;
                 image.rectTransform.anchoredPosition = unit.Position + Vector2.up * (mark ? 52 : 20) * scale;
+                CombatDepthAnchor.SetGround(image.rectTransform, unit.GroundPosition);
                 image.transform.SetAsLastSibling();
             }
         }

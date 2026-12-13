@@ -285,7 +285,7 @@ namespace PokeChess.Core.Match
         internal int RegularPreparations, RefitPreparations, AllowanceBattles, BasicBattles, ChainBattles, ShopBattles;
         internal int CustomBattles, SupplyBattles, FocusBattles, ResearchGrants, ComebackGrants, EquippedRound;
         internal int PaidRerolls, ComponentChoices;
-        internal bool PlannedRefund;
+        public bool PlannedRefund { get; internal set; }
         internal void ConsumeComponentChoice() { ComponentChoices--; Revision++; }
         internal readonly Dictionary<string, int> EvolutionBattles = new Dictionary<string, int>(StringComparer.Ordinal);
         internal readonly HashSet<string> Evolved = new HashSet<string>(StringComparer.Ordinal);
@@ -326,7 +326,7 @@ namespace PokeChess.Core.Match
         public string[] replaceable = Array.Empty<string>();
         public string[] selected = Array.Empty<string>(), offers = Array.Empty<string>();
         public long revision;
-        public bool replaced, comebackPending;
+        public bool replaced, comebackPending, plannedRefund;
         public int freeRerollsGranted, shopPlanGoldGranted, allowanceGoldGranted, trainingXPGranted, plannedRefundGoldGranted;
         public string refitFromItem, refitToItem;
         public int researchSamplesGranted;
@@ -339,7 +339,7 @@ namespace PokeChess.Core.Match
             freeRerollsGranted = state.FreeRerollsGranted, shopPlanGoldGranted = state.ShopPlanGoldGranted,
             allowanceGoldGranted = state.AllowanceGoldGranted, trainingXPGranted = state.TrainingXPGranted,
             researchSamplesGranted = state.ResearchSamplesGranted, supplyGrants = state.SupplyItemsGranted.ToArray(),
-            plannedRefundGoldGranted = state.PlannedRefundGoldGranted, refitFromItem = state.RefitFromItem, refitToItem = state.RefitToItem,
+            plannedRefund = state.PlannedRefund, plannedRefundGoldGranted = state.PlannedRefundGoldGranted, refitFromItem = state.RefitFromItem, refitToItem = state.RefitToItem,
             celebrationGranted = state.CelebrationGranted, refitRound = state.RefitRound, refitPreparations = state.RefitPreparations
         };
     }

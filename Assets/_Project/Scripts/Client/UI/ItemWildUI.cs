@@ -85,7 +85,7 @@ namespace PokeChess.Client.UI
         }
         public void BeginItemDrag(int slot,Vector2 point)
         {
-            if(IsDragging||IsEarthRockDragging||draggingNatureGuardian||!CanDragItems()||slot<0||slot>=inventoryChoices.Length||!inventoryChoices[slot].interactable)return;
+            if(selectingRefitItem||IsDragging||IsEarthRockDragging||draggingNatureGuardian||!CanDragItems()||slot<0||slot>=inventoryChoices.Length||!inventoryChoices[slot].interactable)return;
             if(slot==0){
                 if(CurrentEvolutionPoints<=0)return;
                 draggedItem=EvolutionDragId;
@@ -272,6 +272,7 @@ namespace PokeChess.Client.UI
             if (combatItemHover == null)
             {
                 var root = Rect("CombatItemHover", combatRoot, new Vector2(56, 34), Vector2.zero);
+                CombatDepthAnchor.SetLayer(root, CombatDepthLayer.Ground);
                 combatItemHover = root.gameObject.AddComponent<PlacementHexGraphic>();
                 combatItemHover.color = new Color(.015f, .035f, .065f, .85f);
                 combatItemHover.raycastTarget = false;
@@ -427,6 +428,7 @@ namespace PokeChess.Client.UI
             object slotOwner = IsOnlineMatch ? (object)onlineMatchId : Match;
             if (!Equals(itemSlotOwner, slotOwner))
             {
+                CancelInventoryRefit();
                 inventoryPage = 0;
                 itemSlotOwner = slotOwner;
             }
@@ -444,6 +446,15 @@ namespace PokeChess.Client.UI
             inventoryPageText.text = $"{inventoryPage + 1} / {pageCount}";
             inventoryPrev.interactable = !IsItemDragging && inventoryPage > 0;
             inventoryNext.interactable = !IsItemDragging && inventoryPage + 1 < pageCount;
+            if (!itemInventoryPanel.gameObject.activeSelf || selectingRefitItem && !CanRefitInventory())
+                CancelInventoryRefit();
+            if (selectedRefitItem != null && !visibleInventory.Contains(selectedRefitItem))
+                selectedRefitItem = null;
+            confirmRefitItem.gameObject.SetActive(selectingRefitItem);
+            cancelRefitItem.gameObject.SetActive(selectingRefitItem);
+            confirmRefitItem.interactable = selectedRefitItem != null;
+            ButtonText(confirmRefitItem, selectedRefitItem == null ? "교체할 재료 선택" :
+                ItemCatalog.DisplayName(selectedRefitItem) + " 무작위 교체");
             bool canUseTools = CanDragItems();
             for (int i = 0; i < inventoryChoices.Length; i++)
             {
@@ -454,7 +465,7 @@ namespace PokeChess.Client.UI
                     icon.sprite = inventoryMoonStone;
                     icon.enabled = true;
                     button.transform.Find("Count").GetComponent<UnityEngine.UI.Text>().text = $"{CurrentEvolutionPoints} EP";
-                    button.interactable = canUseTools && CurrentEvolutionPoints > 0;
+                    button.interactable = !selectingRefitItem && canUseTools && CurrentEvolutionPoints > 0;
                     continue;
                 }
                 int index = InventoryIndex(i);
@@ -464,7 +475,12 @@ namespace PokeChess.Client.UI
                 button.transform.Find("ItemName").GetComponent<UnityEngine.UI.Text>().text =
                     key != null && icon.sprite == null ? ItemCatalog.Get(key).Name : "";
                 button.GetComponent<UnityEngine.UI.Image>().sprite = key == null ? inventoryEmptySlot : inventoryToolSlot;
-                button.interactable = canUseTools && key != null;
+                var item = index < visibleInventory.Length ? visibleInventory[index] : null;
+                bool eligible = selectingRefitItem && TacticalPerksUIComponent(item);
+                button.interactable = canUseTools && (selectingRefitItem ? eligible : key != null);
+                button.image.color = eligible
+                    ? item == selectedRefitItem ? new Color32(255, 220, 115, 255) : new Color32(140, 236, 255, 255)
+                    : Color.white;
             }
             if (IsItemDragging)
             {

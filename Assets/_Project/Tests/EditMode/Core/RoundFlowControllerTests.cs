@@ -37,6 +37,31 @@ namespace PokeChess.Core.Tests
             => SharedPoolSystem.RegisterUnit(match, catalog.CreateUnit(id, "test", owner, UnitRank.One, 0, placement), "test");
 
         [Test]
+        public void SharedDraftPingsRefreshAndExpireIndependently()
+        {
+            var host = new HostCommandProcessor(match, catalog, loop);
+            var runtime = new OnlineCombatRuntime(loop, host, new RoundFlowRules(resultSeconds: 0));
+            for (int round = 1; round <= 5; round++) runtime.Advance(runtime.Clock.RemainingSeconds);
+            SharedDraftPing[] Pings() => host.PublicSnapshot().sharedDraft.cards.Single().pings;
+            Assert.That(loop.PingSharedDraft("p1", 6, 0), Is.False);
+            runtime.Advance(1);
+            Assert.That(loop.PingSharedDraft("p1", 6, 0), Is.True);
+            int sequence = Pings().Single().sequence;
+            Assert.That(loop.PingSharedDraft("p2", 6, 0), Is.True);
+            runtime.Advance(1);
+            Assert.That(loop.PingSharedDraft("p1", 6, 0), Is.True);
+            Assert.That(Pings().Length, Is.EqualTo(2));
+            runtime.Advance(.5);
+            var remaining = Pings().Single();
+            Assert.That(remaining.playerId, Is.EqualTo("p1"));
+            Assert.That(remaining.sequence, Is.GreaterThan(sequence));
+            Assert.That(remaining.remainingSeconds, Is.EqualTo(1));
+            runtime.Advance(1);
+            Assert.That(Pings(), Is.Empty);
+            Assert.That(match.SharedDraft.remainingSeconds, Is.EqualTo(5.5));
+        }
+
+        [Test]
         public void SharedDraftSkipsEconomyAndContinuesToNextBattle()
         {
             var host = new HostCommandProcessor(match, catalog, loop);
@@ -55,6 +80,9 @@ namespace PokeChess.Core.Tests
             runtime.Advance(9);
             string first = host.PublicSnapshot().sharedDraft.currentPlayer;
             Assert.That(first, Is.Not.Null);
+            Assert.That(host.PublicSnapshot().sharedDraft.remainingSeconds, Is.EqualTo(7));
+            runtime.Advance(6);
+            Assert.That(host.PublicSnapshot().sharedDraft.currentPlayer, Is.EqualTo(first));
             string second = match.Players.Single(player => player.PlayerId != first).PlayerId;
             MatchCommand MakePick(string playerId) => new MatchCommand
             {
@@ -497,7 +525,13 @@ namespace PokeChess.Core.Tests
                 flow.AdvanceTime(3);
                 Assert.That(One.LastEconomyRound, Is.EqualTo(round));
                 Assert.That(match.RoundNumber, Is.EqualTo(round + 1));
-                if (match.Phase == MatchPhase.SharedDraft) flow.AdvanceTime(60);
+                if (match.Phase == MatchPhase.SharedDraft)
+                {
+                    // The single available card is picked automatically after reveal, inspection and one turn.
+                    flow.AdvanceTime(1 + 8 + 7);
+                    Assert.That(match.SharedDraft.cards.Single().pickedBy, Is.Not.Null);
+                    flow.AdvanceTime(SharedDraftRules.FinalCaptureSeconds);
+                }
                 Assert.That(One.Shop.LastRefreshRound, Is.EqualTo(match.RoundNumber));
                 Assert.That(flow.RemainingSeconds, Is.EqualTo(flow.Rules.PreparationDuration(match.RoundNumber)));
                 Assert.That(One.GetUnit("A").Placement.Position.Value, Is.EqualTo(new BoardPosition(2, 0)));

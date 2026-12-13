@@ -52,7 +52,7 @@ namespace PokeChess.Client.UI
         private float UnitBarHeight(Transform unit)
         {
             var character = unit.Find("PokemonSprite")?.GetComponent<PokemonSpriteView>() ?? unit.GetComponentInChildren<PokemonSpriteView>();
-            bool equipped = unit.Find("EquippedItems")?.gameObject.activeSelf == true;
+            bool equipped = CombatDepthAnchor.HudFor(unit).Find("EquippedItems")?.gameObject.activeSelf == true;
             float clearance = equipped ? 29 : 15;
             return Mathf.Ceil(Mathf.Max(UnitHealthHeight, (character?.StableOverheadHeight ?? 0) + clearance));
         }
@@ -60,8 +60,9 @@ namespace PokeChess.Client.UI
         private void RenderUnitRank(Transform unit, int rank, int evolutionStage, bool visible = true, bool onBench = false)
         {
             LoadUnitOverheadSprites();
-            var badge = unit.Find("RankIndicator")?.GetComponent<UnityEngine.UI.Image>() ??
-                UnitHudImage("RankIndicator", unit, new Vector2(19, 17), Vector2.zero, null);
+            var hud = CombatDepthAnchor.HudFor(unit);
+            var badge = hud.Find("RankIndicator")?.GetComponent<UnityEngine.UI.Image>() ??
+                UnitHudImage("RankIndicator", hud, new Vector2(19, 17), Vector2.zero, null);
             badge.sprite = unitRankSprites[Mathf.Clamp(rank, 1, 3) - 1];
             badge.raycastTarget = false;
             var badgeCanvas = badge.GetComponent<Canvas>();
@@ -99,14 +100,15 @@ namespace PokeChess.Client.UI
         private void RenderEquippedItemIcon(Transform unit, IEnumerable<string> items, bool visible = true,
             float? barHeight = null, bool usesDefinitionIds = false)
         {
-            var row = unit.Find("EquippedItems") as RectTransform;
+            var hud = CombatDepthAnchor.HudFor(unit);
+            var row = hud.Find("EquippedItems") as RectTransform;
             int count = 0;
             if (visible && items != null)
             {
                 foreach (string item in items)
                 {
                     LoadUnitOverheadSprites();
-                    row ??= Rect("EquippedItems", unit, Vector2.zero, Vector2.zero);
+                    row ??= Rect("EquippedItems", hud, Vector2.zero, Vector2.zero);
                     var frame = count < row.childCount ? row.GetChild(count).GetComponent<UnityEngine.UI.Image>() :
                         UnitHudImage("ItemSlot_" + count, row, new Vector2(ItemIconSize, ItemIconSize), Vector2.zero, unitEquipment);
                     var icon = frame.transform.Find("Item")?.GetComponent<UnityEngine.UI.Image>();
@@ -142,7 +144,7 @@ namespace PokeChess.Client.UI
 
         private void RenderUnitEnergyBar(Transform fighter, double energy, double maxEnergy, bool alive, (float amount, float alpha) torrentMana = default)
         {
-            var track = fighter.Find("HealthBar");
+            var track = CombatDepthAnchor.HudFor(fighter).Find("HealthBar");
             if (track == null) return;
             var fill = track.Find("EnergyBar").GetComponent<UnityEngine.UI.Image>();
             fill.enabled = alive && maxEnergy > 0;
@@ -177,10 +179,11 @@ namespace PokeChess.Client.UI
         private RectTransform RenderUnitHealthBar(Transform fighter, double hp, double maxHP, bool friendly, double shield = 0, (float amount, float alpha) natureHeal = default)
         {
             LoadUnitOverheadSprites();
-            var track = fighter.Find("HealthBar") as RectTransform;
+            var hud = CombatDepthAnchor.HudFor(fighter);
+            var track = hud.Find("HealthBar") as RectTransform;
             if (track == null)
             {
-                track = Rect("HealthBar", fighter, new Vector2(55, 17), Vector2.zero);
+                track = Rect("HealthBar", hud, new Vector2(55, 17), Vector2.zero);
                 UnitHudImage("VitalsFrame", track, track.sizeDelta, new Vector2(0, -3), unitVitalsFrame);
                 var fill = UnitHudImage("Fill", track, new Vector2(MeterWidth, 5.5f), new Vector2(0, 0), unitAllyHP);
                 ConfigureUnitMeter(fill);
@@ -193,7 +196,7 @@ namespace PokeChess.Client.UI
             float height = UnitBarHeight(fighter);
             track.anchoredPosition = new Vector2(0, height);
             track.gameObject.SetActive(hp > 0);
-            var equipment = fighter.Find("EquippedItems") as RectTransform;
+            var equipment = hud.Find("EquippedItems") as RectTransform;
             if (equipment != null) equipment.anchoredPosition = EquippedItemPosition(height);
             var image = track.Find("Fill").GetComponent<UnityEngine.UI.Image>();
             double capacity = maxHP > 0 ? Math.Max(maxHP, Math.Max(0, hp) + Math.Max(0, shield)) : 0;
@@ -250,14 +253,15 @@ namespace PokeChess.Client.UI
 
         private float UnitStatusStackHeight(Transform unit)
         {
-            var row = unit.Find("StatusIcons") as RectTransform;
+            var row = CombatDepthAnchor.HudFor(unit).Find("StatusIcons") as RectTransform;
             return row != null && row.gameObject.activeSelf ? row.sizeDelta.y : 0;
         }
 
         private void RenderUnitStatusIcons(Transform unit,
             IEnumerable<string> statuses)
         {
-            var row = unit.Find("StatusIcons") as RectTransform;
+            var hud = CombatDepthAnchor.HudFor(unit);
+            var row = hud.Find("StatusIcons") as RectTransform;
             var visible = statuses?.Distinct().ToArray();
             int count = visible?.Length ?? 0;
             if (count == 0)
@@ -267,7 +271,7 @@ namespace PokeChess.Client.UI
             }
 
             LoadUnitOverheadSprites();
-            row ??= Rect("StatusIcons", unit, Vector2.zero, Vector2.zero);
+            row ??= Rect("StatusIcons", hud, Vector2.zero, Vector2.zero);
             const int columns = 5;
             row.sizeDelta = new Vector2(0, ((count - 1) / columns) * 17);
             row.anchoredPosition = new Vector2(0, UnitBarHeight(unit) + 14);

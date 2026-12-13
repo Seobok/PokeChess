@@ -277,6 +277,7 @@ namespace PokeChess.Client.UI
                         .AddComponent<NatureTauntOutline>();
                     burst.Outline.transform.SetParent(root, false);
                     burst.Outline.rectTransform.anchoredPosition = Vector2.zero;
+                    CombatDepthAnchor.SetLayer(burst.Outline.rectTransform, CombatDepthLayer.Ground);
                     burst.Outline.raycastTarget = false;
                     burst.Outline.enabled = false;
                     int groundIndex = 0;
@@ -405,12 +406,10 @@ namespace PokeChess.Client.UI
                 "JudgmentHit" => 1.45f,
                 _ => 1f
             };
+            var groundPosition = position;
             if (clip == "JudgmentHit") position += Vector2.up * width * .28f;
-
             Place(image, position, width * scale);
-            if (clip is "Summon" or "WorldtreeSummon")
-                image.transform.SetAsFirstSibling();
-            else image.transform.SetAsLastSibling();
+            CombatDepthAnchor.SetGround(image.rectTransform, groundPosition);
         }
 
         private static void RenderJudgmentDim(Burst burst, Func<int, int, Vector2> point, double age, float width)
@@ -435,7 +434,7 @@ namespace PokeChess.Client.UI
                 ? Mathf.Clamp01((float)(age / JudgmentWindup))
                 : 1f - Mathf.Clamp01((float)((age - JudgmentWindup) / JudgmentBeamDuration))));
             dim.enabled = true;
-            dim.transform.SetAsLastSibling();
+            CombatDepthAnchor.SetLayer(dim.rectTransform, CombatDepthLayer.Ground);
         }
 
         private static void RenderJudgmentBeam(Burst burst, Vector2 position, double age, float width)
@@ -455,7 +454,7 @@ namespace PokeChess.Client.UI
             }
             burst.JudgmentBeam.enabled = true;
             burst.JudgmentBeam.Draw(position, width, (float)age);
-            burst.JudgmentBeam.transform.SetAsLastSibling();
+            CombatDepthAnchor.SetGround(burst.JudgmentBeam.rectTransform, position);
         }
 
         private const double PulseTileStep = .05;
@@ -468,7 +467,7 @@ namespace PokeChess.Client.UI
             if (Draw(burst.Image, art.pulse, age))
             {
                 Place(burst.Image, origin + Vector2.up * width * .35f, width * 4.4f);
-                burst.Image.transform.SetAsLastSibling();
+                CombatDepthAnchor.SetGround(burst.Image.rectTransform, origin);
             }
 
             var frames = art.pulseTile;
@@ -482,15 +481,11 @@ namespace PokeChess.Client.UI
             if (burst.PulseTiles == null)
             {
                 var parent = burst.Image.transform.parent;
-                int groundIndex = 0;
-                for (int i = 0; i < parent.childCount; i++)
-                    if (parent.GetChild(i).name.StartsWith("CombatCell_", StringComparison.Ordinal))
-                        groundIndex = i + 1;
                 burst.PulseTiles = new Dictionary<BoardPosition, UnityEngine.UI.Image>();
                 foreach (var cell in HexBoardBounds.Combat.Cells())
                 {
                     var tile = Image(parent, "PulseTile");
-                    tile.transform.SetSiblingIndex(groundIndex++);
+                    CombatDepthAnchor.SetLayer(tile.rectTransform, CombatDepthLayer.Ground);
                     burst.PulseTiles.Add(cell, tile);
                 }
             }
@@ -526,6 +521,7 @@ namespace PokeChess.Client.UI
                 node.transform.SetParent(burst.Image.transform.parent, false);
                 burst.Wave = node.AddComponent<WorldtreePulseWave>();
                 burst.Wave.raycastTarget = false;
+                CombatDepthAnchor.SetLayer(burst.Wave.rectTransform, CombatDepthLayer.Ground);
             }
 
             Vector2 min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
@@ -635,7 +631,7 @@ namespace PokeChess.Client.UI
             state.Shield.color = new Color(1, 1, 1, alpha);
             Place(state.Shield, position, width * scale);
             state.Shield.rectTransform.sizeDelta = new Vector2(width * scale * spread, width * scale);
-            state.Shield.transform.SetAsLastSibling();
+            CombatDepthAnchor.SetGround(state.Shield.rectTransform, unit.GroundPosition);
         }
 
         private UnitLayers Layers(string id)

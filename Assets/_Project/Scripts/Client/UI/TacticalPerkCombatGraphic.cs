@@ -270,6 +270,8 @@ namespace PokeChess.Client.UI
             rect.anchoredPosition = destination;
             var graphic = node.GetComponent<TacticalPerkCombatGraphic>();
             graphic.raycastTarget = false;
+            if (TacticalPerkCombatGraphic.IsManaMeterEffect(kind))
+                CombatDepthAnchor.SetLayer(rect, CombatDepthLayer.Overlay);
             var pulse = new Pulse { Graphic = graphic, Kind = kind, Target = target, Position = destination,
                 Offset = origin - destination, Tick = tick };
             if (value > 0 && (kind == TacticalPerkBattle.BandageVisual || kind == TacticalPerkBattle.LastPlanVisual ||
@@ -290,7 +292,7 @@ namespace PokeChess.Client.UI
             pulses.Add(pulse);
         }
 
-        internal void Render(double tick, int rate)
+        internal void Render(double tick, int rate, System.Func<string, SkillVisualUnit> findUnit)
         {
             for (int i = pulses.Count - 1; i >= 0; i--)
             {
@@ -317,11 +319,13 @@ namespace PokeChess.Client.UI
                 {
                     var rect = pulse.Graphic.rectTransform;
                     var parent = rect.parent;
-                    var meter = parent.Find("Fighter_" + pulse.Target + "/HealthBar/EnergyBar") as RectTransform;
-                    rect.anchoredPosition = meter != null
-                        ? (Vector2)parent.InverseTransformPoint(meter.TransformPoint(meter.rect.center))
-                        : pulse.Position + Vector2.up * 41;
-                    rect.SetAsLastSibling();
+                    var hud = CombatDepthAnchor.HudFor(parent.Find("Fighter_" + pulse.Target)) as RectTransform;
+                    var meter = hud?.Find("HealthBar/EnergyBar") as RectTransform;
+                    var target = findUnit(pulse.Target);
+                    var offset = meter != null
+                        ? (Vector2)hud.InverseTransformPoint(meter.TransformPoint(meter.rect.center))
+                        : Vector2.up * 41;
+                    rect.anchoredPosition = (target?.Position ?? pulse.Position) + offset;
                 }
                 pulse.Graphic.Draw(pulse.Kind, pulse.Offset, progress);
                 if (pulse.Number != null)

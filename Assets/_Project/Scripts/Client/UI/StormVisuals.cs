@@ -326,7 +326,7 @@ namespace PokeChess.Client.UI
                         float impact = 1f - Mathf.InverseLerp(.045f, .20f, seconds);
                         arc.Line.Draw(from.Position + offset, to.Position + offset, thickness, alpha,
                             (int)(seconds * 18), impact);
-                        arc.Line.transform.SetAsLastSibling();
+                        CombatDepthAnchor.SetGround(arc.Line.rectTransform, to.GroundPosition);
                     }
                     continue;
                 }
@@ -337,7 +337,8 @@ namespace PokeChess.Client.UI
                     continue;
                 }
                 StormVisuals.Line(arc.Image, from.Position + offset, to.Position + offset, width * .85f * Mathf.Sqrt(arc.Strength), 48);
-                arc.Image.color=new Color(1,1,1,Mathf.Lerp(.45f,1,arc.Strength));arc.Image.transform.SetAsLastSibling();
+                arc.Image.color=new Color(1,1,1,Mathf.Lerp(.45f,1,arc.Strength));
+                CombatDepthAnchor.SetGround(arc.Image.rectTransform, to.GroundPosition);
             }
             foreach (var marker in circuitMarkers.Values) marker.enabled = false;
             foreach(var unit in units) {
@@ -350,6 +351,7 @@ namespace PokeChess.Client.UI
                             if (root.GetChild(index).name.StartsWith("CombatCell_", StringComparison.Ordinal))
                                 groundIndex = index + 1;
                         marker = StormCircuitGraphic.Create(root, "StormCircuitFootprint", groundIndex);
+                        CombatDepthAnchor.SetLayer(marker.rectTransform, CombatDepthLayer.Ground);
                         circuitMarkers.Add(unit.Id, marker);
                     }
                     marker.Draw(unit.Position + Vector2.down * width * .18f, Vector2.zero,

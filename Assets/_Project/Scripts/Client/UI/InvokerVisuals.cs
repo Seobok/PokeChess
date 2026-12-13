@@ -52,8 +52,9 @@ namespace PokeChess.Client.UI
                 var unit = Array.Find(units, candidate => candidate.Id == entry.Key);
                 var recipient = entry.Value;
                 bool visible = unit != null && unit.Alive;
-                var bar = root.Find("Fighter_" + entry.Key)?.Find("EnergyBar") as RectTransform;
-                var at = (unit?.Position ?? Vector2.zero) + (bar != null ? bar.anchoredPosition : Vector2.up * 43);
+                var bar = CombatDepthAnchor.HudFor(root.Find("Fighter_" + entry.Key))?.Find("HealthBar") as RectTransform;
+                var meter = bar?.Find("EnergyBar") as RectTransform;
+                var at = (unit?.Position ?? Vector2.zero) + (meter != null ? bar.anchoredPosition + meter.anchoredPosition : Vector2.up * 43);
                 double periodicAge = recipient.PeriodicTick < 0 ? -1 : (tick - recipient.PeriodicTick) / rate;
                 double refundAge = recipient.RefundTick < 0 ? -1 : (tick - recipient.RefundTick) / rate;
                 Draw(root, ref recipient.GroundPulse, "GroundPulse", visible ? Frame(art.teamPulse, periodicAge) : null,
@@ -61,6 +62,15 @@ namespace PokeChess.Client.UI
                 Draw(root, ref recipient.Receive, "Receive", visible ? Frame(art.receive, periodicAge) : null, at, 48);
                 Draw(root, ref recipient.BonusFlash, "Bonus", visible && recipient.Bonus ? Frame(art.bonus, periodicAge - 4 / Fps) : null, at, 32);
                 Draw(root, ref recipient.Refund, "Refund", visible ? Frame(art.refund, refundAge) : null, at, 58);
+                if(unit != null)
+                {
+                    if(recipient.GroundPulse != null)
+                        CombatDepthAnchor.SetLayer(recipient.GroundPulse.rectTransform, CombatDepthLayer.Ground);
+                    CombatDepthAnchor.SetGround(recipient.GroundPulse?.rectTransform, unit.GroundPosition);
+                    CombatDepthAnchor.SetGround(recipient.Receive?.rectTransform, unit.GroundPosition);
+                    CombatDepthAnchor.SetGround(recipient.BonusFlash?.rectTransform, unit.GroundPosition);
+                    CombatDepthAnchor.SetGround(recipient.Refund?.rectTransform, unit.GroundPosition);
+                }
             }
         }
 

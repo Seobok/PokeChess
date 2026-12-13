@@ -68,6 +68,7 @@ namespace PokeChess.Client.UI
         private void Awake() { BuildUI();ResetMatchUI(); }
         private void Update()
         {
+            UpdateMatchMusic();
             UpdateNatureGuardianReveal();
             UpdateTacticalPerksUI();
             venomHud?.Tick(Time.unscaledTimeAsDouble);
@@ -76,6 +77,10 @@ namespace PokeChess.Client.UI
             UpdateMatchHotkeys();
             if(IsOnlineMatch){UpdateOnlineMatch();UpdateSharedDraftUI();UpdateTablePresentation();return;}
             var keyboard=Keyboard.current;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (keyboard?.f8Key.wasPressedThisFrame == true && Match.MatchId == "shared-draft-demo")
+                StartSharedDraftDemo();
+#endif
             if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame) CancelDrag("Drag cancelled.");
             if(keyboard!=null && keyboard.spaceKey.wasPressedThisFrame) AdvanceRound();
             if(IsDragging)
@@ -86,7 +91,7 @@ namespace PokeChess.Client.UI
             UpdateTokenFeedback();AnimateShop();UpdateRoundLoop();UpdateSharedDraftUI();RenderShopEconomyUI();RenderLocalMystic();AnimateRosterSprites();UpdateTablePresentation();
         }
         private void OnApplicationFocus(bool focus) { if(!focus){CancelEarthRockDrag();CancelNatureGuardianDrag();CancelItemDrag();HideItemHint();if(canvasRect!=null && IsDragging) CancelDrag("Drag cancelled.");} }
-        private void OnDisable() { CancelEarthRockDrag();CancelNatureGuardianDrag();combatAudio?.ResetPlayback();CancelItemDrag();HideItemHint();if(canvasRect!=null && IsDragging) CancelDrag("Drag cancelled."); }
+        private void OnDisable() { StopMatchMusic();CancelEarthRockDrag();CancelNatureGuardianDrag();combatAudio?.ResetPlayback();CancelItemDrag();HideItemHint();if(canvasRect!=null && IsDragging) CancelDrag("Drag cancelled."); }
         private RectTransform Rect(string name,Transform parent,Vector2 size,Vector2 position)
         {
             var obj=new GameObject(name,typeof(RectTransform));var rect=obj.GetComponent<RectTransform>();

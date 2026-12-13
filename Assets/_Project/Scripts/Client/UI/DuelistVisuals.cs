@@ -97,10 +97,18 @@ namespace PokeChess.Client.UI
                     charge = attackRemaining > 0 ? Frame(art.empoweredReady, 2 - attackRemaining, true)
                         : Frame(art.empoweredExpire, -attackRemaining);
                 Draw(root, ref actor.Ready, "Empowered", charge, ready, Vector2.one * 19);
+                CombatDepthAnchor.SetGround(actor.Meter?.rectTransform, unit.GroundPosition);
+                CombatDepthAnchor.SetGround(actor.StackPulse?.rectTransform, unit.GroundPosition);
+                CombatDepthAnchor.SetGround(actor.Start?.rectTransform, unit.GroundPosition);
+                CombatDepthAnchor.SetGround(actor.Trail?.rectTransform, unit.GroundPosition);
+                CombatDepthAnchor.SetGround(actor.Ready?.rectTransform, unit.GroundPosition);
             }
             foreach (var hit in hits.Values)
+            {
                 Draw(root, ref hit.Image, "Hit", Frame(art.empoweredHit, (tick - hit.Tick) / rate),
                     hit.Position + Vector2.up * 13, Vector2.one * 55);
+                CombatDepthAnchor.SetGround(hit.Image?.rectTransform, hit.Position);
+            }
         }
 
         public void Clear()

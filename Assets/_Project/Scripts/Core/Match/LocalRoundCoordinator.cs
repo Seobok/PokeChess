@@ -176,7 +176,7 @@ namespace PokeChess.Core.Match
             Match.Draft.Pick(playerId, cardId);
         public bool PingSharedDraft(string playerId, int expectedRound, int cardId) =>
             Match.RoundNumber == expectedRound && Match.Phase == MatchPhase.SharedDraft &&
-            !Match.GetPlayer(playerId).IsEliminated && Match.Draft.ToggleInterest(playerId, cardId);
+            !Match.GetPlayer(playerId).IsEliminated && Match.Draft.Ping(playerId, cardId);
         public bool StartCombat(int expectedRound)
         {
             if(Match.Phase!=MatchPhase.Preparation || Match.RoundNumber!=expectedRound || !PreparationReady)return false;

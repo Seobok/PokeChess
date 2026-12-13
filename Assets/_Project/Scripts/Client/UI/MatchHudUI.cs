@@ -14,7 +14,7 @@ namespace PokeChess.Client.UI
         private RectTransform hudCapacity;
         private readonly UnityEngine.UI.Image[] hudRoundIcons = new UnityEngine.UI.Image[7];
         private UnityEngine.UI.Image hudRoundPointer;
-        private Sprite[] hudBattleIcons, hudWildIcons;
+        private Sprite[] hudBattleIcons, hudWildIcons, hudDraftIcons;
         private UnityEngine.UI.Image hudTimer,hudTimerBorder;
         public float HudTimerProgress {get;private set;}
         public string HudTimerKind {get;private set;}
@@ -60,6 +60,7 @@ namespace PokeChess.Client.UI
             hudRoundPointer = UiPrefab.Get<UnityEngine.UI.Image>(badge, "CurrentRoundPointer");
             hudBattleIcons = LoadRoundIcons("HudPhaseBattle");
             hudWildIcons = LoadRoundIcons("HudPhaseWild");
+            hudDraftIcons = LoadRoundIcons("HudPhaseDraft", hasDefeat: false);
             hudTimerBorder = UiPrefab.Get<UnityEngine.UI.Image>(root, "TimerTrack");
             hudTimer = UiPrefab.Get<UnityEngine.UI.Image>(hudTimerBorder.transform, "TimerFill");
             hudNotice = UiPrefab.Get<UnityEngine.UI.Text>(root, "HudNotice");
@@ -68,12 +69,12 @@ namespace PokeChess.Client.UI
             hudCapacityText = UiPrefab.Get<UnityEngine.UI.Text>(hudCapacity, "CapacityCount");
         }
 
-        private static Sprite[] LoadRoundIcons(string asset) => new[]
+        private static Sprite[] LoadRoundIcons(string asset, bool hasDefeat = true) => new[]
         {
             Resources.Load<Sprite>("MainGameHud/" + asset),
             Resources.Load<Sprite>("MainGameHud/" + asset + "Active"),
             Resources.Load<Sprite>("MainGameHud/" + asset + "Upcoming"),
-            Resources.Load<Sprite>("MainGameHud/" + asset + "Defeat")
+            hasDefeat ? Resources.Load<Sprite>("MainGameHud/" + asset + "Defeat") : null
         };
 
         private readonly HashSet<(int Round, string Player)> lostHudRounds = new HashSet<(int, string)>();
@@ -112,8 +113,10 @@ namespace PokeChess.Client.UI
                 var rect = hudRoundIcons[i].rectTransform;
                 rect.anchoredPosition = new Vector2((i - (count - 1) * .5f) * 35, rect.anchoredPosition.y);
                 int iconRound = first + i;
-                var icons = wildRoundsEnabled && WildRoundSystem.IsWildRound(iconRound) ? hudWildIcons : hudBattleIcons;
-                bool lost = lostHudRounds.Contains((iconRound, player));
+                bool draft = SharedDraftRules.IsDraftRound(iconRound);
+                var icons = draft ? hudDraftIcons :
+                    wildRoundsEnabled && WildRoundSystem.IsWildRound(iconRound) ? hudWildIcons : hudBattleIcons;
+                bool lost = !draft && lostHudRounds.Contains((iconRound, player));
                 hudRoundIcons[i].sprite = icons[lost ? 3 : iconRound < round ? 0 : iconRound == round ? 1 : 2];
                 hudRoundIcons[i].color = Color.white;
             }

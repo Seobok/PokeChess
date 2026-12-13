@@ -50,9 +50,11 @@ namespace PokeChess.Client.UI
             for(int row=0;row<8;row++)for(int col=0;col<7;col++)
             {
                 var cell=Rect("CombatCell_"+col+"_"+row,combatRoot,new Vector2(44,50),CombatPoint(new BoardPosition(col,row)));
+                CombatDepthAnchor.SetLayer(cell, CombatDepthLayer.Tile);
                 var graphic=cell.gameObject.AddComponent<PlacementHexGraphic>();graphic.color=row<4 ? new Color(.09f,.19f,.25f) : new Color(.23f,.13f,.17f);graphic.raycastTarget=false;
             }
             combatInfo=Label("CombatTime",combatRoot,"",15,new Vector2(170,24),new Vector2(-230,280));
+            CombatDepthAnchor.SetLayer(combatInfo.rectTransform, CombatDepthLayer.Overlay);
             resultRoot=Panel("RoundResult",new Vector2(600,280),new Vector2(0,105));
             resultRoot.SetParent(MatchLayer(MatchUiLayer.Popup), false);
             resultInfo=Label("Summary",resultRoot,"",17,new Vector2(565,260),Vector2.zero);

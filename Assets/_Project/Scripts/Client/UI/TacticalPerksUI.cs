@@ -90,10 +90,20 @@ namespace PokeChess.Client.UI
             return revealed;
         }
         private RectTransform perkComponentPicker;
+        private readonly System.Collections.Generic.List<UnityEngine.UI.Button> perkComponentButtons = new();
+        private UnityEngine.UI.Button claimPerkComponent;
+        private string selectedPerkComponent;
+        private long selectedComponentRevision;
+
+        private bool CanClaimPerkComponent => displayedPerks?.componentChoices > 0 &&
+            (ItemPhase == MatchPhase.Preparation || ItemPhase == MatchPhase.Result) &&
+            (!IsOnlineMatch || OnlineInputReady && onlineService.WatchingPlayerId == onlineService.LocalMatchState.playerId);
 
         private void ChoosePerkComponent(string id)
         {
+            if (!CanClaimPerkComponent || id == null || selectedComponentRevision != displayedPerks.revision) return;
             long revision = displayedPerks.revision;
+            selectedPerkComponent = null;
             if (IsOnlineMatch)
                 SendOnlineCommand(MatchCommandKind.ChooseTacticalComponent, c => { c.itemId = id; c.itemRevision = revision; });
             else
@@ -122,8 +132,9 @@ namespace PokeChess.Client.UI
 
         private bool perksExpanded;
         private string lastPerkOfferKey;
-        private int refitMaterialIndex;
-        private UnityEngine.UI.Button refitPrevious, refitNext;
+        private bool selectingRefitItem;
+        private string selectedRefitItem;
+        private UnityEngine.UI.Button confirmRefitItem, cancelRefitItem;
 
         private UnityEngine.UI.Image PerkImage(string name, Transform parent, Vector2 size, Vector2 position, Sprite sprite)
         {
@@ -234,22 +245,39 @@ namespace PokeChess.Client.UI
             for (int i = 0; i < TacticalPerks.Components.Count; i++)
             {
                 string component = TacticalPerks.Components[i];
-                var choice = ActionButton(ItemCatalog.Get(component).Name, new Vector2(102, 28),
-                    new Vector2((i - 3.5f) * 105, 0), () => ChoosePerkComponent(component));
+                var choice = ActionButton(ItemCatalog.Get(component).Name, new Vector2(102, 34),
+                    new Vector2((i - 3.5f) * 105, 0), () =>
+                    {
+                        if (!CanClaimPerkComponent) return;
+                        selectedPerkComponent = component;
+                        selectedComponentRevision = displayedPerks.revision;
+                        UpdateTacticalPerksUI();
+                    });
                 choice.transform.SetParent(perkComponentPicker, false);
-                StylePerkButton(choice, true);
+                StylePerkButton(choice);
+                perkComponentButtons.Add(choice);
+                var icon = PerkImage("ComponentIcon", choice.transform, new Vector2(22, 22),
+                    new Vector2(-35, 0), itemIcons?.Get(component));
+                icon.raycastTarget = false;
+                icon.enabled = icon.sprite != null;
+                var label = choice.GetComponentInChildren<UnityEngine.UI.Text>();
+                label.rectTransform.anchorMin = Vector2.zero;
+                label.rectTransform.anchorMax = Vector2.one;
+                label.rectTransform.offsetMin = new Vector2(28, 0);
+                label.rectTransform.offsetMax = new Vector2(-3, 0);
+                label.fontSize = 12;
             }
+            claimPerkComponent = ActionButton("재료 받기", new Vector2(138, 26), new Vector2(348, -36),
+                () => ChoosePerkComponent(selectedPerkComponent));
+            claimPerkComponent.transform.SetParent(perkComponentPicker, false);
+            StylePerkButton(claimPerkComponent, true);
             perkComponentPicker.gameObject.SetActive(false);
             perksOwned = Label("Owned", perksPanel, "", 13, new Vector2(850, 24), new Vector2(0, -144));
             perksOwned.color = new Color(.84f, .90f, .98f);
             perksHint = Label("Hint", perksPanel, "", 12, new Vector2(850, 24), new Vector2(0, -167));
             perksHint.color = new Color(.72f, .82f, .94f);
-            refitPerkButton = ActionButton("능력치 재료 재정비", new Vector2(218, 26), new Vector2(0, -187), RefitDisplayedPerkItem);
+            refitPerkButton = ActionButton("능력치 재료 재정비", new Vector2(218, 26), new Vector2(0, -187), BeginInventoryRefit);
             refitPerkButton.transform.SetParent(perksPanel, false); StylePerkButton(refitPerkButton, true);
-            refitPrevious = ActionButton("이전 재료", new Vector2(86, 26), new Vector2(-166, -187), () => refitMaterialIndex--);
-            refitPrevious.transform.SetParent(perksPanel, false); StylePerkButton(refitPrevious);
-            refitNext = ActionButton("다음 재료", new Vector2(86, 26), new Vector2(166, -187), () => refitMaterialIndex++);
-            refitNext.transform.SetParent(perksPanel, false); StylePerkButton(refitNext);
             var close = ActionButton("보드 보기", new Vector2(116, 30), new Vector2(376, 172), () => perksExpanded = false);
             close.transform.SetParent(perksPanel, false); StylePerkButton(close);
             perksPanel.gameObject.SetActive(false); perksShade.gameObject.SetActive(false);
@@ -305,6 +333,7 @@ namespace PokeChess.Client.UI
             if (offers.Length > 0 && key != lastPerkOfferKey) { hoveredPerk = -1; perksExpanded = true; CancelDrag("전술 특전을 선택하세요."); }
             lastPerkOfferKey = key;
             bool open = perksExpanded && phase != MatchPhase.SharedDraft;
+            if (!open || selectedComponentRevision != displayedPerks.revision) selectedPerkComponent = null;
             TrackPerkReplacement(revealRoundKey, offers, displayedPerks.replaced, open);
             perksPanel.gameObject.SetActive(open); perksShade.gameObject.SetActive(open);
             ButtonText(perksToggle, offers.Length > 0 ? "특전 선택!" : $"전술 특전 {selected.Length}/3");
@@ -372,19 +401,23 @@ namespace PokeChess.Client.UI
             bool canClaim = displayedPerks.componentChoices > 0 &&
                 (phase == MatchPhase.Preparation || phase == MatchPhase.Result);
             perkComponentPicker.gameObject.SetActive(canClaim);
+            for (int i = 0; i < perkComponentButtons.Count; i++)
+            {
+                var button = perkComponentButtons[i];
+                button.interactable = CanClaimPerkComponent;
+                button.image.color = TacticalPerks.Components[i] == selectedPerkComponent
+                    ? new Color(.60f, .84f, 1f) : Color.white;
+            }
+            claimPerkComponent.interactable = CanClaimPerkComponent && selectedPerkComponent != null;
             perksOwned.text = "";
             perksHint.text = offers.Length > 0 ? "준비 시간이 끝나면 첫 번째 범용 특전이 자동 선택됩니다."
                 : canClaim ? "맞춤 보급 · 받을 재료를 선택하세요." : "";
             bool refit = selected.Contains(TacticalPerks.Refit) && displayedPerks.refitPreparations <= 2;
+            bool used = displayedPerks.refitRound == round;
             refitPerkButton.gameObject.SetActive(refit);
-            var inventory = IsOnlineMatch ? owner.inventory : Player.ItemInventory.ToArray();
-            var materials = inventory.Where(TacticalPerksUIComponent).ToArray();
-            bool hasMaterial = materials.Length > 0;
-            if (hasMaterial) refitMaterialIndex = ((refitMaterialIndex % materials.Length) + materials.Length) % materials.Length;
-            refitPrevious.gameObject.SetActive(refit); refitNext.gameObject.SetActive(refit);
-            refitPrevious.interactable = refitNext.interactable = hasMaterial && materials.Length > 1;
-            refitPerkButton.interactable = refit && phase == MatchPhase.Preparation && displayedPerks.refitRound != round && hasMaterial;
-            ButtonText(refitPerkButton, displayedPerks.refitRound == round ? "이번 준비 재정비 완료" : hasMaterial ? ItemCatalog.DisplayName(materials[refitMaterialIndex]) + " 재정비" : "재정비할 재료 없음");
+            refitPerkButton.interactable = refit && CanRefitInventory() &&
+                (IsOnlineMatch ? owner.inventory : Player.ItemInventory).Any(TacticalPerksUIComponent);
+            ButtonText(refitPerkButton, used ? "이번 준비 재정비 완료" : "인벤토리에서 재료 선택");
         }
         private static bool TacticalPerksUIComponent(string id) => TacticalPerks.Components.Contains(ItemCatalog.DefinitionId(id));
         private void ChooseDisplayedPerk(int index)
@@ -405,16 +438,45 @@ namespace PokeChess.Client.UI
                 UpdateTacticalPerksUI();
             }
         }
-        private void RefitDisplayedPerkItem()
+        private bool CanRefitInventory()
         {
+            if (ItemPhase != MatchPhase.Preparation || !CanDragItems()) return false;
+            var perks = IsOnlineMatch ? onlineService.LocalMatchState?.perks : TacticalPerkView.From(Player.Perks);
+            int round = IsOnlineMatch ? onlineService.PublicState.round : Match.RoundNumber;
+            bool wild = IsOnlineMatch ? onlineService.PublicState.wildRound : WildRoundSystem.IsWild(Match);
+            return !wild && perks != null && perks.selected.Contains(TacticalPerks.Refit) &&
+                perks.refitPreparations <= 2 && perks.refitRound < round;
+        }
+
+        private void BeginInventoryRefit()
+        {
+            if (!CanRefitInventory()) return;
+            CancelItemDrag();
+            selectedRefitItem = null;
+            selectingRefitItem = true;
+            inventoryWindowOpen = true;
+            perksExpanded = false;
+            UpdateTacticalPerksUI();
+            Render();
+        }
+
+        private void CancelInventoryRefit()
+        {
+            selectingRefitItem = false;
+            selectedRefitItem = null;
+        }
+
+        private void ConfirmInventoryRefit()
+        {
+            string item = selectedRefitItem;
+            if (!selectingRefitItem || item == null || !CanRefitInventory()) return;
             var owner = IsOnlineMatch ? onlineService.LocalMatchState : null;
-            var inventory = IsOnlineMatch ? owner.inventory : Player.ItemInventory.ToArray();
-            var materials = inventory.Where(TacticalPerksUIComponent).ToArray();
-            string item = materials.Length == 0 ? null : materials[((refitMaterialIndex % materials.Length) + materials.Length) % materials.Length];
-            if (item == null) return;
+            if (!(IsOnlineMatch ? owner.inventory : Player.ItemInventory).Contains(item)) return;
             long revision = IsOnlineMatch ? owner.itemRevision : Player.ItemRevision;
+            CancelInventoryRefit();
             if (IsOnlineMatch) SendOnlineCommand(MatchCommandKind.RefitTacticalItem, c => { c.itemId = item; c.itemRevision = revision; });
-            else { Feedback(new MatchCommandExecutor(Match, catalog, Player.PlayerId).RefitTacticalItem(item, revision).Message); Render(); }
+            else Feedback(new MatchCommandExecutor(Match, catalog, Player.PlayerId).RefitTacticalItem(item, revision).Message);
+            Render();
         }
     }
 }

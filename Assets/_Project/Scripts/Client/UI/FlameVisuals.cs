@@ -50,6 +50,7 @@ namespace PokeChess.Client.UI
             {
                 var ground = EarthRangeGraphic.Create(root, "FlameTile");
                 ground.name = "Flame_tile";
+                CombatDepthAnchor.SetLayer(ground.rectTransform, CombatDepthLayer.Ground);
                 ground.EdgeColor = new Color(.30f, .09f, .04f, 1f);
                 image = ground;
             }
@@ -108,13 +109,11 @@ namespace PokeChess.Client.UI
                         new Vector2(cellWidth,Mathf.Abs(point(0,1).y-point(0,0).y)*4/3));
                     continue;
                 }
-                image.rectTransform.anchoredPosition=point(cell.column,cell.row)+SkillVisualBattleView.GroundOffset(point);
+                CombatDepthAnchor.Place(image.rectTransform, point(cell.column,cell.row), SkillVisualBattleView.GroundOffset(point));
                 image.rectTransform.sizeDelta=Vector2.one*cellWidth*(clip=="blast"?2.5f:1.2f);
             }
         }
 
-        public IEnumerable<RectTransform> VisibleLayers => effects.Values
-            .Where(effect=>effect.image.enabled && !(effect.image is EarthRangeGraphic)).Select(effect=>effect.image.rectTransform);
 
         public void Clear()
         {

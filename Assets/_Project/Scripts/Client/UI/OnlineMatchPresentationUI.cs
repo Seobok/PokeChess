@@ -84,7 +84,10 @@ namespace PokeChess.Client.UI
                 position=ThrowPresentation.Playback(frame,unit.id,tick,position,(c,r)=>CombatPoint(new BoardPosition(c,r)));
                 var sprite = fighterSprites[unit.id];
                 if (sprite.PokemonId != unit.definitionId) sprite.Initialize(unit.definitionId, unit.id);
-                ((RectTransform)label.transform.parent).anchoredPosition=position;sprite.ShowPlayback(unit,tick,frame.tickRate,facing,1.5f,frame.complete);
+                var fighterRoot=(RectTransform)label.transform.parent;
+                fighterRoot.anchoredPosition=position;
+                var hud=visuals.BindUnitHud(fighterRoot, unit.id);
+                sprite.ShowPlayback(unit,tick,frame.tickRate,facing,1.5f,frame.complete);
                 label.transform.parent.gameObject.SetActive(unit.onBoard&&(unit.hp>0||fighterSprites[unit.id].Visible));
                 RenderEquippedItemIcon(label.transform.parent,owner.units.FirstOrDefault(owned => owned.id == unit.id)?.items ?? unit.items,unit.hp>0);
                 var healthBar = RenderUnitHealthBar(label.transform.parent, unit.hp, unit.maxHP, unit.owner == onlineService.WatchingPlayerId, unit.shield, visuals.NatureHealHighlight(unit.id));
@@ -96,18 +99,20 @@ namespace PokeChess.Client.UI
                 RenderUnitRank(label.transform.parent,unit.rank,PokeChess.Content.GameContent.Stage(unit.definitionId),unit.hp>0);
                 RenderOnlineUnitStatuses(label.transform.parent, unit, tick);
                 label.rectTransform.anchoredPosition=new Vector2(0,UnitBarHeight(label.transform.parent)+UnitStatusStackHeight(label.transform.parent)+32);
-                onlineEffects[unit.id].rectTransform.anchoredPosition=new Vector2(0,UnitBarHeight(label.transform.parent)+UnitStatusStackHeight(label.transform.parent)+52);
+                var popup=onlineEffects[unit.id].rectTransform;
+                if(popup.parent!=hud)popup.SetParent(hud,false);
+                popup.anchoredPosition=new Vector2(0,UnitBarHeight(fighterRoot)+UnitStatusStackHeight(fighterRoot)+52);
                 label.text="";
                 label.color=unit.owner==onlineService.WatchingPlayerId?new Color(.6f,.9f,1):new Color(1,.65f,.6f);label.transform.SetAsLastSibling();
                 onlineEffects[unit.id].gameObject.SetActive(onlineEffectUntil.TryGetValue(unit.id,out var end)&&end>Time.unscaledTime);
             }
-            visuals.SortCombatDepth(combatTokens.Values.Select(label=>(RectTransform)label.transform.parent)
-                .Concat(BoardObjectDepth(combatRoot)));
             foreach(var shot in combatShots.Values)shot.gameObject.SetActive(false);
             foreach(var projectile in frame.projectiles){
                 if(!combatShots.TryGetValue(projectile.id,out var shot)){shot=Rect("Projectile_"+projectile.id,combatRoot,new Vector2(7,7),Vector2.zero);shot.gameObject.AddComponent<UnityEngine.UI.Image>().color=new Color(1,.8f,.15f);shot.GetComponent<UnityEngine.UI.Image>().raycastTarget=false;combatShots[projectile.id]=shot;}
                 shot.gameObject.SetActive(tick < projectile.arrivalTick && !SkillVisualBattleView.UsesProjectileVisual(SkillVisuals,projectile.skillId,projectile.stepIndex,projectile.iteration));shot.anchoredPosition=Vector2.Lerp(CombatPoint(new BoardPosition(projectile.column,projectile.row)),CombatPoint(new BoardPosition(projectile.targetColumn,projectile.targetRow)),(float)((tick-projectile.spawnTick)/Math.Max(1,projectile.arrivalTick-projectile.spawnTick)));
             }
+            visuals.SortCombatDepth(combatTokens.Values.Select(label=>(RectTransform)label.transform.parent)
+                .Concat(BoardObjectDepth(combatRoot)));
         }
         private void ShowOnlineEffect(CombatEventView effect)
         {

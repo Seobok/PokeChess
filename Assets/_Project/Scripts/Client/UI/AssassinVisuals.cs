@@ -81,9 +81,11 @@ namespace PokeChess.Client.UI
                     mist = Frame(art.exit, (tick - actor.Exit) / rate);
                 Draw(root, ref actor.Mist, "Stealth", mist, unit.Position + Vector2.up * 17, 52);
 
-                var bar = root.Find("Fighter_" + unit.Id)?.Find("HealthBar") as RectTransform;
+                var bar = CombatDepthAnchor.HudFor(root.Find("Fighter_" + unit.Id))?.Find("HealthBar") as RectTransform;
                 var at = unit.Position + new Vector2(-31, bar != null ? bar.anchoredPosition.y : 48);
                 Draw(root, ref actor.Ready, "Ready", visible && unit.AssassinReady ? art.ready[0] : null, at, 16);
+                CombatDepthAnchor.SetGround(actor.Mist?.rectTransform, unit.GroundPosition);
+                CombatDepthAnchor.SetGround(actor.Ready?.rectTransform, unit.GroundPosition);
             }
 
             foreach (var entry in impacts)
@@ -93,6 +95,7 @@ namespace PokeChess.Client.UI
                 Draw(root, ref impact.Image, empowered ? "EmpoweredHit" : "Critical",
                     Frame(empowered ? art.empowered : art.critical, (tick - impact.Tick) / rate),
                     impact.Position + new Vector2(empowered ? 0 : 4, empowered ? 13 : 19), empowered ? 53 : 59);
+                CombatDepthAnchor.SetGround(impact.Image?.rectTransform, impact.Position);
             }
         }
 

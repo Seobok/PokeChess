@@ -6,6 +6,45 @@ namespace PokeChess.Client.UI
     {
         private AudioSource source;
         private AudioSource purchaseSource;
+        private AudioClip draftChime, draftPing;
+
+        public void PlayDraftChime()
+        {
+            Initialize();
+            if (draftChime == null) draftChime = CreateChime(false);
+            purchaseSource.PlayOneShot(draftChime, .65f);
+        }
+
+        public void PlayDraftPing()
+        {
+            Initialize();
+            if (draftPing == null) draftPing = CreateChime(true);
+            purchaseSource.PlayOneShot(draftPing, .45f);
+        }
+
+        private static AudioClip CreateChime(bool ping)
+        {
+            const int rate = 24000;
+            var samples = new float[ping ? rate / 4 : rate / 2];
+            for (int i = 0; i < samples.Length; i++)
+            {
+                float t = i / (float)rate;
+                samples[i] = ping ? Note(t, 1175) + .32f * Note(t, 1760)
+                    : Note(t, 660) + Note(t - .115f, 990);
+            }
+            var clip = AudioClip.Create(ping ? "DraftPing" : "DraftTurn", samples.Length, 1, rate, false);
+            clip.SetData(samples, 0);
+            return clip;
+
+            static float Note(float t, float hz) => t <= 0 ? 0 :
+                Mathf.Sin(2 * Mathf.PI * hz * t) * Mathf.Min(1, t * 200) * Mathf.Exp(-16 * t);
+        }
+
+        private void OnDestroy()
+        {
+            if (draftChime != null) Destroy(draftChime);
+            if (draftPing != null) Destroy(draftPing);
+        }
         private ActionSoundLibrary library;
         private double nextTime;
         public AudioSource Source=>source;

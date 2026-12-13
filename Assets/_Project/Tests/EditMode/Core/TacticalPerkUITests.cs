@@ -204,7 +204,12 @@ namespace PokeChess.Core.Tests
                 Invoke(view,"UpdateTacticalPerksUI");Capture(root,"owned");
                 var picker = panel.Find("PerkComponentPicker");
                 Assert.That(picker.gameObject.activeInHierarchy,Is.True);
+                var claim = picker.Find("재료 받기").GetComponent<UnityEngine.UI.Button>();
+                Assert.That(claim.interactable, Is.False);
                 picker.GetChild(0).GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                Assert.That(view.Player.ItemInventory, Is.Empty);
+                Assert.That(claim.interactable, Is.True);
+                claim.onClick.Invoke();
                 Assert.That(view.Player.ItemInventory.Count,Is.EqualTo(1));
                 Assert.That(picker.gameObject.activeInHierarchy,Is.False);
             }

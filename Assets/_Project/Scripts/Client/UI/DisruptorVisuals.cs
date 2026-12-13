@@ -88,15 +88,14 @@ namespace PokeChess.Client.UI
 
                 actor.Root.gameObject.SetActive(true);
                 actor.Root.anchoredPosition = unit.Position;
-                actor.Root.SetAsLastSibling();
+                CombatDepthAnchor.SetGround(actor.Root, unit.GroundPosition);
                 actor.Weaken.Update(weaken, tick);
                 actor.Mana.Update(mana, tick);
 
                 var fighter = board.Find("Fighter_" + unit.Id);
-                var health = fighter?.Find("HealthBar") as RectTransform;
-                var energy = fighter?.Find("EnergyBar") as RectTransform;
+                var health = CombatDepthAnchor.HudFor(fighter)?.Find("HealthBar") as RectTransform;
                 Place(actor.Weaken, new Vector2(31, health != null ? health.anchoredPosition.y : 48));
-                Place(actor.Mana, new Vector2(-31, energy != null ? energy.anchoredPosition.y : 43));
+                Place(actor.Mana, new Vector2(-31, health != null ? health.anchoredPosition.y - 7 : 43));
 
                 Draw(actor.Exposure, exposure != null && tick >= exposure.startTick && tick < exposure.endTick
                     ? Frame(art.exposure, tick / rate, true) : null);

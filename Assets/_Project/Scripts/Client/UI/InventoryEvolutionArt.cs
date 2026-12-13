@@ -51,9 +51,36 @@ namespace PokeChess.Client.UI
                 var drag = button.GetComponent<ItemDragToken>();
                 drag.View = this;
                 drag.Slot = i;
+                int slot = i;
+                button.onClick.AddListener(() =>
+                {
+                    if (!selectingRefitItem || slot == 0 || !CanRefitInventory()) return;
+                    string item = InventoryItemAt(slot);
+                    if (!TacticalPerksUIComponent(item)) return;
+                    selectedRefitItem = item;
+                    RenderItemWildUI();
+                });
             }
+            confirmRefitItem = ActionButton("무작위 교체", new Vector2(144, 26), Vector2.zero, ConfirmInventoryRefit);
+            cancelRefitItem = ActionButton("취소", new Vector2(72, 24), Vector2.zero, () =>
+            {
+                CancelInventoryRefit();
+                RenderItemWildUI();
+            });
+            PlaceRefitButton(confirmRefitItem, -14);
+            PlaceRefitButton(cancelRefitItem, -42);
             inventoryPrev = BindInventoryPageButton("PreviousPage", -1);
             inventoryNext = BindInventoryPageButton("NextPage", 1);
+        }
+
+        private void PlaceRefitButton(UnityEngine.UI.Button button, float y)
+        {
+            var rect = (RectTransform)button.transform;
+            rect.SetParent(itemInventoryPanel, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(.5f, 0);
+            rect.anchoredPosition = new Vector2(0, y);
+            StylePerkButton(button);
+            button.gameObject.SetActive(false);
         }
 
         private UnityEngine.UI.Button BindInventoryPageButton(string name, int direction)

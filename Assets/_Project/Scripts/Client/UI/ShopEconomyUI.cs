@@ -26,6 +26,7 @@ namespace PokeChess.Client.UI
         private readonly ShopCardView[] shopViews=new ShopCardView[ShopRules.SlotCount];
         private UnityEngine.UI.Text economyGold,economyLevel,economyStreak,economyDelta;
         private UnityEngine.UI.Text shopOddsLabel;
+        private RectTransform plannedRefundBadge;
         private RectTransform streakTooltip, interestTooltip;
         private ShopRules displayedOddsRules;
         private int displayedOddsLevel;
@@ -119,6 +120,16 @@ namespace PokeChess.Client.UI
             var badge = HudImage("CostOdds", level, new Vector2(294, 17), new Vector2(0, 31),
                 new Color(.06f, .11f, .22f, .95f));
             shopOddsLabel = Label("Percentages", badge.transform, "", 11, new Vector2(288, 17), Vector2.zero);
+            var refundSize = new Vector2(108, 17);
+            var refund = HudImage("PlannedRefundBadge", level, refundSize, new Vector2(205, 31),
+                new Color(.06f, .11f, .22f, .95f));
+            refund.raycastTarget = false;
+            var refundLabel = Label("Text", refund.transform, "2G 환급 가능", 11, refundSize, Vector2.zero);
+            refundLabel.color = new Color32(255, 222, 108, 255);
+            refundLabel.fontStyle = FontStyle.Bold;
+            refundLabel.raycastTarget = false;
+            plannedRefundBadge = refund.rectTransform;
+            plannedRefundBadge.gameObject.SetActive(false);
 
             var rules = shopEconomyRules;
             string streakText = "연승·연패 추가 골드\n"
@@ -171,13 +182,14 @@ namespace PokeChess.Client.UI
         }
 
         private void RenderShopToolbar(int gold, int level, int xp, int wins, int losses, bool locked, bool freeReroll,
-            LevelRules levels, ShopRules shopRules)
+            LevelRules levels, ShopRules shopRules, bool plannedRefund)
         {
             bool max = level >= levels.MaxLevel;
             int required = max ? 0 : levels.XPToNextLevel(level);
             ShopXPProgress = max ? 1 : Mathf.Clamp01(xp / (float)required);
             economyLevel.text = $"Lv. {level}";
             RenderShopOdds(level, shopRules);
+            plannedRefundBadge.gameObject.SetActive(ShopExpanded && plannedRefund);
             economyXPText.text = max ? "XP MAX" : $"{xp} / {required} XP";
             int filled = Mathf.FloorToInt(ShopXPProgress * shopXpSegments.Length);
             for (int i = 0; i < shopXpSegments.Length; i++)
@@ -293,7 +305,7 @@ namespace PokeChess.Client.UI
             }
             economyPreviousGold=Player.Gold;
             RenderShopToolbar(Player.Gold, Player.Level, Player.XP, Player.WinStreak, Player.LoseStreak,
-                Player.Shop.IsLocked, (Player.Perks.HasFreeReroll || SynergyProgress.IsFreeRerollAvailable(Player.Synergy.FreeRerollRound, Match.RoundNumber)), commands.LevelRules, commands.ShopRules);
+                Player.Shop.IsLocked, (Player.Perks.HasFreeReroll || SynergyProgress.IsFreeRerollAvailable(Player.Synergy.FreeRerollRound, Match.RoundNumber)), commands.LevelRules, commands.ShopRules, Player.Perks.PlannedRefund);
             for(int i=0;i<shopCards.Length;i++) {
                 var c=shopViews[i];var offer=Player.Shop.Slots[i];
                 if(offer.IsEmpty) {

@@ -10,7 +10,14 @@ namespace PokeChess.Core.Match
     {
         public int id, cost;
         public string definitionId, itemId, pickedBy;
-        public string[] interestedPlayers;
+        public SharedDraftPing[] pings;
+    }
+
+    [Serializable] public sealed class SharedDraftPing
+    {
+        public string playerId;
+        public int sequence;
+        public double remainingSeconds;
     }
 
     [Serializable] public sealed class SharedDraftView
@@ -31,7 +38,9 @@ namespace PokeChess.Core.Match
         private readonly string[] order;
         private readonly SharedDraftCard[] cards;
         private readonly Dictionary<string, string> pending = new Dictionary<string, string>();
-        private readonly Dictionary<string, int> interests = new Dictionary<string, int>();
+        private readonly Dictionary<string, (int card, int sequence, double expires)> pings = new();
+        private double elapsed;
+        private int pingSequence;
         private int turn = -2;
         private double remaining = RevealSeconds;
         private double finalCaptureRemaining;
@@ -57,13 +66,23 @@ namespace PokeChess.Core.Match
         internal SharedDraftView Snapshot() => new SharedDraftView {
             cards = cards.Select(card => new SharedDraftCard { id = card.id, cost = card.cost,
                 definitionId = card.definitionId, itemId = card.itemId, pickedBy = card.pickedBy,
-                interestedPlayers = order.Where(playerId => interests.TryGetValue(playerId, out int id) && id == card.id).ToArray() }).ToArray(),
+                pings = pings.Where(pair => pair.Value.card == card.id).Select(pair => new SharedDraftPing {
+                    playerId = pair.Key, sequence = pair.Value.sequence,
+                    remainingSeconds = pair.Value.expires - elapsed }).ToArray() }).ToArray(),
             order = (string[])order.Clone(), currentPlayer = Current, revealing = turn == -2,
             remainingSeconds = Complete ? finalCaptureRemaining : remaining
         };
 
         internal void Advance(double seconds)
         {
+            elapsed += seconds;
+            if (pings.Count > 0)
+                foreach (var playerId in order)
+                    if (pings.TryGetValue(playerId, out var ping) && ping.expires <= elapsed)
+                    {
+                        pings.Remove(playerId);
+                        Revision++;
+                    }
             if (Complete)
             {
                 finalCaptureRemaining = Math.Max(0, finalCaptureRemaining - seconds);
@@ -123,22 +142,22 @@ namespace PokeChess.Core.Match
             match.CommitUnitSequence(sequence);
             player.GrantItemReward(match.RoundNumber, new[] { $"item:{card.itemId}:draft-{match.RoundNumber}:{playerId}" });
             card.pickedBy = playerId;
-            foreach (var interested in interests.Where(entry => entry.Value == id || entry.Key == playerId).Select(entry => entry.Key).ToArray())
-                interests.Remove(interested);
+            foreach (var sender in order)
+                if (sender == playerId || (pings.TryGetValue(sender, out var ping) && ping.card == id))
+                    pings.Remove(sender);
             AdvanceTurn();
             if (Complete) finalCaptureRemaining = SharedDraftRules.FinalCaptureSeconds;
             return true;
         }
 
-        internal bool ToggleInterest(string playerId, int id)
+        internal bool Ping(string playerId, int id)
         {
             if (match.Phase != MatchPhase.SharedDraft || Complete || turn == -2 || Current == playerId ||
                 !order.Contains(playerId) || cards.Any(card => card.pickedBy == playerId) ||
                 id < 0 || id >= cards.Length || cards[id].pickedBy != null)
                 return false;
-            if (interests.TryGetValue(playerId, out int previous) && previous == id)
-                interests.Remove(playerId);
-            else interests[playerId] = id;
+            pings[playerId] = (id, ++pingSequence, elapsed + SharedDraftRules.PingSeconds);
+            Revision++;
             return true;
         }
 
@@ -184,13 +203,14 @@ namespace PokeChess.Core.Match
         }
     }
 
-    internal static class SharedDraftRules
+    public static class SharedDraftRules
     {
-        internal const int InspectionSeconds = 8;
-        internal const int TurnSeconds = 5;
+        public const int InspectionSeconds = 8;
+        public const double PingSeconds = 1.5;
+        public const int TurnSeconds = 7;
         internal const double FinalCaptureSeconds = .85;
 
-        internal static bool IsDraftRound(int round) => round >= 6 && round % 6 == 0;
+        public static bool IsDraftRound(int round) => round >= 6 && round % 6 == 0;
         internal static bool IsNextBattleRound(int previous, int current) =>
             (long)previous + 1 == current || (long)previous + 2 == current && IsDraftRound(current - 1);
         internal static bool IsEvolutionGrantRound(int round) => IsDraftRound(round + 1);

@@ -160,6 +160,8 @@ namespace PokeChess.Client.UI
                 if(direction.sqrMagnitude<.01f)direction=-forward;
                 float angle=Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg;
                 rect.localRotation=Quaternion.Euler(0,0,directed||guide||impact?angle+(clip=="field-ebb"?-90:field?90:0):0);
+                CombatDepthAnchor.SetLayer(rect, field || marker ? CombatDepthLayer.Ground : CombatDepthLayer.World);
+                CombatDepthAnchor.SetGround(rect, unit?.GroundPosition ?? cell);
                 rect.anchoredPosition=(guide || marker)?(unit?.Position??cell)+groundOffset:
                     unit!=null?unit.Position+Vector2.up*width*.3f:
                     cell+groundOffset;
@@ -215,10 +217,8 @@ namespace PokeChess.Client.UI
 
             image.rectTransform.sizeDelta = Vector2.one * width * 1.25f;
             image.rectTransform.anchoredPosition = unit.Position + Vector2.up * width * .3f;
+            CombatDepthAnchor.SetGround(image.rectTransform, unit.GroundPosition);
         }
-
-        public IEnumerable<RectTransform> VisibleLayers => effects.Values
-            .Where(effect=>effect.image.enabled).Select(effect=>effect.image.rectTransform);
 
         public void Clear()
         {

@@ -49,6 +49,7 @@ namespace PokeChess.Client.UI
         private sealed class DraftCardUI
         {
             internal Button Button;
+            internal readonly Image[] Edges = new Image[4];
             internal Image Pokemon, Shadow, Cost, Check, CaptureBall, CaptureGlow, CaptureLid, CaptureBase;
             internal double CaptureStart = double.NegativeInfinity;
             internal CanvasGroup Equipment;
@@ -59,6 +60,7 @@ namespace PokeChess.Client.UI
             internal readonly List<(Image Icon, string Name)> SynergyIcons = new();
             internal UnityEngine.UI.RawImage Grass;
             internal readonly Image[] Pings = new Image[DraftPlayerCount];
+            internal Image[] PingRays;
         }
 
         private RectTransform draftPanel;
@@ -68,7 +70,13 @@ namespace PokeChess.Client.UI
         private Button draftToggle;
         private Image draftTimerFrame;
         private Text draftTimer, draftSelfMarker;
+        private Text draftHeadline;
+        private Image draftProgress;
+        private float draftTurnStart;
+        private static readonly Color DraftGold = new Color32(255, 220, 66, 255);
         private readonly Image[] draftOrderBadges = new Image[DraftPlayerCount];
+        private readonly int[] lastPing = new int[DraftPlayerCount];
+        private readonly double[] pingStarted = new double[DraftPlayerCount];
         private readonly Image[] draftOrderAvatars = new Image[DraftPlayerCount];
         private readonly Outline[] draftOrderRings = new Outline[DraftPlayerCount];
         private readonly Sprite[] draftPlayerBadges = new Sprite[DraftPlayerCount];
@@ -102,6 +110,7 @@ namespace PokeChess.Client.UI
             draftCaptureGlow = DraftSprite("capture-glow");
             draftPanel = Panel("SharedDraft", new Vector2(924, 434), Vector2.zero);
             draftPanel.SetParent(MatchLayer(MatchUiLayer.Popup), false);
+            draftPanel.localScale = Vector3.one * 1.25f;
             var backdrop = draftPanel.GetComponent<Image>();
             backdrop.sprite = DraftSprite("panel-frame");
             backdrop.color = Color.white;
@@ -140,6 +149,12 @@ namespace PokeChess.Client.UI
             draftTimerFrame = DraftImage("CountdownFrame", draftPanel, new Vector2(76, 42), new Vector2(389, 170),
                 draftOwnTimer);
             draftTimer = Label("Countdown", draftTimerFrame.transform, "", 23, new Vector2(74, 40), Vector2.zero);
+            var banner = DraftImage("PhaseBanner", draftPanel, new Vector2(340, 44), new Vector2(0, 101));
+            banner.rectTransform.localScale = Vector3.one / draftPanel.localScale.x;
+            banner.color = DraftInk;
+            draftHeadline = Label("Phase", banner.transform, "", 22, new Vector2(320, 34), new Vector2(0, 2));
+            draftProgress = DraftImage("TimeLeft", banner.transform, new Vector2(340, 4), new Vector2(-170, -20));
+            draftProgress.rectTransform.pivot = new Vector2(0, .5f);
 
             draftToggle = ActionButton("DraftBoardToggle", new Vector2(42, 42), new Vector2(300, 170), () =>
                 draftCollapsed = !draftCollapsed);
@@ -185,6 +200,13 @@ namespace PokeChess.Client.UI
                 Check = DraftImage("Claimed", button.transform, new Vector2(43, 28), new Vector2(32, -17), DraftSprite("claimed-check"))
             };
             view.Synergies = Rect("SynergyIcons", view.Cost.transform, Vector2.zero, new Vector2(0, -22));
+            for (int i = 0; i < 4; i++)
+            {
+                float side = i % 2 == 0 ? -1 : 1;
+                view.Edges[i] = DraftImage("Highlight", button.transform,
+                    i < 2 ? new Vector2(136, 2) : new Vector2(2, 82),
+                    i < 2 ? new Vector2(0, side * 40) : new Vector2(side * 67, 0));
+            }
             view.Grass = Rect("EncounterGrass", button.transform, new Vector2(72, 72),
                 DraftPokemonPosition + new Vector2(0, -18)).gameObject.AddComponent<UnityEngine.UI.RawImage>();
             view.Grass.texture = draftGrassTexture;
@@ -251,14 +273,21 @@ namespace PokeChess.Client.UI
             bool newDraft = displayedDraft == null || draftRound != round;
             if (newDraft)
             {
+                Array.Clear(lastPing, 0, lastPing.Length);
                 foreach (var view in draftCards) view.CaptureStart = double.NegativeInfinity;
                 draftCollapsed = false;
                 draftRound = round;
                 draftPanel.SetAsLastSibling();
                 draftReopen.transform.SetAsLastSibling();
             }
-            if (displayedDraft?.currentPlayer != draft.currentPlayer && draft.currentPlayer == self)
+            bool myTurn = self != null && draft.currentPlayer == self;
+            if (myTurn && (newDraft || displayedDraft.currentPlayer != self))
+            {
                 draftCollapsed = false;
+                draftTurnStart = Time.unscaledTime;
+                if (actionSoundPlayer == null) actionSoundPlayer = gameObject.AddComponent<ActionSoundPlayer>();
+                actionSoundPlayer.PlayDraftChime();
+            }
             if (!ReferenceEquals(displayedDraft, draft))
             {
                 if (!newDraft)
@@ -314,6 +343,7 @@ namespace PokeChess.Client.UI
             }
 
             bool alreadyPicked = draft.cards.Any(card => card.pickedBy != null && card.pickedBy == self);
+            DrawDraftPhase(draft, alreadyPicked, myTurn, seconds);
             bool canInteract = !draft.revealing && !alreadyPicked && self != null && draft.order.Contains(self) &&
                 (IsOnlineMatch ? OnlineInputReady : !Player.IsEliminated);
             float revealElapsed = draft.revealing
@@ -329,7 +359,7 @@ namespace PokeChess.Client.UI
                     owner?.shopEvolutions?.FirstOrDefault(entry => entry.rootDefinitionId == card.definitionId)?.definitionId :
                     Player.ShopEvolutions.TryGetValue(card.definitionId, out var evolution) ? evolution.DefinitionId : null;
                 DrawDraftCard(draftCards[card.id], card, definitionId ?? card.definitionId, roster,
-                    canInteract, draft.currentPlayer == self, turnColor, revealElapsed);
+                    canInteract, myTurn, turnColor, revealElapsed);
             }
             var (icon, name) = draftHoveredSynergy;
             draftSynergyTooltip.gameObject.SetActive(icon != null);
@@ -341,6 +371,49 @@ namespace PokeChess.Client.UI
             }
         }
 
+        private void DrawDraftPhase(SharedDraftView draft, bool picked, bool mine, int seconds)
+        {
+            int active = Array.IndexOf(draft.order, draft.currentPlayer);
+            bool finished = active < 0 && draft.cards.Any(c => c.pickedBy != null);
+            bool inspecting = !draft.revealing && !finished && active < 0;
+            Color accent = new Color32(206, 215, 228, 255);
+            string title;
+            if (draft.revealing || inspecting)
+            {
+                accent = new Color32(125, 217, 255, 255);
+                title = draft.revealing ? "포켓몬 등장!" : "포켓몬 확인 시간";
+            }
+            else if (picked || finished)
+            {
+                accent = new Color32(83, 236, 207, 255);
+                title = picked ? "선택 완료" : "공동 선택 종료";
+            }
+            else if (mine)
+            {
+                accent = DraftGold;
+                title = "내 차례입니다!";
+            }
+            else
+            {
+                title = "다른 트레이너 선택 중";
+            }
+            draftHeadline.text = title;
+            draftHeadline.color = accent;
+            float pop = Mathf.Clamp01((Time.unscaledTime - draftTurnStart) / .36f);
+            draftHeadline.transform.localScale = Vector3.one * (mine ? 1 + .16f * Mathf.Sin(pop * Mathf.PI) : 1);
+            Color clock = mine && seconds <= 2 ? new Color32(255, 92, 88, 255) : accent;
+            draftProgress.color = clock;
+            float duration = inspecting ? SharedDraftRules.InspectionSeconds : SharedDraftRules.TurnSeconds;
+            float ratio = Mathf.Clamp01((float)(draftClockEnd - Time.unscaledTimeAsDouble) / duration);
+            draftProgress.rectTransform.sizeDelta = new Vector2(finished || draft.revealing ? 0 : 340 * ratio, 4);
+            if (mine)
+            {
+                draftTimerFrame.color = DraftInk;
+                draftTimer.color = clock;
+            }
+            if (finished || draft.revealing) draftTimer.text = "–";
+        }
+
         private void DrawDraftCard(DraftCardUI view, SharedDraftCard card, string definitionId, string[] roster,
             bool canInteract, bool myTurn, Color turnColor, float revealElapsed)
         {
@@ -348,9 +421,16 @@ namespace PokeChess.Client.UI
             bool claimed = card.pickedBy != null;
             button.gameObject.SetActive(true);
             button.interactable = canInteract && !claimed;
-            bool hovered = button.interactable && myTurn && Mouse.current != null &&
+            bool hovered = myTurn && button.interactable && Mouse.current != null &&
                 RectTransformUtility.RectangleContainsScreenPoint((RectTransform)button.transform,
                     Mouse.current.position.ReadValue());
+            Color edgeColor = DraftGold;
+            edgeColor.a = hovered ? 1 : .55f + .24f * Mathf.Sin(Time.unscaledTime * 7);
+            foreach (var edge in view.Edges)
+            {
+                edge.enabled = myTurn && button.interactable;
+                edge.color = edgeColor;
+            }
             float cardReveal = Mathf.InverseLerp(DraftJumpStart + DraftJumpDuration, DraftRevealDuration, revealElapsed);
             float jumpElapsed = revealElapsed - DraftJumpStart;
             bool grassEncounter = draftGrassTexture != null;
@@ -404,15 +484,64 @@ namespace PokeChess.Client.UI
             costColor.a = cardReveal;
             view.Cost.color = claimed ? view.Pokemon.color : costColor;
             view.Check.enabled = claimed && view.Check.sprite != null;
-            for (int i = 0; i < view.Pings.Length; i++)
-            {
-                int index = !claimed && i < (card.interestedPlayers?.Length ?? 0)
-                    ? Array.IndexOf(roster, card.interestedPlayers[i]) : -1;
-                view.Pings[i].enabled = index >= 0;
-                if (index >= 0) view.Pings[i].sprite = draftPlayerBadges[index];
-            }
+            DrawDraftPings(view, card, roster);
             DrawDraftCapture(view, claimed);
             DrawDraftSynergies(view, definitionId, !claimed ? cardReveal : 0);
+        }
+
+        private void DrawDraftPings(DraftCardUI view, SharedDraftCard card, string[] roster)
+        {
+            int count = 0;
+            float youngest = float.MaxValue;
+            Color tint = Color.white;
+            double now = Time.unscaledTimeAsDouble;
+            foreach (var ping in card.pings ?? Array.Empty<SharedDraftPing>())
+            {
+                int sender = Array.IndexOf(roster, ping.playerId);
+                if (sender < 0 || sender >= lastPing.Length || card.pickedBy != null) continue;
+                if (ping.sequence > lastPing[sender])
+                {
+                    lastPing[sender] = ping.sequence;
+                    pingStarted[sender] = now - (SharedDraftRules.PingSeconds - ping.remainingSeconds);
+                    if (actionSoundPlayer == null) actionSoundPlayer = gameObject.AddComponent<ActionSoundPlayer>();
+                    actionSoundPlayer.PlayDraftPing();
+                }
+                float age = (float)(now - pingStarted[sender]);
+                if (age >= SharedDraftRules.PingSeconds) continue;
+                var badge = view.Pings[count++];
+                badge.enabled = true;
+                badge.sprite = draftPlayerBadges[sender];
+                badge.color = new Color(1, 1, 1, Mathf.Clamp01(((float)SharedDraftRules.PingSeconds - age) / .3f));
+                badge.rectTransform.localScale = Vector3.one * (1 + .5f * Mathf.Clamp01(1 - age / .22f));
+                if (age >= youngest) continue;
+                youngest = age;
+                tint = Color.Lerp(DraftColors[sender], Color.white, .55f);
+            }
+            for (int i = count; i < view.Pings.Length; i++) view.Pings[i].enabled = false;
+
+            float t = Mathf.Clamp01(youngest / .45f);
+            if (t < 1 && view.PingRays == null)
+            {
+                view.PingRays = new Image[8];
+                for (int i = 0; i < view.PingRays.Length; i++)
+                {
+                    var ray = DraftImage("PingRay", view.Button.transform, new Vector2(3, 10), Vector2.zero);
+                    ray.rectTransform.localRotation = Quaternion.Euler(0, 0, i * 45);
+                    view.PingRays[i] = ray;
+                }
+            }
+            if (view.PingRays == null) return;
+            tint.a = 1 - t * t;
+            foreach (var ray in view.PingRays)
+            {
+                ray.enabled = t < 1;
+                if (!ray.enabled) continue;
+                ray.color = tint;
+                var rect = ray.rectTransform;
+                rect.anchoredPosition = DraftPokemonPosition +
+                    (Vector2)(rect.localRotation * Vector3.up) * (16 + 22 * t * (2 - t));
+                rect.localScale = new Vector3(1, 1 - t, 1);
+            }
         }
 
         private void DrawDraftSynergies(DraftCardUI view, string definitionId, float alpha)

@@ -159,7 +159,7 @@ namespace PokeChess.Client.UI
                         state.Erosion ??= VenomVisuals.Image(root, "ErosionIcon");
                         VenomVisuals.Draw(state.Erosion, art.erosion, 0);
                         VenomVisuals.Place(state.Erosion, ManaPoint(unit.Position, width), width * .36f);
-                        state.Erosion.transform.SetAsLastSibling();
+                        CombatDepthAnchor.SetLayer(state.Erosion.rectTransform, CombatDepthLayer.Hud);
                     }
                 }
                 else if (state.Ring != null && state.End >= 0)
@@ -169,7 +169,8 @@ namespace PokeChess.Client.UI
                 }
                 if (state.Ring == null) continue;
                 VenomVisuals.Place(state.Ring, unit.Position + Vector2.down * width * .24f, width);
-                state.Ring.transform.SetAsFirstSibling();
+                CombatDepthAnchor.SetLayer(state.Ring.rectTransform, CombatDepthLayer.Ground);
+                CombatDepthAnchor.SetGround(state.Ring.rectTransform, unit.GroundPosition);
             }
             foreach (var entry in bursts)
             {
@@ -195,7 +196,9 @@ namespace PokeChess.Client.UI
                     var end = point(destination.Column, destination.Row);
                     var delta = end - position;
                     burst.Image.rectTransform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
-                    position = Vector2.Lerp(position, end, (float)(age * 12 / frames.Length)) + Vector2.down * width * .16f;
+                    var ground = Vector2.Lerp(position, end, (float)(age * 12 / frames.Length));
+                    CombatDepthAnchor.SetGround(burst.Image.rectTransform, ground);
+                    position = ground + Vector2.down * width * .16f;
                 }
                 else if (clip == "EROSION")
                 {

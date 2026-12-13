@@ -53,6 +53,7 @@ namespace PokeChess.Client.UI
                 int capacity = unit.SorcererTier == 6 ? 6 : unit.SorcererTier == 4 ? 5 : 4;
                 if (actor.Root == null) Build(actor, board, capacity);
                 actor.Root.anchoredPosition = unit.Position;
+                CombatDepthAnchor.SetGround(actor.Root, unit.GroundPosition);
                 actor.Root.SetAsLastSibling();
 
                 Draw(actor.Base, Frame(art.basePower, tick / rate));

@@ -131,6 +131,7 @@ namespace PokeChess.Client.UI
             foreach(var position in HexBoardBounds.Combat.Cells())
             {
                 var p=position;var rect=Centered("Cell_"+p.Column+"_"+p.Row,board,Point(p.Column,p.Row),new Vector2(78,46));
+                CombatDepthAnchor.SetLayer(rect, CombatDepthLayer.Tile);
                 var image=Fill(rect,new Color(.105f,.16f,.23f));image.raycastTarget=true;
                 var button=rect.gameObject.AddComponent<UnityEngine.UI.Button>();button.targetGraphic=image;
                 button.onClick.AddListener(()=>{selectedCell=p;var unit=Session.Battle.Units.FirstOrDefault(u=>u.Position.Equals(p)&&u.IsOnBoard);if(unit!=null)inspected=unit.UnitInstanceId;Render();});
@@ -260,25 +261,28 @@ namespace PokeChess.Client.UI
                 pair.Value.color=area?new Color(.44f,.31f,.11f):pair.Key.Equals(selectedCell)?new Color(.14f,.35f,.37f):new Color(.105f,.16f,.23f);
             }
             foreach(var key in fighters.Keys.Where(k=>Session.Unit(k)==null).ToArray()){Destroy(fighters[key].Root.gameObject);fighters.Remove(key);}
+            var visuals=SkillVisualBattleView.Get(board,Visuals);
+            visuals.RenderSimulation(battle,Session.Simulation,battle.CurrentTick,Point,.8f);
             foreach(var unit in battle.Units)
             {
                 if(!fighters.TryGetValue(unit.UnitInstanceId,out var fighter))
                 {
                     var root=Centered("Unit_"+unit.UnitInstanceId,board,Vector2.zero,new Vector2(80,64));
                     var sprite=Centered("Sprite",root,Vector2.zero,Vector2.one).gameObject.AddComponent<PokemonSpriteView>();sprite.Initialize(unit.DefinitionId);
-                    var label=Text("Vitals",root,"",-12,54,104,34,10);label.alignment=TextAnchor.MiddleCenter;
+                    var hud=visuals.BindUnitHud(root,unit.UnitInstanceId);
+                    var label=Text("Vitals",hud,"",-12,54,104,34,10);label.alignment=TextAnchor.MiddleCenter;
                     fighter=new Fighter{Root=root,Sprite=sprite,Vitals=label};fighters.Add(unit.UnitInstanceId,fighter);
                 }
                 var action=Session.Simulation.GetRuntime(unit.UnitInstanceId);var location=Point(unit.Position.Column,unit.Position.Row);Vector2 facing=Vector2.zero;
                 if(action.MoveDestination.HasValue){var to=Point(action.MoveDestination.Value.Column,action.MoveDestination.Value.Row);facing=to-location;location=Vector2.Lerp(location,to,(float)(battle.CurrentTick-action.StartTick)/Math.Max(1,action.EndTick-action.StartTick));}
                 else{var target=Session.Unit(action.SkillCast?.TargetId??unit.CurrentTargetId);if(target!=null)facing=Point(target.Position.Column,target.Position.Row)-location;}
                 location=ThrowPresentation.Local(battle,unit.UnitInstanceId,location,Point);
-                fighter.Root.anchoredPosition=location;fighter.Sprite.ShowCombat(battle,unit,action,facing,.8f);
+                fighter.Root.anchoredPosition=location;
+                visuals.BindUnitHud(fighter.Root,unit.UnitInstanceId);
+                fighter.Sprite.ShowCombat(battle,unit,action,facing,.8f);
                 fighter.Vitals.text=(unit.UnitInstanceId==Session.CasterId?"▶ ":"")+PokemonName(unit.DefinitionId)+"\n"+Math.Ceiling(unit.CurrentHP)+" / "+Math.Floor(unit.CurrentEnergy)+"E";
                 fighter.Vitals.color=unit.TeamId==1?new Color(.4f,.86f,1):new Color(1,.6f,.55f);
             }
-            var visuals=SkillVisualBattleView.Get(board,Visuals);
-            visuals.RenderSimulation(battle,Session.Simulation,battle.CurrentTick,Point,.8f);
             visuals.SortCombatDepth(fighters.Values.Select(f=>f.Root));
             var selected=Session.Unit(inspected);var stats=selected.EffectiveStats;
             detail.text=PokemonName(selected.DefinitionId)+" · "+(int)selected.Rank+"성 / "+(selected.TeamId==1?"아군":"적군")+"\n"+
