@@ -30,7 +30,8 @@ namespace PokeChess.Core.Match
         public long revision,playerRevision,shopRevision,placementRevision,nextSequence;
         public bool locked,eliminated;public OwnerShopSlot[] shop;public OwnerUnit[] units;public string[] inventory;public OwnerRoundReward reward;
         public long itemRevision;public int itemRewardRound;public string[] itemCandidates;
-        public int venomSamples,venomMinimumRewardRound,resolve,freeRerollRound,freeRerollConsumedRound,mysticBattles,mysticTier,synergyRewardChoices,equipmentFragments,emblemFragments;public string prophecyOrigin;public CombatCellView[] rockTiles;public CombatCellView guardianTile;
+        public int venomSamples,venomMinimumRewardRound,resolve,freeRerollRound,freeRerollConsumedRound,mysticBattles,mysticTier,adversityLosses,adversityPower;public string prophecyOrigin;public CombatCellView[] rockTiles;public CombatCellView guardianTile;
+        public AdversityReward[] adversityOffers;
         public AdversitySettlement adversitySettlement;
         public AdversityChoice adversityChoice;
         public int evolutionPoints,lastEvolutionPointRound,nextEvolutionPointRound;
@@ -92,7 +93,7 @@ namespace PokeChess.Core.Match
                 units=p.Units.Where(u=>u.Placement.Kind != PlacementKind.Unplaced).Select(u=>new OwnerUnit{id=u.InstanceId,definitionId=u.DefinitionId,synergyTargetId=u.SynergyTargetId,rank=(int)u.Rank,bountyStacks=u.BountyStacks,evolutionStage=u.EvolutionStage,placement=u.Placement.Kind,column=u.Placement.Position?.Column??-1,row=u.Placement.Position?.Row??-1,bench=u.Placement.BenchSlot??-1,items=u.ItemInstanceIds.ToArray(),saleGold=new ShopTransactionSystem(catalog).SalePrice(u)}).ToArray(),
                 perks=TacticalPerkView.From(p.Perks),inventory=p.ItemInventory.ToArray(),reward=MatchStateProjection.Reward(rounds,playerId),itemRevision=p.ItemRevision,
                 itemRewardRound=p.LastItemRewardRound,itemCandidates=Array.Empty<string>(),
-                equipmentFragments=p.Synergy.EquipmentFragments,emblemFragments=p.Synergy.EmblemFragments,venomSamples=p.Synergy.VenomSamples,venomMinimumRewardRound=p.Synergy.VenomMinimumRewardRound,resolve=p.Synergy.Resolve,freeRerollRound=p.Synergy.FreeRerollRound,freeRerollConsumedRound=p.Synergy.FreeRerollConsumedRound,mysticBattles=p.Synergy.MysticBattles,mysticTier=p.Synergy.MysticTier,synergyRewardChoices=p.Synergy.RewardChoices,prophecyOrigin=p.Synergy.ProphecyOrigin,rockTiles=SynergyPreparation.PreparationRocks(p,catalog).Select(tile=>new CombatCellView{column=tile.Column,row=tile.Row}).ToArray(),
+                adversityLosses=p.Synergy.AdversityLosses,adversityPower=p.Synergy.AdversityPower,venomSamples=p.Synergy.VenomSamples,venomMinimumRewardRound=p.Synergy.VenomMinimumRewardRound,resolve=p.Synergy.Resolve,freeRerollRound=p.Synergy.FreeRerollRound,freeRerollConsumedRound=p.Synergy.FreeRerollConsumedRound,mysticBattles=p.Synergy.MysticBattles,mysticTier=p.Synergy.MysticTier,adversityOffers=p.Synergy.Offers,prophecyOrigin=p.Synergy.ProphecyOrigin,rockTiles=SynergyPreparation.PreparationRocks(p,catalog).Select(tile=>new CombatCellView{column=tile.Column,row=tile.Row}).ToArray(),
                 adversitySettlement=p.Synergy.LastAdversitySettlement,adversityChoice=p.Synergy.LastAdversityChoice,
                 evolutionPoints=p.EvolutionPoints,lastEvolutionPointRound=p.LastEvolutionPointRound,nextEvolutionPointRound=EvolutionPointRules.NextGrantRound(match.RoundNumber),evolutionRevision=p.EvolutionRevision,
                 shopEvolutions=p.ShopEvolutions.Values.OrderBy(e=>e.RootDefinitionId,StringComparer.Ordinal).Select(e=>new OwnerShopEvolution{rootDefinitionId=e.RootDefinitionId,definitionId=e.DefinitionId,stage=e.Stage}).ToArray()};

@@ -183,12 +183,13 @@ namespace PokeChess.Core.Tests
             b.Tactics.Contaminate(U(b),foe);b.Tactics.Contaminate(U(b),foe);Assert.That(b.Tactics.ContaminatedCount(1),Is.EqualTo(1));
             foe.IsSynergySummon=true;b.Tactics.Contaminate(U(b),foe);Assert.That(b.Tactics.ContaminatedCount(1),Is.EqualTo(1));
         }
-        [Test] public void ComebackRequiresActiveAdversityAndPendingReward()
+        [Test] public void ComebackFollowsCashoutEvenAfterChangingTeam()
         {
             var pos=new[]{new BoardPosition(0,0),new BoardPosition(3,0)};
             var b=Battle(new[]{TacticalPerks.Comeback},pos,new[]{"d","e"},comeback:true);
-            Assert.That(U(b).CurrentShield,Is.EqualTo(160));
-            var inactive=Battle(new[]{TacticalPerks.Comeback},pos,comeback:true);Assert.That(U(inactive).CurrentShield,Is.Zero);
+            Assert.That(U(b).CurrentShield,Is.EqualTo(200));
+            Assert.That(U(b).CurrentEnergy,Is.EqualTo(15));
+            var inactive=Battle(new[]{TacticalPerks.Comeback},pos,comeback:true);Assert.That(U(inactive).CurrentShield,Is.EqualTo(200));
         }
         [Test] public void HostChoiceIsIdempotentAndOwnerOffersArePrivate()
         {
@@ -220,7 +221,11 @@ namespace PokeChess.Core.Tests
             var progress=new LevelSystem().PreviewXP(p,2);
             TacticalPerks.Settle(p,pair,4);TacticalPerks.Settle(p,pair,4);
             Assert.That(p.Level,Is.EqualTo(progress.LevelAfter));Assert.That(p.XP,Is.EqualTo(progress.XPAfter));
-            Assert.That(p.Synergy.VenomSamples,Is.EqualTo(2));Assert.That(p.Perks.ComebackPending,Is.True);
+            Assert.That(p.Synergy.VenomSamples,Is.EqualTo(2));Assert.That(p.Perks.ComebackBattles,Is.EqualTo(2));
+            TacticalPerks.Settle(p,pair,5);
+            Assert.That(p.Perks.ComebackBattles,Is.EqualTo(1));
+            TacticalPerks.Settle(p,pair,6);
+            Assert.That(p.Perks.ComebackPending,Is.False);
         }
         [Test] public void SupplyDoesNotGrantXpWhenInventoryWasNotEmptyOrInWildBattle()
         {

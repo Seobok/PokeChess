@@ -92,49 +92,113 @@ namespace PokeChess.Core.Tests
         }
         [Test] public void WildBattlesNeverAdvanceEconomyOrGrowth(){var m=Match(out _);var p=m.GetPlayer("p1");SynergyPreparation.Settle(p,Pair(SynergyTraits.Mystic,6,true),1,RoundOutcome.Win);Assert.That(p.Synergy.MysticBattles,Is.Zero);Assert.That(p.Synergy.FreeRerollRound,Is.Zero);Assert.That(p.Synergy.VenomSamples,Is.Zero);}
         [Test]
-        public void AdversityOnlyAccumulatesAndPaysWhenActive()
+        public void AdversityTracksOnlyActiveLossesAndSkipsWild()
         {
-            var match = Match(out _);
-            var player = match.GetPlayer("p1");
-            int startingGold = player.Gold;
-            var active = Pair(SynergyTraits.Adversity, 4);
-            SynergyPreparation.Settle(player, active, 1, RoundOutcome.Loss);
-            Assert.That(player.Synergy.Resolve, Is.EqualTo(2));
-            Assert.That(player.Synergy.LastAdversitySettlement.resolveDelta, Is.EqualTo(2));
-            SynergyPreparation.Settle(player, Pair(SynergyTraits.Adversity, 0), 2, RoundOutcome.Win);
-            Assert.That(player.Synergy.Resolve, Is.EqualTo(2));
-            Assert.That(player.Synergy.LastAdversitySettlement.round, Is.EqualTo(1));
-            SynergyPreparation.Settle(player, active, 3, RoundOutcome.Win);
-            SynergyPreparation.Settle(player, active, 3, RoundOutcome.Win);
-            Assert.That(player.Synergy.Resolve, Is.Zero);
-            Assert.That(player.Gold, Is.EqualTo(startingGold + 4));
-            Assert.That(player.ItemInventory.Count, Is.EqualTo(1));
-            var settlement = player.Synergy.LastAdversitySettlement;
-            Assert.That(settlement.round, Is.EqualTo(3));
-            Assert.That(settlement.resolveDelta, Is.EqualTo(-2));
-            Assert.That(settlement.gold, Is.EqualTo(4));
-            Assert.That(settlement.berry, Is.True);
-            Assert.That(settlement.choice, Is.False);
+            var p = Match(out _).GetPlayer("p1");
+            var four = Pair(SynergyTraits.Adversity, 4);
+            var off = Pair(SynergyTraits.Adversity, 0);
+            SynergyPreparation.Settle(p, four, 1, RoundOutcome.Loss);
+            SynergyPreparation.Settle(p, four, 2, RoundOutcome.Loss);
+            SynergyPreparation.Settle(p, Pair(SynergyTraits.Adversity, 4, true), 3, RoundOutcome.Win);
+            SynergyPreparation.Settle(p, four, 4, RoundOutcome.Loss);
+            Assert.That(p.Synergy.Resolve, Is.EqualTo(7));
+            SynergyPreparation.Settle(p, four, 5, RoundOutcome.Draw);
+            Assert.That(p.Synergy.AdversityLosses, Is.Zero);
+            SynergyPreparation.Settle(p, four, 6, RoundOutcome.Loss);
+            SynergyPreparation.Settle(p, off, 7, RoundOutcome.Loss);
+            Assert.That(p.Synergy.Resolve, Is.EqualTo(9));
+            Assert.That(p.Synergy.AdversityLosses, Is.Zero);
+            SynergyPreparation.Settle(p, off, 8, RoundOutcome.Win);
+            Assert.That(p.Synergy.Resolve, Is.EqualTo(4));
+            Assert.That(p.Synergy.LastAdversitySettlement.gold, Is.Zero);
         }
 
-        [Test]
-        public void AdversitySixDefersChoiceAndConsumesItOnce()
+        [TestCase(1,1,0)] [TestCase(3,3,0)] [TestCase(4,5,0)]
+        [TestCase(6,8,0)] [TestCase(9,8,0)] [TestCase(10,12,1)] [TestCase(14,16,2)]
+        public void AdversityPaysOnceWithoutLegacyItems(int points, int gold, int materials)
+        {
+            var p = Match(out _).GetPlayer("p1");
+            int before = p.Gold;
+            p.Synergy.Resolve = points;
+            var pair = Pair(SynergyTraits.Adversity, 2);
+            SynergyPreparation.Settle(p, pair, 1, RoundOutcome.Win);
+            SynergyPreparation.Settle(p, pair, 1, RoundOutcome.Win);
+            Assert.That(p.Gold, Is.EqualTo(before + gold));
+            Assert.That(p.ItemInventory.Count, Is.EqualTo(materials));
+            Assert.That(p.ItemInventory.All(ItemCatalog.IsComponent), Is.True);
+            Assert.That(p.Synergy.Resolve, Is.Zero);
+        }
+
+        [TestCase(18,22,1,10)] [TestCase(24,28,2,10)] [TestCase(30,35,2,15)]
+        [TestCase(36,45,3,15)] [TestCase(45,60,4,20)]
+        public void AdversityOffersMatchGrantedItems(int points, int gold, int items, int power)
         {
             var match = Match(out var catalog);
-            var player = match.GetPlayer("p1");
-            player.Synergy.Resolve = 7;
-            SynergyPreparation.Settle(player, Pair(SynergyTraits.Adversity, 6), 1, RoundOutcome.Win);
-            Assert.That(player.Synergy.RewardChoices, Is.EqualTo(1));
-            Assert.That(player.Synergy.LastAdversitySettlement.choice, Is.True);
-            Assert.That(player.Synergy.LastAdversitySettlement.gold, Is.Zero);
-            Assert.That(player.Synergy.LastAdversitySettlement.berry, Is.False);
-            SynergyPreparation.Configure(match, catalog, "p1", 3, null, null, 2);
-            Assert.That(player.Synergy.EmblemFragments, Is.EqualTo(1));
-            Assert.That(player.ItemInventory, Is.Empty);
+            var p = match.GetPlayer("p1");
+            int before = p.Gold;
+            p.Synergy.Resolve = points;
+            SynergyPreparation.Settle(p, Pair(SynergyTraits.Adversity, 6), 1, RoundOutcome.Win);
+            var offers = p.Synergy.Offers;
+            Assert.That(offers.Length, Is.EqualTo(3));
+            Assert.That(p.Synergy.AdversityPower, Is.EqualTo(power));
+            Assert.That(offers[1].gold, Is.EqualTo(gold));
+            Assert.That(offers[1].items.Length, Is.EqualTo(items));
+            Assert.That(offers[2].items.Any(id => id.StartsWith("emblem-")), Is.True);
+            Assert.That(offers.SelectMany(o => o.items), Does.Not.Contain(ItemCatalog.SitrusBerry));
+            Assert.That(p.Gold, Is.EqualTo(before));
+            SynergyPreparation.Configure(match, catalog, "p1", 3, null, null, 1);
+            Assert.That(p.Gold, Is.EqualTo(before + gold));
+            Assert.That(p.ItemInventory.Select(ItemCatalog.DefinitionId), Is.EqualTo(offers[1].items));
             Assert.Throws<InvalidOperationException>(() => SynergyPreparation.Configure(match, catalog, "p1", 3, null, null, 0));
-            Assert.That(player.Synergy.LastAdversityChoice.slot, Is.EqualTo(2));
-            Assert.That(player.Synergy.LastAdversityChoice.sequence, Is.EqualTo(1));
         }
+
+        [TestCase(2,30)] [TestCase(4,40)] [TestCase(6,50)]
+        public void AdversityTenLossesAndQueuedBoxes(int tier, int expected)
+        {
+            var match = Match(out var catalog);
+            var p = match.GetPlayer("p1");
+            var pair = Pair(SynergyTraits.Adversity, tier);
+            for (int i = 1; i <= 10; i++) SynergyPreparation.Settle(p, pair, i, RoundOutcome.Loss);
+            Assert.That(p.Synergy.Resolve, Is.EqualTo(expected));
+            SynergyPreparation.Settle(p, pair, 11, RoundOutcome.Win);
+            var first = p.Synergy.Offers[0];
+            p.Synergy.Resolve = 18;
+            SynergyPreparation.Settle(p, pair, 12, RoundOutcome.Win);
+            Assert.That(p.Synergy.AdversityPower, Is.EqualTo(tier == 6 ? 20 : 0));
+            int before = p.Gold;
+            SynergyPreparation.Configure(match, catalog, "p1", 3, null, null, 0);
+            Assert.That(p.Gold, Is.EqualTo(before + first.gold));
+            SynergyPreparation.Configure(match, catalog, "p1", 3, null, null, 2);
+            Assert.That(p.ItemInventory.Any(id => ItemCatalog.DefinitionId(id).StartsWith("emblem-")), Is.True);
+            Assert.That(p.Synergy.Offers, Is.Empty);
+        }
+
+        [TestCase(4, 15, 100)] [TestCase(6, 0, 100)] [TestCase(6, 15, 115)]
+        public void AdversityPowerRequiresSixAndOnlyAffectsMembers(int count, int power, int expected)
+        {
+            var defs = Enumerable.Range(0, 6).Select(i => D("member" + i, SynergyTraits.Adversity))
+                .Concat(new[] { D("ally"), D("enemy") }).ToArray();
+            var match = Match(out var catalog, defs);
+            var player = match.GetPlayer("p1");
+            player.Synergy.AdversityPower = power;
+            var entries = defs.Take(count).Concat(defs.Skip(6)).Select((d, i) =>
+            {
+                bool enemy = d.Id == "enemy";
+                var u = catalog.CreateUnit("u" + i, d.Id, enemy ? "p2" : "p1", UnitRank.One, 0, UnitPlacement.Unplaced);
+                return new BattleUnitSetup(u, enemy ? 2 : 1, new BoardPosition(i % 7, enemy ? 7 : 0));
+            });
+            var battle = BattleStateFactory.Create("power", 4, 20, 30, catalog, entries);
+            battle.Tactics.Configure(1, TacticalPerkBattleConfig.Capture(player));
+            battle.Synergies.Initialize();
+            foreach (var unit in battle.Units)
+            {
+                int value = unit.DefinitionId.StartsWith("member") ? expected : 100;
+                Assert.That(unit.Stats.MaxHP, Is.EqualTo(value * 10).Within(.01));
+                Assert.That(unit.EffectiveStats.Attack, Is.EqualTo(value).Within(.01));
+                Assert.That(unit.EffectiveStats.SpellPower, Is.EqualTo(value).Within(.01));
+            }
+        }
+
         private static MatchState TextureMatch(out PokemonCatalog catalog,string left=SynergyTraits.Torrent,string right=SynergyTraits.Torrent)
         {
             var match=Match(out catalog,D("porygon",SynergyTraits.Mystic,SynergyTraits.Invoker),D("left",left,SynergyTraits.Guardian),D("right",right,SynergyTraits.Guardian));

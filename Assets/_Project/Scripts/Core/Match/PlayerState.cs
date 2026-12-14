@@ -276,6 +276,7 @@ namespace PokeChess.Core.Match
             Rules = rules ?? throw new ArgumentNullException(nameof(rules));
             this.matchContainsUnit = matchContainsUnit ?? throw new ArgumentNullException(nameof(matchContainsUnit));
             Shop = new ShopState(matchSeed, PlayerId);
+            Synergy.RewardRandom = new PokeChess.Core.Random.DeterministicRandom(Shop.RandomState ^ 0x4144564552534954UL);
             HP = rules.StartingHP;
             Gold = rules.StartingGold;
             XP = rules.StartingXP;

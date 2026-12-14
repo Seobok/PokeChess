@@ -230,8 +230,6 @@ namespace PokeChess.Core.Match
                     player.Perks.EmptyInventoryRound = !player.ItemInventory.Any(item => ItemCatalog.DefinitionId(item) != null) ? expectedRound : 0;
                     player.Perks.EquippedRound = (battle?.Units.Any(u => u.OwnerPlayerId == id && u.IsOriginalCombatUnit &&
                         u.ItemInstanceIds.Any(TacticalPerks.IsCompletedEquipment)) ?? false) ? expectedRound : 0;
-                    if (battle != null && player.Perks.ComebackPending && SynergyPreparation.Count(player,catalog)
-                        .Any(c => c.TraitId == SynergyTraits.Adversity && c.Tier > 0)) player.Perks.ComebackGrants++;
                 }
                 var pairBattle=new LocalPairBattle(pair,battle,emptyResult,shadowSnapshot,one.Length,twoCount,skills,statuses);
                 pairBattle.OneSynergies=battle?.Synergies.TeamCounts(1)??SynergyPreparation.CountUnits(one,catalog);
@@ -246,7 +244,6 @@ namespace PokeChess.Core.Match
                         player.Perks.Evolved.Remove(id);
                     if (remaining > 0) player.Perks.EvolutionBattles[id] = remaining - 1;
                 }
-                player.Perks.ComebackPending = false;
                 if(deployments[player.PlayerId].Count>0)player.ApplyPlacements(deployments[player.PlayerId]);
             }
             Match.TransitionTo(MatchPhase.Combat);Match.CombatPairs=battles=nextBattles.AsReadOnly();LastResult=null;

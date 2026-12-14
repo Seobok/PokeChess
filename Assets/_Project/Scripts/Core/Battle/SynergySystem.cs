@@ -156,6 +156,13 @@ namespace PokeChess.Core.Battle
             foreach(int team in new[]{1,2})researchSamples[team]=battle.VenomSamples.TryGetValue(team,out var samples)?samples:0;
             foreach(var u in battle.Units.OrderBy(u=>u.UnitInstanceId,StringComparer.Ordinal))
             {
+                if (Tier(u, SynergyTraits.Adversity) == 6 && battle.Tactics.AdversityPower(u.TeamId) > 0)
+                {
+                    float bonus = battle.Tactics.AdversityPower(u.TeamId) / 100f;
+                    u.ScaleMaxHP(bonus);
+                    Buff("adversity-attack", u, u, CombatStat.Attack, bonus, 3600, StatModifierType.Percentage);
+                    Buff("adversity-power", u, u, CombatStat.SpellPower, bonus, 3600, StatModifierType.Percentage);
+                }
                 int bruiser=TeamTier(u.TeamId,SynergyTraits.Bruiser);
                 if (bruiser > 0)
                 {

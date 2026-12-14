@@ -10,7 +10,8 @@ namespace PokeChess.Core.Match
     public struct AdversitySettlement
     {
         public int round, resolveDelta, gold;
-        public bool berry, choice;
+        public int materials;
+        public bool choice;
     }
 
     [Serializable]
@@ -34,10 +35,11 @@ namespace PokeChess.Core.Match
         public static bool IsFreeRerollAvailable(int availableFromRound, int round) =>
             availableFromRound > 0 && availableFromRound <= round;
         public int SettledRound { get; internal set; }
-        public int EquipmentFragments { get; internal set; }
-        public int EmblemFragments { get; internal set; }
-        public int RewardChoices { get; internal set; }
-        public int PendingGold { get; internal set; }
+        public int AdversityLosses { get; internal set; }
+        public int AdversityPower { get; internal set; }
+        internal PokeChess.Core.Random.DeterministicRandom RewardRandom { get; set; }
+        internal readonly Queue<(int round, AdversityReward[] offers)> PendingRewards = new();
+        public AdversityReward[] Offers => PendingRewards.Count == 0 ? Array.Empty<AdversityReward>() : PendingRewards.Peek().offers;
         public string ProphecyOrigin { get; internal set; }
         public BoardPosition? GuardianTile { get; internal set; }
         public BoardPosition[] RockTiles { get; internal set; } = Array.Empty<BoardPosition>();
@@ -57,17 +59,7 @@ namespace PokeChess.Core.Match
                 MoveSpecial(player,catalog,mode,slot,new BoardPosition(column,row));
             else if(mode==2)
             {if(!SynergyTraits.Origins.Contains(value))throw new ArgumentException("계열을 선택하세요.");player.Synergy.ProphecyOrigin=value;}
-            else if(mode==3)
-            {
-                if(player.Synergy.RewardChoices==0||slot<0||slot>2)throw new InvalidOperationException("선택할 보상이 없습니다.");
-                int sequence = checked(player.Synergy.LastAdversityChoice.sequence + 1);
-                int share=player.Synergy.PendingGold/player.Synergy.RewardChoices;
-                if(slot==0)player.SetProgress(checked(player.Gold+share),player.XP,player.Level);
-                else if(slot==1)player.Synergy.EquipmentFragments=checked(player.Synergy.EquipmentFragments+1);
-                else player.Synergy.EmblemFragments=checked(player.Synergy.EmblemFragments+1);
-                player.Synergy.RewardChoices--;player.Synergy.PendingGold-=share;
-                player.Synergy.LastAdversityChoice = new AdversityChoice { sequence = sequence, slot = slot };
-            }
+            else if(mode==3) AdversityRules.Choose(player, slot);
             else throw new ArgumentOutOfRangeException(nameof(mode));
         }
         internal static void MoveSpecial(PlayerState player, PokemonCatalog catalog, int mode, int slot, BoardPosition destination)
@@ -206,32 +198,7 @@ namespace PokeChess.Core.Match
                         p.FreeRerollRound = round + 1;
                 }
             }
-            if (adversity > 0 && outcome == RoundOutcome.Loss)
-            {
-                int earned = adversity == 6 ? 3 : adversity == 4 ? 2 : 1;
-                p.Resolve = checked(p.Resolve + earned);
-                p.LastAdversitySettlement = new AdversitySettlement { round = round, resolveDelta = earned };
-            }
-            if (adversity > 0 && outcome == RoundOutcome.Win && p.Resolve > 0)
-            {
-                int gold = checked(p.Resolve * (adversity >= 4 ? 2 : 1));
-                bool choice = adversity == 6 && p.Resolve >= 7;
-                bool berry = adversity >= 4 && !choice;
-                if (choice)
-                {
-                    int choices = checked(p.RewardChoices + 1);
-                    p.PendingGold = checked(p.PendingGold + gold);
-                    p.RewardChoices = choices;
-                }
-                else
-                {
-                    player.SetProgress(checked(player.Gold + gold), player.XP, player.Level);
-                    if (berry) player.AddInventoryItem("item:" + ItemCatalog.SitrusBerry + ":" + round + ":" + player.PlayerId + ":adversity");
-                }
-                p.LastAdversitySettlement = new AdversitySettlement
-                    { round = round, resolveDelta = -p.Resolve, gold = choice ? 0 : gold, berry = berry, choice = choice };
-                p.Resolve = 0;
-            }
+            AdversityRules.Settle(player, adversity, round, outcome);
         }
     }
 }

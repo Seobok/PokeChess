@@ -74,7 +74,7 @@ namespace PokeChess.Core.Match
             new TacticalPerkDefinition(CustomSupply, "맞춤 보급", "즉시 원하는 능력치 재료 1개. 두 번째 PvP 종료 후 1개 추가.", TacticalPerkTier.Gold, operational: true),
             new TacticalPerkDefinition(ChainTraining, "연속 훈련", "즉시 XP 6. 다음 두 PvP 종료 후 XP 3씩.", TacticalPerkTier.Gold, operational: true),
             new TacticalPerkDefinition(ShopPlan, "상점 작전", "무료 상점 리롤 4회 보관. 다음 두 PvP 종료 후 2골드씩.", TacticalPerkTier.Gold, operational: true),
-            new TacticalPerkDefinition(Comeback, "다시 일어설 시간", "역경 활성화 PvP 패배 후 다음 PvP에도 역경 활성화 시 아군 전체 시작 마나 +10, 최대 HP 16% 보호막 8초. 최대 2회.", TacticalPerkTier.Gold, trait: SynergyTraits.Adversity),
+            new TacticalPerkDefinition(Comeback, "다시 일어설 시간", "역경 정산 후 다음 PvP 2회 동안 아군 전체 시작 마나 +15, 최대 HP 20% 보호막 8초. 재정산 시 횟수 갱신.", TacticalPerkTier.Gold, trait: SynergyTraits.Adversity),
             new TacticalPerkDefinition(StormWake, "폭풍의 여운", "첫 폭풍 발동 직후 생존 아군 전체 공격속도 +20%, 주문력 +15를 7초간 획득.", TacticalPerkTier.Gold, trait: SynergyTraits.Storm)
         });
         public static TacticalPerkDefinition Get(string id) => All.FirstOrDefault(p => p.Id == id)
@@ -249,10 +249,10 @@ namespace PokeChess.Core.Match
                 player.Synergy.VenomSamples = checked(player.Synergy.VenomSamples + 2);
                 state.ResearchSamplesGranted += 2;
             }
-            bool adversity = pair.Battle?.Synergies.TeamTier(team, SynergyTraits.Adversity) > 0;
-            bool lost = pair.Result == (team == 1 ? BattleResult.TeamTwoWin : BattleResult.TeamOneWin);
-            if (state.Has(Comeback) && state.ComebackGrants < 2 && adversity && lost)
-                state.ComebackPending = true;
+            if (state.ComebackBattles > 0) state.ComebackBattles--;
+            var reward = player.Synergy.LastAdversitySettlement;
+            if (state.Has(Comeback) && reward.round == round && (reward.gold > 0 || reward.choice))
+                state.ComebackBattles = 2;
         }
     }
 
@@ -281,9 +281,10 @@ namespace PokeChess.Core.Match
         public int PreparedRound { get; internal set; }
         public int SettledRound { get; internal set; }
         public int EmptyInventoryRound { get; internal set; }
-        public bool ComebackPending { get; internal set; }
+        public int ComebackBattles { get; internal set; }
+        public bool ComebackPending => ComebackBattles > 0;
         internal int RegularPreparations, RefitPreparations, AllowanceBattles, BasicBattles, ChainBattles, ShopBattles;
-        internal int CustomBattles, SupplyBattles, FocusBattles, ResearchGrants, ComebackGrants, EquippedRound;
+        internal int CustomBattles, SupplyBattles, FocusBattles, ResearchGrants, EquippedRound;
         internal int PaidRerolls, ComponentChoices;
         public bool PlannedRefund { get; internal set; }
         internal void ConsumeComponentChoice() { ComponentChoices--; Revision++; }

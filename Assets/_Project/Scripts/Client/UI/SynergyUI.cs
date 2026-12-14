@@ -74,6 +74,9 @@ namespace PokeChess.Client.UI
             venomStack = BuildSynergyStackRow("Venom", out venomStackTitle);
             venomStackResearch = ItemLabel("Research", venomStack, "", 11, new Vector2(83, 17), new Vector2(0, -9));
             adversityStack = BuildSynergyStackRow("Adversity", out adversityStackTitle);
+            adversityStack.sizeDelta = new Vector2(134, 122);
+            adversityStackTitle.rectTransform.sizeDelta = new Vector2(130, 118);
+            adversityStackTitle.rectTransform.anchoredPosition = Vector2.zero;
             comebackStack = BuildSynergyStackRow("ComebackPending", out var comebackTitle);
             comebackStack.sizeDelta = new Vector2(134, 28);
             comebackTitle.rectTransform.anchoredPosition = Vector2.zero;
@@ -118,13 +121,13 @@ namespace PokeChess.Client.UI
         }
 
         private void RenderSynergyStacks(bool venom, int samples, int research, bool adversity,
-            int resolve, int equipment, int emblem, int mysticTier, int mysticBattles, bool freeReroll, bool storm = false, bool stormCombat = false, int torrentTier = 0, double torrentTick = 0, int torrentRate = 30)
+            int resolve, int losses, int power, int adversityTier, int mysticTier, int mysticBattles, bool freeReroll, bool storm = false, bool stormCombat = false, int torrentTier = 0, double torrentTick = 0, int torrentRate = 30)
         {
             bool mystic = mysticTier > 0 || freeReroll;
-            bool comeback = adversity && (IsOnlineMatch
+            bool comeback = (IsOnlineMatch
                 ? onlineService.LocalMatchState?.perks?.comebackPending == true
                 : Player.Perks.ComebackPending);
-            synergyStacks.gameObject.SetActive(venom || adversity || mystic || storm || torrentTier > 0);
+            synergyStacks.gameObject.SetActive(venom || adversity || comeback || mystic || storm || torrentTier > 0);
             float offset = 0;
             SetStackRow(venomStack, venom, ref offset);
             SetStackRow(adversityStack, adversity, ref offset);
@@ -155,9 +158,14 @@ namespace PokeChess.Client.UI
                 venomStackResearch.text = research > 0 ? $"연구 {research}" : "연구 없음";
             }
             if (adversity)
-                adversityStackTitle.text = adversityHud.HasArt
-                    ? $"{TraitName(SynergyTraits.Adversity)} · 투지 / 장비 / 상징"
-                    : $"역경 · 투지 {resolve} / 조각 {equipment} / {emblem}";
+            {
+                int target = AdversityRules.NextTarget(resolve);
+                string next = target == 0 ? "최고 등급" : $"다음 투지 {target}\n{AdversityRules.Preview(target)}";
+                string status = adversityTier == 0 ? "승리 시 투지 절반" : $"{losses}연패 · 다음 패배 +{AdversityRules.NextGain(adversityTier, losses)}";
+                string powerLabel = power == 0 ? "" : $"\n6역경 {(adversityTier == 6 ? "강화" : "저장")} +{power}%";
+                string kind = resolve >= AdversityRules.ChoiceThreshold ? "선택 · 장비형" : "현재 보상";
+                adversityStackTitle.text = $"역경 · 투지 {resolve}\n{status}\n{kind} {AdversityRules.Grade(resolve)}단계\n{AdversityRules.Preview(resolve)}\n{next}{powerLabel}";
+            }
             if (mystic)
             {
                 int required = mysticTier == 2 ? 2 : 1;
@@ -175,9 +183,8 @@ namespace PokeChess.Client.UI
 
         private void BuildAdversityUI()
         {
-            adversityHud = new AdversityHud(canvasRect, adversityStack, itemFont, resultTitle.rectTransform,
-                economyGold.rectTransform, itemInventoryPanel, adversityStack, adversityChoices,
-                itemIcons?.Get(ItemCatalog.SitrusBerry));
+            adversityHud = new AdversityHud(canvasRect, itemFont, resultTitle.rectTransform,
+                economyGold.rectTransform, itemInventoryPanel, adversityStack, adversityChoices, MatchLayer(MatchUiLayer.Popup));
         }
 
         private void ConfigureSynergyChoice(int mode,int slot=0)
@@ -210,14 +217,13 @@ namespace PokeChess.Client.UI
             bool ownView = localViewedPlayerId == Player.PlayerId;
             adversityHud.Show(Match, localViewedPlayerId, Match.RoundNumber, Match.Phase,
                 ownView && Match.Phase != MatchPhase.Finished, ownView && !Player.IsEliminated,
-                counts.First(count => count.TraitId == SynergyTraits.Adversity).Tier, progress.Resolve,
-                progress.EquipmentFragments, progress.EmblemFragments, ownView ? progress.RewardChoices : 0,
+                ownView ? progress.Offers : null,
                 progress.LastAdversitySettlement, progress.LastAdversityChoice);
             localMysticTier = ownView ? counts.First(c => c.TraitId == SynergyTraits.Mystic).Tier : 0;
             bool showStacks = Match.Phase != MatchPhase.Finished;
             RenderSynergyStacks(showStacks && venomTier > 0, samples, research,
-                showStacks && ownView && counts.Any(c => c.TraitId == SynergyTraits.Adversity && c.Tier > 0),
-                progress.Resolve, progress.EquipmentFragments, progress.EmblemFragments, showStacks ? localMysticTier : 0,
+                showStacks && ownView && (progress.Resolve > 0 || counts.Any(c => c.TraitId == SynergyTraits.Adversity && c.Tier > 0)),
+                progress.Resolve, progress.AdversityLosses, progress.AdversityPower, counts.First(c => c.TraitId == SynergyTraits.Adversity).Tier, showStacks ? localMysticTier : 0,
                 progress.MysticBattles, showStacks && ownView && SynergyProgress.IsFreeRerollAvailable(progress.FreeRerollRound, Match.RoundNumber),
                 showStacks && counts.Any(c => c.TraitId == SynergyTraits.Storm && c.Tier >= 6), battle != null,
                 battle != null ? counts.First(c => c.TraitId == SynergyTraits.Torrent).Tier : 0,
@@ -273,8 +279,7 @@ namespace PokeChess.Client.UI
             bool ownView = progress != null && watching == progress.playerId;
             adversityHud.Show(pub.matchId, progress?.playerId, pub.round, pub.phase,
                 ownView && pub.phase != MatchPhase.Finished, ownView && OnlineInputReady && !progress.eliminated,
-                counts.First(count => count.TraitId == SynergyTraits.Adversity).Tier, progress?.resolve ?? 0,
-                progress?.equipmentFragments ?? 0, progress?.emblemFragments ?? 0, progress?.synergyRewardChoices ?? 0,
+                progress?.adversityOffers,
                 progress?.adversitySettlement ?? default, progress?.adversityChoice ?? default);
             bool showStacks = ownView && pub.phase != MatchPhase.Finished;
             int venomTier = counts.First(c => c.TraitId == SynergyTraits.Venom).Tier;
@@ -282,8 +287,8 @@ namespace PokeChess.Client.UI
             int research = combat ? member?.venomResearch ?? 0 :
                 venomTier >= 6 && samples >= 120 ? 120 : venomTier >= 4 && samples >= 40 ? 40 : venomTier >= 2 && samples >= 10 ? 10 : 0;
             RenderSynergyStacks(showStacks && venomTier > 0, samples, research,
-                showStacks && counts.Any(c => c.TraitId == SynergyTraits.Adversity && c.Tier > 0),
-                progress?.resolve ?? 0, progress?.equipmentFragments ?? 0, progress?.emblemFragments ?? 0,
+                showStacks && (progress.resolve > 0 || counts.Any(c => c.TraitId == SynergyTraits.Adversity && c.Tier > 0)),
+                progress?.resolve ?? 0, progress?.adversityLosses ?? 0, progress?.adversityPower ?? 0, counts.First(c => c.TraitId == SynergyTraits.Adversity).Tier,
                 showStacks ? counts.First(c => c.TraitId == SynergyTraits.Mystic).Tier : 0,
                 progress?.mysticBattles ?? 0, pub.phase != MatchPhase.Finished && ownView && SynergyProgress.IsFreeRerollAvailable(progress?.freeRerollRound ?? 0, pub.round),
                 pub.phase != MatchPhase.Finished && counts.Any(c => c.TraitId == SynergyTraits.Storm && c.Tier >= 6), combat,

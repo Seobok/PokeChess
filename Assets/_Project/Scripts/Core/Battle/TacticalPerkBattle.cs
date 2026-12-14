@@ -13,10 +13,11 @@ namespace PokeChess.Core.Battle
         public string[] Selected { get; }
         public string[] Evolved { get; }
         public bool Comeback { get; }
-        public TacticalPerkBattleConfig(IEnumerable<string> selected, IEnumerable<string> evolved, bool comeback)
-        { Selected = selected.ToArray(); Evolved = evolved.ToArray(); Comeback = comeback; }
+        public int AdversityPower { get; }
+        public TacticalPerkBattleConfig(IEnumerable<string> selected, IEnumerable<string> evolved, bool comeback, int adversityPower = 0)
+        { Selected = selected.ToArray(); Evolved = evolved.ToArray(); Comeback = comeback; AdversityPower = adversityPower; }
         public static TacticalPerkBattleConfig Capture(PlayerState player) =>
-            new TacticalPerkBattleConfig(player.Perks.Selected, player.Perks.Evolved, player.Perks.ComebackPending);
+            new TacticalPerkBattleConfig(player.Perks.Selected, player.Perks.Evolved, player.Perks.ComebackPending, player.Synergy.AdversityPower);
     }
 
     public sealed class TacticalPerkBattle
@@ -66,6 +67,7 @@ namespace PokeChess.Core.Battle
         private readonly HashSet<string> triggered = new HashSet<string>(StringComparer.Ordinal);
         private readonly Dictionary<int, HashSet<string>> contaminated = new Dictionary<int, HashSet<string>>();
         internal TacticalPerkBattle(BattleState battle) { this.battle = battle; }
+        internal int AdversityPower(int team) => teams.TryGetValue(team, out var config) ? config.AdversityPower : 0;
         public void Configure(int team, TacticalPerkBattleConfig config) => teams[team] = config;
         public int ContaminatedCount(int team) => contaminated.TryGetValue(team, out var targets) ? targets.Count : 0;
         internal void Contaminate(UnitCombatState source, UnitCombatState target)
@@ -131,11 +133,11 @@ namespace PokeChess.Core.Battle
                         Shield(unit, TacticalPerks.Evolution, .12f, 8);
                         Emit(EvolutionVisual, unit, unit, 15);
                     }
-                    if (battle.IsPvP && Has(TacticalPerks.Comeback) && config.Comeback && battle.Synergies.TeamTier(team, SynergyTraits.Adversity) > 0)
+                    if (battle.IsPvP && Has(TacticalPerks.Comeback) && config.Comeback)
                     {
-                        unit.SetEnergy(unit.CurrentEnergy + 10);
-                        Shield(unit, TacticalPerks.Comeback, .16f, 8);
-                        Emit(ComebackVisual, unit, unit, 10);
+                        unit.SetEnergy(unit.CurrentEnergy + 15);
+                        Shield(unit, TacticalPerks.Comeback, .20f, 8);
+                        Emit(ComebackVisual, unit, unit, 15);
                     }
                     if (frontDrill && unit.Position.Row == frontRow)
                         Shield(unit, TacticalPerks.FrontDrill, .08f, 6);
