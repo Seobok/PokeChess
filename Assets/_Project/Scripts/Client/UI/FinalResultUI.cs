@@ -10,12 +10,14 @@ namespace PokeChess.Client.UI
     public sealed partial class PlacementSandboxView
     {
         private RectTransform finalRoot, finalBackdrop, finalPresentation;
-        private Text finalInfo, finalTitle;
+        private Text finalInfo, myMarker;
+        private Image myArrow;
+        private FinalStandingsGraphic standingsGraphic;
+        private readonly Image[] finalAvatars = new Image[8];
         private Button newMatchButton;
         private readonly Image[] finalRows = new Image[8];
         private readonly Text[,] finalCells = new Text[8,4];
         private string displayedFinalMatch;
-        private static readonly Color32 ResultMint = new Color32(111, 247, 193, 255);
         public string FinalResultText => finalInfo.text;
         public Button NewMatchButton => newMatchButton;
 
@@ -30,6 +32,8 @@ namespace PokeChess.Client.UI
         {
             ResultRect(label.rectTransform,x,y,width,size*2);
             label.font = UiFont.Default;
+            label.fontStyle = FontStyle.Bold;
+            label.supportRichText = false;
             label.fontSize = size;
             label.resizeTextForBestFit = false;
             label.alignment = TextAnchor.MiddleLeft;
@@ -42,47 +46,61 @@ namespace PokeChess.Client.UI
         {
             finalPresentation = UiPrefab.Instantiate("FinalResult", MatchLayer(MatchUiLayer.Modal));
             finalBackdrop = UiPrefab.Get<RectTransform>(finalPresentation, "FinalBackdrop");
-            finalBackdrop.GetComponent<Image>().color = new Color32(12,19,32,255);
+            var surface = Rect("StandingsSurface", finalBackdrop, Vector2.zero, Vector2.zero);
+            surface.anchorMin = Vector2.zero;
+            surface.anchorMax = Vector2.one;
+            standingsGraphic = surface.gameObject.AddComponent<FinalStandingsGraphic>();
+            standingsGraphic.raycastTarget = false;
             finalRoot = UiPrefab.Get<RectTransform>(finalPresentation, "MatchFinalResult");
             ResultRect(finalRoot,0,0,1200,720);
             finalRoot.GetComponent<Image>().enabled = false;
             finalInfo = UiPrefab.Get<Text>(finalRoot,"FinalStandings");
             finalInfo.gameObject.SetActive(false);
             finalRoot.Find("FinalSummary").gameObject.SetActive(false);
-            finalTitle = UiPrefab.Get<Text>(finalRoot,"FinalTitle");
-            ResultLabel(finalTitle,-300,310,560,34);
+            finalRoot.Find("FinalTitle").gameObject.SetActive(false);
             string[] names = { "순위", "트레이너", "시너지", "최종 조합" };
-            float[] centers = { -548,-425,-190,258 };
-            float[] widths = { 64,160,288,592 };
-            for (int c=0; c<4; c++)
+            int[] left = { 70,149,336,615 };
+            for (int c=0;c<4;c++)
             {
                 var header = UiPrefab.Get<Text>(finalRoot,"StandingsHeader_"+c);
-                ResultLabel(header,centers[c],250,widths[c],17);
+                ResultLabel(header,left[c]-580,307,120,16);
                 header.text = names[c];
-                header.color = new Color32(177,192,214,255);
             }
-            for (int i=0; i<8; i++)
+            for (int i=0;i<finalRows.Length;i++)
             {
                 var row = finalRows[i] = UiPrefab.Get<Image>(finalRoot,"FinalRow_"+i);
-                ResultRect(row.rectTransform,0,196-i*62,1192,62);
+                int y = 360 - FinalStandingsGraphic.FirstRow - i*FinalStandingsGraphic.RowHeight;
+                ResultRect(row.rectTransform,0,y,1184,FinalStandingsGraphic.RowHeight);
+                row.color = Color.clear;
                 row.raycastTarget = false;
                 row.transform.Find("Standing").gameObject.SetActive(false);
-                HudImage("Divider",row.transform,new Vector2(1192,1),new Vector2(0,31),new Color32(61,73,91,255));
-                for (int c=0; c<4; c++)
+                for (int c=0;c<4;c++)
                 {
                     var cell = finalCells[i,c] = UiPrefab.Get<Text>(row.transform,"StandingCell_"+c);
-                    ResultLabel(cell,centers[c],0,widths[c],c==0?22:18);
                     cell.text = "";
                     if (c>=2) cell.enabled = false;
                 }
+                var rank = finalCells[i,0];
+                ResultLabel(rank,-551,1,36,19);
+                rank.alignment = TextAnchor.MiddleCenter;
+                rank.color = i<3 ? FinalStandingsGraphic.Ink : new Color32(67,90,120,255);
+                ResultLabel(finalCells[i,1],-391,1,104,18);
+                ResultLabel(finalCells[i,2],-190,0,260,15);
+                ResultLabel(finalCells[i,3],266,0,614,16);
+                finalAvatars[i] = ResultIcon(row.transform,"Avatar",null,-475,1,42);
             }
+            myMarker = Label("Self",finalRoot,"나",13,new Vector2(32,26),Vector2.zero);
+            ResultLabel(myMarker,-355,0,32,13);
+            myMarker.alignment = TextAnchor.MiddleCenter;
+            myArrow = ResultIcon(finalRoot,"SelfArrow",LoadSpectatorSprite("SelectionArrow"),-580,0,16);
             newMatchButton = UiPrefab.Bind(finalRoot,"New match",ExitResults);
-            ResultRect((RectTransform)newMatchButton.transform,505,-311,180,48);
-            newMatchButton.image.color = ResultMint;
+            ResultRect((RectTransform)newMatchButton.transform,508,-312,178,49);
+            newMatchButton.image.sprite = ShopSprite("ActionButton");
+            newMatchButton.image.color = Color.white;
             var caption = UiPrefab.Get<Text>(newMatchButton.transform,"Label");
-            ResultLabel(caption,0,0,176,21);
+            ResultLabel(caption,0,2,176,19);
             caption.alignment = TextAnchor.MiddleCenter;
-            caption.color = new Color32(10,30,40,255);
+            caption.color = FinalStandingsGraphic.Ink;
             caption.text = "나가기";
             LoadUnitOverheadSprites();
         }
@@ -116,15 +134,24 @@ namespace PokeChess.Client.UI
             if (displayedFinalMatch == state.matchId) return;
             var players = state.players.OrderBy(p => p.placement).ToArray();
             int rank = players.First(p => p.id == self).placement;
-            finalTitle.text = $"최종 {rank}위";
-            finalInfo.text = finalTitle.text + "\n" + string.Join("\n",players.Select(p => $"{p.placement} {p.id}"));
+            int own = System.Array.FindIndex(players,p=>p.id==self);
+            int offset = (finalRows.Length-players.Length)*FinalStandingsGraphic.RowHeight/2;
+            finalRoot.anchoredPosition = Vector2.down*offset;
+            ((RectTransform)newMatchButton.transform).anchoredPosition = new Vector2(508,-312+offset*2);
+            standingsGraphic.Show(players.Length,own);
+            float markerY = finalRows[own].rectTransform.anchoredPosition.y;
+            myMarker.rectTransform.anchoredPosition = new Vector2(-355,markerY);
+            myArrow.rectTransform.anchoredPosition = new Vector2(-580,markerY);
+            finalInfo.text = $"최종 {rank}위\n" + string.Join("\n",players.Select(p => $"{p.placement} {p.id}"));
             for (int i=0; i<finalRows.Length; i++)
             {
                 finalRows[i].gameObject.SetActive(i<players.Length);
                 if (i>=players.Length) continue;
                 var p = players[i];
                 bool mine = p.id == self;
-                finalRows[i].color = mine ? new Color32(21,56,59,255) : Color.clear;
+                int seat = System.Array.IndexOf(state.players,p);
+                finalAvatars[i].sprite = spectatorAvatars[seat];
+                finalAvatars[i].enabled = finalAvatars[i].sprite != null;
                 finalCells[i,0].text = p.placement.ToString();
                 var name = finalCells[i,1];
                 name.text = IsOnlineMatch && p.id.Length>10 ? p.id.Substring(p.id.Length-8) : p.id;
@@ -133,15 +160,15 @@ namespace PokeChess.Client.UI
                 name.resizeTextMaxSize = 18;
                 name.horizontalOverflow = HorizontalWrapMode.Wrap;
                 name.verticalOverflow = VerticalWrapMode.Truncate;
-                if (mine) name.text += "  (나)";
-                name.color = mine ? ResultMint : Color.white;
+                ResultRect(name.rectTransform,mine ? -408 : -391,1,mine ? 70 : 104,36);
+                name.color = mine ? new Color32(3,94,187,255) : FinalStandingsGraphic.Ink;
                 var traits = ClearResultCell(finalCells[i,2]);
                 var units = ClearResultCell(finalCells[i,3]);
                 DrawResultTraits(traits,p.board);
                 var board = p.board.OrderBy(u=>u.row).ThenBy(u=>u.column).ToArray();
-                float step = Mathf.Min(78,592f/Mathf.Max(1,board.Length));
+                float step = Mathf.Min(70,614f/Mathf.Max(1,board.Length));
                 for (int j=0; j<board.Length; j++)
-                    DrawResultUnit(units,board[j],-296+step*(j+.5f),step);
+                    DrawResultUnit(units,board[j],-307+step*(j+.5f),step);
             }
             displayedFinalMatch = state.matchId;
         }
@@ -178,14 +205,17 @@ namespace PokeChess.Client.UI
                 int count = species.Count(id=>families.Contains(SynergyTraits.Family(id)));
                 if (count >= (i==4 ? 2 : species.Length)) active.Add(("unique-"+i,count));
             }
-            int columns = active.Count<=5 ? 5 : (active.Count+1)/2;
-            float step = 280f/columns;
+            int columns = active.Count<=6 ? Mathf.Max(1,active.Count) : (active.Count+1)/2;
+            float step = Mathf.Min(52,250f/columns);
             for (int i=0; i<active.Count; i++)
             {
-                float x = -130 + i%columns*step;
-                float y = active.Count<=5 ? 0 : 13-i/columns*26;
+                float x = -114 + i%columns*step;
+                float y = active.Count<=6 ? 0 : 14-i/columns*28;
                 ResultIcon(parent,"Trait",synergyPanelIcons?.Find(active[i].key),x,y,Mathf.Min(24,step*.55f));
-                Label("Count",parent,active[i].count.ToString(),14,new Vector2(20,24),new Vector2(x+step*.42f,y));
+                var count = Label("Count",parent,active[i].count.ToString(),15,new Vector2(20,30),new Vector2(x+20,y));
+                ResultLabel(count,x+20,y,20,15);
+                count.alignment = TextAnchor.MiddleCenter;
+                count.color = FinalStandingsGraphic.Ink;
             }
         }
 
@@ -235,16 +265,16 @@ namespace PokeChess.Client.UI
             var sprite = image.sprite;
             if (!sprite) return;
             var ink = ResultInkBounds(sprite);
-            float scale = 34f / Mathf.Max(ink.width,ink.height);
+            float scale = 36f / Mathf.Max(ink.width,ink.height);
             image.preserveAspect = false;
             image.rectTransform.sizeDelta = sprite.rect.size * scale;
-            image.rectTransform.anchoredPosition = new Vector2(6,8) + (sprite.rect.size*.5f-ink.center)*scale;
+            image.rectTransform.anchoredPosition = new Vector2(5,8) + (sprite.rect.size*.5f-ink.center)*scale;
         }
 
         private void DrawResultUnit(Transform parent,PublicBoardUnit unit,float x,float step)
         {
             var slot = Rect("Unit",parent,new Vector2(step,60),new Vector2(x,0));
-            slot.localScale = Vector3.one*Mathf.Min(1,step/56);
+            slot.localScale = Vector3.one*Mathf.Min(1,step/60);
             var portrait = ResultIcon(slot,"Portrait",null,0,0,34);
             SetEvolutionPortrait(portrait,unit.definitionId);
             // Keep every silhouette on the same line, even when there are no items.
