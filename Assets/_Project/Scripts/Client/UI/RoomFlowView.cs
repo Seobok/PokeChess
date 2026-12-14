@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -74,6 +74,8 @@ namespace PokeChess.Client.UI
             Application.Quit();
 #endif
         }
+
+        internal void ShowRooms() => panel.SetActive(true);
 
         public void StartLocalMatch()
         {

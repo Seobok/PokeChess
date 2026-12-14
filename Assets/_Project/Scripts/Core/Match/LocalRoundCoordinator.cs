@@ -352,7 +352,7 @@ namespace PokeChess.Core.Match
                 if(p.LastAutomaticXPRound!=Match.RoundNumber)
                 {
                     if(!SharedDraftRules.IsNextBattleRound(p.LastAutomaticXPRound,Match.RoundNumber))throw new InvalidOperationException("Automatic XP round gap.");
-                    levels.PreviewXP(p,levels.Rules.AutomaticXP);
+                    levels.PreviewXP(p,levels.Rules.AutomaticXPFor(p, Match.RoundNumber));
                 }
             }
             foreach(var p in recipients)
@@ -373,11 +373,10 @@ namespace PokeChess.Core.Match
                 if(damagePlans[p.PlayerId].HPAfter==0&&!p.IsEliminated)EliminationSystem.ValidateRelease(Match,p);
                 var outcome=LastResult.PlayerResults[p.PlayerId].Outcome;
                 if(includeEconomy && p.LastEconomyRound!=Match.RoundNumber){
-                    var income=new RoundIncome(p.PlayerId,Match.RoundNumber,outcome,p.Gold,economy.Rules.BaseIncome,
-                        Math.Min(p.Gold/economy.Rules.GoldPerInterest,economy.Rules.MaxInterest),0,p.WinStreak,p.LoseStreak,outcome==RoundOutcome.Win?2:0);
+                    var income=economy.Preview(p,Match.RoundNumber,outcome);
                     LastResult.Record(income);
                 }
-                if(p.LastAutomaticXPRound!=Match.RoundNumber)levels.PreviewXP(p,levels.Rules.AutomaticXP);
+                if(p.LastAutomaticXPRound!=Match.RoundNumber)levels.PreviewXP(p,levels.Rules.AutomaticXPFor(p, Match.RoundNumber));
             }
             foreach(var p in recipients){
                 if(includeEconomy && p.LastEconomyRound!=Match.RoundNumber)p.ApplyRoundIncome(LastResult.Income[p.PlayerId]);

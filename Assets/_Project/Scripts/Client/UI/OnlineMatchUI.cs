@@ -32,7 +32,7 @@ namespace PokeChess.Client.UI
             IsOnlineMatch=true;enabled=true;canvasRect.gameObject.SetActive(true);previousOwner=null;selectedUnitId=null;shopPhase=null;shopCollapsed=false;presentationRound=-1;eliminationDismissed=false;resultExpanded=false;
             ClearOnlineFighters();ClearSpectatorRows();hudMatch=null;
             if(onlineControls==null)BuildOnlineControls();onlineControls.SetActive(true);
-            SetLocalControls(false);ButtonText(newMatchButton,"Return to rooms");newMatchButton.onClick.RemoveAllListeners();newMatchButton.onClick.AddListener(LeaveOnlineMatch);
+            SetLocalControls(false);
             onlineService.Combat.EventPlayed+=ShowOnlineEffect;RenderOnlineMatch();
         }
         public void ExitOnlineMatch()
@@ -41,10 +41,10 @@ namespace PokeChess.Client.UI
             CloseSynergyTarget();
             ClearDragState();ClearOnlineFighters();catalog=savedLocalCatalog;previousOwner=null;onlineMatchId=null;selectedUnitId=null;
             onlineControls.SetActive(false);SetLocalControls(true);hudMatch=null;shopPhase=null;
-            newMatchButton.onClick.RemoveAllListeners();newMatchButton.onClick.AddListener(ResetMatchUI);ButtonText(newMatchButton,"New match");Render();
+            Render();
             canvasRect.gameObject.SetActive(false);enabled=false;
         }
-        public void ShowLocalMatch(){if(IsOnlineMatch)return;enabled=true;canvasRect.gameObject.SetActive(true);Render();}
+        public void ShowLocalMatch(){if(IsOnlineMatch)return;enabled=true;canvasRect.gameObject.SetActive(true);if(Match.Phase==MatchPhase.Finished)ResetMatchUI();else Render();}
         private void SetLocalControls(bool active)
         {
             string[] names={"DebugTitle","DebugState","P01-P04 demo","P05-P08 demo","P09-P12 demo","Reset match","Rank demo","Full bench","Fixed foe","4 players","6 players","8 players","3 players","5 players","7 players","DEV: Start battle","Auto play 20","Fast simulation","Save report","도구 재정비 체험","맞춤 보급 체험","공동 선택 체험"};

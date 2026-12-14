@@ -4,6 +4,7 @@ namespace PokeChess.Core.Match
 {
     public sealed class EconomyRules
     {
+        public int VictoryBonus { get; }
         public int BaseIncome { get; }
         public int GoldPerInterest { get; }
         public int MaxInterest { get; }
@@ -16,7 +17,7 @@ namespace PokeChess.Core.Match
 
         public EconomyRules(int baseIncome = 5, int goldPerInterest = 10, int maxInterest = 5,
             int firstStreakThreshold = 2, int secondStreakThreshold = 4, int thirdStreakThreshold = 6,
-            int firstStreakBonus = 1, int secondStreakBonus = 2, int thirdStreakBonus = 3)
+            int firstStreakBonus = 1, int secondStreakBonus = 2, int thirdStreakBonus = 3, int victoryBonus = 1)
         {
             if (baseIncome < 0) throw new ArgumentOutOfRangeException(nameof(baseIncome));
             if (goldPerInterest <= 0) throw new ArgumentOutOfRangeException(nameof(goldPerInterest));
@@ -27,6 +28,8 @@ namespace PokeChess.Core.Match
             if (firstStreakBonus < 0) throw new ArgumentOutOfRangeException(nameof(firstStreakBonus));
             if (secondStreakBonus < firstStreakBonus) throw new ArgumentOutOfRangeException(nameof(secondStreakBonus));
             if (thirdStreakBonus < secondStreakBonus) throw new ArgumentOutOfRangeException(nameof(thirdStreakBonus));
+            if (victoryBonus < 0) throw new ArgumentOutOfRangeException(nameof(victoryBonus));
+            VictoryBonus = victoryBonus;
             BaseIncome = baseIncome;
             GoldPerInterest = goldPerInterest;
             MaxInterest = maxInterest;

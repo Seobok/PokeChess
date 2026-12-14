@@ -63,6 +63,7 @@ namespace PokeChess.Core.Match
             // Validate aggregate int bounds before RNG can use the totals.
             for (int cost = 1; cost <= 5; cost++) TotalAvailable(cost);
         }
+        internal PokemonCatalog Catalog => catalog;
         internal PokemonDefinition Definition(string id)=>catalog.Get(id);
         internal void ReserveDraftCopy(string id)
         {

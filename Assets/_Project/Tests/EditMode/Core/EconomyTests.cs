@@ -10,6 +10,28 @@ namespace PokeChess.Core.Tests
         private static PlayerState Player() => MatchStateFactory.Create("m",new[] {"p1","p2"}).GetPlayer("p1");
         private static int[] State(PlayerState p) => new[] {p.Gold,p.WinStreak,p.LoseStreak,p.LastEconomyRound,p.HP,p.XP,p.Level};
 
+        [TestCase(RoundOutcome.Win, RoundOutcome.Loss)]
+        [TestCase(RoundOutcome.Loss, RoundOutcome.Win)]
+        public void StageEndPreservesStreakAndGrantsExtraXP(RoundOutcome pvp, RoundOutcome boss)
+        {
+            var p = MatchStateFactory.Create("m", new[] {"p1","p2"}, new MatchRules(enableWildRounds:true)).GetPlayer("p1");
+            var economy = new EconomySystem();
+            var levels = new LevelSystem();
+            foreach (int round in new[] {1,2,3,4,5,7,8,9,10,11,13,14,15})
+            {
+                bool opening = round <= 3;
+                bool end = round == 9 || round == 15;
+                var income = economy.Settle(p, round, opening ? RoundOutcome.Win : end ? boss : pvp);
+                Assert.That(income.BaseIncome, Is.EqualTo(opening ? 5 : 6));
+                Assert.That(income.VictoryBonus, Is.EqualTo(!opening && !end && pvp == RoundOutcome.Win ? 1 : 0));
+                Assert.That(income.WildClearBonus, Is.EqualTo(opening ? 2 : end && boss == RoundOutcome.Win ? 5 : 0));
+                Assert.That(levels.AwardAutomaticXP(p, round).XPGranted, Is.EqualTo(end ? 4 : 2));
+                if (!end) continue;
+                Assert.That(income.StreakBonus, Is.EqualTo(round == 9 ? 2 : 3));
+                Assert.That(pvp == RoundOutcome.Win ? p.WinStreak : p.LoseStreak, Is.EqualTo(round == 9 ? 4 : 8));
+            }
+        }
+
         [TestCase(0,0)] [TestCase(9,0)] [TestCase(10,1)] [TestCase(19,1)]
         [TestCase(20,2)] [TestCase(49,4)] [TestCase(50,5)] [TestCase(99,5)]
         public void InterestUsesGoldBeforePayout(int gold, int interest)
@@ -20,8 +42,8 @@ namespace PokeChess.Core.Tests
             Assert.That(income.GoldBefore, Is.EqualTo(gold));
             Assert.That(income.Interest, Is.EqualTo(interest));
             Assert.That(income.BaseIncome, Is.EqualTo(5));
-            Assert.That(income.TotalIncome, Is.EqualTo(5+interest));
-            Assert.That(p.Gold, Is.EqualTo(gold+5+interest));
+            Assert.That(income.TotalIncome, Is.EqualTo(6+interest));
+            Assert.That(p.Gold, Is.EqualTo(gold+6+interest));
         }
         [TestCase(RoundOutcome.Win)] [TestCase(RoundOutcome.Loss)]
         public void StreakThresholdsApplyToCurrentResultAndCapOnlyBonus(RoundOutcome outcome)
@@ -36,7 +58,7 @@ namespace PokeChess.Core.Tests
                 Assert.That(income.StreakBonus, Is.EqualTo(bonuses[round-1]));
                 Assert.That(p.WinStreak, Is.EqualTo(outcome == RoundOutcome.Win ? round : 0));
                 Assert.That(p.LoseStreak, Is.EqualTo(outcome == RoundOutcome.Loss ? round : 0));
-                Assert.That(income.GoldAfter, Is.EqualTo(5+bonuses[round-1]));
+                Assert.That(income.GoldAfter, Is.EqualTo(5+(outcome == RoundOutcome.Win ? 1 : 0)+bonuses[round-1]));
             }
         }
         [Test]
@@ -72,11 +94,11 @@ namespace PokeChess.Core.Tests
             Assert.That(preview.PlayerId, Is.EqualTo("p1"));
             Assert.That(preview.RoundNumber, Is.EqualTo(2));
             Assert.That(preview.Outcome, Is.EqualTo(RoundOutcome.Win));
-            Assert.That(new[] {preview.BaseIncome,preview.Interest,preview.StreakBonus,preview.TotalIncome,preview.GoldAfter}, Is.EqualTo(new[] {5,1,1,7,26}));
+            Assert.That(new[] {preview.BaseIncome,preview.Interest,preview.StreakBonus,preview.TotalIncome,preview.GoldAfter}, Is.EqualTo(new[] {5,1,1,8,27}));
             p.SetProgress(9,2,4);
             var actual = system.Settle(p,2,RoundOutcome.Win);
-            Assert.That(actual.GoldAfter, Is.EqualTo(15));
-            Assert.That(preview.GoldAfter, Is.EqualTo(26));
+            Assert.That(actual.GoldAfter, Is.EqualTo(16));
+            Assert.That(preview.GoldAfter, Is.EqualTo(27));
         }
         [Test]
         public void RepeatedPastAndSkippedRoundsAreRejectedAcrossSystemInstances()
@@ -114,7 +136,7 @@ namespace PokeChess.Core.Tests
             Assert.Throws<OverflowException>(() => system.Settle(p,2,RoundOutcome.Win));
             Assert.That(State(p), Is.EqualTo(before));
             p.SetProgress(19,2,4);
-            Assert.That(system.Settle(p,2,RoundOutcome.Win).GoldAfter, Is.EqualTo(26));
+            Assert.That(system.Settle(p,2,RoundOutcome.Win).GoldAfter, Is.EqualTo(27));
         }
         [Test]
         public void TotalIncomeOverflowDoesNotCommitAnyState()
@@ -131,10 +153,10 @@ namespace PokeChess.Core.Tests
             var p = Player(); p.SetProgress(100,0,3);
             var system = new EconomySystem(new EconomyRules(2,5,3,1,2,3,2,4,6));
             var income = system.Settle(p,1,RoundOutcome.Win);
-            Assert.That(new[] {income.BaseIncome,income.Interest,income.StreakBonus,income.GoldAfter}, Is.EqualTo(new[] {2,3,2,107}));
-            var zero = new EconomySystem(new EconomyRules(baseIncome:0,maxInterest:0,firstStreakBonus:0,secondStreakBonus:0,thirdStreakBonus:0));
+            Assert.That(new[] {income.BaseIncome,income.Interest,income.StreakBonus,income.GoldAfter}, Is.EqualTo(new[] {2,3,2,108}));
+            var zero = new EconomySystem(new EconomyRules(baseIncome:0,maxInterest:0,firstStreakBonus:0,secondStreakBonus:0,thirdStreakBonus:0,victoryBonus:0));
             zero.Settle(p,2,RoundOutcome.Win);
-            Assert.That(p.Gold, Is.EqualTo(107));
+            Assert.That(p.Gold, Is.EqualTo(108));
             Assert.That(p.WinStreak, Is.EqualTo(2));
         }
         [Test]
@@ -168,7 +190,7 @@ namespace PokeChess.Core.Tests
             match.TransitionTo(MatchPhase.Combat); match.TransitionTo(MatchPhase.Result);
             system.Settle(p,match.RoundNumber,RoundOutcome.Win);
             match.TransitionTo(MatchPhase.Preparation);
-            Assert.That(new[] {p.HP,p.XP,p.Level,p.Gold}, Is.EqualTo(new[] {40,2,4,25}));
+            Assert.That(new[] {p.HP,p.XP,p.Level,p.Gold}, Is.EqualTo(new[] {40,2,4,26}));
             Assert.That(State(other), Is.EqualTo(otherBefore));
             Assert.That(p.Board[0], Is.SameAs(a)); Assert.That(p.Bench[0], Is.SameAs(b));
             system.Settle(other,1,RoundOutcome.Loss);

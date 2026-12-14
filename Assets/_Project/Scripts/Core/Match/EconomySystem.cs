@@ -15,12 +15,17 @@ namespace PokeChess.Core.Match
             if (!Enum.IsDefined(typeof(RoundOutcome), outcome)) throw new ArgumentOutOfRangeException(nameof(outcome));
             if (!SharedDraftRules.IsNextBattleRound(player.LastEconomyRound, roundNumber))
                 throw new InvalidOperationException("Economy rounds must be settled once, in order.");
-            int wins = outcome == RoundOutcome.Win ? checked(player.WinStreak + 1) : 0;
-            int losses = outcome == RoundOutcome.Loss ? checked(player.LoseStreak + 1) : 0;
+            bool wild = player.Rules.EnableWildRounds && WildRoundSystem.IsWildRound(roundNumber);
+            bool afterOpening = player.Rules.EnableWildRounds && roundNumber > 3;
+            int baseIncome = checked(Rules.BaseIncome + (afterOpening ? 1 : 0));
+            int wins = wild ? player.WinStreak : outcome == RoundOutcome.Win ? checked(player.WinStreak + 1) : 0;
+            int losses = wild ? player.LoseStreak : outcome == RoundOutcome.Loss ? checked(player.LoseStreak + 1) : 0;
             int interest = Math.Min(player.Gold / Rules.GoldPerInterest, Rules.MaxInterest);
             int bonus = Rules.StreakBonus(Math.Max(wins, losses));
             return new RoundIncome(player.PlayerId, roundNumber, outcome, player.Gold,
-                Rules.BaseIncome, interest, bonus, wins, losses);
+                baseIncome, interest, bonus, wins, losses,
+                wildClearBonus: wild && outcome == RoundOutcome.Win ? (afterOpening ? 5 : 2) : 0,
+                victoryBonus: !wild && outcome == RoundOutcome.Win ? Rules.VictoryBonus : 0);
         }
 
         // Host round coordinator calls during Result after determining eligible recipients.

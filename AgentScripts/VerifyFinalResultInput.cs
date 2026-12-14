@@ -13,7 +13,7 @@ public static class VerifyFinalResultInput {
         if(hits.Count==0||hits[0].gameObject.name!="FinalBackdrop")throw new Exception("Underlying input: "+string.Join(",",hits.Select(h=>h.gameObject.name)));
         pointer.position=RectTransformUtility.WorldToScreenPoint(null,v.NewMatchButton.transform.position);
         hits.Clear();EventSystem.current.RaycastAll(pointer,hits);
-        if(hits.Count==0||hits[0].gameObject!=v.NewMatchButton.gameObject)throw new Exception("New match input blocked");
-        return "Final backdrop blocks underlying controls; New match remains clickable.";
+        if(hits.Count==0||hits[0].gameObject!=v.NewMatchButton.gameObject)throw new Exception("Exit input blocked");
+        return "Final backdrop blocks underlying controls; Exit remains clickable.";
     }
 }

@@ -98,9 +98,9 @@ namespace PokeChess.Core.Tests
             m.TransitionTo(MatchPhase.Combat);m.TransitionTo(MatchPhase.Result);
             new EconomySystem().Settle(p,1,RoundOutcome.Win);
             levels.AwardAutomaticXP(p,1);
-            Assert.That(new[] {p.Gold,p.Level,p.XP,p.LastEconomyRound,p.LastAutomaticXPRound,p.WinStreak}, Is.EqualTo(new[] {10,2,0,1,1,1}));
+            Assert.That(new[] {p.Gold,p.Level,p.XP,p.LastEconomyRound,p.LastAutomaticXPRound,p.WinStreak}, Is.EqualTo(new[] {11,2,0,1,1,1}));
             m.TransitionTo(MatchPhase.Preparation);levels.BuyXP(m,"p1");
-            Assert.That(new[] {p.Gold,p.Level,p.XP,p.LastAutomaticXPRound}, Is.EqualTo(new[] {6,3,2,1}));
+            Assert.That(new[] {p.Gold,p.Level,p.XP,p.LastAutomaticXPRound}, Is.EqualTo(new[] {7,3,2,1}));
             var before=State(p);
             Assert.Throws<InvalidOperationException>(() => new LevelSystem().AwardAutomaticXP(p,1));
             Assert.Throws<InvalidOperationException>(() => levels.AwardAutomaticXP(p,3));

@@ -60,7 +60,7 @@ namespace PokeChess.Core.Match
             if (roundNumber <= 0) throw new ArgumentOutOfRangeException(nameof(roundNumber));
             if (!SharedDraftRules.IsNextBattleRound(player.LastAutomaticXPRound, roundNumber))
                 throw new InvalidOperationException("Automatic XP rounds must be awarded once, in order.");
-            var change = Calculate(player, Rules.AutomaticXP, player.Gold);
+            var change = Calculate(player, Rules.AutomaticXPFor(player, roundNumber), player.Gold);
             player.ApplyLevelProgress(change, roundNumber);
             return change;
         }

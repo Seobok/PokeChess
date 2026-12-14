@@ -42,7 +42,7 @@ namespace PokeChess.Client.UI
             if(service.CombatError!=null)onlineActionStatus.text=service.CombatError;
             if(result){
                 if(pub.phase==MatchPhase.Finished)combatResults.text="FINAL RESULT\n"+string.Join("\n",pub.players.OrderBy(p=>p.placement).Select(p=>"#"+p.placement+" "+(p.id==service.LocalMatchState.playerId?"You":p.id.Substring(Math.Max(0,p.id.Length-6)))+" / HP "+p.hp));
-                else {var own=pub.results.FirstOrDefault(r=>r.playerId==service.LocalMatchState.playerId);var reward=service.LocalMatchState.reward;combatResults.text="ROUND "+pub.round+" / "+(own?.outcome??"Waiting for other battles")+"\nHP "+service.LocalMatchState.hp+(reward?.round==pub.round?"\nIncome +"+reward.totalIncome+"G (base "+reward.baseIncome+", interest "+reward.interest+", streak "+reward.streakBonus+")":"");}
+                else {var own=pub.results.FirstOrDefault(r=>r.playerId==service.LocalMatchState.playerId);var reward=service.LocalMatchState.reward;combatResults.text="ROUND "+pub.round+" / "+(own?.outcome??"Waiting for other battles")+"\nHP "+service.LocalMatchState.hp+(reward?.round==pub.round?"\nIncome +"+reward.totalIncome+"G (base "+reward.baseIncome+", interest "+reward.interest+", streak "+reward.streakBonus+(reward.victoryBonus>0?", win "+reward.victoryBonus:"")+(reward.wildClearBonus>0?", wild clear "+reward.wildClearBonus:"")+")":"");}
             }
             if(!show)return;
             onlineObserved.text="Your combat";

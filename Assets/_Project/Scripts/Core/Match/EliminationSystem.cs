@@ -13,6 +13,7 @@ namespace PokeChess.Core.Match
         public int RawHPAfter { get; }
         public int Damage { get; }
         public ulong TieBreak { get; }
+        internal PublicBoardUnit[] FinalBoard { get; set; }
         internal PlayerElimination(PlayerState p,int round,int placement,EliminationReason reason,int raw,int damage,ulong tie)
         {PlayerId=p.PlayerId;Round=round;Placement=placement;Reason=reason;RawHPAfter=raw;Damage=damage;TieBreak=tie;}
     }
@@ -42,6 +43,7 @@ namespace PokeChess.Core.Match
             if(p.IsEliminated)return;
             int place=match.Players.Count(x=>!x.IsEliminated);
             var record=new PlayerElimination(p,match.RoundNumber,place,reason,raw,damage,Tie(match,p));
+            record.FinalBoard = MatchStateProjection.Board(p, (unit, player) => SynergyPreparation.Traits(unit, match.Pool.Catalog, player));
             p.SetHP(0);SharedPoolSystem.ReleasePlayerHoldings(match,p.PlayerId);p.RecordElimination(record);
         }
     }

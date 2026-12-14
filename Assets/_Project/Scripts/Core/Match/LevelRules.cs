@@ -14,6 +14,9 @@ namespace PokeChess.Core.Match
         public int PurchaseGoldCost { get; }
         public int PurchaseXP { get; }
         public int AutomaticXP { get; }
+        internal int AutomaticXPFor(PlayerState player, int round) =>
+            checked(AutomaticXP + (player.Rules.EnableWildRounds && round > 3 && WildRoundSystem.IsWildRound(round) ? 2 : 0));
+
         public LevelRules(IEnumerable<int> requirements = null, int purchaseGoldCost = 4,
             int purchaseXP = 4, int automaticXP = 2)
         {

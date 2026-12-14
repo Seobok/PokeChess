@@ -65,7 +65,7 @@ namespace PokeChess.Core.Tests
         {
             if(a)Add("A","p1",UnitPlacement.OnBoard(new BoardPosition(0,0)));if(b)Add("B","p2",UnitPlacement.OnBoard(new BoardPosition(0,0)));
             Run();Assert.That(loop.Battle,Is.Null);Assert.That(loop.LastResult.Result,Is.EqualTo(result));Assert.That(loop.LastResult.EndTick,Is.Zero);
-            Assert.That(One.Gold,Is.EqualTo(10));Assert.That(One.Level,Is.EqualTo(2));Assert.That(One.LastAutomaticXPRound,Is.EqualTo(1));
+            Assert.That(One.Gold,Is.EqualTo(result == BattleResult.TeamOneWin ? 11 : 10));Assert.That(One.Level,Is.EqualTo(2));Assert.That(One.LastAutomaticXPRound,Is.EqualTo(1));
         }
         [Test] public void SnapshotMirrorsOpponentAndIgnoresBench()
         {

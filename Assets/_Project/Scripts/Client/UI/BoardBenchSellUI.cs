@@ -13,8 +13,8 @@ namespace PokeChess.Client.UI
         private readonly UnityEngine.UI.Image[] benchSlots = new UnityEngine.UI.Image[9];
         private readonly RectTransform[] boardTiles = new RectTransform[BoardColumns * BoardRows];
         private readonly Sprite[] deployOutlines = new Sprite[BoardColumns * BoardRows];
-        private readonly Sprite[] benchIdleSprites = new Sprite[9];
-        private Sprite validTarget, blockedTarget, benchSlotActive;
+        private PlacementHexGraphic selectedHex;
+        private Sprite blockedTarget;
         private PokemonSpriteView draggedSprite;
         private Slot dragTarget;
         private int blockedBoardIndex = -1, dragBenchOrigin = -1;
@@ -24,12 +24,22 @@ namespace PokeChess.Client.UI
 
         private RectTransform BindPlacementArt()
         {
-            validTarget = LoadPlacementArt("BoardValidTarget");
             blockedTarget = LoadPlacementArt("BoardBlockedTarget");
-            benchSlotActive = LoadPlacementArt("BenchSlotActive");
 
             var root = UiPrefab.Instantiate("PlacementArt", canvasRect);
             root.SetSiblingIndex(1);
+            // Extend the scenery on wide displays without changing board coordinates.
+            var grove = UiPrefab.Get<RectTransform>(root, "ArenaBackground");
+            grove.SetParent(canvasRect.Find("Background"), false);
+            grove.anchorMin = Vector2.zero;
+            grove.anchorMax = Vector2.one;
+            grove.sizeDelta -= new Vector2(1280,720);
+            selectedHex = Rect("SelectedHex", root, BoardCellSize, Vector2.zero)
+                .gameObject.AddComponent<PlacementHexGraphic>();
+            selectedHex.OutlineOnly = true;
+            selectedHex.LineWidth = 2.5f;
+            selectedHex.color = new Color32(255, 214, 82, 255);
+            selectedHex.raycastTarget = false;
             for (int row = 0; row < BoardRows; row++)
             for (int column = 0; column < BoardColumns; column++)
             {
@@ -46,10 +56,7 @@ namespace PokeChess.Client.UI
             }
 
             for (int i = 0; i < benchSlots.Length; i++)
-            {
                 benchSlots[i] = UiPrefab.Get<UnityEngine.UI.Image>(root, $"BenchSlotArt_{i}");
-                benchIdleSprites[i] = benchSlots[i].sprite;
-            }
 
             foreach (var slot in slots)
             {
@@ -143,6 +150,18 @@ namespace PokeChess.Client.UI
             sellHovered = false;
         }
 
+        private int SelectedBoardIndex()
+        {
+            if (string.IsNullOrEmpty(selectedUnitId)) return -1;
+            if (IsOnlineMatch)
+            {
+                var unit = onlineService.LocalMatchState?.units.FirstOrDefault(u => u.id == selectedUnitId);
+                return unit?.placement == PlacementKind.Board ? unit.row * BoardColumns + unit.column : -1;
+            }
+            var local = Player.Units.FirstOrDefault(u => u.InstanceId == selectedUnitId);
+            return local?.Placement.Position is BoardPosition cell ? cell.Row * BoardColumns + cell.Column : -1;
+        }
+
         private void RenderPlacementArt()
         {
             if (boardMarks[0] == null) return;
@@ -159,21 +178,25 @@ namespace PokeChess.Client.UI
             int targetIndex = -1;
             if (placementDragging && dragTarget?.Placement.Position is BoardPosition point)
                 targetIndex = point.Row * BoardColumns + point.Column;
+            int selected = !deploying ? -1 : placementDragging
+                ? (dragTargetValid ? targetIndex : -1) : SelectedBoardIndex();
+            selectedHex.enabled = selected >= 0;
+            if (selected >= 0) selectedHex.rectTransform.anchoredPosition = boardTiles[selected].anchoredPosition;
             for (int i = 0; i < boardMarks.Length; i++)
             {
-                bool hovered = placementDragging && (i == targetIndex || i == blockedBoardIndex);
+                bool blocked = placementDragging && (i == blockedBoardIndex || i == targetIndex && !dragTargetValid);
                 var mark = boardMarks[i];
-                mark.enabled = hovered || deploying && i < BoardColumns * DeployRows;
-                if (mark.enabled) mark.sprite = hovered
-                    ? i == targetIndex && dragTargetValid ? validTarget : blockedTarget
-                    : deployOutlines[i];
+                mark.enabled = deploying && (blocked || i < BoardColumns * DeployRows && i != selected);
+                if (!mark.enabled) continue;
+                mark.sprite = blocked ? blockedTarget : deployOutlines[i];
+                mark.color = blocked ? Color.white : new Color(.38f,.84f,.86f,placementDragging ? .78f : .42f);
             }
             int targetBench = placementDragging ? dragTarget?.Placement.BenchSlot ?? -1 : -1;
             for (int i = 0; i < benchSlots.Length; i++)
             {
                 bool highlighted = placementDragging && (i == dragBenchOrigin || i == targetBench);
-                benchSlots[i].sprite = highlighted ? benchSlotActive : benchIdleSprites[i];
-                benchSlots[i].color = i == targetBench && !dragTargetValid ? new Color(1f, .4f, .4f) : Color.white;
+                benchSlots[i].color = i == targetBench && !dragTargetValid ? new Color32(246,83,70,255)
+                    : highlighted ? new Color32(255,214,82,255) : new Color32(64,51,48,255);
             }
             foreach (var slot in slots) slot.Graphic.enabled = IsItemDragging && draggedItem != EvolutionDragId;
             if (IsDragging && draggedSprite != null && draggedSprite.ShowIdle(Time.unscaledTimeAsDouble))

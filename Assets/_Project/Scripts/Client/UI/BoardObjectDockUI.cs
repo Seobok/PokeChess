@@ -44,9 +44,9 @@ namespace PokeChess.Client.UI
                 var shadow=Rect("Shadow",rect,BoardCellSize,new Vector2(0,-3)).gameObject.AddComponent<PlacementHexGraphic>();
                 shadow.color=new Color(0,0,0,.4f);shadow.raycastTarget=false;
                 var edge=boardObjectEdges[index]=rect.gameObject.AddComponent<PlacementHexGraphic>();
-                edge.color=new Color32(120,148,160,255);
+                edge.color=new Color32(151,145,136,255);
                 var surface=boardObjectSurfaces[index]=Rect("Surface",rect,BoardCellSize-new Vector2(6,6),Vector2.zero).gameObject.AddComponent<PlacementHexGraphic>();
-                surface.color=new Color32(42,64,72,255);surface.raycastTarget=false;
+                surface.color=new Color32(69,72,91,255);surface.raycastTarget=false;
                 var ring=boardObjectOpenRings[index]=Rect("OpenRing",rect,BoardCellSize-new Vector2(12,12),Vector2.zero).gameObject.AddComponent<PlacementHexGraphic>();
                 ring.OutlineOnly=true;ring.LineWidth=1.5f;ring.color=new Color32(184,249,255,255);ring.raycastTarget=false;
                 ring.gameObject.SetActive(false);
@@ -131,10 +131,10 @@ namespace PokeChess.Client.UI
             {
                 bool open=i==0?inventoryWindowOpen:i==1?synergyWindowOpen:perksExpanded;
                 bool hover=hoveredBoardObject==i;
-                boardObjectEdges[i].color=open?(hover?new Color32(224,255,255,255):new Color32(76,235,255,255))
-                    :hover?new Color32(255,218,95,255):new Color32(120,148,160,255);
-                boardObjectSurfaces[i].color=open?new Color32(54,123,145,255)
-                    :hover?new Color32(105,83,40,255):new Color32(42,64,72,255);
+                boardObjectEdges[i].color=open?(hover?new Color32(224,255,255,255):new Color32(203,185,147,255))
+                    :hover?new Color32(255,218,95,255):new Color32(151,145,136,255);
+                boardObjectSurfaces[i].color=open?new Color32(75,83,103,255)
+                    :hover?new Color32(105,83,40,255):new Color32(69,72,91,255);
                 boardObjectSurfaces[i].rectTransform.sizeDelta=BoardCellSize-new Vector2(open||hover?10:6,open||hover?10:6);
                 boardObjectOpenRings[i].gameObject.SetActive(open);
                 boardObjectIcons[i].anchoredPosition=new Vector2(0,hover?10:7);

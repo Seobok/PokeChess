@@ -37,7 +37,7 @@ namespace PokeChess.Core.Match
     [Serializable] public sealed class OwnerRoundReward
     {
         public int round,baseIncome,interest,streakBonus,totalIncome,goldBefore,goldAfter;
-        public int wildClearBonus;
+        public int wildClearBonus, victoryBonus;
         public int hpBefore,hpAfter,damage,baseDamage,survivorDamage,xpGranted,levelBefore,levelAfter;
     }
     [Serializable] public sealed class MatchStateSnapshot
@@ -50,10 +50,30 @@ namespace PokeChess.Core.Match
         {
             if(rounds.LastResult==null||!rounds.LastResult.Income.TryGetValue(playerId,out var value))return null;
             rounds.LastResult.Damage.TryGetValue(playerId,out var damage);rounds.LastResult.XP.TryGetValue(playerId,out var xp);
-            return new OwnerRoundReward{round=value.RoundNumber,baseIncome=value.BaseIncome,interest=value.Interest,streakBonus=value.StreakBonus,wildClearBonus=value.WildClearBonus,totalIncome=value.TotalIncome,goldBefore=value.GoldBefore,goldAfter=value.GoldAfter,
+            return new OwnerRoundReward{round=value.RoundNumber,baseIncome=value.BaseIncome,interest=value.Interest,streakBonus=value.StreakBonus,victoryBonus=value.VictoryBonus,wildClearBonus=value.WildClearBonus,totalIncome=value.TotalIncome,goldBefore=value.GoldBefore,goldAfter=value.GoldAfter,
                 hpBefore=damage?.HPBefore??0,hpAfter=damage?.HPAfter??0,damage=damage?.AppliedDamage??0,baseDamage=damage?.BaseDamage??0,survivorDamage=damage?.SurvivorDamage??0,
                 xpGranted=xp?.XPGranted??0,levelBefore=xp?.LevelBefore??0,levelAfter=xp?.LevelAfter??0};
         }
+        internal static PublicBoardUnit[] Board(PlayerState player, Func<UnitInstance,PlayerState,string[]> traits)
+        {
+            return player.Units.Where(u => u.Placement.Kind == PlacementKind.Board)
+                .Select(u => new PublicBoardUnit {
+                    id = u.InstanceId, definitionId = u.DefinitionId, rank = (int)u.Rank,
+                    evolutionStage = u.EvolutionStage, column = u.Placement.Position.Value.Column,
+                    row = u.Placement.Position.Value.Row, items = u.ItemInstanceIds.ToArray(),
+                    synergyIds = traits(u, player)
+                }).ToArray();
+        }
+
+        private static PublicBoardUnit[] FinishedBoard(PlayerElimination elimination)
+        {
+            // Public snapshots must not share mutable arrays with the elimination record.
+            return elimination.FinalBoard.Select(u => new PublicBoardUnit {
+                id = u.id, definitionId = u.definitionId, rank = u.rank, evolutionStage = u.evolutionStage,
+                column = u.column, row = u.row, items = u.items.ToArray(), synergyIds = u.synergyIds.ToArray()
+            }).ToArray();
+        }
+
         public static PublicMatchState Public(MatchState match,LocalRoundCoordinator rounds,long version)
         {
             return new PublicMatchState{matchId=match.MatchId,round=match.RoundNumber,resultRound=rounds.LastResult?.Round??0,phase=match.Phase,revision=version,sharedDraft=match.SharedDraft,
@@ -66,8 +86,8 @@ namespace PokeChess.Core.Match
                     bench=p.Units.Where(u=>u.Placement.Kind==PlacementKind.Bench).OrderBy(u=>u.Placement.BenchSlot.Value)
                         .Select(u=>new PublicBenchUnit{id=u.InstanceId,definitionId=u.DefinitionId,rank=(int)u.Rank,
                             bench=u.Placement.BenchSlot.Value,evolutionStage=u.EvolutionStage,items=u.ItemInstanceIds.ToArray()}).ToArray(),
-                    board=p.Units.Where(u=>u.Placement.Kind==PlacementKind.Board).Select(u=>new PublicBoardUnit{id=u.InstanceId,definitionId=u.DefinitionId,
-                        rank=(int)u.Rank,evolutionStage=u.EvolutionStage,column=u.Placement.Position.Value.Column,row=u.Placement.Position.Value.Row,items=u.ItemInstanceIds.ToArray(),synergyIds=rounds.BoardTraits(u,p)}).ToArray()}).ToArray(),
+                    board=match.Phase == MatchPhase.Finished && p.Elimination?.FinalBoard != null
+                        ? FinishedBoard(p.Elimination) : Board(p, rounds.BoardTraits)}).ToArray(),
                 results=rounds.LastResult?.PlayerResults.Values.Select(r=>new PublicRoundResult{playerId=r.PlayerId,opponentId=r.OpponentId,outcome=r.Outcome.ToString(),shadow=r.IsShadow,opponentSurvivors=r.OpponentSurvivors}).ToArray()??Array.Empty<PublicRoundResult>()};
         }
     }

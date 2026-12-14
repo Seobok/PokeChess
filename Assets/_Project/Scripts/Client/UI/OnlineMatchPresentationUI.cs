@@ -155,16 +155,11 @@ namespace PokeChess.Client.UI
                 resultRewards.text=reward?.round==pub.round?"+"+reward.totalIncome+"G · +"+reward.xpGranted+" XP":"Rewards pending";
                 resultNext.text=(result==null?"":"VS "+PlayerLabel(result.opponentId,owner.playerId)+(result.shadow?" / SHADOW":"")+"\n")+"Next preparation starts automatically.";
                 resultDetailsButton.gameObject.SetActive(true);resultDetails.gameObject.SetActive(resultExpanded);ButtonText(resultDetailsButton,resultExpanded?"Hide details":"Show details");
-                resultDetails.text=reward==null?"":"Damage "+reward.damage+" = base "+reward.baseDamage+" + survivors "+reward.survivorDamage+"\nIncome "+reward.totalIncome+" = base "+reward.baseIncome+" + interest "+reward.interest+" + streak "+reward.streakBonus+(reward.wildClearBonus>0?" + wild clear "+reward.wildClearBonus:"")+"\nXP +"+reward.xpGranted+" · Level "+reward.levelBefore+" → "+reward.levelAfter;
+                resultDetails.text=reward==null?"":"Damage "+reward.damage+" = base "+reward.baseDamage+" + survivors "+reward.survivorDamage+"\nIncome "+reward.totalIncome+" = base "+reward.baseIncome+" + interest "+reward.interest+" + streak "+reward.streakBonus+(reward.victoryBonus>0?" + win "+reward.victoryBonus:"")+(reward.wildClearBonus>0?" + wild clear "+reward.wildClearBonus:"")+"\nXP +"+reward.xpGranted+" · Level "+reward.levelBefore+" → "+reward.levelAfter;
                 resultRoot.SetAsLastSibling();
             }
-            if(final){
-                bool winner=pub.winnerPlayerId==owner.playerId;finalTitle.text=winner?"VICTORY · CHAMPION":"MATCH COMPLETE · PLACEMENT #"+own.placement;
-                finalTitle.color=winner?new Color(1,.85f,.4f):Color.white;finalSummary.text="Winner: "+PlayerLabel(pub.winnerPlayerId,owner.playerId)+" · End round "+pub.round;
-                var standings=pub.players.OrderBy(p=>p.placement).ToArray();finalInfo.text=finalTitle.text+"\n"+string.Join("\n",standings.Select(p=>"#"+p.placement+" "+PlayerLabel(p.id,owner.playerId)+" / HP "+p.hp));
-                for(int i=0;i<8;i++){finalRowBackgrounds[i].gameObject.SetActive(i<standings.Length);if(i>=standings.Length)continue;var p=standings[i];finalCells[i,0].text="#"+p.placement;finalCells[i,1].text=PlayerLabel(p.id,owner.playerId);finalCells[i,2].text=p.hp.ToString();finalCells[i,3].text=p.id==pub.winnerPlayerId?"WINNER":p.eliminationReason+" / R"+p.eliminationRound;finalRowBackgrounds[i].color=p.id==owner.playerId?new Color(.13f,.32f,.43f):new Color(.1f,.17f,.24f);}
-                newMatchButton.interactable=true;finalPresentation.SetAsLastSibling();
-            }
+            if (final) ShowStandings(pub, owner.playerId);
+            else displayedFinalMatch = null;
         }
     }
 }

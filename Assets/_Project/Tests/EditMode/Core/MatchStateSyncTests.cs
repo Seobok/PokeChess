@@ -58,6 +58,20 @@ namespace PokeChess.Core.Tests
             Assert.That(after.ownerState.playerRevision,Is.GreaterThan(before.ownerState.playerRevision));
             Assert.That(after.publicState.hasPhaseDeadline,Is.False);
         }
+        [Test] public void FinalBoardRetainsEquippedUnitsAfterPoolRelease()
+        {
+            Assert.That(Command("p2",MatchCommandKind.Buy).accepted,Is.True);
+            var unit = match.GetPlayer("p2").Units.Single();
+            unit.AddItem("equipped-item");
+            Assert.That(Command("p2",MatchCommandKind.Move,unit.InstanceId).accepted,Is.True);
+            var before = processor.PublicSnapshot().players.Single(p=>p.id=="p2").board.Single();
+            Assert.That(Command("p2",MatchCommandKind.Surrender).accepted,Is.True);
+            Assert.That(match.GetPlayer("p2").Units,Is.Empty);
+            var after = processor.PublicSnapshot().players.Single(p=>p.id=="p2").board.Single();
+            Assert.That(JsonUtility.ToJson(after),Is.EqualTo(JsonUtility.ToJson(before)));
+            after.items[0] = "changed";
+            Assert.That(processor.PublicSnapshot().players.Single(p=>p.id=="p2").board.Single().items[0],Is.EqualTo("equipped-item"));
+        }
         [Test] public void SurrenderPublishesStandingsAndWinnerWithoutPrivateRewardLeak()
         {
             Assert.That(Command("p2",MatchCommandKind.Surrender).accepted,Is.True);var value=processor.PublicSnapshot();Assert.That(value.phase,Is.EqualTo(MatchPhase.Finished));

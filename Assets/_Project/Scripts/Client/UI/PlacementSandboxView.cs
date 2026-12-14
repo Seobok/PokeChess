@@ -114,6 +114,7 @@ namespace PokeChess.Client.UI
             canvasRect.gameObject.AddComponent<UnityEngine.UI.GraphicRaycaster>();
             var background=Rect("Background",canvasRect,Vector2.zero,Vector2.zero);background.anchorMin=Vector2.zero;background.anchorMax=Vector2.one;
             background.offsetMin=background.offsetMax=Vector2.zero;background.gameObject.AddComponent<UnityEngine.UI.Image>().color=new Color(.035f,.06f,.10f);
+
             Label("Title",canvasRect,"POKECHESS",16,new Vector2(250,30),new Vector2(-510,305));
             header=Label("State",canvasRect,"",18,new Vector2(730,35),new Vector2(0,305));
             for(int row=0;row<4;row++) for(int column=0;column<7;column++)
