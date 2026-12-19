@@ -357,9 +357,9 @@ namespace PokeChess.Editor
                     Frames=Frames("hyper-beam/HyperBeam_Recoil_08f_4x2_64.png"),FramesPerSecond=12,Playback=SkillVisualPlayback.Loop,FollowUnit=true}
             };
             foreach(var species in new[]{"aerodactyl","dragonite"}) {
-                int count=species=="aerodactyl"?3:4;
+                int count=species=="aerodactyl"?3:5;
                 for(int n=1;n<=count;n++) {
-                    var sheet=species=="dragonite"?"HyperBeam_4Tile_Tile"+n:"HyperBeam_Beam_Tile"+n;
+                    var sheet=species=="dragonite"?"HyperBeam_4Tile_Tile"+(n>3?n-1:n):"HyperBeam_Beam_Tile"+n;
                     var frames=Frames("hyper-beam/"+sheet+"_16f_4x4_64.png");
                     if(frames.Length==0)throw new InvalidOperationException("Missing Hyper Beam frames");
                     var first=frames[0];int leading=(3-Mathf.RoundToInt(first.rect.y/64))*4+Mathf.RoundToInt(first.rect.x/64);
@@ -623,8 +623,9 @@ namespace PokeChess.Editor
                 new SkillVisualEntry{Name="ThunderWave",StatusIds=ConstrictStatuses("magnemite"),Trigger=SkillVisualTrigger.StatusApplied,
                     Frames=Frames("thunder-wave/thunder_wave_spritesheet_6x2_64.png"),FramesPerSecond=18,Opacity=.85f}
             };
-            for(int n=1;n<=3;n++) {
-                var frames=Frames("sonic-boom/sonic_boom_tile_"+n+"_4x4_64.png");
+            // Repeat the middle sheet and keep the terminal burst on the last cell.
+            for(int n=1;n<=4;n++) {
+                var frames=Frames("sonic-boom/sonic_boom_tile_"+(n>2?n-1:n)+"_4x4_64.png");
                 if(frames.Length==0)throw new InvalidOperationException("Missing Sonic Boom frames");
                 var first=frames[0];int leading=(3-Mathf.RoundToInt(first.rect.y/64))*4+Mathf.RoundToInt(first.rect.x/64);
                 entries.Add(new SkillVisualEntry{Name="SonicBoom"+n,SkillIds=Skills("magneton"),Trigger=SkillVisualTrigger.Area,

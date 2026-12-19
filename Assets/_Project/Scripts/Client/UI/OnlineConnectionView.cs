@@ -16,7 +16,7 @@ namespace PokeChess.Client.UI
             panel = root.Find("ConnectionPanel").gameObject;
             status = UiPrefab.Get<UnityEngine.UI.Text>(panel.transform, "Status");
             code = UiPrefab.Get<UnityEngine.UI.InputField>(panel.transform, "JoinCode");
-            UiPrefab.Bind(root, "Online test", () => panel.SetActive(!panel.activeSelf));
+            root.Find("Online test").gameObject.SetActive(false);
             host = UiPrefab.Bind(panel.transform, "Create Host", Create);
             join = UiPrefab.Bind(panel.transform, "Join", Join);
             leave = UiPrefab.Bind(panel.transform, "Leave", Leave);

@@ -11,6 +11,7 @@ namespace PokeChess.Client.UI
             public RectTransform Root;
             public UnityEngine.UI.Image Background, Portrait, EmptyPortrait, Waiting;
             public GameObject Selected, Host, Ready;
+            public UnityEngine.UI.Button Edit;
             public UnityEngine.UI.Text Name, Status;
         }
 
@@ -28,7 +29,7 @@ namespace PokeChess.Client.UI
             publicRoomIcon = roomVisibilityIcon.sprite;
             roomPopulation = UiPrefab.Get<UnityEngine.UI.Text>(waiting, "Population");
             roomReadyCount = UiPrefab.Get<UnityEngine.UI.Text>(waiting, "ReadyCount");
-            browserChrome = new[] { "BrowserHeader", "Title", "WindowFrame", "Local play", "ConnectionStatus", "ConnectionDot" }
+            browserChrome = new[] { "BrowserHeader", "Title", "WindowFrame", "Local play", "Back", "ConnectionStatus", "ConnectionDot" }
                 .Select(name => panel.transform.Find(name).gameObject).ToArray();
             for (int i = 0; i < lobbySlots.Length; i++)
             {
@@ -46,6 +47,15 @@ namespace PokeChess.Client.UI
                     Name = UiPrefab.Get<UnityEngine.UI.Text>(root, "Name"),
                     Status = UiPrefab.Get<UnityEngine.UI.Text>(root, "Status")
                 };
+                var slot=lobbySlots[i];
+                slot.Name.supportRichText=false;
+                slot.Name.resizeTextForBestFit=true;
+                slot.Name.resizeTextMaxSize=slot.Name.fontSize;
+                slot.Name.resizeTextMinSize=10;
+                slot.Background.raycastTarget=true;
+                slot.Edit=root.gameObject.AddComponent<UnityEngine.UI.Button>();
+                slot.Edit.transition=UnityEngine.UI.Selectable.Transition.None;
+                slot.Edit.onClick.AddListener(()=>EditProfile(slot));
             }
         }
 
@@ -77,7 +87,9 @@ namespace PokeChess.Client.UI
                 slot.Portrait.gameObject.SetActive(occupied);
                 slot.EmptyPortrait.gameObject.SetActive(!occupied);
                 slot.Name.text = !occupied ? available ? "참가 대기" : "사용 안 함"
-                    : member.Id == localId ? "나" : "트레이너 " + member.Id.Substring(System.Math.Max(0, member.Id.Length - 6));
+                    : member.Nickname;
+                if(occupied)slot.Portrait.sprite=profileIcons[member.Avatar<0 ? i : member.Avatar];
+                slot.Edit.interactable=occupied && member.Id==localId && confirmed && !busy && phase==LobbyPhase.Waiting;
                 slot.Host.SetActive(occupied && member.IsConnected && member.IsHost);
                 slot.Ready.SetActive(occupied && member.IsConnected && !member.IsHost && member.IsReady);
                 slot.Waiting.gameObject.SetActive(occupied && (!member.IsConnected || !member.IsHost && !member.IsReady));
@@ -85,6 +97,7 @@ namespace PokeChess.Client.UI
                 slot.Portrait.color = occupied && !member.IsConnected ? new Color(.6f, .6f, .6f) : Color.white;
                 slot.Status.text = !occupied ? "" : !member.IsConnected ? "접속 중" : member.IsHost ? "방장"
                     : member.IsReady ? "준비 완료" : "준비 중";
+                if(slot.Edit.interactable)slot.Status.text="프로필 수정";
                 slot.Status.color = occupied && member.IsConnected && member.IsReady && !member.IsHost
                     ? new Color(.05f, .45f, .15f) : new Color32(14, 24, 55, 255);
             }

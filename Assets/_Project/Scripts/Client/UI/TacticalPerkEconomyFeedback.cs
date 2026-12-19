@@ -122,9 +122,9 @@ namespace PokeChess.Client.UI
             bool viewingOwnBoard = IsOnlineMatch
                 ? onlineService.WatchingPlayerId == owner.playerId
                 : localViewedPlayerId == Player.PlayerId;
-            bool showSampleRow = viewingOwnBoard && venomStack.gameObject.activeInHierarchy;
-            PositionPerkGrant(perkResearchToast, showSampleRow ? venomStack : economyXPText.rectTransform,
-                showSampleRow ? new Vector2(79, 0) : new Vector2(0, 90));
+            bool showSampleRow = viewingOwnBoard && flask.Root.gameObject.activeInHierarchy;
+            PositionPerkGrant(perkResearchToast, showSampleRow ? flask.Root : economyXPText.rectTransform,
+                showSampleRow ? new Vector2(0, 56) : new Vector2(0, 90));
             UpdateSupplyArrival();
             UpdateRefitEffect();
         }

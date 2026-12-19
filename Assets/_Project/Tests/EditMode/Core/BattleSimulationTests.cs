@@ -19,6 +19,21 @@ namespace PokeChess.Core.Tests
                 new BattleUnitSetup(catalog.CreateUnit(e.id,"test","p"+e.team,UnitRank.One,0,UnitPlacement.Unplaced),e.team,e.p)));
         }
         private static UnitCombatState U(BattleState b,string id)=>b.Units.Single(u=>u.UnitInstanceId==id);
+        private sealed class FaultPolicy : CombatBehaviorPolicy
+        {
+            public override string SelectTarget(BattleState battle,UnitCombatState unit) =>
+                throw new InvalidOperationException("test fault");
+        }
+
+        [Test] public void FollowUpSafetyFaultKeepsOriginalErrorAndActor()
+        {
+            var b=Battle(("a",1,P(0,0)),("b",2,P(1,0)));
+            var sim=new BattleSimulation(b,new FaultPolicy());
+            var error=Assert.Throws<InvalidOperationException>(()=>sim.Step());
+            Assert.That(error.Message,Is.EqualTo("test fault"));
+            Assert.That(error.Data["BattleContext"],Does.Contain("round=1 battle=b tick=0 owner=p1 unit=a/test"));
+        }
+
         private sealed class Policy:CombatBehaviorPolicy
         {
             public bool Movement=true;

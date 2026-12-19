@@ -57,7 +57,7 @@ namespace PokeChess.Client.UI
         {
             if(IsItemDragging||draftPanel?.gameObject.activeSelf==true||slot<0||slot>=inventoryChoices.Length)return;
             HideItemHint();
-            if(slot==0){itemTooltipLabel.text="진화 포인트 · "+CurrentEvolutionPoints+" EP\n내 유닛에 드래그 · 필드·대기열의 같은 종류도 진화\n한 단계당 1 EP · 상점의 같은 계열도 즉시 진화";itemTooltip.gameObject.SetActive(true);itemTooltip.SetAsLastSibling();return;}
+            if(slot==0){itemTooltipLabel.text="진화의 돌 · "+CurrentEvolutionPoints+" EP\n내 유닛에 드래그 · 필드·대기열의 같은 종류도 진화\n한 단계당 1 EP · 상점의 같은 계열도 즉시 진화";itemTooltip.gameObject.SetActive(true);itemTooltip.SetAsLastSibling();return;}
             int index=InventoryIndex(slot);if(index<0||index>=visibleInventory.Length)return;
             string key=ItemCatalog.DefinitionId(visibleInventory[index]);if(key==null)return;
             var definition = ItemCatalog.Get(key);
@@ -76,6 +76,7 @@ namespace PokeChess.Client.UI
         {
             if (itemTooltip != null) itemTooltip.gameObject.SetActive(false);
             if (itemRecipePreview != null) itemRecipePreview.gameObject.SetActive(false);
+            draftItemSource = null;
             if (hoveredComponentItem == null) return;
             if (hoveredUnitItem == hoveredComponentItem) hoveredUnitItem = null;
             hoveredComponentItem = null;
@@ -383,7 +384,7 @@ namespace PokeChess.Client.UI
 
                         image.enabled = true;
                         int inventoryIndex = Array.FindIndex(visibleInventory, item =>
-                            ItemCatalog.IsComponent(item) && item.Split(':')[2] == rewardKey);
+                            ItemCatalog.DefinitionId(item) != null && item.Split(':')[2] == rewardKey);
                         int slot = 1 + inventoryIndex - inventoryPage * ToolsPerPage;
                         RectTransform destination = inventoryIndex >= 0 && slot > 0 && slot < inventoryChoices.Length
                             ? (RectTransform)inventoryChoices[slot].transform : inventoryPageText.rectTransform;
@@ -431,7 +432,11 @@ namespace PokeChess.Client.UI
                 CancelInventoryRefit();
                 inventoryPage = 0;
                 itemSlotOwner = slotOwner;
+                ClearEvolutionReward();
+                shownEvolutionRound = 0;
             }
+            ObserveEvolutionGrant(IsOnlineMatch ? owner.lastEvolutionPointRound : Player.LastEvolutionPointRound,
+                IsOnlineMatch ? owner.round : Match.RoundNumber, phase);
             int pageCount = Mathf.Max(1, (visibleInventory.Length + ToolsPerPage - 1) / ToolsPerPage);
             inventoryPage = Mathf.Clamp(inventoryPage, 0, pageCount - 1);
             wildPreviewLabel.gameObject.SetActive(wild&&phase==MatchPhase.Preparation);
@@ -450,11 +455,18 @@ namespace PokeChess.Client.UI
                 CancelInventoryRefit();
             if (selectedRefitItem != null && !visibleInventory.Contains(selectedRefitItem))
                 selectedRefitItem = null;
-            confirmRefitItem.gameObject.SetActive(selectingRefitItem);
             cancelRefitItem.gameObject.SetActive(selectingRefitItem);
-            confirmRefitItem.interactable = selectedRefitItem != null;
-            ButtonText(confirmRefitItem, selectedRefitItem == null ? "교체할 재료 선택" :
-                ItemCatalog.DisplayName(selectedRefitItem) + " 무작위 교체");
+            var options = selectingRefitItem && selectedRefitItem != null
+                ? TacticalPerks.RefitOptions(IsOnlineMatch ? onlineService.PublicState.round : Match.RoundNumber, selectedRefitItem)
+                : System.Array.Empty<string>();
+            for (int i = 0; i < refitOptions.Length; i++)
+            {
+                var button = refitOptions[i];
+                button.gameObject.SetActive(selectingRefitItem && (i == 0 || i < options.Length));
+                button.interactable = i < options.Length;
+                if (selectingRefitItem) ButtonText(button, i < options.Length
+                    ? ItemCatalog.Get(options[i]).Name + " 교체" : "교체할 재료 선택");
+            }
             bool canUseTools = CanDragItems();
             for (int i = 0; i < inventoryChoices.Length; i++)
             {

@@ -40,14 +40,24 @@ namespace PokeChess.Core.Battle
             DamageCalculator.Validate(value,true);float before=unit.CurrentShield;
             if(value<before)Absorb(unit,before-value);else unit.LegacyShield+=value-before;
         }
+        internal void AddStackingItem(UnitCombatState unit, string item, float amount, float cap, float duration)
+            => AddCore(unit, unit.UnitInstanceId, item, unit.Stats.MaxHP * amount, duration, unit.Stats.MaxHP * cap);
+
         public void Add(UnitCombatState target,string source,string group,float value,float duration)
+            => AddCore(target, source, group, value, duration, null);
+
+        private void AddCore(UnitCombatState target,string source,string group,float value,float duration,float? stackCap)
         {
             DamageCalculator.Validate(value,true);DamageCalculator.Validate(duration,true);
             if(!battle.Units.Contains(target)||!target.IsAlive||!target.IsOnBoard||duration<=0||string.IsNullOrWhiteSpace(source)||string.IsNullOrWhiteSpace(group))throw new ArgumentException();
             var caster = battle.Units.FirstOrDefault(unit => unit.UnitInstanceId == source);
+            value *= battle.Tactics.AidMultiplier(target.TeamId);
             if (caster != null) value *= 1 + .25f * ItemCombatSystem.Count(caster, "crafted-light-clay");
             long end=checked(battle.CurrentTick+BattleSimulation.ToTicks(duration,battle.TickRate));
             var e=entries.FirstOrDefault(x=>x.Source==source&&x.Target==target.UnitInstanceId&&x.Group==group&&x.End>battle.CurrentTick);
+            // Amplify only the new shield, then cap the combined remainder for this item.
+            if (stackCap.HasValue) value = Math.Min(stackCap.Value, (e?.Remaining ?? 0) + value);
+            if (e != null && group.StartsWith("perk-", StringComparison.Ordinal)) value = Math.Max(value, e.Remaining);
             double total=(double)target.CurrentShield-(e?.Remaining??0)+value;if(total>float.MaxValue)throw new OverflowException();
             bool replace=e!=null;
             if(e==null){e=new Entry{Id=checked(++nextId),Source=source,Target=target.UnitInstanceId,Group=group};entries.Add(e);}
@@ -82,8 +92,12 @@ namespace PokeChess.Core.Battle
             if(target.CurrentHP<=0||!target.IsOnBoard)return 0;
             float before=target.CurrentHP;
             if (source != null) amount *= 1 + .25f * ItemCombatSystem.Count(source, "crafted-big-root");
+            amount *= battle.Tactics.AidMultiplier(target.TeamId);
             double value=amount*target.StatusSystem.HealingMultiplier(target)*(overtime&&battle.IsOvertime?.34:1);
-            target.SetVitals((float)Math.Min(target.Stats.MaxHP,before+value),target.CurrentEnergy);return target.CurrentHP-before;
+            target.SetVitals((float)Math.Min(target.Stats.MaxHP,before+value),target.CurrentEnergy);
+            float actual = target.CurrentHP - before;
+            battle.Items.OnActualHealing(target, actual);
+            return actual;
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokeChess.Core.Board;
@@ -59,13 +59,14 @@ namespace PokeChess.Core.Battle
         public const double KnockbackHoldSeconds=.12;
         public const double CarryApproachSeconds=.12;
         private sealed class Pending
-        {public CombatMovementSnapshot View;public UnitCombatState Unit;public Action Impact;public UnitCombatState Companion;public CombatMovementSnapshot CompanionView;}
+        {public CombatMovementSnapshot View;public UnitCombatState Unit;public UnitCombatState SkillSource;public Action Impact;public UnitCombatState Companion;public CombatMovementSnapshot CompanionView;}
         private readonly BattleState battle;
         private readonly List<Pending> active=new List<Pending>();
         private readonly List<CombatMovementEvent> events=new List<CombatMovementEvent>();
         private long nextId;
         public MovementReservations Reservations { get; }=new MovementReservations();
         internal event Action<UnitCombatState,bool> Relocating;
+        internal event Action<UnitCombatState,UnitCombatState> SkillDisplaced;
         internal event Action<UnitCombatState> TravelInterrupted;
         public IReadOnlyList<CombatMovementSnapshot> Active=>Array.AsReadOnly(active.SelectMany(p=>p.CompanionView==null?new[]{p.View}:new[]{p.View,p.CompanionView}).ToArray());
         public IReadOnlyList<CombatMovementEvent> EventsThisTick=>Array.AsReadOnly(events.ToArray());
@@ -164,7 +165,8 @@ namespace PokeChess.Core.Battle
                 battle.CurrentTick,checked(battle.CurrentTick+hold+ticks),path,castId,stepIndex,iteration,hold);
             if(!destination.Equals(start)&&!Reservations.TryReserve(subject.UnitInstanceId,destination)){Record(view,CombatMovementEventKind.Blocked);return false;}
             Record(view,CombatMovementEventKind.Started);
-            var pending=new Pending{View=view,Unit=subject,Impact=impact};
+            // Passive item and team knockbacks have no skill cast and must not redirect the attacker.
+            var pending=new Pending{View=view,Unit=subject,Impact=impact,SkillSource=(!generated || castId>0) ? caster : null};
             if(ticks+hold==0)Arrive(pending);else active.Add(pending);
             return true;
         }
@@ -218,14 +220,18 @@ namespace PokeChess.Core.Battle
                 Reservations.Release(p.Companion.UnitInstanceId);Reservations.Release(p.Unit.UnitInstanceId);
                 if(!valid){Record(p.View,CombatMovementEventKind.Blocked);Record(p.CompanionView,CombatMovementEventKind.Blocked);return;}
                 battle.TryMoveUnit(p.Companion.UnitInstanceId,otherEnd);battle.TryMoveUnit(p.Unit.UnitInstanceId,end);
-                Record(p.View,CombatMovementEventKind.Arrived);Record(p.CompanionView,CombatMovementEventKind.Arrived);p.Impact?.Invoke();return;
+                Record(p.View,CombatMovementEventKind.Arrived);Record(p.CompanionView,CombatMovementEventKind.Arrived);
+                SkillDisplaced?.Invoke(p.Unit,p.Unit);
+                p.Impact?.Invoke();return;
             }
             bool clear=Empty(end,p.Unit);
             if(p.View.Kind==SkillMovementKind.DashToTarget)
                 clear&=p.View.Path.Skip(1).All(c=>Empty(c,p.Unit));
             Reservations.Release(p.Unit.UnitInstanceId);
             if(!clear||battle.TryMoveUnit(p.Unit.UnitInstanceId,end)!=BoardOperationResult.Success){Record(p.View,CombatMovementEventKind.Blocked);return;}
-            Record(p.View,CombatMovementEventKind.Arrived);p.Impact?.Invoke();
+            Record(p.View,CombatMovementEventKind.Arrived);
+            if (p.SkillSource != null && !p.View.Path[0].Equals(end)) SkillDisplaced?.Invoke(p.SkillSource,p.Unit);
+            p.Impact?.Invoke();
         }
         internal void Cancel(UnitCombatState unit)
         {

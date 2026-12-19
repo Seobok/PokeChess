@@ -342,7 +342,7 @@ namespace PokeChess.Client.UI
             2 => "수호자 포효\n주변 1칸의 적을 1.25초 도발하고 자신에게 3초 동안 보호막 120을 부여합니다.",
             4 => "수호자 포효\n주변 1칸의 적을 도발하고 2칸 안의 가까운 적 최대 3명을 속박합니다. 제어는 1.25초, 자신 보호막 200은 3초 동안 지속됩니다.",
             6 => "강화 수호자 포효\n주변 1칸의 적을 도발하고 2칸 안의 가까운 적 최대 4명을 속박합니다. 제어는 1.5초, 자신 보호막 300은 3초 동안 지속됩니다.",
-            _ => "세계수의 심판\n주변 2칸의 적을 1.5초 도발합니다. 모든 적에게 특수 피해를 주고 아군의 잃은 체력 중 15%를 회복합니다."
+            _ => "세계수의 심판\n주변 2칸의 적을 1.5초 도발합니다. 모든 적에게 기본 특수 피해 1,500을 주고 아군의 잃은 체력 중 30%를 회복합니다."
         };
 
         private void RenderUnitInfoIcons(PokemonDefinition definition,UnitRank rank,PokemonStats stats,double hp,double maxHP,double energy,double maxEnergy,double shield,string[] items,bool baseStats=false,int natureTier=0,int? shopCost=null,int? shopOwned=null,int? saleGold=null)

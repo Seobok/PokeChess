@@ -137,7 +137,7 @@ namespace PokeChess.Client.UI
             for (int i = 0; i < DraftPlayerCount; i++)
             {
                 draftPlayerBadges[i] = DraftSprite($"player-{i + 1}");
-                var badge = DraftImage($"Order{i + 1}", draftPanel, new Vector2(31, 31), new Vector2(-370 + i * 96, 170));
+                var badge = DraftImage($"Order{i + 1}", draftPanel, new Vector2(31, 31), new Vector2(-392 + i * 86, 170));
                 var ring = badge.gameObject.AddComponent<Outline>();
                 ring.effectDistance = new Vector2(3, 3);
                 ring.enabled = false;
@@ -244,7 +244,7 @@ namespace PokeChess.Client.UI
         {
             if (displayedDraft == null) return;
             string self = IsOnlineMatch ? onlineService.LocalMatchState?.playerId : Player.PlayerId;
-            bool pick = displayedDraft.currentPlayer == self;
+            bool pick = displayedDraft.currentPlayer == self && !displayedDraft.cards.Any(card => card.pickedBy == self);
             if (IsOnlineMatch)
                 SendOnlineCommand(pick ? MatchCommandKind.PickSharedDraft : MatchCommandKind.PingSharedDraft,
                     command => command.slot = id);
@@ -252,15 +252,44 @@ namespace PokeChess.Client.UI
             else RoundLoop?.PingSharedDraft(self, draftRound, id);
         }
 
+        private RectTransform draftItemSource;
+        private RectTransform draftItemHit;
+
+        private void UpdateDraftItemHint()
+        {
+            if (draftItemHit == null && draftItemSource != null && draftPanel.gameObject.activeInHierarchy &&
+                draftItemSource.gameObject.activeInHierarchy && Mouse.current != null)
+            {
+                var point = Mouse.current.position.ReadValue();
+                if ((componentRecipes.gameObject.activeSelf && RectTransformUtility.RectangleContainsScreenPoint(componentRecipes, point)) ||
+                    (itemRecipePreview.gameObject.activeSelf && RectTransformUtility.RectangleContainsScreenPoint(itemRecipePreview, point))) return;
+            }
+            if (draftItemSource == draftItemHit) return;
+            if (draftItemSource != null) HideItemHint();
+            draftItemSource = draftItemHit;
+            if (draftItemSource == null) return;
+            var card = draftCards.First(v => draftItemSource.IsChildOf(v.Equipment.transform));
+            var item = ItemCatalog.Get(card.EquipmentId);
+            if (item.IsComponent)
+                ShowComponentRecipeHint(item, -1, item.Id, draftItemSource);
+            else
+            {
+                hoveredComponentItem = item.Id;
+                UpdateItemRecipePreview(item, canvasRect.InverseTransformPoint(draftItemSource.position));
+            }
+        }
+
         private void UpdateSharedDraftUI()
         {
             var publicState = IsOnlineMatch ? onlineService.PublicState : null;
             var draft = IsOnlineMatch ? publicState?.sharedDraft : Match?.SharedDraft;
+            draftItemHit = null;
             if (draft == null)
             {
                 if (draftPanel != null) draftPanel.gameObject.SetActive(false);
                 if (draftSynergyTooltip != null) draftSynergyTooltip.gameObject.SetActive(false);
                 if (draftReopen != null) draftReopen.SetActive(false);
+                UpdateDraftItemHint();
                 displayedDraft = null;
                 return;
             }
@@ -280,7 +309,8 @@ namespace PokeChess.Client.UI
                 draftPanel.SetAsLastSibling();
                 draftReopen.transform.SetAsLastSibling();
             }
-            bool myTurn = self != null && draft.currentPlayer == self;
+            bool alreadyPicked = self != null && draft.cards.Any(card => card.pickedBy == self);
+            bool myTurn = self != null && draft.currentPlayer == self && !alreadyPicked;
             if (myTurn && (newDraft || displayedDraft.currentPlayer != self))
             {
                 draftCollapsed = false;
@@ -312,6 +342,7 @@ namespace PokeChess.Client.UI
             draftReopen.SetActive(draftCollapsed);
             if (draftCollapsed)
             {
+                UpdateDraftItemHint();
                 draftSynergyTooltip.gameObject.SetActive(false);
                 return;
             }
@@ -342,9 +373,9 @@ namespace PokeChess.Client.UI
                 draftSelfMarker.gameObject.SetActive(true);
             }
 
-            bool alreadyPicked = draft.cards.Any(card => card.pickedBy != null && card.pickedBy == self);
             DrawDraftPhase(draft, alreadyPicked, myTurn, seconds);
-            bool canInteract = !draft.revealing && !alreadyPicked && self != null && draft.order.Contains(self) &&
+            bool finishedDraft = draft.currentPlayer == null && draft.cards.Any(card => card.pickedBy != null);
+            bool canInteract = !draft.revealing && !finishedDraft && self != null && draft.order.Contains(self) &&
                 (IsOnlineMatch ? OnlineInputReady : !Player.IsEliminated);
             float revealElapsed = draft.revealing
                 ? Mathf.Clamp(DraftRevealDuration - (float)(draftClockEnd - Time.unscaledTimeAsDouble), 0, DraftRevealDuration)
@@ -361,6 +392,7 @@ namespace PokeChess.Client.UI
                 DrawDraftCard(draftCards[card.id], card, definitionId ?? card.definitionId, roster,
                     canInteract, myTurn, turnColor, revealElapsed);
             }
+            UpdateDraftItemHint();
             var (icon, name) = draftHoveredSynergy;
             draftSynergyTooltip.gameObject.SetActive(icon != null);
             if (icon != null)
@@ -395,7 +427,7 @@ namespace PokeChess.Client.UI
             }
             else
             {
-                title = "다른 트레이너 선택 중";
+                title = draft.cards.Any(card => card.pickedBy == draft.currentPlayer) ? "다음 차례 대기 중" : "다른 트레이너 선택 중";
             }
             draftHeadline.text = title;
             draftHeadline.color = accent;
@@ -478,6 +510,10 @@ namespace PokeChess.Client.UI
                     !string.IsNullOrEmpty(card.itemId), equipmentHeight, usesDefinitionIds: true);
             }
             view.Equipment.alpha = claimed ? 0 : cardReveal;
+            if (view.Equipment.alpha > 0 && Mouse.current != null && !string.IsNullOrEmpty(card.itemId) &&
+                CombatDepthAnchor.HudFor(view.Equipment.transform).Find("EquippedItems/ItemSlot_0") is RectTransform slot &&
+                RectTransformUtility.RectangleContainsScreenPoint(slot, Mouse.current.position.ReadValue()))
+                draftItemHit = slot;
             view.Cost.sprite = synergyPanelIcons?.FindCostBallIcon(card.cost);
             view.Cost.enabled = view.Cost.sprite != null;
             var costColor = hovered ? Color.Lerp(Color.white, turnColor, .4f) : Color.white;

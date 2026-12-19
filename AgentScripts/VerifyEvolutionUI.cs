@@ -34,7 +34,7 @@ public static class VerifyEvolutionUI
             while(view.Match.RoundNumber<5){Check(view.RoundLoop.StartCombat(view.Match.RoundNumber),"Preparation unavailable");Check(view.RoundLoop.NextRound(view.Match.RoundNumber),"Round did not advance");}
             var source=SharedPoolSystem.RegisterUnit(view.Match,catalog.CreateUnit("evolution-ui-unit","bulbasaur","p1",UnitRank.Two,0,UnitPlacement.OnBench(0)),"bulbasaur");
             view.SelectUnit(source.InstanceId);view.RefreshFromState();
-            Check(view.EvolutionPointText.Contains("1 EP"),"EP grant not shown");Check(view.EvolveButton.interactable,"Evolution button unavailable");
+            Check(view.EvolutionPointText.Contains("2 EP"),"EP grant not shown");Check(view.EvolveButton.interactable,"Evolution button unavailable");
             Check(view.EvolutionHintText.Contains("이상해풀")&&view.EvolutionHintText.Contains("즉시 진화"),"Preview guidance missing");
             var pointButton=view.InventoryItemButton(0);
             Check(pointButton.gameObject.activeSelf&&pointButton.interactable,"Evolution point is not first inventory item");
@@ -42,12 +42,15 @@ public static class VerifyEvolutionUI
             Canvas.ForceUpdateCanvases();
             var start=RectTransformUtility.WorldToScreenPoint(null,pointButton.transform.position);
             view.BeginItemDrag(0,start);Check(view.IsItemDragging,"Evolution drag did not begin");
-            view.EndItemDrag(new Vector2(-10000,-10000));Check(view.Player.EvolutionPoints==1&&source.DefinitionId=="bulbasaur","Invalid drop consumed EP");
+            view.EndItemDrag(new Vector2(-10000,-10000));Check(view.Player.EvolutionPoints==2&&source.DefinitionId=="bulbasaur","Invalid drop consumed EP");
             var slot=typeof(PlacementSandboxView).GetMethod("FindSlot",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(view,new object[]{source.Placement});
             var slotRect=(RectTransform)slot.GetType().GetField("Rect").GetValue(slot);
             var destination=RectTransformUtility.WorldToScreenPoint(null,slotRect.position);
             view.BeginItemDrag(0,start);view.DragItem(destination);view.EndItemDrag(destination);
             Check(source.DefinitionId=="ivysaur"&&source.Rank==UnitRank.Two&&source.Placement.BenchSlot==0,"Button did not preserve rank or placement");
+            Check(pointButton.interactable&&view.EvolutionPointText.Contains("1 EP"),"Second EP unavailable");
+            view.BeginItemDrag(0,start);view.DragItem(destination);view.EndItemDrag(destination);
+            Check(source.DefinitionId=="venusaur","Second evolution failed");
             Check(!view.InventoryItemButton(0).interactable&&view.EvolutionPointText.Contains("0 EP"),"Spent EP/icon state incorrect");
             Check(view.InventoryItemButton(0).gameObject.activeSelf,"Zero EP icon disappeared");
             for(int i=0;i<7;i++)view.Player.AddInventoryItem("item:choice-scarf:"+(i+100)+":p1");
@@ -58,14 +61,14 @@ public static class VerifyEvolutionUI
             view.BeginItemDrag(1,start);Check(view.IsItemDragging,"Ordinary item on next page cannot drag");
             view.EndItemDrag(destination);
             Check(source.ItemInstanceIds.Contains("item:choice-scarf:105:p1"),"Paged ordinary item selected wrong index");
-            Check(view.EvolutionHintText.Contains("부족"),"Insufficient EP guidance missing");
+            Check(view.EvolutionHintText.Contains("최종 진화체"),"Final evolution guidance missing");
             view.Player.SetProgress(100,0,10);view.RerollButton.onClick.Invoke();
-            Check(view.Player.Shop.Slots.Where(s=>s.PoolOriginDefinitionId=="bulbasaur").All(s=>s.DefinitionId=="ivysaur"),"Shop family replacement missing");
+            Check(view.Player.Shop.Slots.Where(s=>s.PoolOriginDefinitionId=="bulbasaur").All(s=>s.DefinitionId=="venusaur"),"Shop family replacement missing");
             // The disabled edit-mode fixture does not receive the normal per-frame animation update.
             typeof(PlacementSandboxView).GetMethod("AnimateRosterSprites",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(view,null);
-            var sprite= root.GetComponentsInChildren<PokemonSpriteView>(true).FirstOrDefault(s=>s.PokemonId=="ivysaur");
+            var sprite= root.GetComponentsInChildren<PokemonSpriteView>(true).FirstOrDefault(s=>s.PokemonId=="venusaur");
             Check(sprite!=null&&sprite.ShowIdle(0)&&sprite.Visible,"Evolution sprite invisible");
-            Check(sprite.GetComponent<UnityEngine.UI.Image>().sprite.name.StartsWith("ivysaur_"),"Evolution still uses base-form art");
+            Check(sprite.GetComponent<UnityEngine.UI.Image>().sprite.name.StartsWith("venusaur_"),"Evolution still uses base-form art");
             var canvas=root.GetComponentInChildren<Canvas>();var scaler=canvas.GetComponent<UnityEngine.UI.CanvasScaler>();
             var camObject=new GameObject("EvolutionQACamera");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(camObject,scene);
             camObject.transform.SetParent(root.transform);

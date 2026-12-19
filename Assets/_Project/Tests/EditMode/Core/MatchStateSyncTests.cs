@@ -86,7 +86,12 @@ namespace PokeChess.Core.Tests
         }
         [Test] public void SettledRoundPublishesOutcomesButKeepsRewardBreakdownPrivate()
         {
-            Assert.That(rounds.StartCombat(match.RoundNumber),Is.True);for(int i=0;i<5&&match.Phase==MatchPhase.Combat;i++)rounds.Step();processor.NotifyHostStateChanged();
+            Assert.That(rounds.StartCombat(match.RoundNumber),Is.True);for(int i=0;i<5&&match.Phase==MatchPhase.Combat;i++)rounds.Step();
+            Assert.That(rounds.ResultReady, Is.True);
+            processor.NotifyHostStateChanged();
+            Assert.That(processor.Snapshot("p1").reward, Is.Null);
+            rounds.SettleResult();
+            processor.NotifyHostStateChanged();
             Assert.That(rounds.LastResult,Is.Not.Null);var owner=processor.Snapshot("p1");Assert.That(owner.reward.totalIncome,Is.EqualTo(rounds.LastResult.Income["p1"].TotalIncome));
             Assert.That(owner.reward.goldBefore,Is.EqualTo(50));Assert.That(processor.PublicSnapshot().results.Length,Is.EqualTo(2));
             Assert.That(JsonUtility.ToJson(processor.PublicSnapshot()),Does.Not.Contain("\"interest\""));

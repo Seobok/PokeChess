@@ -37,6 +37,44 @@ namespace PokeChess.Core.Tests
             => SharedPoolSystem.RegisterUnit(match, catalog.CreateUnit(id, "test", owner, UnitRank.One, 0, placement), "test");
 
         [Test]
+        public void SharedDraftEightPlayersKeepFullTurnsAndCanPingAfterPicking()
+        {
+            var defs = LocalMatchSimulation.CreateFixtureDefinitions();
+            var roster = new PokemonCatalog(defs);
+            var game = MatchStateFactory.CreateWithPool("draft8",Enumerable.Range(1,8).Select(i=>"p"+i),
+                roster,defs.Select(d=>d.Id),matchSeed:123);
+            game.TransitionTo(MatchPhase.Starting);
+            game.TransitionTo(MatchPhase.Preparation);
+            foreach(var p in game.Players) new ShopSystem().RefreshForRound(game,p.PlayerId);
+            var rounds = new LocalRoundCoordinator(game,roster);
+            var clock = new RoundFlowController(rounds,new RoundFlowRules(resultSeconds:0));
+            for(int i=0;i<5;i++) clock.AdvanceTime(clock.RemainingSeconds);
+            Assert.That(game.Phase,Is.EqualTo(MatchPhase.SharedDraft));
+            clock.AdvanceTime(9);
+            var order=game.SharedDraft.order;
+            Assert.That(order.Length,Is.EqualTo(8));
+            for(int i=0;i<order.Length;i++)
+            {
+                string id=order[i];
+                Assert.That(game.SharedDraft.currentPlayer,Is.EqualTo(id));
+                Assert.That(game.SharedDraft.remainingSeconds,Is.EqualTo(7));
+                Assert.That(rounds.PickSharedDraft(id,6,i),Is.True);
+                Assert.That(rounds.PickSharedDraft(id,6,i+1),Is.False);
+                Assert.That(rounds.PingSharedDraft(id,6,i),Is.False);
+                Assert.That(rounds.PingSharedDraft(id,6,i+1),Is.True);
+                if(i>0) Assert.That(rounds.PingSharedDraft(order[0],6,i+1),Is.True);
+                Assert.That(game.SharedDraft.cards[i].pickedBy,Is.EqualTo(id));
+                clock.AdvanceTime(6.75);
+                Assert.That(game.SharedDraft.currentPlayer,Is.EqualTo(id));
+                Assert.That(game.SharedDraft.remainingSeconds,Is.EqualTo(.25));
+                clock.AdvanceTime(.25);
+                Assert.That(game.GetPlayer(id).ItemInventory.Count,Is.EqualTo(1));
+            }
+            Assert.That(game.RoundNumber,Is.EqualTo(7));
+            game.Pool.AssertConservation(game);
+        }
+
+        [Test]
         public void SharedDraftPingsRefreshAndExpireIndependently()
         {
             var host = new HostCommandProcessor(match, catalog, loop);
@@ -72,7 +110,7 @@ namespace PokeChess.Core.Tests
                 Assert.That(match.RoundNumber, Is.EqualTo(round + 1));
             }
             Assert.That(match.Phase, Is.EqualTo(MatchPhase.SharedDraft));
-            Assert.That(One.EvolutionPoints, Is.EqualTo(1));
+            Assert.That(One.EvolutionPoints, Is.EqualTo(2));
             var view = host.PublicSnapshot().sharedDraft;
             Assert.That(view.cards.Length, Is.EqualTo(1), "The fixture has only one eligible species.");
             Assert.That(view.currentPlayer, Is.Null);
@@ -496,6 +534,8 @@ namespace PokeChess.Core.Tests
             Add("bench", "p1", UnitPlacement.OnBench(0));
             flow.AdvanceTime(30);
             var fighter = loop.Battle.Units.Single(u => u.UnitInstanceId == "A");
+            // Limit checkout to one copy, otherwise the shop can merge multiple offers on the bench.
+            One.SetProgress(1,0,1);
             var buy = new ShopTransactionSystem(catalog).BuyWithRankUp(match, "p1", 0, One.Shop.Revision);
             Assert.That(buy.MergeNextPreparation, Is.True);
             Assert.That(fighter.Rank, Is.EqualTo(UnitRank.One));

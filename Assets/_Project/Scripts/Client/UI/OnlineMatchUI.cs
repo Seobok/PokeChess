@@ -44,7 +44,14 @@ namespace PokeChess.Client.UI
             Render();
             canvasRect.gameObject.SetActive(false);enabled=false;
         }
-        public void ShowLocalMatch(){if(IsOnlineMatch)return;enabled=true;canvasRect.gameObject.SetActive(true);if(Match.Phase==MatchPhase.Finished)ResetMatchUI();else Render();}
+        public void ShowLocalMatch()
+        {
+            if (IsOnlineMatch) return;
+            enabled=true;
+            canvasRect.gameObject.SetActive(true);
+            if (Match.Phase==MatchPhase.Finished || Player.IsEliminated) ResetMatchUI();
+            else Render();
+        }
         private void SetLocalControls(bool active)
         {
             string[] names={"DebugTitle","DebugState","P01-P04 demo","P05-P08 demo","P09-P12 demo","Reset match","Rank demo","Full bench","Fixed foe","4 players","6 players","8 players","3 players","5 players","7 players","DEV: Start battle","Auto play 20","Fast simulation","Save report","도구 재정비 체험","맞춤 보급 체험","공동 선택 체험"};
@@ -130,7 +137,7 @@ namespace PokeChess.Client.UI
             if(IsDragging&&onlineService.LocalMatchState?.placementRevision!=dragRevision){CancelDrag("State changed; drag cancelled.");return;}
             if(!IsDragging)return;string id=dragged;var unit=onlineService.LocalMatchState.units.FirstOrDefault(u=>u.id==id);var destination=Hit(point);
             dragged=null;ClearPlacementDragArt();ghost.gameObject.SetActive(false);RenderPlacementArt();
-            if(HitSellDrop(point)){if(CanOnlineSell(unit))SendOnlineCommand(MatchCommandKind.Sell,c=>c.unitId=id);return;}
+            if(HitSellDrop(point)){if(CanOnlineSell(unit))RequestSale(id,dragRevision);return;}
             if(destination!=null&&CanDropOnlineUnit(unit,destination.Placement))SendOnlineCommand(MatchCommandKind.Move,c=>{c.unitId=id;c.destination=destination.Placement.Kind;c.column=destination.Placement.Position?.Column??0;c.row=destination.Placement.Position?.Row??0;c.bench=destination.Placement.BenchSlot??0;});
             else Feedback("Move cancelled or unavailable.");
         }
@@ -180,13 +187,13 @@ namespace PokeChess.Client.UI
         private void RenderOnlineShop(OwnerMatchState owner)
         {
             RenderShopToolbar(owner.gold, owner.level, owner.xp, owner.winStreak, owner.loseStreak,
-                owner.locked, ((owner.perks?.freeRerolls ?? 0) > 0 || SynergyProgress.IsFreeRerollAvailable(owner.freeRerollRound, owner.round)), onlineLevelRules, onlineShopRules, owner.perks?.plannedRefund == true);
+                owner.locked, (owner.perks?.freeRerolls ?? 0) + (SynergyProgress.IsFreeRerollAvailable(owner.freeRerollRound, owner.round) ? 1 : 0), onlineLevelRules, onlineShopRules, owner.perks?.plannedRefund == true);
             for(int i=0;i<shopCards.Length;i++){
                 var offer=owner.shop[i];var card=shopViews[i];bool available=!string.IsNullOrEmpty(offer.definitionId);shopCards[i].gameObject.SetActive(ShopExpanded);shopCards[i].interactable=OnlineInputReady&&available&&offer.canPurchase;
                 if(!available){card.Name.text="";card.Price.text=card.Types.text="";}
                 else {var d=catalog.Get(offer.definitionId);card.Name.text=PokeChess.Content.GameContent.DisplayName(d.Id) ?? d.DisplayName;card.Price.text=ShopPurchasePrice(offer.purchasePrice, offer.purchaseQuantity);RenderShopCardTraits(card, d);}
                 bool owned = available && owner.units.Any(unit => unit.definitionId == offer.definitionId);
-                SetShopPurchaseEffect(card, owned, available ? (UnitRank)offer.projectedRank : UnitRank.One);
+                SetShopPurchaseEffect(card, owned, available ? (UnitRank)offer.projectedRank : UnitRank.One, offer.definitionId, owner.shopRevision);
                 RenderShopPortrait(i, offer.definitionId);
                 ApplyShopCardArt(i, available ? offer.cost : 0);
             }

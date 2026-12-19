@@ -79,7 +79,7 @@ namespace PokeChess.Core.Match
             return new PublicMatchState{matchId=match.MatchId,round=match.RoundNumber,resultRound=rounds.LastResult?.Round??0,phase=match.Phase,revision=version,sharedDraft=match.SharedDraft,
                 wildRound=WildRoundSystem.IsWild(match),wildPreview=WildRoundSystem.IsWild(match)?WildRoundSystem.Preview(match.RoundNumber):null,
                 winnerPlayerId=match.FinalResult?.WinnerPlayerId,
-                players=match.Players.Select(p=>new PublicPlayer{id=p.PlayerId,hp=p.HP,maxHP=p.Rules.StartingHP,level=p.Level,eliminated=p.IsEliminated,
+                players=match.Players.Select(p=>new PublicPlayer{id=p.PlayerId,hp=p.HP,maxHP=p.MaxHP,level=p.Level,eliminated=p.IsEliminated,
                     tacticalPerks=p.Perks.Selected.ToArray(),placement=match.FinalResult?.Standings.FirstOrDefault(r=>r.PlayerId==p.PlayerId)?.Placement??p.FinalPlacement??0,eliminationReason=p.Elimination?.Reason.ToString(),eliminationRound=p.Elimination?.Round??0,
                     rockTiles=match.Phase==MatchPhase.Preparation&&!p.IsEliminated
                         ?rounds.BoardRocks(p).Select(tile=>new CombatCellView{column=tile.Column,row=tile.Row}).ToArray():Array.Empty<CombatCellView>(),

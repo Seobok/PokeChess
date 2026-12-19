@@ -112,6 +112,7 @@ namespace PokeChess.Client.UI
             if (rooms == null) rooms = new GameObject("RoomFlowView").AddComponent<RoomFlowView>();
             finalRoot.gameObject.SetActive(false);
             finalBackdrop.gameObject.SetActive(false);
+            eliminationRoot.gameObject.SetActive(false);
             canvasRect.gameObject.SetActive(false);
             enabled = false;
             rooms.ShowRooms();

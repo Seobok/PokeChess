@@ -226,7 +226,7 @@ namespace PokeChess.Core.Battle
             }
         }
         private static bool Valid(UnitCombatState caster,UnitCombatState target,SkillEffectDefinition effect) =>
-            target!=null&&target.IsAlive&&target.IsOnBoard&&
+            target!=null&&target.IsActiveOnBoard&&
             (effect.RequiresEnemy?target.TeamId!=caster.TeamId&&(target.IsTargetable||target.IsSynergyStealthed&&(effect.TargetSelector!=EffectTargetSelector.CastTarget||effect.Spatial?.Mode==SpatialTargetMode.Area)):target.TeamId==caster.TeamId);
         private static UnitCombatState[] Select(BattleState b,UnitCombatState caster,UnitCombatState castTarget,SkillEffectDefinition e, BoardPosition? casterAnchor=null, BoardPosition? targetAnchor=null,BoardPosition? spatialCenter=null,BoardPosition? spatialAim=null)
         {

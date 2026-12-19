@@ -32,10 +32,11 @@ namespace PokeChess.Core.Tests
         }
         private void Finish(MatchPhase phase,bool timeout)
         {
-            Enter(phase);int gold=match.GetPlayer("p2").Gold;
+            Enter(phase);if(phase==MatchPhase.Result)rounds.SettleResult();int gold=match.GetPlayer("p2").Gold;
             if(timeout){Assert.That(host.Reconnect.Disconnect("p2",0),Is.True);Assert.That(host.Reconnect.Expire(120),Is.EqualTo(new[]{"p2"}));}
             else Assert.That(rounds.Surrender("p2",1,phase).Accepted,Is.True);
             runtime.CaptureCommandEffects();
+            if(match.Phase==MatchPhase.Result)rounds.SettleResult();
             Assert.That(match.Phase,Is.EqualTo(MatchPhase.Finished));
             Assert.That(match.FinalResult.WinnerPlayerId,Is.EqualTo("p1"));
             Assert.That(match.FinalResult.Standings.Select(s=>s.Placement),Is.EqualTo(new[]{1,2}));

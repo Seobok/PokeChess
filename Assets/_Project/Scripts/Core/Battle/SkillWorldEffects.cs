@@ -75,16 +75,17 @@ namespace PokeChess.Core.Battle
         {
             foreach(var c in chains.OrderBy(c=>c.Id).ToArray())if(c.Next<=battle.CurrentTick) {
                 int count=c.Effect.ChainSequential?1:c.Effect.Spatial.MaxTargets;
-                var targets=battle.Units.Where(u=>u.TeamId!=c.Source.TeamId&&u.IsTargetable&&!c.Visited.Contains(u.UnitInstanceId))
+                var targets=battle.Units.Where(u=>u.TeamId!=c.Source.TeamId&&u.IsActiveOnBoard&&u.IsTargetable&&!c.Visited.Contains(u.UnitInstanceId))
                     .OrderBy(u=>HexCoordinates.Distance(c.Center,u.Position)).ThenBy(u=>u.UnitInstanceId,StringComparer.Ordinal).ToArray();
                 if(count>0)targets=targets.Take(count).ToArray();
                 if(targets.Length==0){chains.Remove(c);continue;}
                 foreach(var target in targets) {
+                    if (!target.IsActiveOnBoard || !target.IsTargetable) continue;
                     c.Visited.Add(target.UnitInstanceId);c.Center=target.Position;
                     var result=new DamageProcessor().Apply(battle,SkillNumericMath.Request(battle,c.Source,target,c.Effect,c.Value,snapshot:c.Snapshot));
                     if(!result.Missed)battle.RecordSkillEffect(new SkillEffectEvent(c.Skill.Id,c.Source.UnitInstanceId,target.UnitInstanceId,c.EffectIndex,SkillEffectType.Damage,battle.CurrentTick,
                         c.Value,result.AppliedDamage,SkillEffectOutcome.Applied,SkillEffectSkipReason.None,c.CastId,c.StepIndex,c.Iteration));
-                    if(!result.Missed&&target.IsTargetable)new SkillEffectExecutor().ExecuteGenerated(battle,c.Source,target,c.Skill,c.Effect.PathImpactEffects,c.Children,c.Snapshot);
+                    if(!result.Missed&&target.IsActiveOnBoard&&target.IsTargetable)new SkillEffectExecutor().ExecuteGenerated(battle,c.Source,target,c.Skill,c.Effect.PathImpactEffects,c.Children,c.Snapshot);
                 }
                 if(!c.Effect.ChainSequential){chains.Remove(c);continue;}
                 c.Iteration++;c.Next=checked(c.Start+BattleSimulation.ToTicks((c.Iteration+1)*c.Effect.ChainDelay,battle.TickRate));

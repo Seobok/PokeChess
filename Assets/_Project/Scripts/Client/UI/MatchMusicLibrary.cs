@@ -6,14 +6,25 @@ namespace PokeChess.Client.UI
     public sealed class MatchMusicLibrary : ScriptableObject
     {
         public AudioClip[] playlist;
-        public AudioClip wild, draft;
+        public AudioClip title, rooms, wild, draft;
         [Range(0, 1)] public float volume = .14f;
     }
 
     public sealed partial class PlacementSandboxView
     {
         private MatchMusicLibrary music;
-        private AudioSource mainMusic, roundMusic;
+        private AudioSource mainMusic, roundMusic, titleMusic;
+
+        private void StartTitleMusic()
+        {
+            music = Resources.Load<MatchMusicLibrary>("MatchMusic");
+            if (!music || !music.title) return;
+            titleMusic = CreateMusicSource(true);
+            titleMusic.clip = music.title;
+            ApplyMusicVolume();
+            titleMusic.Play();
+        }
+        private float mainFade, roundFade;
         private int trackIndex;
         private bool mainPaused;
 
@@ -33,7 +44,8 @@ namespace PokeChess.Client.UI
             mainMusic.Stop();
             roundMusic.Stop();
             mainMusic.clip = roundMusic.clip = null;
-            mainMusic.volume = roundMusic.volume = 0;
+            mainFade = roundFade = 0;
+            ApplyMusicVolume();
             mainPaused = false;
             trackIndex = 0;
         }
@@ -64,11 +76,11 @@ namespace PokeChess.Client.UI
             if (special != null && roundMusic.clip != special)
             {
                 roundMusic.clip = special;
-                roundMusic.volume = 0;
+                roundFade = 0;
                 roundMusic.Play();
             }
-            roundMusic.volume = Mathf.MoveTowards(roundMusic.volume, special ? music.volume : 0, step);
-            if (!special && roundMusic.clip != null && roundMusic.volume == 0)
+            roundFade = Mathf.MoveTowards(roundFade, special ? music.volume : 0, step);
+            if (!special && roundMusic.clip != null && roundFade == 0)
             {
                 roundMusic.Stop();
                 roundMusic.clip = null;
@@ -85,8 +97,9 @@ namespace PokeChess.Client.UI
                 trackIndex = (trackIndex + 1) % music.playlist.Length;
                 mainMusic.Play();
             }
-            mainMusic.volume = Mathf.MoveTowards(mainMusic.volume, special ? 0 : music.volume, step);
-            if (special && mainMusic.volume == 0 && mainMusic.isPlaying)
+            mainFade = Mathf.MoveTowards(mainFade, special ? 0 : music.volume, step);
+            ApplyMusicVolume();
+            if (special && mainFade == 0 && mainMusic.isPlaying)
             {
                 mainMusic.Pause();
                 mainPaused = true;

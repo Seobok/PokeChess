@@ -76,6 +76,7 @@ namespace PokeChess.Core.Match
         internal void Advance(double seconds)
         {
             elapsed += seconds;
+            finalCaptureRemaining = Math.Max(0, finalCaptureRemaining - seconds);
             if (pings.Count > 0)
                 foreach (var playerId in order)
                     if (pings.TryGetValue(playerId, out var ping) && ping.expires <= elapsed)
@@ -83,11 +84,7 @@ namespace PokeChess.Core.Match
                         pings.Remove(playerId);
                         Revision++;
                     }
-            if (Complete)
-            {
-                finalCaptureRemaining = Math.Max(0, finalCaptureRemaining - seconds);
-                return;
-            }
+            if (Complete) return;
             while (!Complete && seconds >= remaining)
             {
                 seconds -= remaining;
@@ -98,17 +95,24 @@ namespace PokeChess.Core.Match
                     Revision++;
                     continue;
                 }
-                var available = cards.Where(card => card.pickedBy == null).ToArray();
                 var player = match.GetPlayer(Current);
-                if (player.IsEliminated || player.HP == 0) AdvanceTurn();
-                else Pick(player.PlayerId, available[random.NextInt(available.Length)].id);
+                if (!player.IsEliminated && player.HP > 0 && !HasPicked(player.PlayerId))
+                {
+                    var available = cards.Where(card => card.pickedBy == null).ToArray();
+                    Pick(player.PlayerId, available[random.NextInt(available.Length)].id);
+                    if (turn == order.Length - 1 || Complete)
+                        finalCaptureRemaining = SharedDraftRules.FinalCaptureSeconds;
+                }
+                AdvanceTurn();
             }
             if (!Complete) remaining -= seconds;
         }
 
+        private bool HasPicked(string playerId) => cards.Any(card => card.pickedBy == playerId);
+
         internal bool Pick(string playerId, int id)
         {
-            if (match.Phase != MatchPhase.SharedDraft || Current == null || Current != playerId ||
+            if (match.Phase != MatchPhase.SharedDraft || Current == null || Current != playerId || HasPicked(playerId) ||
                 id < 0 || id >= cards.Length || cards[id].pickedBy != null) return false;
             var player = match.GetPlayer(playerId);
             if (player.IsEliminated || player.HP == 0) return false;
@@ -145,15 +149,17 @@ namespace PokeChess.Core.Match
             foreach (var sender in order)
                 if (sender == playerId || (pings.TryGetValue(sender, out var ping) && ping.card == id))
                     pings.Remove(sender);
-            AdvanceTurn();
-            if (Complete) finalCaptureRemaining = SharedDraftRules.FinalCaptureSeconds;
+            // Reward immediately, but only the turn clock may advance the order.
+            Revision++;
+            if (Complete || turn == order.Length - 1)
+                finalCaptureRemaining = Math.Max(remaining, SharedDraftRules.FinalCaptureSeconds);
             return true;
         }
 
         internal bool Ping(string playerId, int id)
         {
-            if (match.Phase != MatchPhase.SharedDraft || Complete || turn == -2 || Current == playerId ||
-                !order.Contains(playerId) || cards.Any(card => card.pickedBy == playerId) ||
+            if (match.Phase != MatchPhase.SharedDraft || Complete || turn == -2 ||
+                !order.Contains(playerId) || (Current == playerId && !HasPicked(playerId)) ||
                 id < 0 || id >= cards.Length || cards[id].pickedBy != null)
                 return false;
             pings[playerId] = (id, ++pingSequence, elapsed + SharedDraftRules.PingSeconds);

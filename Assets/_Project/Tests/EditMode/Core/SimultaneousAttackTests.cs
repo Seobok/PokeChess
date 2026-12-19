@@ -6,13 +6,23 @@ namespace PokeChess.Core.Tests
 {
     public sealed class SimultaneousAttackTests
     {
-        private static BattleState Create(bool reverse=false,bool swapIds=false,float hit=.25f,bool ranged=false,bool far=false)
+        private static BattleState Create(bool reverse=false,bool swapIds=false,float hit=.25f,bool ranged=false,bool far=false,bool muscleBand=false)
         {
             var stats=new PokemonStats(100,10,0,1,0,0,1,2,0,0,hit,ranged?AttackDeliveryType.Projectile:AttackDeliveryType.Melee,6);
             var catalog=new PokemonCatalog(new[]{new PokemonDefinition("t","T",1,stats,"r","s")});
             var setup=new[]{new BattleUnitSetup(catalog.CreateUnit(swapIds?"z":"a","t","p1",UnitRank.One,0,UnitPlacement.Unplaced),1,new BoardPosition(0,0)),
                 new BattleUnitSetup(catalog.CreateUnit(swapIds?"a":"z","t","p2",UnitRank.One,0,UnitPlacement.Unplaced),2,new BoardPosition(far?6:1,far?7:0))};
+            if (muscleBand) setup[0].Unit.AddItem("item:crafted-muscle-band:1:p1");
             return BattleStateFactory.Create("b",1,123,30,catalog,reverse?setup.Reverse():setup);
+        }
+        [Test] public void LethalSimultaneousHitSkipsMuscleBandExtraDamage()
+        {
+            var battle = Create(muscleBand:true);
+            foreach (var unit in battle.Units) unit.SetVitals(5,0);
+            var sim = new BattleSimulation(battle);
+            for (int i=0;i<40 && battle.Result==BattleResult.InProgress;i++) sim.Step();
+            Assert.That(battle.Result,Is.EqualTo(BattleResult.Draw));
+            Assert.That(battle.DamageResultsThisTick.Count,Is.EqualTo(2));
         }
         [TestCase(false,false,0f)][TestCase(true,false,0f)][TestCase(false,true,0f)][TestCase(true,true,.25f)]
         public void EqualMeleeDuelDrawsRegardlessOfIdsAndSetupOrder(bool reverse,bool swap,float hit)

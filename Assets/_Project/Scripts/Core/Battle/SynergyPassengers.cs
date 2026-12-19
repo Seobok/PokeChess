@@ -23,6 +23,10 @@ namespace PokeChess.Core.Battle
             return HexBoardBounds.Preparation.Contains(target) ? new[] { target } : Array.Empty<BoardPosition>();
         }
 
+        public string PassengerSpecies(UnitCombatState carrier) =>
+            embarkedPassengers.TryGetValue(carrier.UnitInstanceId,out var id)
+                ? battle.Units.FirstOrDefault(unit=>unit.UnitInstanceId==id && unit.IsEmbarked)?.DefinitionId : null;
+
         private void InitializeBoarding()
         {
             if (!rules.Enabled) return;

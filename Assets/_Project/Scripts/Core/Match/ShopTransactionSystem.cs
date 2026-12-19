@@ -57,7 +57,8 @@ namespace PokeChess.Core.Match
             var definition = catalog.Get(slot.DefinitionId);
             if (definition.Cost != slot.Cost || slot.Cost < 1 || slot.Cost > 5)
                 throw new InvalidOperationException("Shop cost does not match catalog.");
-            if (player.Gold < slot.Cost) throw new InvalidOperationException("Insufficient gold.");
+            int discount = player.Perks.DiscountAvailable(match.RoundNumber, slot.Cost) ? 1 : 0;
+            if (player.Gold < slot.Cost - discount) throw new InvalidOperationException("Insufficient gold.");
             bool benchOnly = match.Phase.IsBattlePhase();
             long revision = checked(shop.Revision + 1);
             var matchingSlots = new[] { slotIndex }.Concat(shop.Slots.Where(other =>
@@ -68,7 +69,7 @@ namespace PokeChess.Core.Match
                 unit.EvolutionStage == slot.EvolutionStage && unit.Rank == UnitRank.One &&
                 (unit.Placement.Kind == PlacementKind.Bench || (!benchOnly && unit.Placement.Kind == PlacementKind.Board)));
             int quantity = 3 - ownedSingles % 3;
-            if (quantity > 1 && matchingSlots.Length >= quantity && player.Gold >= quantity * slot.Cost &&
+            if (quantity > 1 && matchingSlots.Length >= quantity && player.Gold >= quantity * slot.Cost - discount &&
                 (match.Pool == null || match.Pool.GetStock(slot.PoolOriginDefinitionId).Available >= quantity))
             {
                 try
@@ -102,7 +103,7 @@ namespace PokeChess.Core.Match
                 var plan = RankUpPlan.Build(player,catalog,units,benchOnly);
                 RankUpSystem.Validate(match,player,plan,holdings);
                 return new Checkout { Player=player,Plan=plan,Holdings=holdings,Slots=indices,
-                    Price=indices.Length * slot.Cost,ShopRevision=revision,Sequence=previousSequence.Value };
+                    Price=indices.Length * slot.Cost - discount,ShopRevision=revision,Sequence=previousSequence.Value };
             }
         }
         // Read-only, with exactly the same validation and final capacity plan as commit.
@@ -115,7 +116,13 @@ namespace PokeChess.Core.Match
         {
             var checkout=PrepareBuy(match,playerId,slotIndex,expectedRevision);var player=checkout.Player;
             RankUpSystem.Commit(match,player,checkout.Plan,checkout.Holdings);
-            int refund = player.Perks.PlannedRefund ? 2 : 0;
+            if (player.Perks.DiscountAvailable(match.RoundNumber, player.Shop.Slots[slotIndex].Cost))
+            {
+                player.Perks.DiscountRound = match.RoundNumber;
+                player.Perks.Discounts++;
+            }
+            int refund = player.Perks.PlannedRefund ? 3 : 0;
+            if (refund > 0) player.Perks.PaidRerolls++;
             player.SetProgress(player.Gold - checkout.Price + refund, player.XP, player.Level);
             player.Perks.PlannedRefund = false;
             player.Shop.ClearSlots(checkout.Slots,checkout.ShopRevision);match.CommitUnitSequence(checkout.Sequence);

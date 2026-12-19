@@ -16,6 +16,7 @@ namespace PokeChess.Core.Battle
             string icon = status.Behavior switch
             {
                 StatusBehavior.Poison => "poison",
+                StatusBehavior.Toxicity => "poison",
                 StatusBehavior.Burn => "burn",
                 StatusBehavior.Bleed => "bleed",
                 StatusBehavior.Blind => "blind",
@@ -117,8 +118,7 @@ namespace PokeChess.Core.Battle
             if (unit.CurrentShield > 0) yield return "shield";
             if (synergies.IsContaminated(unit)) yield return "contamination";
             if (synergies.HasVenomManaErosion(unit)) yield return "mana_gain_down";
-            if (battle.Units.Any(source => source.IsAlive && source.IsOnBoard &&
-                synergies.TrackerTarget(source) == unit.UnitInstanceId)) yield return "tracker_mark";
+            if (synergies.TrackerStacks(unit)>0) yield return "tracker_mark";
             if (unit.IsUntargetable) yield return "untargetable";
             if (synergies.HasStatusDamageReduction(unit) || items.HasStatusDamageReduction(unit))
                 yield return "damage_reduction";

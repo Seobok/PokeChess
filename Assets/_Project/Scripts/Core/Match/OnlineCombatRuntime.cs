@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using PokeChess.Core.Battle;
@@ -14,7 +14,7 @@ namespace PokeChess.Core.Match
         public int sorcererTier, sorcererStacks;
         public int trackerTier;
         public long trackerExpiryTick;
-        public string trackerTarget; public bool guarded,isSynergySummon,contaminated; public int natureTier,stormEnergy,venomResearch,venomSamples;
+        public string trackerTarget,passengerSpecies; public bool guarded,isSynergySummon,contaminated; public int natureTier,stormEnergy,venomResearch,venomSamples;
         public long contaminationEndTick; public bool venomErosion;
         public BruiserHealthBonus bruiserHealth;
         public long bruiserSurvivalEndTick;
@@ -164,14 +164,16 @@ namespace PokeChess.Core.Match
                 if(battle!=null)foreach(var e in battle.Synergies.EventsThisTick)
                 {
                     add(e.Cell.HasValue?"SynergyTile":"Synergy",e.SourceId,e.TargetId,e.TraitId+":"+e.Detail,e.Value,0,0);
+                    if(e.TraitId==SynergyTraits.Torrent || e.TraitId==SynergyTraits.Nature)events[events.Count-1].tick=e.Tick;
                     if(e.Cell.HasValue)events[events.Count-1].synergyCell=Cell(e.Cell.Value);
                     if(e.Destination.HasValue)events[events.Count-1].synergyDestination=Cell(e.Destination.Value);
                 }
             }
-            else if(battle!=null&&(!lastTicks.TryGetValue(pair,out var old)||tick!=old)){
+            else if(battle!=null&&(!lastTicks.TryGetValue(pair,out var old)||tick!=old||pair.IsComplete && (battle.Synergies.OriginVisualEndTick>tick || battle.Items.EventsThisTick.Any(e=>e.ItemId==ItemCatalog.Moonstone)))){
                 foreach(var e in battle.Synergies.EventsThisTick)
                 {
                     add(e.Cell.HasValue?"SynergyTile":"Synergy",e.SourceId,e.TargetId,e.TraitId+":"+e.Detail,e.Value,0,0);
+                    if(e.TraitId==SynergyTraits.Torrent || e.TraitId==SynergyTraits.Nature)events[events.Count-1].tick=e.Tick;
                     if(e.Cell.HasValue)events[events.Count-1].synergyCell=Cell(e.Cell.Value);
                     if(e.Destination.HasValue)events[events.Count-1].synergyDestination=Cell(e.Destination.Value);
                 }
@@ -228,7 +230,7 @@ namespace PokeChess.Core.Match
                         duelistTier=battle.Synergies.Tier(u,SynergyTraits.Duelist),duelistChaseEndTick=battle.Synergies.DuelistChaseEnd(u),
                         duelistAttackEndTick=battle.Synergies.DuelistAttackEnd(u),
                         bruiserHealth=battle.Synergies.AppliedBruiserHealth(u),bruiserSurvivalEndTick=battle.Synergies.BruiserSurvivalEnd(u),
-                        synergyIds=u.TraitIds.ToArray(),duelistStacks=battle.Synergies.DuelistStacks(u),trackerStacks=battle.Synergies.TrackerStacks(u),trackerTarget=battle.Synergies.TrackerTarget(u),guarded=battle.Synergies.IsGuarded(u),isSynergySummon=u.IsSynergySummon,contaminated=battle.Synergies.IsContaminated(u),contaminationEndTick=battle.Synergies.ContaminationEnd(u),venomErosion=battle.Synergies.HasVenomManaErosion(u),natureTier=battle.Synergies.TeamTier(u.TeamId,SynergyTraits.Nature),stormEnergy=battle.Synergies.StormEnergy(u.TeamId),stormTier=battle.Synergies.TeamTier(u.TeamId,SynergyTraits.Storm),stormCircuitBonus=battle.Synergies.StormCircuitBonus(u),venomResearch=battle.Synergies.VenomResearch(u.TeamId),venomSamples=battle.Synergies.VenomSampleCount(u.TeamId),skillId=cast?.Definition.Id,castId=cast?.CastId??0,
+                        synergyIds=u.TraitIds.ToArray(),duelistStacks=battle.Synergies.DuelistStacks(u),trackerStacks=battle.Synergies.TrackerStacks(u),trackerTarget=battle.Synergies.TrackerTarget(u),passengerSpecies=battle.Synergies.PassengerSpecies(u),guarded=battle.Synergies.IsGuarded(u),isSynergySummon=u.IsSynergySummon,contaminated=battle.Synergies.IsContaminated(u),contaminationEndTick=battle.Synergies.ContaminationEnd(u),venomErosion=battle.Synergies.HasVenomManaErosion(u),natureTier=battle.Synergies.TeamTier(u.TeamId,SynergyTraits.Nature),stormEnergy=battle.Synergies.StormEnergy(u.TeamId),stormTier=battle.Synergies.TeamTier(u.TeamId,SynergyTraits.Storm),stormCircuitBonus=battle.Synergies.StormCircuitBonus(u),venomResearch=battle.Synergies.VenomResearch(u.TeamId),venomSamples=battle.Synergies.VenomSampleCount(u.TeamId),skillId=cast?.Definition.Id,castId=cast?.CastId??0,
                         startTick=cast?.StartTick??a.StartTick,effectTick=cast?.EffectTick??a.EffectTick,endTick=cast?.EndTick??a.EndTick,
                         moveColumn=a.MoveDestination?.Column??u.Position.Column,moveRow=a.MoveDestination?.Row??u.Position.Row,
                         untargetable=u.IsUntargetable,isBoss=u.IsBoss,accuracy=effective.Accuracy,evasion=effective.Evasion,

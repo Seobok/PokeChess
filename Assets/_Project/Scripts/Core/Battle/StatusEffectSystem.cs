@@ -32,10 +32,19 @@ namespace PokeChess.Core.Battle
         public bool HasBehavior(UnitCombatState unit,StatusBehavior behavior)=>Live(unit).Any(e=>e.Def.Behavior==behavior);
         public bool IsSleeping(UnitCombatState unit)=>HasBehavior(unit,StatusBehavior.Sleep)||HasBehavior(unit,StatusBehavior.RestSleep);
         internal bool IsItemStealthed(UnitCombatState unit) => battle.Items?.IsStealthed(unit) ?? false;
-        public bool BlocksActions(UnitCombatState unit)=>IsItemStealthed(unit)||(battle.Items?.IsRecoveringFromSash(unit) ?? false)||HasBehavior(unit,StatusBehavior.ActionRecovery)||IsSleeping(unit)||HasBehavior(unit,StatusBehavior.Freeze);
+        public bool BlocksActions(UnitCombatState unit)=>BlocksConfusionStep(unit)||HasBehavior(unit,StatusBehavior.Confusion);
+        private bool BlocksConfusionStep(UnitCombatState unit)=>IsItemStealthed(unit)||(battle.Items?.IsRecoveringFromSash(unit) ?? false)||HasBehavior(unit,StatusBehavior.ActionRecovery)||IsSleeping(unit)||HasBehavior(unit,StatusBehavior.Freeze);
         public bool BlocksAttacks(UnitCombatState unit)=>HasBehavior(unit,StatusBehavior.AttackRecovery);
         public int AttackRange(UnitCombatState unit)=>(int)Math.Max(1,Calculate(unit,CombatStat.AttackRange,unit.Stats.AttackRange));
         internal float SkillVulnerability(UnitCombatState unit)=>Live(unit).Where(e=>e.Def.Behavior==StatusBehavior.Confusion).Select(e=>e.Def.EffectValue).DefaultIfEmpty(0).Max();
+        internal float HardenReflection(UnitCombatState unit)
+        {
+            float ratio=0;
+            foreach(var entry in entries)
+                if(entry.Target==unit.UnitInstanceId && entry.End>battle.CurrentTick && entry.Def.IsHarden)
+                    ratio=Math.Max(ratio,entry.Def.ReflectionMultiplier);
+            return ratio;
+        }
         internal float Reflection(UnitCombatState unit)=>Live(unit).Where(e=>e.Def.Behavior==StatusBehavior.RestSleep).Select(e=>e.Def.ReflectionMultiplier).DefaultIfEmpty(0).Max();
         internal bool ConsumeCritical(UnitCombatState unit) {var e=Live(unit).Where(x=>x.Def.Behavior==StatusBehavior.GuaranteedCritical).ToArray();foreach(var x in e)Remove(x.Id);return e.Length>0;}
         internal float AttackSplash(UnitCombatState unit)=>Live(unit).Where(e=>e.Def.Behavior==StatusBehavior.AttackSplash).Select(e=>e.Def.EffectValue).DefaultIfEmpty(0).Max();
@@ -54,7 +63,8 @@ namespace PokeChess.Core.Battle
         }
         public bool BlocksMovement(UnitCombatState unit)=>BlocksActions(unit)||HasBehavior(unit,StatusBehavior.Paralysis);
         public float HealingMultiplier(UnitCombatState unit)=>(float)Math.Max(0,Calculate(unit,CombatStat.HealingReceived,1))*
-            (HasBehavior(unit,StatusBehavior.Bleed)?.5f:HasBehavior(unit,StatusBehavior.Burn)?.75f:1);
+            (HasBehavior(unit,StatusBehavior.Bleed)?.5f:HasBehavior(unit,StatusBehavior.Burn)?.75f:1)*
+            (Live(unit).Any(e=>e.Def.Behavior==StatusBehavior.Toxicity && e.Count==e.Def.MaxStack)?.7f:1);
         internal void NotifyTargetability(UnitCombatState unit)
         {
             if(unit.IsUntargetable)foreach(var other in battle.Units.Where(u=>u.CurrentTargetId==unit.UnitInstanceId))other.CurrentTargetId=null;
@@ -119,6 +129,7 @@ namespace PokeChess.Core.Battle
                 } else if(existing!=null&&d.StackPolicy==StackPolicy.None) {applied=existing;kind=StatusEventKind.Ignored;}
                 else if(existing!=null&&d.StackPolicy!=StackPolicy.Strongest) {
                     existing.End=end;
+                    if(d.IsHarden) existing.Def=d;
                     if(d.StackPolicy==StackPolicy.Stack)existing.Count=Math.Min(existing.Count+1,existing.Def.MaxStack);
                     applied=existing;kind=d.StackPolicy==StackPolicy.Stack?StatusEventKind.Stacked:StatusEventKind.Refreshed;
                 } else {
@@ -146,9 +157,16 @@ namespace PokeChess.Core.Battle
             bool created=e==null;
             if(!created&&d.Behavior==StatusBehavior.SwordDance){e.Start=battle.CurrentTick;e.End=end;e.Extensions=0;}
             if(e==null){e=new Entry{Id=checked(nextId+1),Def=d,Source=source,Target=target,Start=battle.CurrentTick};entries.Add(e);}
-            e.Def=d;e.Source=source;e.End=Math.Max(e.End,end);
+            // A stone refresh extends an existing burn without taking over its damage credit.
+            if (created || d.Behavior != StatusBehavior.Burn || d.Id != "emblem-flame")
+            {
+                e.Def=d;
+                e.Source=source;
+            }
+            e.End=Math.Max(e.End,end);
             if(created&&d.Behavior==StatusBehavior.SwordDance)e.Pulses=Unit(target).SwordDanceHits;
-            if(!created&&d.Behavior==StatusBehavior.Poison)e.Count=Math.Min(3,e.Count+1);
+            if(!created && (d.Behavior==StatusBehavior.Poison || d.Behavior==StatusBehavior.Toxicity))
+                e.Count=Math.Min(d.MaxStack,e.Count+1);
             if(created||d.Behavior==StatusBehavior.RestSleep) {
                 e.Start=battle.CurrentTick;e.Pulses=d.Behavior==StatusBehavior.SwordDance?Unit(target).SwordDanceHits:0;e.Next=NextPulse(e);
                 if(d.Behavior==StatusBehavior.RestSleep)e.RestAmount=Unit(target).Stats.MaxHP*d.RecoveryFraction/4;
@@ -156,7 +174,7 @@ namespace PokeChess.Core.Battle
             try{Resolve(Unit(target));ResolveDamageModifiers(Unit(target));}catch{entries=previous;throw;}
             if(created)nextId=e.Id;
             var snapshot=e.Snapshot();events.Add(new StatusEvent(snapshot,battle.CurrentTick,created?StatusEventKind.Applied:
-                d.Behavior==StatusBehavior.Poison?StatusEventKind.Stacked:StatusEventKind.Refreshed));
+                d.Behavior==StatusBehavior.Poison||d.Behavior==StatusBehavior.Toxicity?StatusEventKind.Stacked:StatusEventKind.Refreshed));
             NotifyTargetability(Unit(target));battle.Synergies?.OnDebuffApplied(d,Unit(source),Unit(target));return snapshot;
         }
         private long NextPulse(Entry e)
@@ -169,18 +187,25 @@ namespace PokeChess.Core.Battle
         {
             foreach(var e in entries.OrderBy(e=>e.Id).ToArray()) {
                 if(!(e.Def.CrowdControl==CrowdControlKind.Root&&e.Def.EffectValue>0)&&e.Def.Behavior!=StatusBehavior.Poison&&e.Def.Behavior!=StatusBehavior.Burn&&
-                    e.Def.Behavior!=StatusBehavior.RestSleep&&e.Def.Behavior!=StatusBehavior.Confusion)continue;
+                    e.Def.Behavior!=StatusBehavior.Toxicity&&e.Def.Behavior!=StatusBehavior.RestSleep&&e.Def.Behavior!=StatusBehavior.Confusion)continue;
                 while(entries.Contains(e)&&e.Next<=battle.CurrentTick&&e.Next<=e.End) {
                     var target=Unit(e.Target);if(target.CurrentHP<=0||!target.IsOnBoard)break;
                     e.Pulses++;e.Next=NextPulse(e);
                     if(e.Def.CrowdControl==CrowdControlKind.Root&&e.Def.EffectValue>0)
+                    {
+                        // Consume the tick during untargetability. Synergy stealth still permits periodic damage.
+                        if (!target.IsAreaTargetable) continue;
                         new DamageProcessor().Apply(battle,new DamageRequest(e.Source,e.Target,e.RestAmount,DamageType.Physical,origin:DamageOrigin.Periodic,sourceSnapshot:e.Offense));
+                    }
+                    else if(e.Def.Behavior==StatusBehavior.Toxicity)
+                        battle.Items.EmblemHit("emblem-venom", Unit(e.Source), target,
+                            target.Stats.MaxHP * .006f * e.Count * battle.Items.ExposureMultiplier(target));
                     else if(e.Def.Behavior==StatusBehavior.Poison||e.Def.Behavior==StatusBehavior.Burn)
                         new DamageProcessor().Apply(battle,new DamageRequest(e.Source,e.Target,target.Stats.MaxHP*.025f*e.Count,
                             DamageType.True,origin:DamageOrigin.Debuff));
                     else if(e.Def.Behavior==StatusBehavior.RestSleep) {
                         if(e.Pulses<=4)battle.Healing.Apply(target,e.RestAmount);
-                    } else if(!BlocksActions(target)&&!Has(target,CrowdControlKind.Stun)&&!battle.Movement.IsTravelling(target)) {
+                    } else if(!BlocksConfusionStep(target)&&!Has(target,CrowdControlKind.Stun)&&!battle.Movement.IsTravelling(target)) {
                         var empty=battle.Board.EmptyNeighbors(target.Position).Where(p=>!battle.Movement.Reservations.TryGetOwner(p,out var owner)||owner==target.UnitInstanceId).ToArray();
                         if(empty.Length>0)battle.Movement.Confuse(target,empty[battle.RngStreams.Status.NextInt(empty.Length)],e.Source);
                     }
@@ -250,8 +275,11 @@ namespace PokeChess.Core.Battle
                 .Select(e=>(double)e.Def.SlowFraction).DefaultIfEmpty(0).Max();
             bool extra=battle.Synergies.ContaminationManaReduction(u)>0||Live(u).Any(e=>e.Def.Modifiers.Any(m=>(int)m.Stat>=(int)CombatStat.Accuracy));
             float weaknessBonus = battle.Items?.WeaknessPolicyBonus(u) ?? 0;
+            // Use live armor before penetration. Resolve it once, without recursing into EffectiveStats.
+            float armor = Store(Calculate(u, CombatStat.Armor, s.Armor), -float.MaxValue);
+            float glasses = u.WiseGlassesCount * Math.Min(30f, Math.Max(0f, armor) * .3f);
             return new EffectiveCombatStats(Store(Calculate(u,CombatStat.Attack,s.Attack + weaknessBonus * u.BaseAttack)*power),
-                Store(Calculate(u,CombatStat.SpellPower,s.SpellPower + weaknessBonus * 100)*power),Store(Calculate(u,CombatStat.Armor,s.Armor),-float.MaxValue),
+                Store(Calculate(u,CombatStat.SpellPower,s.SpellPower + glasses + weaknessBonus * 100)*power),armor,
                 Store(Calculate(u,CombatStat.MagicResistance,s.MagicResistance),-float.MaxValue),
                 Store(Calculate(u,CombatStat.AttackSpeed,s.AttackSpeed)*speed*(battle.Items?.AttackSpeedMultiplier(u) ?? 1)*(HasBehavior(u,StatusBehavior.Paralysis)?.5:1),.1,5),
                 Store(Calculate(u,CombatStat.MoveSpeed,s.MoveSpeed)*speed*(1-slow),.1),

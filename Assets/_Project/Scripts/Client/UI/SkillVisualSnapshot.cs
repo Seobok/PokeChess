@@ -8,7 +8,7 @@ namespace PokeChess.Client.UI
     // Both presentation paths produce the same visual input; no simulation runs here.
     internal sealed class SkillVisualUnit
     {
-        public string Id,Skill,Target; public int Column,Row,Team,StormTier,StormEnergy,NatureTier; public float StormBonus;
+        public string Id,Skill,Target,PassengerSpecies; public int Column,Row,Team,StormTier,StormEnergy,NatureTier; public float StormBonus;
         public bool Alive,Targetable,Guarded,VenomErosion,AssassinReady;
         public long ContaminationEnd, DuelistChaseEnd, DuelistAttackEnd;
         public int DuelistTier, DuelistStacks, TrackerTier, TrackerStacks;
@@ -31,7 +31,7 @@ namespace PokeChess.Client.UI
                     position = Vector2.Lerp(position, point(u.moveColumn,u.moveRow),
                         (float)((tick-u.startTick)/Math.Max(1,u.endTick-u.startTick)));
                 return new SkillVisualUnit {
-                Column=u.column,Row=u.row,Team=u.team,ContaminationEnd=u.contaminationEndTick,VenomErosion=u.venomErosion,NatureTier=u.isSynergySummon?u.natureTier:0,StormTier=u.stormTier,StormEnergy=u.stormEnergy,StormBonus=u.stormCircuitBonus,Guarded=u.guarded,Id=u.id,Skill=u.skillId,Target=u.target,Alive=u.hp>0&&u.onBoard,Targetable=u.hp>0&&u.onBoard&&!u.untargetable,
+                Column=u.column,Row=u.row,Team=u.team,ContaminationEnd=u.contaminationEndTick,VenomErosion=u.venomErosion,NatureTier=u.isSynergySummon?u.natureTier:0,StormTier=u.stormTier,StormEnergy=u.stormEnergy,StormBonus=u.stormCircuitBonus,Guarded=u.guarded,Id=u.id,PassengerSpecies=u.passengerSpecies,Skill=u.skillId,Target=u.target,Alive=u.hp>0&&u.onBoard,Targetable=u.hp>0&&u.onBoard&&!u.untargetable,
                 AssassinReady=u.assassinReady,
                 SorcererTier=u.sorcererTier,SorcererStacks=u.sorcererStacks,
                 TrackerTier=u.trackerTier,TrackerStacks=u.trackerStacks,TrackerTarget=u.trackerTarget,TrackerExpiry=u.trackerExpiryTick,
@@ -52,7 +52,7 @@ namespace PokeChess.Client.UI
                     (float)((tick-action.StartTick)/Math.Max(1,action.EndTick-action.StartTick)));
                 var groundPosition=ThrowPresentation.Local(battle,u.UnitInstanceId,position,point,airborne:false);
                 position=ThrowPresentation.Local(battle,u.UnitInstanceId,position,point);
-                return new SkillVisualUnit {Column=u.Position.Column,Row=u.Position.Row,Team=u.TeamId,ContaminationEnd=battle.Synergies.ContaminationEnd(u),VenomErosion=battle.Synergies.HasVenomManaErosion(u),NatureTier=u.IsSynergySummon?battle.Synergies.TeamTier(u.TeamId,SynergyTraits.Nature):0,StormTier=battle.Synergies.TeamTier(u.TeamId,SynergyTraits.Storm),StormEnergy=battle.Synergies.StormEnergy(u.TeamId),StormBonus=battle.Synergies.StormCircuitBonus(u),Guarded=battle.Synergies.IsGuarded(u),Id=u.UnitInstanceId,Skill=cast?.Definition.Id,Target=cast?.TargetId??u.CurrentTargetId,
+                return new SkillVisualUnit {Column=u.Position.Column,Row=u.Position.Row,Team=u.TeamId,ContaminationEnd=battle.Synergies.ContaminationEnd(u),VenomErosion=battle.Synergies.HasVenomManaErosion(u),NatureTier=u.IsSynergySummon?battle.Synergies.TeamTier(u.TeamId,SynergyTraits.Nature):0,StormTier=battle.Synergies.TeamTier(u.TeamId,SynergyTraits.Storm),StormEnergy=battle.Synergies.StormEnergy(u.TeamId),StormBonus=battle.Synergies.StormCircuitBonus(u),Guarded=battle.Synergies.IsGuarded(u),Id=u.UnitInstanceId,PassengerSpecies=battle.Synergies.PassengerSpecies(u),Skill=cast?.Definition.Id,Target=cast?.TargetId??u.CurrentTargetId,
                     AssassinReady=battle.Synergies.AssassinAttackReady(u),
                     SorcererTier=battle.Synergies.Tier(u,SynergyTraits.Sorcerer),SorcererStacks=battle.Synergies.SorcererStacks(u),
                     TrackerTier=battle.Synergies.Tier(u,SynergyTraits.Tracker),TrackerStacks=battle.Synergies.TrackerStacks(u),

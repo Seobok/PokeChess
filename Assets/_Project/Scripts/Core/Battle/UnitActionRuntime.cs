@@ -28,6 +28,7 @@ namespace PokeChess.Core.Battle
         public BoardPosition? MoveDestination { get; internal set; }
         public string MovementTargetId { get; internal set; }
         public bool IsAttackTargetLocked { get; internal set; }
+        internal string SkillPursuitTargetId { get; set; }
         public long NextAttackTick { get; internal set; }
         internal UnitActionRuntime(string unitId) { UnitId = unitId; }
     }

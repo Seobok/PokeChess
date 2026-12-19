@@ -51,7 +51,7 @@ namespace PokeChess.Core.Battle
                 }
             }
             if(reason==EnergyChangeReason.DamageReceived)amount=Math.Min(50,amount);
-            var block=!unit.IsAlive||!unit.IsOnBoard?EnergyBlockReason.Unavailable:
+            var block=!unit.IsActiveOnBoard?EnergyBlockReason.Unavailable:
                 unit.ActionState==CombatActionState.Casting?EnergyBlockReason.Casting:
                 battle.CurrentTick<unit.EnergyLockUntilTick?EnergyBlockReason.Locked:EnergyBlockReason.None;
             float before=unit.CurrentEnergy;
@@ -68,7 +68,7 @@ namespace PokeChess.Core.Battle
         public bool Refund(UnitCombatState unit,float amount)
         {
             Validate(unit);DamageCalculator.Validate(amount,true);float before=unit.CurrentEnergy;
-            if(!unit.IsAlive||!unit.IsOnBoard)return false;
+            if(!unit.IsActiveOnBoard)return false;
             float reduced = amount * (1 - battle.StatusEffects.ManaGainPenalty(unit));
             unit.SetEnergy((float)Math.Min(float.MaxValue,(double)before+reduced));
             battle.Synergies.RecordVenomManaErosion(unit, before, reduced);

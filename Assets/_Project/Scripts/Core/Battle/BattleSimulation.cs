@@ -14,7 +14,7 @@ namespace PokeChess.Core.Battle
         private readonly Dictionary<string,UnitActionRuntime> actions;
         private readonly Queue<Action<BattleState>> inputs = new Queue<Action<BattleState>>();
         private readonly List<CombatActionSignal> signals = new List<CombatActionSignal>();
-        private readonly List<Action> scheduledAttacks = new List<Action>();
+        private readonly List<(UnitCombatState Source, UnitCombatState Target)> scheduledAttacks = new List<(UnitCombatState, UnitCombatState)>();
         private bool stepping;
         private long nextCastId;
         private readonly HashSet<string> reportedDeaths = new HashSet<string>(StringComparer.Ordinal);
@@ -32,6 +32,7 @@ namespace PokeChess.Core.Battle
             if(statusCatalog!=null)battle.StatusEffects.UseCatalog(statusCatalog);
             battle.StatusEffects.Changed += OnStatusChanged;
             battle.Movement.Relocating += OnRelocating;
+            battle.Movement.SkillDisplaced += OnSkillDisplaced;
             battle.Movement.TravelInterrupted += unit=>{
                 var runtime=actions[unit.UnitInstanceId];
                 if(runtime.IsSkillActive){if(runtime.SkillCast!=null)runtime.SkillCast.CancelReason=SkillCancelReason.Interrupted;Finish(unit,runtime,true);}
@@ -45,14 +46,29 @@ namespace PokeChess.Core.Battle
             !u.HasCrowdControl(CrowdControlKind.Disarm)&&!battle.StatusEffects.BlocksAttacks(u)&&!battle.StatusEffects.BlocksActions(u)&&policy.CanAttack(battle,u);
         private bool CanUseSkill(UnitCombatState u)=>!u.IsSynergyStealthed&&!u.HasCrowdControl(CrowdControlKind.Stun)&&
             !u.HasCrowdControl(CrowdControlKind.Silence)&&!battle.StatusEffects.BlocksActions(u)&&policy.CanUseSkill(battle,u);
+        private void OnSkillDisplaced(UnitCombatState caster, UnitCombatState moved)
+        {
+            if (!caster.IsActiveOnBoard) return;
+            var target = Target(caster);
+            if (target == null || (moved != caster && moved != target)) return;
+            var runtime = actions[caster.UnitInstanceId];
+            if (HexCoordinates.IsInRange(caster.Position,target.Position,caster.StatusSystem.AttackRange(caster)))
+                runtime.IsAttackTargetLocked = true;
+            else
+                runtime.SkillPursuitTargetId = target.UnitInstanceId;
+        }
+
         private void OnRelocating(UnitCombatState unit,bool forced)
         {
             var runtime=actions[unit.UnitInstanceId];
+            var previousTarget = unit.CurrentTargetId;
             if(unit.ActionState==CombatActionState.Moving||unit.ActionState==CombatActionState.Attacking||
                 forced&&runtime.IsSkillActive&&(runtime.SkillCast==null||runtime.SkillCast.Definition.Interruptible)) {
                 if(runtime.SkillCast!=null&&runtime.IsSkillActive)runtime.SkillCast.CancelReason=SkillCancelReason.Interrupted;
                 Finish(unit,runtime,true);
             }
+            if (forced) runtime.SkillPursuitTargetId = null;
+            else unit.CurrentTargetId = previousTarget;
             runtime.IsAttackTargetLocked=false;runtime.MovementTargetId=null;runtime.MoveDestination=null;
             Reservations.Release(unit.UnitInstanceId);
         }
@@ -66,7 +82,7 @@ namespace PokeChess.Core.Battle
                 (!runtime.EffectApplied&&u.HasCrowdControl(CrowdControlKind.Disarm))))
                 Finish(u,runtime,true);
             else if(runtime.IsSkillActive&&(u.HasCrowdControl(CrowdControlKind.Stun)||battle.StatusEffects.HasBehavior(u,StatusBehavior.Sleep)||
-                battle.StatusEffects.HasBehavior(u,StatusBehavior.Freeze))&&(runtime.SkillCast==null||runtime.SkillCast.Definition.Interruptible)) {
+                battle.StatusEffects.HasBehavior(u,StatusBehavior.Freeze)||battle.StatusEffects.HasBehavior(u,StatusBehavior.Confusion))&&(runtime.SkillCast==null||runtime.SkillCast.Definition.Interruptible)) {
                 if(runtime.SkillCast!=null)runtime.SkillCast.CancelReason=SkillCancelReason.Interrupted;
                 Finish(u,runtime,true);
             }
@@ -97,6 +113,7 @@ namespace PokeChess.Core.Battle
             if(stepping)throw new InvalidOperationException("Reentrant Step.");
             if(battle.Result!=BattleResult.InProgress)return Array.Empty<CombatActionSignal>();
             stepping=true;
+            UnitCombatState acting = null;
             try
             {
                 signals.Clear();
@@ -134,7 +151,8 @@ namespace PokeChess.Core.Battle
                     if(battle.StatusEffects.BlocksActions(unit)) {
                         var held=actions[unit.UnitInstanceId];
                         bool resting=battle.StatusEffects.HasBehavior(unit,StatusBehavior.RestSleep)&&
-                            !battle.StatusEffects.HasBehavior(unit,StatusBehavior.Sleep)&&!battle.StatusEffects.HasBehavior(unit,StatusBehavior.Freeze);
+                            !battle.StatusEffects.HasBehavior(unit,StatusBehavior.Sleep)&&!battle.StatusEffects.HasBehavior(unit,StatusBehavior.Freeze)&&
+                            !battle.StatusEffects.HasBehavior(unit,StatusBehavior.Confusion);
                         if(!resting&&held.IsSkillActive&&held.SkillCast!=null&&!held.SkillCast.Definition.Interruptible) {
                             held.SkillCast.PausedTicks=checked(held.SkillCast.PausedTicks+1);held.SkillCast.EndTick=checked(held.SkillCast.EndTick+1);
                             held.SkillCast.EffectTick=checked(held.SkillCast.EffectTick+1);held.EndTick=checked(held.EndTick+1);held.EffectTick=checked(held.EffectTick+1);
@@ -143,8 +161,10 @@ namespace PokeChess.Core.Battle
                     }
                     if(battle.Movement.IsTravelling(unit)&&!(unit.ActionState==CombatActionState.Casting&&actions[unit.UnitInstanceId].SkillCast?.Definition.Interruptible==false))continue;
                     var runtime=actions[unit.UnitInstanceId];
+                    acting = unit;
                     if(unit.ActionState==CombatActionState.Idle) Decide(unit,runtime);
                     else Advance(unit,runtime);
+                    acting = null;
                 }
                 battle.SkillTimeline.Advance();
                 // All attacks due this tick are selected before any basic attack can kill.
@@ -152,7 +172,13 @@ namespace PokeChess.Core.Battle
                 foreach(var unit in ordered)unit.BeginSimultaneousAttacks();
                 try
                 {
-                    foreach(var attack in scheduledAttacks)attack();
+                    foreach (var attack in scheduledAttacks)
+                    {
+                        acting = attack.Source;
+                        if (actions[acting.UnitInstanceId].IsAttackTargetLocked)
+                            policy.OnAttackTiming(battle, acting, attack.Target);
+                        acting = null;
+                    }
                     policy.OnProjectilesTiming(battle);
                     battle.PathProjectiles.Advance();battle.WorldEffects.AdvanceChains();
                 }
@@ -173,6 +199,21 @@ namespace PokeChess.Core.Battle
                 }
                 return Array.AsReadOnly(signals.ToArray());
             }
+            catch (Exception error)
+            {
+                // Preserve the original stack and exception type for the host's fault handler.
+                var context = $"round={battle.RoundNumber} battle={battle.BattleId} tick={battle.CurrentTick}";
+                if (acting != null)
+                    context += $" owner={acting.OwnerPlayerId} unit={acting.UnitInstanceId}/{acting.DefinitionId} action={acting.ActionState} skill={acting.SkillId}";
+                var hits = battle.DamageResultsThisTick;
+                if (hits.Count > 0)
+                {
+                    var last = hits[hits.Count - 1];
+                    context += $" lastHit={last.Request.SourceId}->{last.Request.TargetId} remainingHP={last.RemainingHP}";
+                }
+                error.Data["BattleContext"] = context;
+                throw;
+            }
             finally {stepping=false;}
         }
         private void CleanupUnavailable()
@@ -192,7 +233,7 @@ namespace PokeChess.Core.Battle
                     if(runtime.SkillCast!=null&&!runtime.SkillCast.Finished)runtime.SkillCast.CancelReason=SkillCancelReason.CasterUnavailable;
                     if(runtime.EndTick>0||runtime.MoveDestination.HasValue)Finish(unit,runtime,true);
                     Reservations.Release(unit.UnitInstanceId);
-                    runtime.IsAttackTargetLocked=false;runtime.MovementTargetId=null;
+                    runtime.IsAttackTargetLocked=false;runtime.MovementTargetId=null;runtime.SkillPursuitTargetId=null;
                     unit.CurrentTargetId=null;unit.ActionState=CombatActionState.Dead;
                 }
             // A carrier's death can free the only cell available to its passenger.
@@ -212,7 +253,7 @@ namespace PokeChess.Core.Battle
                     Finish(u,r,true);
                 }
                 Reservations.Release(u.UnitInstanceId);u.CurrentTargetId=null;
-                r.IsAttackTargetLocked=false;r.MovementTargetId=null;
+                r.IsAttackTargetLocked=false;r.MovementTargetId=null;r.SkillPursuitTargetId=null;
                 u.ActionState=u.IsAlive&&u.IsOnBoard?CombatActionState.Idle:CombatActionState.Dead;
             }
             battle.StatusEffects.Cleanup();battle.Projectiles.EndBattle();battle.SkillTimeline.EndBattle();battle.Movement.EndBattle();battle.PathProjectiles.EndBattle();battle.WorldEffects.EndBattle();inputs.Clear();skillInterrupts.Clear();
@@ -226,16 +267,25 @@ namespace PokeChess.Core.Battle
                 target.TeamId==unit.TeamId||!target.IsAlive||!target.IsOnBoard||!policy.IsTargetable(target))return null;
             return target;
         }
+        private void TryBasicAttack(UnitCombatState unit, UnitActionRuntime runtime)
+        {
+            if (!CanAttack(unit) || battle.CurrentTick < runtime.NextAttackTick) return;
+            Begin(unit, runtime, CombatActionState.Attacking, policy.GetAttackTiming(battle, unit));
+            Advance(unit, runtime);
+        }
+
         private void Decide(UnitCombatState unit,UnitActionRuntime runtime)
         {
             var target=Target(unit);
             var forced=ForcedTarget(unit);
-            bool retain=runtime.IsAttackTargetLocked && target!=null &&
-                HexCoordinates.IsInRange(unit.Position,target.Position,unit.StatusSystem.AttackRange(unit));
+            bool pursuing = target != null && runtime.SkillPursuitTargetId == target.UnitInstanceId;
+            bool retain = pursuing || (runtime.IsAttackTargetLocked && target!=null &&
+                HexCoordinates.IsInRange(unit.Position,target.Position,unit.StatusSystem.AttackRange(unit)));
             if(forced!=null && (target==null || forced.UnitInstanceId!=target.UnitInstanceId))retain=false;
             if(!retain)
             {
                 runtime.IsAttackTargetLocked=false;
+                runtime.SkillPursuitTargetId=null;
                 unit.CurrentTargetId=forced!=null ? forced.UnitInstanceId : policy.SelectTarget(battle,unit);
                 target=Target(unit);
             }
@@ -261,18 +311,47 @@ namespace PokeChess.Core.Battle
                 if(unit.IsAlive&&unit.IsOnBoard)Advance(unit,runtime);
                 return;
             }
-            if(HexCoordinates.IsInRange(unit.Position,target.Position,unit.StatusSystem.AttackRange(unit)))
+            int range = unit.StatusSystem.AttackRange(unit);
+            if (HexCoordinates.IsInRange(unit.Position, target.Position, range))
             {
-                if(CanAttack(unit) && battle.CurrentTick>=runtime.NextAttackTick)
+                if (runtime.SkillPursuitTargetId != null)
                 {
-                    Begin(unit,runtime,CombatActionState.Attacking,policy.GetAttackTiming(battle,unit));
-                    Advance(unit,runtime);
+                    runtime.SkillPursuitTargetId = null;
+                    runtime.IsAttackTargetLocked = true;
                 }
+                TryBasicAttack(unit, runtime);
                 return;
             }
-            if(!CanMove(unit))return;
-            var path=AttackPositionFinder.FindPosition(Reservations.Overlay(battle.Board),unit.UnitInstanceId,
-                target.UnitInstanceId,unit.StatusSystem.AttackRange(unit));
+            var board = Reservations.Overlay(battle.Board);
+            bool canStep = CanMove(unit) && board.EmptyNeighbors(unit.Position).Count > 0;
+            if (!canStep && runtime.SkillPursuitTargetId == null) return;
+            var path = canStep ? AttackPositionFinder.FindPosition(board, unit.UnitInstanceId, target.UnitInstanceId, range)
+                : PathSearchResult.Unreachable();
+            if (path.Status == PathSearchStatus.NoPath && forced == null)
+            {
+                runtime.SkillPursuitTargetId = null;
+                runtime.IsAttackTargetLocked = false;
+                // A blocked target should not consume a second random target draw.
+                var alternatives = battle.Units
+                    .Where(t => t != target && t.TeamId != unit.TeamId && t.IsTargetable && policy.IsTargetable(t))
+                    .OrderBy(t => HexCoordinates.Distance(unit.Position, t.Position))
+                    .ThenBy(t => CombatTargetSelector.CenterDistanceScore(t.Position))
+                    .ThenBy(t => t.UnitInstanceId, StringComparer.Ordinal);
+                foreach (var other in alternatives)
+                {
+                    if (!canStep && !HexCoordinates.IsInRange(unit.Position,other.Position,range)) continue;
+                    path = AttackPositionFinder.FindPosition(board, unit.UnitInstanceId, other.UnitInstanceId, range);
+                    if (!path.Succeeded) continue;
+                    unit.CurrentTargetId = other.UnitInstanceId;
+                    target = other;
+                    if (path.Status == PathSearchStatus.MovementNotRequired)
+                    {
+                        TryBasicAttack(unit, runtime);
+                        return;
+                    }
+                    break;
+                }
+            }
             if(path.Status!=PathSearchStatus.PathFound)return;
             var next=path.Path[1];
             if(!Reservations.TryReserve(unit.UnitInstanceId,next))return;
@@ -344,7 +423,7 @@ namespace PokeChess.Core.Battle
                 {CastId=checked(++nextCastId),Iterations=new int[skill.Steps.Count]};
             if(!battle.Energy.TryConsumeSkill(unit))return false;
             battle.Items.OnCastStarted(unit, cast.CastId);
-            unit.ActiveSynergyCastId=cast.CastId;runtime.SkillCast=cast;runtime.IsSkillActive=true;runtime.IsAttackTargetLocked=false;
+            unit.ActiveSynergyCastId=cast.CastId;runtime.SkillCast=cast;runtime.IsSkillActive=true;
             Begin(unit,runtime,CombatActionState.Casting,new CombatActionTiming(duration,hit));
             battle.RecordSkill(new SkillEvent(unit.UnitInstanceId,cast,battle.CurrentTick,SkillEventKind.CastStarted,SkillCancelReason.None));
             if (originalSkill != skill)
@@ -394,7 +473,11 @@ namespace PokeChess.Core.Battle
                     cast.EndTick=Math.Max(cast.EndTick,checked(battle.Movement.ArrivalTick(unit)+ToTicks(skill.PostCastTime,battle.TickRate,false)));
                     runtime.EndTick=cast.EndTick;
                 }
-                if(first){battle.Synergies.OnSkillEffect(unit);battle.Items.OnSkillEffect(unit);}
+                if (first && unit.IsActiveOnBoard)
+                {
+                    battle.Synergies.OnSkillEffect(unit);
+                    if (unit.IsActiveOnBoard) battle.Items.OnSkillEffect(unit);
+                }
                 battle.RecordSkill(new SkillEvent(unit.UnitInstanceId,cast,battle.CurrentTick,SkillEventKind.EffectApplied,
                     SkillCancelReason.None,next.Index,next.Iteration));
                 if(battle.Movement.IsTravelling(unit))break;
@@ -416,8 +499,12 @@ namespace PokeChess.Core.Battle
         {
             if(timing.DurationTicks<1)throw new InvalidOperationException("Invalid action timing.");
             unit.ActionState=state;
+            if (state == CombatActionState.Casting && Target(unit) is UnitCombatState focus &&
+                HexCoordinates.IsInRange(unit.Position,focus.Position,unit.StatusSystem.AttackRange(unit)))
+                runtime.IsAttackTargetLocked = true;
             if (state == CombatActionState.Attacking)
             {
+                runtime.SkillPursuitTargetId = null;
                 runtime.IsAttackTargetLocked = true;
                 battle.Items.OnBasicAttack(unit);
             }
@@ -440,6 +527,15 @@ namespace PokeChess.Core.Battle
             { AdvanceDataSkill(unit,runtime);return; }
             if(unit.ActionState==CombatActionState.Moving)
             {
+                if (runtime.SkillPursuitTargetId != null)
+                {
+                    var taunt = ForcedTarget(unit);
+                    if (Target(unit) == null || (taunt != null && taunt.UnitInstanceId != runtime.SkillPursuitTargetId))
+                    {
+                        CancelAttackAndReplan(unit,runtime);
+                        return;
+                    }
+                }
                 if(!CanMove(unit)||!runtime.MoveDestination.HasValue||
                     !Reservations.TryGetOwner(runtime.MoveDestination.Value,out var owner)||owner!=unit.UnitInstanceId)
                 {Finish(unit,runtime,true);return;}
@@ -461,7 +557,7 @@ namespace PokeChess.Core.Battle
             {
                 runtime.EffectApplied=true;
                 Emit(unit,CombatActionSignalKind.TimingReached);
-                if(unit.ActionState==CombatActionState.Attacking)scheduledAttacks.Add(()=>{if(runtime.IsAttackTargetLocked)policy.OnAttackTiming(battle,unit,target);});
+                if(unit.ActionState==CombatActionState.Attacking)scheduledAttacks.Add((unit,target));
                 else if(unit.ActionState==CombatActionState.Casting)policy.OnSkillTiming(battle,unit,target);
             }
             if(!unit.IsAlive||!unit.IsOnBoard)return;
@@ -472,11 +568,12 @@ namespace PokeChess.Core.Battle
             Emit(unit,cancelled?CombatActionSignalKind.Cancelled:CombatActionSignalKind.Completed);
             if(!battle.Movement.IsTravelling(unit))Reservations.Release(unit.UnitInstanceId);
             if(runtime.IsSkillActive) {
-                if (!cancelled)
+                if (!cancelled && unit.IsActiveOnBoard)
                 {
                     battle.Synergies.OnSkillCompleted(unit);
-                    battle.Items.OnSkillCompleted(unit);
-                    battle.Tactics.OnSkillCompleted(unit);
+                    // Venom can kill the caster here. Still finish the cast and finalize its energy state.
+                    if (unit.IsActiveOnBoard) battle.Items.OnSkillCompleted(unit);
+                    if (unit.IsActiveOnBoard) battle.Tactics.OnSkillCompleted(unit);
                 }
                 var cast=runtime.SkillCast;
                 if(cast!=null&&!cast.Finished) {
@@ -489,8 +586,12 @@ namespace PokeChess.Core.Battle
             }
             skillInterrupts.Remove(unit.UnitInstanceId);
             if(unit.ActionState==CombatActionState.Moving)
-            {runtime.MovementTargetId=null;unit.CurrentTargetId=null;}
+            {
+                runtime.MovementTargetId=null;
+                if (cancelled || runtime.SkillPursuitTargetId != unit.CurrentTargetId) unit.CurrentTargetId=null;
+            }
             if(cancelled)runtime.IsAttackTargetLocked=false;
+            if (runtime.SkillPursuitTargetId != unit.CurrentTargetId) runtime.SkillPursuitTargetId = null;
             runtime.MoveDestination=null;runtime.EndTick=0;
             unit.ActionState=CombatActionState.Idle;
         }
@@ -499,7 +600,7 @@ namespace PokeChess.Core.Battle
         private void CancelAttackAndReplan(UnitCombatState unit,UnitActionRuntime runtime)
         {
             Finish(unit,runtime,true);
-            unit.CurrentTargetId=null;
+            if (runtime.SkillPursuitTargetId != unit.CurrentTargetId) unit.CurrentTargetId=null;
             runtime.IsAttackTargetLocked=false;
             if(unit.IsAlive&&unit.IsOnBoard)Decide(unit,runtime);
         }

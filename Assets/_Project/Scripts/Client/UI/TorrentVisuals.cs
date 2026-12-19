@@ -37,7 +37,7 @@ namespace PokeChess.Client.UI
         private const double ShieldFadeSeconds = .15;
         private readonly Dictionary<string,double> shieldFadeStarts = new Dictionary<string,double>();
         private const double GuideArrivalSeconds=.5;
-        private const double FieldRowSeconds=.055;
+        private const double FieldRowSeconds=PokeChess.Core.Battle.SynergyOriginTuning.WaveRowSeconds;
         private const int FieldIntroFrame=6;
         private const int FieldGuideFrame=9;
         private static int RowOrder(int row,int team,bool returning) => (team==2)^returning?7-row:row;
@@ -46,10 +46,16 @@ namespace PokeChess.Client.UI
             new Dictionary<(int,int,int),(int,int)>();
         private readonly Dictionary<string,double> guideDelays=new Dictionary<string,double>();
         private TorrentVisuals catalog;
+        private readonly Dictionary<int,TorrentSurgeGraphic> surges = new();
 
         public void Tile(Transform root,string clip,int column,int row,int team,long tick,string target,(int column,int row)? destination)
         {
-            if(clip=="field"||clip=="field-ebb"||clip=="surge")
+            if(clip=="surge")
+            {
+                if(!surges.ContainsKey(team))surges.Add(team,TorrentSurgeGraphic.Create(root,team,tick));
+                return;
+            }
+            if(clip=="field"||clip=="field-ebb")
             {
                 for(int y=0;y<8;y++)
                     for(int x=0;x<7;x++)Trigger(root,(clip,null,x,y,team),tick);
@@ -106,9 +112,10 @@ namespace PokeChess.Client.UI
             effects.Add(key,(image,tick));
         }
 
-        public void Render(Transform root,SkillVisualUnit[] units,Func<int,int,Vector2> point,double tick,int rate)
+        public void Render(Transform root,SkillVisualUnit[] units,Func<int,int,Vector2> point,double tick,int rate,double impactTick)
         {
             if(point==null)return;
+            foreach(var surge in surges.Values)surge.Draw(point,impactTick,Math.Max(1,rate));
             foreach(var unit in units)
             {
                 var shield=unit.Alive?unit.Shields.FirstOrDefault(s=>s.group=="torrent"&&s.remaining>0&&s.endTick>tick):null;
@@ -127,8 +134,8 @@ namespace PokeChess.Client.UI
                 var frames=catalog.Frames(clip);
                 var unit=id==null?null:Array.Find(units,u=>u.Id==id&&u.Alive);
                 bool shield=clip=="shield", marker=clip=="marker";
-                double elapsed=(tick-start)/Math.Max(1,rate);
-                bool field=clip=="field"||clip=="field-ebb"||clip=="surge";
+                double elapsed=((clip=="field"?impactTick:tick)-start)/Math.Max(1,rate);
+                bool field=clip=="field"||clip=="field-ebb";
                 if(field)elapsed-=RowOrder(row,team,clip=="field-ebb")*FieldRowSeconds;
                 double guideDelay=0;
                 if((clip=="guide" || marker) && effects.TryGetValue(("field-ebb",null,column,row,team),out var ebbWave)&&ebbWave.start==start)
@@ -227,6 +234,14 @@ namespace PokeChess.Client.UI
                 entry.image.enabled=false;
                 UnityEngine.Object.Destroy(entry.image.gameObject);
             }
+            foreach(var surge in surges.Values)
+            {
+                if(surge==null)continue;
+                surge.enabled=false;
+                if(Application.isPlaying)UnityEngine.Object.Destroy(surge.gameObject);
+                else UnityEngine.Object.DestroyImmediate(surge.gameObject);
+            }
+            surges.Clear();
             effects.Clear();
             shieldFadeStarts.Clear();
             manaGains.Clear();

@@ -25,29 +25,30 @@ namespace PokeChess.Core.Tests
         private void Complete()
         {
             for(int tick=0;tick<1400 && match.Phase==MatchPhase.Combat;tick++)loop.Step();
-            Assert.That(match.Phase,Is.EqualTo(MatchPhase.Result));Assert.That(loop.IsSettled,Is.True);
+            Assert.That(match.Phase,Is.EqualTo(MatchPhase.Result));loop.SettleResult();Assert.That(loop.IsSettled,Is.True);
         }
         [TestCase(4)][TestCase(6)][TestCase(8)]
         public void TenAutomaticRoundsRunEveryPairAndSettleEveryPlayerOnce(int count)
         {
             Setup(count,startingHP:1000);foreach(var p in match.Players)Add(p.PlayerId);
             var flow=new RoundFlowController(loop,new RoundFlowRules(.1,.1));
-            for(int round=1;round<=10;round++)
+            for(int round=1;round<=11;round=RoundTestSchedule.NextBattle(round))
             {
                 Assert.That(match.RoundNumber,Is.EqualTo(round));
-                flow.AdvanceTime(.1);Assert.That(match.Phase,Is.EqualTo(MatchPhase.Combat));
+                flow.AdvanceTime(flow.RemainingSeconds);Assert.That(match.Phase,Is.EqualTo(MatchPhase.Combat));
                 Assert.That(loop.Battles.Count,Is.EqualTo(count/2));
                 Assert.That(loop.Battles.Select(b=>b.Battle.BattleSeed).Distinct().Count(),Is.EqualTo(count/2));
                 Assert.That(loop.Battles.All(b=>b.Battle.Units.Count==2),Is.True);
                 for(int frame=0;frame<1500 && match.Phase==MatchPhase.Combat;frame++)flow.AdvanceTime(1d/30);
-                Assert.That(flow.Fault,Is.Null);Assert.That(loop.IsSettled,Is.True);
+                Assert.That(flow.Fault,Is.Null);loop.SettleResult();Assert.That(loop.IsSettled,Is.True);
                 Assert.That(loop.LastResult.PlayerResults.Count,Is.EqualTo(count));Assert.That(loop.LastResult.Income.Count,Is.EqualTo(count));Assert.That(loop.LastResult.XP.Count,Is.EqualTo(count));
                 var gold=match.Players.Select(p=>p.Gold).ToArray();loop.SettleResult();
                 Assert.That(match.Players.Select(p=>p.Gold),Is.EqualTo(gold));
                 Assert.That(match.Players.All(p=>p.LastEconomyRound==round && p.LastAutomaticXPRound==round && p.DeployedUnitCount==1),Is.True);
                 match.Pool.AssertConservation(match);
                 flow.AdvanceTime(.2);
-                Assert.That(match.Phase,Is.EqualTo(MatchPhase.Preparation));Assert.That(match.RoundNumber,Is.EqualTo(round+1));
+                RoundTestSchedule.FinishDraft(match,catalog,flow);
+                Assert.That(match.Phase,Is.EqualTo(MatchPhase.Preparation));Assert.That(match.RoundNumber,Is.EqualTo(RoundTestSchedule.NextBattle(round)));
             }
         }
         [Test] public void CompletedPairWaitsForLongPairWithoutEarlySettlement()
@@ -63,7 +64,7 @@ namespace PokeChess.Core.Tests
         [Test] public void MixedEmptyBoardOutcomesAreMappedToCorrectPlayers()
         {
             Setup(4);var plan=match.PairingPlan;Add(plan.Pairs[0].PlayerTwoId);Add(plan.Pairs[1].PlayerOneId);
-            loop.StartCombat(1);Assert.That(loop.IsSettled,Is.True);
+            loop.StartCombat(1);loop.SettleResult();Assert.That(loop.IsSettled,Is.True);
             Assert.That(loop.LastResult.PlayerResults[plan.Pairs[0].PlayerOneId].Outcome,Is.EqualTo(RoundOutcome.Loss));
             Assert.That(loop.LastResult.PlayerResults[plan.Pairs[0].PlayerTwoId].Outcome,Is.EqualTo(RoundOutcome.Win));
             Assert.That(loop.LastResult.PlayerResults[plan.Pairs[1].PlayerOneId].Outcome,Is.EqualTo(RoundOutcome.Win));
@@ -86,8 +87,8 @@ namespace PokeChess.Core.Tests
         [Test] public void LatePlayerSettlementFailurePreflightsAllRecipientsAndRetriesOnce()
         {
             Setup(8);var last=match.GetPlayer(match.PairingPlan.Pairs.Last().PlayerTwoId);last.SetProgress(int.MaxValue,0,1);
-            Assert.Throws<OverflowException>(()=>loop.StartCombat(1));
-            Assert.That(match.Phase,Is.EqualTo(MatchPhase.Result));Assert.That(match.Players.All(p=>p.LastEconomyRound==0 && p.LastAutomaticXPRound==0),Is.True);
+            loop.StartCombat(1);Assert.Throws<OverflowException>(()=>loop.SettleResult());
+            Assert.That(match.Phase,Is.EqualTo(MatchPhase.Result));Assert.That(match.Players.All(p=>p.LastEconomyRound==0 && p.LastAutomaticXPRound==1),Is.True);
             last.SetProgress(5,0,1);loop.SettleResult();Assert.That(loop.IsSettled,Is.True);
             var gold=match.Players.Select(p=>p.Gold).ToArray();loop.SettleResult();Assert.That(match.Players.Select(p=>p.Gold),Is.EqualTo(gold));
         }
@@ -98,7 +99,7 @@ namespace PokeChess.Core.Tests
             var dead=match.GetPlayer("p8");int gold=dead.Gold;long shop=dead.Shop.Revision;
             Assert.That(loop.NextRound(1),Is.True);Assert.That(loop.PreparationReady,Is.True);
             Assert.That(match.PairingPlan.SurvivorIds.Count,Is.EqualTo(6));Assert.That(dead.Shop.Revision,Is.EqualTo(shop));Assert.That(dead.Shop.LastRefreshRound,Is.EqualTo(1));
-            Assert.That(loop.StartCombat(2),Is.True);Assert.That(loop.IsSettled,Is.True);
+            Assert.That(loop.StartCombat(2),Is.True);loop.SettleResult();Assert.That(loop.IsSettled,Is.True);
             Assert.That(loop.LastResult.PlayerResults.ContainsKey("p8"),Is.False);Assert.That(dead.Gold,Is.EqualTo(gold));Assert.That(dead.LastAutomaticXPRound,Is.EqualTo(1));
         }
         [TestCase(3)][TestCase(5)][TestCase(7)]

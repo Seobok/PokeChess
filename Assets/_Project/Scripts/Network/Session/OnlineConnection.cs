@@ -38,8 +38,7 @@ namespace PokeChess.Network.Session
         public string Error { get; private set; }
         public string Code => session?.Code;
         public string SessionId => session?.Id;
-        public RoomSnapshot Room => session == null ? null : new RoomSnapshot(session.Name,session.MaxPlayers,session.IsPrivate,session.Code,
-            session.Players.Select(p=>new RoomMember(p.Id,p.Id==session.Host,PlayerFlag(p,"ready"),PlayerFlag(p,"connected"))).ToArray());
+        public RoomSnapshot Room => ReadRoom();
         public bool IsHost => manager != null && manager.IsHost;
         public int ConnectedPlayers => manager != null && manager.IsServer ? manager.ConnectedClientsIds.Count : (State == ConnectionState.Connected ? session?.Players.Count ?? 0 : 0);
         public int RequestsReceived { get; private set; }

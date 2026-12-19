@@ -45,8 +45,21 @@ namespace PokeChess.Core.Match
         private bool survivorCountsFrozen;
         internal LocalPairBattle(RoundPairing pair,BattleState battle,BattleResult result,ShadowBoardSnapshot shadowSnapshot=null,int oneCount=0,int twoCount=0,
             SkillCatalog skills=null,StatusCatalog statuses=null)
-        { Pairing=pair;Battle=battle;emptyResult=result;ShadowSnapshot=shadowSnapshot;oneSurvivors=oneCount;twoSurvivors=twoCount;if(battle!=null){battle.IsPvP=!pair.IsWild;simulation=new BattleSimulation(battle,skillCatalog:skills,statusCatalog:statuses);}FreezeSurvivors(); }
-        internal void Step() { WildDropsThisStep.Clear();if(!IsComplete){simulation.Step();Stepped?.Invoke(Battle);}FreezeSurvivors(); }
+        { Pairing=pair;Battle=battle;emptyResult=result;ShadowSnapshot=shadowSnapshot;oneSurvivors=oneCount;twoSurvivors=twoCount;if(battle!=null){battle.IsPvP=!pair.IsWild;battle.Items.ShadowOpponent=pair.IsShadow;simulation=new BattleSimulation(battle,skillCatalog:skills,statusCatalog:statuses);}FreezeSurvivors(); }
+        internal long VisualTicksRemaining { get; private set; }
+        internal void Step()
+        {
+            WildDropsThisStep.Clear();
+            if (!IsComplete)
+            {
+                simulation.Step();
+                Stepped?.Invoke(Battle);
+                if (IsComplete && Reason == BattleEndReason.Elimination)
+                    VisualTicksRemaining = Math.Max(0, Battle.Synergies.OriginVisualEndTick - Battle.CurrentTick);
+            }
+            else if (VisualTicksRemaining > 0) VisualTicksRemaining--;
+            FreezeSurvivors();
+        }
         internal void Surrender(string playerId)
         {
             int team=Pairing.PlayerOneId==playerId ? 1 : 2;
@@ -238,16 +251,15 @@ namespace PokeChess.Core.Match
             }
             foreach (var player in players)
             {
-                foreach (var id in player.Perks.Evolved.ToArray())
-                {
-                    if (!player.Perks.EvolutionBattles.TryGetValue(id, out int remaining) || remaining <= 1)
-                        player.Perks.Evolved.Remove(id);
-                    if (remaining > 0) player.Perks.EvolutionBattles[id] = remaining - 1;
-                }
+                player.Perks.StartedBasic.Clear();
+                if (player.Perks.Has(TacticalPerks.Patience))
+                    foreach (var u in DeployedUnits(player, deployments[player.PlayerId]))
+                        if (u.EvolutionStage == 0 && catalog.Get(u.DefinitionId).Evolutions.Count > 0)
+                            player.Perks.StartedBasic.Add(u.InstanceId);
                 if(deployments[player.PlayerId].Count>0)player.ApplyPlacements(deployments[player.PlayerId]);
             }
             Match.TransitionTo(MatchPhase.Combat);Match.CombatPairs=battles=nextBattles.AsReadOnly();LastResult=null;
-            if(battles.All(b=>b.IsComplete))Finish();
+            SettleCompletedBattles();
             return true;
         }
         private bool StartWildCombat(int round)
@@ -271,6 +283,13 @@ namespace PokeChess.Core.Match
                         {
                             if (death.Kind != BattleLifecycleEventKind.UnitDied || death.DeathReason == DeathReason.Surrender ||
                                 !drops.TryGetValue(death.UnitId, out var items)) continue;
+                            if (round >= 9 && p.Perks.Has(TacticalPerks.Explorer) && p.Perks.Explorations < 2)
+                            {
+                                var roll = TacticalPerks.Random(Match, p, 7350);
+                                var component = ItemCatalog.Components[roll.NextInt(ItemCatalog.Components.Count)];
+                                items.Add($"item:{component.Id}:{round}-{items.Count}:{p.PlayerId}");
+                                p.Perks.Explorations++;
+                            }
                             p.GrantItemReward(round, items);
                             drops.Remove(death.UnitId);
                             var position = state.Units.First(unit => unit.UnitInstanceId == death.UnitId).Position;
@@ -286,7 +305,7 @@ namespace PokeChess.Core.Match
             }
             foreach(var p in players)if(deployments[p.PlayerId].Count>0)p.ApplyPlacements(deployments[p.PlayerId]);
             Match.TransitionTo(MatchPhase.Combat);Match.CombatPairs=battles=next.AsReadOnly();LastResult=null;
-            if(battles.All(b=>b.IsComplete))Finish();return true;
+            SettleCompletedBattles();return true;
         }
         private ulong BattleSeed(int round,RoundPairing pair)
         {
@@ -318,15 +337,57 @@ namespace PokeChess.Core.Match
             foreach(var battle in battles) {
                 if(battle.Battle!=null&&!rewardBound.Contains(battle.Battle.BattleId)) {
                     rewardBound.Add(battle.Battle.BattleId);
-                    battle.Battle.SkillProcs.GoldAwarded+=(unit,gold)=>{
+                    void AwardGold(UnitCombatState unit, int gold) {
                         if(battle.IsShadow&&unit.TeamId==2)return;
                         var player=Match.Players.FirstOrDefault(p=>p.PlayerId==unit.OwnerPlayerId);
                         if(player!=null)player.SetProgress(checked(player.Gold+gold),player.XP,player.Level);
-                    };
+                    }
+                    battle.Battle.SkillProcs.GoldAwarded += AwardGold;
+                    battle.Battle.Items.GoldAwarded += AwardGold;
                 }
                 battle.Step();
             }
-            if(battles.All(b=>b.IsComplete))Finish();
+            SettleCompletedBattles();
+        }
+        private void SettleCompletedBattles()
+        {
+            int round = Match.RoundNumber;
+            // Keep the final batch on the retryable Result path for elimination and XP checks.
+            if (battles.All(b => b.IsComplete))
+            {
+                if (battles.Any(b => b.VisualTicksRemaining > 0)) return;
+                Finish();
+                return;
+            }
+            List<(PlayerState Player, PlayerDamageResult Damage)> pending = null;
+            foreach (var battle in battles)
+            {
+                if (!battle.IsComplete) continue;
+                foreach (var id in battle.Pairing.ParticipantIds)
+                {
+                    var player = Match.GetPlayer(id);
+                    if (player.IsEliminated || player.LastDamageRound == round) continue;
+                    var damage = playerDamage.Preview(player, round, battle.OutcomeOf(id), battle.OpponentSurvivorsOf(id));
+                    if (damage.HPAfter == 0) EliminationSystem.ValidateRelease(Match, player);
+                    pending ??= new List<(PlayerState, PlayerDamageResult)>();
+                    pending.Add((player, damage));
+                }
+            }
+            if (pending == null) return;
+            foreach (var (player, damage) in pending)
+            {
+                PayVictory(player, damage.Outcome);
+                playerDamage.Apply(player, damage);
+            }
+        }
+
+        private void PayVictory(PlayerState player, RoundOutcome outcome)
+        {
+            if (IsWildRound || outcome != RoundOutcome.Win || player.VictoryPaidRound == Match.RoundNumber) return;
+            // Leave overflow to the retryable economy preflight.
+            if (player.Gold > int.MaxValue - economy.Rules.VictoryBonus) return;
+            player.SetProgress(player.Gold + economy.Rules.VictoryBonus, player.XP, player.Level);
+            player.VictoryPaidRound = Match.RoundNumber;
         }
         private void Finish()
         {
@@ -354,10 +415,11 @@ namespace PokeChess.Core.Match
             }
             foreach(var p in recipients)
             {
+                if (!includeEconomy) PayVictory(p, LastResult.PlayerResults[p.PlayerId].Outcome);
                 if(includeEconomy && p.LastEconomyRound!=Match.RoundNumber)LastResult.Record(economy.Settle(p,Match.RoundNumber,LastResult.PlayerResults[p.PlayerId].Outcome));
                 if(p.LastAutomaticXPRound!=Match.RoundNumber)LastResult.Record(levels.AwardAutomaticXP(p,Match.RoundNumber));
                 SynergyPreparation.Settle(p,battles.First(b=>b.Pairing.Contains(p.PlayerId)),Match.RoundNumber,LastResult.PlayerResults[p.PlayerId].Outcome);
-                TacticalPerks.Settle(p,battles.First(b=>b.Pairing.Contains(p.PlayerId)),Match.RoundNumber);
+                TacticalPerks.Settle(p,battles.First(b=>b.Pairing.Contains(p.PlayerId)),Match.RoundNumber,LastResult.PlayerResults[p.PlayerId].Outcome);
                 playerDamage.Apply(p,damagePlans[p.PlayerId]);LastResult.Record(damagePlans[p.PlayerId]);
             }
             elimination.SettleDamage(Match);

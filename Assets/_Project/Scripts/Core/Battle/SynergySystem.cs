@@ -46,15 +46,14 @@ namespace PokeChess.Core.Battle
         private sealed class Runtime
         {
             public int Attacks, Casts, Marks;
-            public string MarkTarget;
-            public long LastHit=-1, LastCast=-1, SupportReady, ManaReady, ChaseReady, BruiserSurvivalUntil;
+            public long MarkReady, LastWeakenTick = -1;
+            public long LastHit=-1, SupportReady, ManaReady, ChaseReady, BruiserSurvivalUntil;
             public bool FirstCast, FirstKill, ShieldUsed, SurvivalUsed, FirstHit, Suppressed, AssassinAttack;
             public float GuardReduction, GuardFirst;
             public bool Guarded;
             public long ChaseAttackEnd, DuelistChaseEnd;
             public BruiserHealthBonus BruiserHealth;
             public readonly HashSet<string> MarkedCasts=new HashSet<string>();
-            public readonly Dictionary<string,long> MarkProcs = new Dictionary<string,long>();
             public readonly HashSet<string> Contributors = new HashSet<string>();
         }
         private readonly BattleState battle;
@@ -98,12 +97,14 @@ namespace PokeChess.Core.Battle
         private void Record(string trait,UnitCombatState source,UnitCombatState target,string detail,float value)=>events.Add(new SynergyEvent(trait,source.UnitInstanceId,target.UnitInstanceId,detail,value,battle.CurrentTick));
         private void Buff(string id,UnitCombatState source,UnitCombatState target,CombatStat stat,float value,float duration=60,StatModifierType type=StatModifierType.Flat)
         {
+            if (!source.IsActiveOnBoard || !target.IsActiveOnBoard) return;
             // Replace the shared category so updated stack values take effect immediately.
             foreach(var old in battle.StatusEffects.Active.Where(e=>e.TargetId==target.UnitInstanceId&&e.Definition.Id==id).ToArray())battle.StatusEffects.Remove(old.InstanceId);
             battle.StatusEffects.Apply(new StatusEffectDefinition(id,duration,source.TeamId==target.TeamId?StatusTargetTeam.Ally:StatusTargetTeam.Enemy,sourceRule:SourceStackRule.Shared,modifiers:new[]{new StatModifierDefinition(stat,type,value)}),source.UnitInstanceId,target.UnitInstanceId);
         }
         private void Shield(string trait,UnitCombatState source,UnitCombatState target,float value,float duration)
         {
+            if (!target.IsActiveOnBoard) return;
             value*=battle.IsOvertime?.34f:1;
             // One shared trait shield per target; weaker applications never replace stronger remaining shields.
             var old=battle.Shields.Active.Where(s=>s.TargetId==target.UnitInstanceId&&s.Group==trait).Select(s=>s.Remaining).DefaultIfEmpty(0).Max();
@@ -121,18 +122,20 @@ namespace PokeChess.Core.Battle
             if (HexBoardBounds.Combat.Contains(right)) yield return right;
         }
 
-        private static IEnumerable<UnitCombatState> GuardianTargets(UnitCombatState guardian,IEnumerable<UnitCombatState> allies,int tier)
-            => allies.Where(a => !a.TraitIds.Contains(SynergyTraits.Guardian) &&
-                GuardianSideTiles(guardian.Position).Contains(a.Position));
+        private static IEnumerable<(UnitCombatState guardian, UnitCombatState target)> GuardianPairs(IEnumerable<UnitCombatState> team)
+        {
+            var eligible = team.Where(a=>a.IsOnBoard && a.CurrentHP>0 && !a.IsSynergySummon)
+                .OrderBy(a=>a.UnitInstanceId,StringComparer.Ordinal).ToArray();
+            var guardians = eligible.Where(a=>a.TraitIds.Contains(SynergyTraits.Guardian));
+            var targets = eligible.Where(a=>!a.TraitIds.Contains(SynergyTraits.Guardian)).OrderBy(a=>a.CurrentHP);
+            return guardians.Zip(targets,(guardian,target)=>(guardian,target));
+        }
 
         public static IEnumerable<BoardPosition> PreviewGuardianTiles(IEnumerable<UnitInstance> roster, PokemonCatalog catalog)
         {
-            var board = roster.Where(u => u.Placement.Kind == PlacementKind.Board).ToArray();
-            if (SynergyPreparation.CountUnits(board, catalog).First(c => c.TraitId == SynergyTraits.Guardian).Tier == 0)
-                return Array.Empty<BoardPosition>();
-            return board.Where(u => SynergyPreparation.Traits(u, catalog).Contains(SynergyTraits.Guardian))
-                .SelectMany(u => GuardianSideTiles(u.Placement.Position.Value))
-                .Where(HexBoardBounds.Preparation.Contains).Distinct();
+            var board = roster.Where(u=>u.Placement.Kind==PlacementKind.Board).ToArray();
+            var ids = new HashSet<string>(PreviewGuardianLinks(board,catalog).Select(pair=>pair.target));
+            return board.Where(u=>ids.Contains(u.InstanceId)).Select(u=>u.Placement.Position.Value);
         }
 
         public static IEnumerable<(string guardian,string target)> PreviewGuardianLinks(IEnumerable<UnitInstance> roster,PokemonCatalog catalog)
@@ -143,11 +146,10 @@ namespace PokeChess.Core.Battle
             var units=board.Select(u=>{
                 var definition=catalog.Get(u.DefinitionId);
                 var stats=RankRules.Default.Apply(definition,u.Rank);
-                return new UnitCombatState(u,stats,1,u.Placement.Position.Value,definition.SkillId,SynergyPreparation.Traits(u,catalog));
+                return new UnitCombatState(u,stats,1,u.Placement.Position.Value,definition.SkillId,SynergyPreparation.Traits(u,catalog),definition.Evolutions.Count>0);
             }).ToArray();
-            foreach(var guardian in units.Where(u=>u.TraitIds.Contains(SynergyTraits.Guardian)))
-                foreach(var target in GuardianTargets(guardian,units,tier))
-                    yield return (guardian.UnitInstanceId,target.UnitInstanceId);
+            foreach(var (guardian,target) in GuardianPairs(units))
+                yield return (guardian.UnitInstanceId,target.UnitInstanceId);
         }
 
         internal void Initialize()
@@ -179,14 +181,20 @@ namespace PokeChess.Core.Battle
                 int assassin=Tier(u,SynergyTraits.Assassin);
                 if(assassin>0)Buff("synergy-assassin-crit",u,u,CombatStat.CritChance,assassin==3?.20f:.12f);
             }
-            foreach(var u in battle.Units.Where(u=>Tier(u,SynergyTraits.Guardian)>0).OrderBy(u=>u.UnitInstanceId,StringComparer.Ordinal))
+            foreach(var team in battle.Units.GroupBy(unit=>unit.TeamId))
+            foreach(var (u,ally) in GuardianPairs(team))
             {
                 int tier=Tier(u,SynergyTraits.Guardian);
-                foreach(var ally in GuardianTargets(u,Allies(u),tier))
-                {var r=R(ally);r.Guarded=true;r.GuardReduction=tier==5?.10f:tier==4?.07f:.04f;r.GuardFirst=tier==5?.20f:tier==4?.15f:0;Record(SynergyTraits.Guardian,u,ally,"GUARD",tier);}
+                if (tier==0) continue;
+                var r=R(ally);
+                r.Guarded=true;
+                r.GuardReduction=tier==5?.10f:tier==4?.07f:.04f;
+                r.GuardFirst=tier==5?.20f:tier==4?.15f:0;
+                Record(SynergyTraits.Guardian,u,ally,"GUARD",tier);
             }
             InitializeOrigins();
             battle.Tactics.Initialize();
+            battle.Items.InitializeEmblems();
             InitializeBoarding();
         }
         internal void BeginTick()=>events.Clear();
@@ -208,6 +216,7 @@ namespace PokeChess.Core.Battle
         }
         private void Mana(UnitCombatState u, float amount, string trait, float? periodicCommon = null)
         {
+            if (!u.IsActiveOnBoard) return;
             float before = u.CurrentEnergy;
             float energyGain = u.EffectiveStats.EnergyGain;
             float reduced = amount * energyGain;
@@ -233,7 +242,7 @@ namespace PokeChess.Core.Battle
         public long DuelistChaseEnd(UnitCombatState unit) => R(unit).DuelistChaseEnd;
         public long DuelistAttackEnd(UnitCombatState unit) => R(unit).ChaseAttackEnd;
         public int TrackerStacks(UnitCombatState u)=>R(u).LastHit>=0&&battle.CurrentTick-R(u).LastHit<T(3)?R(u).Marks:0;
-        public string TrackerTarget(UnitCombatState u)=>TrackerStacks(u)>0?R(u).MarkTarget:null;
+        public string TrackerTarget(UnitCombatState u)=>TrackerStacks(u)>0?u.UnitInstanceId:null;
         public long TrackerExpiry(UnitCombatState unit) => R(unit).LastHit < 0 ? 0 : R(unit).LastHit + T(3);
         public bool IsGuarded(UnitCombatState u)=>R(u).Guarded;
         public bool AssassinAttackReady(UnitCombatState unit) => R(unit).AssassinAttack;
@@ -252,7 +261,7 @@ namespace PokeChess.Core.Battle
             return multiplier*OriginIncoming(u,req);
         }
         internal float OutgoingMultiplier(UnitCombatState u,UnitCombatState target)
-        {int tier=Tier(u,SynergyTraits.Tracker);var r=R(u);float value=tier>0&&r.MarkTarget==target.UnitInstanceId&&TrackerStacks(u)>=2?(tier==4?.25f:tier==3?.18f:.10f):0;return (1+value)*DisruptorVulnerability(target);}
+        {int tier=Tier(u,SynergyTraits.Tracker);float value=tier>0&&u.TeamId!=target.TeamId&&TrackerStacks(target)>=2?(tier==4?.25f:tier==3?.18f:.10f):0;return (1+value)*DisruptorVulnerability(target);}
         private float DisruptorVulnerability(UnitCombatState u)=>battle.StatusEffects.Active.Any(e=>e.TargetId==u.UnitInstanceId&&e.Definition.Id=="synergy-disruptor-expose")?1+(TeamTier(u.TeamId==1?2:1,SynergyTraits.Disruptor)==6?.12f:.08f):1;
         internal void OnSkillEffect(UnitCombatState u) { }
         internal void OnSkillCompleted(UnitCombatState u)
@@ -277,15 +286,28 @@ namespace PokeChess.Core.Battle
                 if(ally!=null){r.SupportReady=battle.CurrentTick+T(4);Shield(SynergyTraits.Supporter,u,ally,tier==4?140:80,4);if(tier==4&&battle.CurrentTick>=R(ally).ManaReady){R(ally).ManaReady=battle.CurrentTick+T(6);Mana(ally,8,SynergyTraits.Supporter);}}
             }
             UniqueSkillCompleted(u);
-            StormCompleted(u);
-            VenomReaction(u);
+            if (u.IsActiveOnBoard) StormCompleted(u);
+            if (u.IsActiveOnBoard) VenomReaction(u);
         }
         internal void OnDebuffApplied(StatusEffectDefinition d,UnitCombatState source,UnitCombatState target)
         {
             if (IsPassengerControl(d)) Disembark(target);
-            if(d.Id.StartsWith("synergy-",StringComparison.Ordinal)||source.TeamId==target.TeamId||Tier(source,SynergyTraits.Disruptor)==0)return;
-            bool valid=d.CrowdControl!=CrowdControlKind.None||new[]{StatusBehavior.Sleep,StatusBehavior.Freeze,StatusBehavior.Paralysis,StatusBehavior.Confusion,StatusBehavior.Blind,StatusBehavior.Bleed}.Contains(d.Behavior)||d.Modifiers.Any(m=>m.Value<0);
-            if(!valid)return;int tier=Tier(source,SynergyTraits.Disruptor);float penalty=tier==6?-.18f:tier==4?-.12f:-.08f;
+        }
+        internal void OnHardenReflection(UnitCombatState defender, UnitCombatState attacker, float amount)
+        {
+            Record("harden",defender,attacker,"REFLECT",amount);
+            if (defender.IsAlive && defender.IsOnBoard && (attacker.IsTargetable || attacker.IsSynergyStealthed))
+                WeakenOnSkillHit(defender,attacker);
+        }
+
+        private void WeakenOnSkillHit(UnitCombatState source, UnitCombatState target)
+        {
+            int tier=Tier(source,SynergyTraits.Disruptor);
+            if(tier==0 || source.TeamId==target.TeamId || !source.IsActiveOnBoard || !target.IsActiveOnBoard ||
+               (!target.IsTargetable && !target.IsSynergyStealthed) ||
+               R(target).LastWeakenTick==battle.CurrentTick) return;
+            R(target).LastWeakenTick=battle.CurrentTick;
+            float penalty=tier==6?-.18f:tier==4?-.12f:-.08f;
             Buff("synergy-disruptor-at",source,target,CombatStat.Attack,penalty,3,StatModifierType.Percentage);Buff("synergy-disruptor-ap",source,target,CombatStat.SpellPower,penalty,3,StatModifierType.Percentage);
             if(tier>=4)Buff("synergy-disruptor-expose",source,target,CombatStat.Armor,0,3);
             if(tier==6&&!R(target).Suppressed){R(target).Suppressed=true;Buff("synergy-disruptor-mana",source,target,CombatStat.EnergyGain,-.25f,3,StatModifierType.Percentage);}
@@ -326,26 +348,12 @@ namespace PokeChess.Core.Battle
                 }
             }
             bool direct=result.Request.Origin==DamageOrigin.Direct;
-            if(Tier(source,SynergyTraits.Tracker)>0&&direct&&(result.Request.IsBasicAttack||result.Request.SkillPolicy!=null))
+            if(direct && !result.Request.IsBasicAttack && result.Request.SkillPolicy!=null) WeakenOnSkillHit(source,target);
+            if(source.TeamId!=target.TeamId && Tier(source,SynergyTraits.Tracker)>0&&direct&&(result.Request.IsBasicAttack||result.Request.SkillPolicy!=null))
             {
-                if(r.MarkTarget!=target.UnitInstanceId||battle.CurrentTick-r.LastHit>=T(3)){r.Marks=0;r.LastCast=-1;}
-                r.MarkTarget=target.UnitInstanceId;r.LastHit=battle.CurrentTick;
                 long cast=result.Request.SkillPolicy?.CastId??-1;
-                if(result.Request.IsBasicAttack||r.MarkedCasts.Add(cast+"/"+target.UnitInstanceId)){r.LastCast=cast;int before=r.Marks;r.Marks=Math.Min(3,r.Marks+1);Record(SynergyTraits.Tracker,source,target,"TRACK",r.Marks);
-                    int tier=Tier(source,SynergyTraits.Tracker);
-                    if(before<3&&r.Marks==3&&tier>=3&&(!r.MarkProcs.TryGetValue(target.UnitInstanceId,out long ready)||battle.CurrentTick>=ready))
-                    {
-                        r.MarkProcs[target.UnitInstanceId] = battle.CurrentTick + T(5);
-                        if (target.IsTargetable)
-                        {
-                            var cell = target.Position;
-                            var completion = Deal(source, target, tier == 4 ? 110 : 70, DamageOrigin.Synergy);
-                            if (completion.HasValue && completion.Value.AppliedDamage + completion.Value.ShieldAbsorbed > 0)
-                                events.Add(new SynergyEvent(SynergyTraits.Tracker, source.UnitInstanceId, target.UnitInstanceId,
-                                    "COMPLETION", 0, battle.CurrentTick, cell));
-                        }
-                    }
-                }
+                if(result.Request.IsBasicAttack || r.MarkedCasts.Add(cast+"/"+target.UnitInstanceId))
+                    AddTrackerMark(source,target);
             }
             AdvancePassengers();
             OriginDamage(source,target,result);
@@ -370,17 +378,37 @@ namespace PokeChess.Core.Battle
                     Buff("synergy-chase", u, u, CombatStat.MoveSpeed, .4f, 2, StatModifierType.Percentage);
                 }
                 if(Tier(u,SynergyTraits.Assassin)==3&&!r.FirstKill){r.FirstKill=true;r.AssassinAttack=true;battle.StatusEffects.Apply(new StatusEffectDefinition("synergy-stealth",1.2f,StatusTargetTeam.Ally,behavior:StatusBehavior.Untargetable),u.UnitInstanceId,u.UnitInstanceId);Record(SynergyTraits.Assassin,u,u,"STEALTH",1.2f);}
-                if (Tier(u, SynergyTraits.Tracker) == 4 && r.MarkTarget == target.UnitInstanceId)
-                {
-                    r.MarkTarget = next?.UnitInstanceId;
-                    r.Marks = next == null ? 0 : 1;
-                    r.LastHit = battle.CurrentTick;
-                    r.LastCast = -1;
-                    if (next != null)
-                        events.Add(new SynergyEvent(SynergyTraits.Tracker, u.UnitInstanceId, next.UnitInstanceId,
-                            "TRANSFER", 1, battle.CurrentTick, target.Position, next.Position));
-                }
             }
+            if (TrackerStacks(target)==0) return;
+            R(target).Marks=0;
+            var tracker=battle.Units.Where(a=>a.TeamId!=target.TeamId && a.IsOnBoard && a.CurrentHP>0 &&
+                Tier(a,SynergyTraits.Tracker)==4).OrderBy(a=>a.UnitInstanceId,StringComparer.Ordinal).FirstOrDefault();
+            if (tracker==null) return;
+            var recipient=Enemies(tracker).Where(a=>a!=target).OrderBy(a=>HexCoordinates.Distance(target.Position,a.Position))
+                .ThenBy(a=>a.UnitInstanceId,StringComparer.Ordinal).FirstOrDefault();
+            if (recipient==null) return;
+            AddTrackerMark(tracker,recipient,target.Position);
+        }
+
+        // A team only fights one opposing team. Store one timer and one stack count on the victim.
+        private void AddTrackerMark(UnitCombatState source, UnitCombatState target, BoardPosition? departure=null)
+        {
+            int before=TrackerStacks(target);
+            var mark=R(target);
+            mark.LastHit=battle.CurrentTick;
+            mark.Marks=Math.Min(3,before+1);
+            if (departure.HasValue)
+                events.Add(new SynergyEvent(SynergyTraits.Tracker,source.UnitInstanceId,target.UnitInstanceId,
+                    "TRANSFER",mark.Marks,battle.CurrentTick,departure,target.Position));
+            else Record(SynergyTraits.Tracker,source,target,"TRACK",mark.Marks);
+            int tier=Tier(source,SynergyTraits.Tracker);
+            if(before!=2 || tier<3 || battle.CurrentTick<mark.MarkReady || !target.IsTargetable) return;
+            mark.MarkReady=battle.CurrentTick+T(5);
+            var cell=target.Position;
+            var hit=Deal(source,target,tier==4?110:70,DamageOrigin.Synergy);
+            if(hit.HasValue && hit.Value.AppliedDamage+hit.Value.ShieldAbsorbed>0)
+                events.Add(new SynergyEvent(SynergyTraits.Tracker,source.UnitInstanceId,target.UnitInstanceId,
+                    "COMPLETION",0,battle.CurrentTick,cell));
         }
         private DamageResult? Deal(UnitCombatState source, UnitCombatState target, float amount, DamageOrigin origin = DamageOrigin.Synergy)
         {

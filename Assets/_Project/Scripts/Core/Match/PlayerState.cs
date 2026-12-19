@@ -26,6 +26,13 @@ namespace PokeChess.Core.Match
             ItemRevision = next;
         }
 
+        internal void ConsumeInventoryItem(string id)
+        {
+            long next = checked(ItemRevision + 1);
+            if (!inventoryItems.Remove(id)) throw new InvalidOperationException("Missing inventory item.");
+            ItemRevision = next;
+        }
+
         internal void EquipInventoryItem(UnitInstance unit,string id)
         {
             long next=checked(ItemRevision+1);
@@ -105,6 +112,12 @@ namespace PokeChess.Core.Match
             return evolving;
         }
         public MatchRules Rules { get; }
+        internal void AddBonusEP(int amount)
+        {
+            EvolutionPoints += amount;
+            EvolutionRevision++;
+        }
+        public int MaxHP => Rules.StartingHP + (Perks.Has(TacticalPerks.Giant) ? 20 : 0);
         public int HP { get; private set; }
         public bool IsEliminated { get; private set; }
         public PlayerElimination Elimination { get; private set; }
@@ -119,6 +132,7 @@ namespace PokeChess.Core.Match
         public int Level { get; private set; }
         public int WinStreak { get; private set; }
         public int LoseStreak { get; private set; }
+        internal int VictoryPaidRound { get; set; }
         public int LastEconomyRound { get; private set; }
         public int LastAutomaticXPRound { get; private set; }
         public int LastDamageRound { get; private set; }
@@ -132,6 +146,7 @@ namespace PokeChess.Core.Match
                 return;
             }
             if(!SharedDraftRules.IsNextBattleRound(LastDamageRound,plan.Round) || HP!=plan.HPBefore)throw new InvalidOperationException("Stale damage plan.");
+            if (plan.RawHPAfter <= 0 && plan.HPAfter == 1) Perks.Survived = true;
             SetHP(plan.HPAfter);LastDamage=plan;LastDamageRound=plan.Round;
         }
         public long PlacementRevision { get; private set; }
@@ -194,7 +209,12 @@ namespace PokeChess.Core.Match
         internal void ApplyRankUp(RankUpPlan plan,long revision)
         {
             foreach (var node in plan.Final)
+            {
                 if (node.Originals.Any(u => Perks.Evolved.Contains(u.InstanceId))) Perks.Evolved.Add(node.Unit.InstanceId);
+                if (node.Originals.Any(u => Perks.StartedBasic.Contains(u.InstanceId))) Perks.StartedBasic.Add(node.Unit.InstanceId);
+                int growth = node.Originals.Select(u => Perks.Growth.TryGetValue(u.InstanceId, out int n) ? n : 0).DefaultIfEmpty().Max();
+                if (growth > 0) Perks.Growth[node.Unit.InstanceId] = growth;
+            }
             var survivors=new HashSet<UnitInstance>(plan.Final.Select(n=>n.Unit));
             var progress=plan.Final.Select(n=>new {n.Unit,Stacks=n.Originals.Sum(u=>u.BountyStacks)}).ToArray();
             int bountyGold=progress.Sum(p=>p.Stacks/5);int nextGold=checked(Gold+bountyGold);
@@ -202,6 +222,9 @@ namespace PokeChess.Core.Match
             foreach(var unit in plan.Events.SelectMany(e=>e.ConsumedUnitIds)
                 .Select(id=>plan.Before.FirstOrDefault(u=>u.InstanceId==id)).Where(u=>u!=null))
             {
+                Perks.Growth.Remove(unit.InstanceId);
+                Perks.Evolved.Remove(unit.InstanceId);
+                Perks.StartedBasic.Remove(unit.InstanceId);
                 units.Remove(unit);unit.SetPlacementValidation(null);unit.ApplyPlacementUnchecked(UnitPlacement.Unplaced);ReturnSoldItems(unit);
             }
             foreach (var owned in plan.Added.Where(survivors.Contains))
@@ -212,7 +235,7 @@ namespace PokeChess.Core.Match
             foreach(var node in plan.Final) { node.Unit.ApplyRankUnchecked(node.Rank);node.Unit.ApplyPlacementUnchecked(node.Placement); }
             PlacementRevision=revision;
         }
-        private int ItemDeploymentBonus => ItemCatalog.DeploymentBonus(
+        private int ItemDeploymentBonus => TacticalPerks.CapacityBonus(Perks.Selected) + ItemCatalog.DeploymentBonus(
             inventoryItems.Concat(units.SelectMany(unit => unit.ItemInstanceIds)));
         public int BoardCapacity => Level + ItemDeploymentBonus;
         public int DeployedUnitCount => units.Count(u => u.Placement.Kind == PlacementKind.Board);
@@ -287,7 +310,7 @@ namespace PokeChess.Core.Match
         // Storage only: purchase, elimination and command phase checks belong to their services.
         public void SetHP(int hp)
         {
-            if (hp < 0 || hp > Rules.StartingHP) throw new ArgumentOutOfRangeException(nameof(hp));
+            if (hp < 0 || hp > MaxHP) throw new ArgumentOutOfRangeException(nameof(hp));
             if (IsEliminated && hp != 0) throw new InvalidOperationException("Elimination is terminal.");
             HP = hp;
         }
@@ -355,6 +378,9 @@ namespace PokeChess.Core.Match
         {
             var unit = GetUnit(instanceId);
             long revision = checked(PlacementRevision + 1);
+            Perks.Growth.Remove(unit.InstanceId);
+            Perks.Evolved.Remove(unit.InstanceId);
+            Perks.StartedBasic.Remove(unit.InstanceId);
             units.Remove(unit);unit.SetBountyStacks(0);
             unit.SetPlacementValidation(null);
             unit.SetPlacement(UnitPlacement.Unplaced);

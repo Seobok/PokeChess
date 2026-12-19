@@ -242,7 +242,7 @@ namespace PokeChess.Client.UI
         private readonly List<Pickup> pickups = new();
         private readonly HashSet<(object Battle, string Target)> seen = new();
         private RectTransform canvas;
-        private Image vial, badge, flash;
+        private Image flash;
         private Text gain;
         private VenomVisuals art;
         private (object Match, string Player, int Round) scope;
@@ -252,12 +252,8 @@ namespace PokeChess.Client.UI
         public VenomHud(RectTransform canvasRect, RectTransform parent, Font font)
         {
             canvas = canvasRect;
-            vial = VenomVisuals.Image(parent, "SampleIcon");
-            badge = VenomVisuals.Image(parent, "ResearchBadge");
             flash = VenomVisuals.Image(parent, "SampleCollect");
-            VenomVisuals.Place(vial, new Vector2(-52, -9), 18);
-            VenomVisuals.Place(badge, new Vector2(52, -9), 16);
-            VenomVisuals.Place(flash, vial.rectTransform.anchoredPosition, 32);
+            VenomVisuals.Place(flash, new Vector2(0, 9), 32);
             var text = new GameObject("Venom_SampleGain", typeof(RectTransform), typeof(Text));
             text.transform.SetParent(parent, false);
             gain = text.GetComponent<Text>();
@@ -266,12 +262,12 @@ namespace PokeChess.Client.UI
             gain.alignment = TextAnchor.MiddleCenter;
             gain.color = new Color(1, .66f, .95f);
             gain.raycastTarget = false;
-            gain.rectTransform.anchoredPosition = new Vector2(-33, -14);
+            gain.rectTransform.anchoredPosition = new Vector2(0, 40);
             gain.rectTransform.sizeDelta = new Vector2(44, 18);
             gain.enabled = false;
         }
 
-        public void Show(object match, string player, int round, int research, bool minimum)
+        public void Show(object match, string player, int round, bool minimum)
         {
             art ??= Resources.Load<VenomVisuals>("VenomVisuals");
             if (art == null) return;
@@ -286,9 +282,6 @@ namespace PokeChess.Client.UI
                 minimumPlayed = false;
                 scope = next;
             }
-            VenomVisuals.Draw(vial, art.vial, 0);
-            var sprite = research switch { 10 => art.research10, 40 => art.research40, 120 => art.research120, _ => null };
-            VenomVisuals.Draw(badge, sprite, 0);
             if (minimum && !minimumPlayed)
             {
                 minimumPlayed = true;
@@ -319,7 +312,7 @@ namespace PokeChess.Client.UI
         public void Tick(double now)
         {
             if (art == null || canvas == null) return;
-            var target = (Vector2)canvas.InverseTransformPoint(vial.transform.position);
+            var target = (Vector2)canvas.InverseTransformPoint(flash.transform.position);
             int arriving = 0;
             for (int i = pickups.Count - 1; i >= 0; i--)
             {

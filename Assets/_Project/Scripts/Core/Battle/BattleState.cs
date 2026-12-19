@@ -71,6 +71,7 @@ namespace PokeChess.Core.Battle
                 stats.MaxEnergy, stats.StartingEnergy, stats.AttackHitTime, stats.AttackDelivery,
                 stats.ProjectileSpeed, stats.CritChance, stats.CritMultiplier, stats.EnergyLockSeconds);
             ItemInstanceIds = Array.AsReadOnly(PersistentUnit.ItemInstanceIds.ToArray());
+            WiseGlassesCount = ItemCombatSystem.Count(this, "crafted-wise-glasses");
         }
 
         internal void ApplyEvolution(PokemonDefinition definition)
@@ -109,6 +110,8 @@ namespace PokeChess.Core.Battle
         internal DeathReason DeathCause { get; set; } = DeathReason.StateChange;
         private bool resolvingSimultaneousAttacks;
         public bool IsAlive => CurrentHP > 0 || resolvingSimultaneousAttacks;
+        // A queued simultaneous attack may still resolve at zero HP. New effects require a living unit.
+        internal bool IsActiveOnBoard => CurrentHP > 0 && IsOnBoard;
         internal void BeginSimultaneousAttacks() => resolvingSimultaneousAttacks=CurrentHP>0 && IsOnBoard;
         internal void EndSimultaneousAttacks()
         {
@@ -133,6 +136,7 @@ namespace PokeChess.Core.Battle
         public string CurrentTargetId { get; internal set; }
         public CombatActionState ActionState { get; internal set; }
         public IReadOnlyList<string> ItemInstanceIds { get; private set; }
+        internal int WiseGlassesCount { get; private set; }
 
         internal UnitCombatState(UnitInstance source, PokemonStats stats, int teamId, BoardPosition position, string skillId, IReadOnlyList<string> traits, bool canEvolve = false)
         {
@@ -151,6 +155,7 @@ namespace PokeChess.Core.Battle
             CurrentHP = Stats.MaxHP;
             CurrentEnergy = Stats.StartingEnergy;
             ItemInstanceIds = Array.AsReadOnly(source.ItemInstanceIds.ToArray());
+            WiseGlassesCount = ItemCombatSystem.Count(this, "crafted-wise-glasses");
         }
         // No damage formula or command validation here; this only stores validated state.
         public void SetVitals(float hp, float energy)
@@ -271,6 +276,7 @@ namespace PokeChess.Core.Battle
             if (value <= 0 || result.Missed || result.Request.SourceId == null || result.Request.TargetId == null) return;
             if (!unitsById.TryGetValue(result.Request.SourceId, out var source) ||
                 !unitsById.TryGetValue(result.Request.TargetId, out var target) || source.TeamId == target.TeamId) return;
+            Items.TrackMoonstone(source, target, result.Killed);
             var dealt = DamageDealtTypes(source.UnitInstanceId);
             var taken = DamageTakenTypes(target.UnitInstanceId);
             dealt.Add(result.Request.Type, value);

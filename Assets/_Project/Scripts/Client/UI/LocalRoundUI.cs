@@ -25,6 +25,16 @@ namespace PokeChess.Client.UI
         private int displayedRound;
         private MatchPhase displayedPhase;
         [SerializeField] private bool randomizedPlaytest;
+        private bool soloMatch;
+        private bool UsesLocalBots => soloMatch || randomizedPlaytest;
+
+        internal void ConfigureSoloMatch()
+        {
+            if (soloMatch || IsOnlineMatch) return;
+            soloMatch = true;
+            // A view reused after an online match already ran Awake.
+            if (Match != null) ResetMatchUI();
+        }
         private ulong playtestSeed;
         private LocalSimulationBot playtestBot;
         private int playtestBotRound;
@@ -87,12 +97,14 @@ namespace PokeChess.Client.UI
             lastVisualBattle=null;
             foreach(var shot in combatShots.Values)Destroy(shot.gameObject);combatShots.Clear();
         }
-        private void PreparePlaytestOpponent()
+        private void PrepareLocalOpponents()
         {
             if (playtestBot == null || !RoundLoop.PreparationReady || playtestBotRound == Match.RoundNumber)
                 return;
 
-            playtestBot.Prepare(Match, "p2");
+            foreach (var opponent in Match.Players)
+                if (opponent.PlayerId != Player.PlayerId && !opponent.IsEliminated)
+                    playtestBot.Prepare(Match, opponent.PlayerId);
             playtestBotRound = Match.RoundNumber;
         }
 
@@ -164,11 +176,17 @@ namespace PokeChess.Client.UI
                 || pending != RoundLoop.NextPreparationPending || fault != RoundFlow.Fault;
             if (!changed) return;
             if (IsDragging) CancelDrag("Round advanced; drag cancelled.");
-            if (RoundFlow.Fault != null) Feedback("Round error: " + roundFault);
+            if (RoundFlow.Fault != null)
+            {
+                var error = RoundFlow.Fault;
+                if (fault != error)
+                    Debug.LogError($"Round failure: round={Match.RoundNumber} phase={Match.Phase} seed={Match.MatchSeed} {error.Data["BattleContext"]}\n{error}", this);
+                Feedback("Round error: " + roundFault);
+            }
             else if(Match.Phase==MatchPhase.Finished)Feedback("Match complete. Winner: "+Match.FinalResult.WinnerPlayerId);
             else if (Match.Phase == MatchPhase.Preparation && RoundLoop.PreparationReady)
             {
-                PreparePlaytestOpponent();
+                PrepareLocalOpponents();
                 RecordContextRankUps(RoundLoop.PreparationRankUps);
                 foreach (var merge in RoundLoop.PreparationRankUps)
                     if (Player.Units.Any(u => u.InstanceId == merge.ResultUnitId))
@@ -220,8 +238,7 @@ namespace PokeChess.Client.UI
                 foreach(var token in combatTokens.Values)token.transform.parent.gameObject.SetActive(false);
                 var battle=ownPair.Battle;combatInfo.text=string.Empty;
                 var visuals=SkillVisualBattleView.Get(combatRoot,SkillVisuals);
-                visuals.SetVenomHud(venomHud, ownPair.Pairing.PlayerOneId == localViewedPlayerId ? 1 : 2);
-                visuals.SetStormHud(stormBattleHud, ownPair.Pairing.PlayerOneId == localViewedPlayerId ? 1 : 2);
+                visuals.SetVenomHud(localViewedPlayerId == Player.PlayerId ? venomHud : null, ownPair.Pairing.PlayerOneId == localViewedPlayerId ? 1 : 2);
                 double animationTick = LocalAnimationTick(ownPair);
                 visuals.RenderLocal(ownPair,animationTick,(column,row)=>CombatPoint(new BoardPosition(column,row)));
                 if(lastVisualBattle!=battle)
@@ -233,11 +250,12 @@ namespace PokeChess.Client.UI
                 foreach(var shot in combatShots.Values)shot.gameObject.SetActive(false);
                 foreach(var projectile in battle.Projectiles.Active)
                 {
+                    if(!projectile.SkillDamage.HasValue)continue;
                     if(!combatShots.TryGetValue(projectile.Id,out var shot))
                     {
                         shot=Rect("Projectile_"+projectile.Id,combatRoot,new Vector2(7,7),Vector2.zero);
                         var shotImage=shot.gameObject.AddComponent<UnityEngine.UI.Image>();shotImage.raycastTarget=false;
-                        shotImage.color=projectile.SkillDamage.HasValue?new Color(1,.8f,.15f):Color.white;combatShots[projectile.Id]=shot;
+                        shotImage.color=new Color(1,.8f,.15f);combatShots[projectile.Id]=shot;
                     }
                     shot.gameObject.SetActive(animationTick < projectile.ArrivalTick && !SkillVisualBattleView.UsesProjectileVisual(SkillVisuals,projectile.SkillId,projectile.StepIndex,projectile.Iteration));
                     float progress=(float)(animationTick-projectile.SpawnTick)/Math.Max(1,projectile.ArrivalTick-projectile.SpawnTick);

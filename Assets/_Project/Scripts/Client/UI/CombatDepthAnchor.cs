@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PokeChess.Client.UI
 {
-    internal enum CombatDepthLayer { Tile, Ground, World, Hud, Overlay }
+    internal enum CombatDepthLayer { Tile, Ground, World, Wave, Hud, Overlay }
 
     internal sealed class CombatDepthAnchor : MonoBehaviour
     {

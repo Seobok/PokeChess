@@ -71,18 +71,19 @@ namespace PokeChess.Core.Match
         }
     }
 
-    // Small legal-command bot. Its random stream never touches pairing, shops or battles.
-    public sealed class LocalSimulationBot
+    // Rule-based preparation bot. Its random stream never touches pairing, shops or battles.
+    public sealed partial class LocalSimulationBot
     {
-        private readonly DeterministicRandom random;
+        private readonly PokemonCatalog catalog;
+        private readonly ulong seed;
         private readonly ShopTransactionSystem trades;
         private readonly ShopSystem shops=new ShopSystem();
         private readonly LevelSystem levels=new LevelSystem();
-        private readonly PlayerPlacementSystem placements=new PlayerPlacementSystem();
+        private readonly PlayerPlacementSystem placements;
         private readonly Dictionary<string,int> purchaseCounts=new Dictionary<string,int>(StringComparer.Ordinal);
         public IReadOnlyDictionary<string,int> PurchaseCounts => new System.Collections.ObjectModel.ReadOnlyDictionary<string,int>(purchaseCounts);
         public LocalSimulationBot(PokemonCatalog catalog,ulong seed)
-        { trades=new ShopTransactionSystem(catalog);random=new DeterministicRandom(seed ^ 0x424F54504F4C4943UL); }
+        { trades=new ShopTransactionSystem(catalog);this.catalog=catalog;this.seed=seed;placements=new PlayerPlacementSystem(catalog); }
         public void Prepare(MatchState match) => Prepare(match, null);
 
         public void Prepare(MatchState match, string playerId)
@@ -90,49 +91,47 @@ namespace PokeChess.Core.Match
             if(match.Phase!=MatchPhase.Preparation)throw new InvalidOperationException("Bot requires preparation.");
             foreach(var p in match.Players.Where(p=>p.HP>0 && !p.IsEliminated && (playerId==null || p.PlayerId==playerId)).OrderBy(p=>p.PlayerId,StringComparer.Ordinal))
             {
-                int reserve=random.NextInt(3);
-                BuyOffers(match,p,reserve);
-                if(p.Level<p.Rules.MaxLevel && p.Gold>=levels.Rules.PurchaseGoldCost+reserve && p.Units.Count>=p.BoardCapacity)
-                    levels.BuyXP(match,p.PlayerId);
-                if(p.Gold>=shops.Rules.RerollGoldCost+reserve+1 && p.FindFirstEmptyBenchSlot()!=null)
-                { shops.Reroll(match,p.PlayerId);BuyOffers(match,p,reserve); }
-                // Strongest owned units occupy a stable front-to-back formation; moves may swap.
-                var best=p.Units.OrderByDescending(u=>(int)u.Rank).ThenBy(u=>u.InstanceId,StringComparer.Ordinal).Take(p.BoardCapacity).ToArray();
-                var cells=p.BoardCells.OrderBy(c=>Math.Abs(c.Position.Column-3)).ThenBy(c=>c.Position.Row).ThenBy(c=>c.Position.Column).ToArray();
-                for(int i=0;i<best.Length;i++)
+                var profile = ProfileFor(p.PlayerId);
+                ManageShop(match,p,profile);
+                if (match.Pool != null && p.FindFirstEmptyBenchSlot() != null)
                 {
-                    var move=placements.Move(match,p.PlayerId,best[i].InstanceId,UnitPlacement.OnBoard(cells[i].Position),p.PlacementRevision);
+                    var copy = p.ItemInventory.FirstOrDefault(id => ItemCatalog.DefinitionId(id) == ItemCatalog.Duplicator);
+                    if (copy != null)
+                    {
+                        var target = p.Units.Where(u => u.Placement.Kind != PlacementKind.Unplaced && u.PoolOriginDefinitionId != null &&
+                            match.Pool.GetStock(u.PoolOriginDefinitionId).Available > 0 &&
+                            match.Pool.Definition(u.DefinitionId).Cost <= 3 && u.Rank != UnitRank.Three)
+                            .OrderByDescending(u => p.Units.Count(other => other.DefinitionId == u.DefinitionId && other.Rank == UnitRank.One))
+                            .ThenByDescending(u => match.Pool.Definition(u.DefinitionId).Cost).FirstOrDefault();
+                        if (target != null) new ItemSystem().Equip(match, p.PlayerId, target.InstanceId, copy, p.ItemRevision);
+                    }
+                }
+                var best = SelectTeam(p,profile);
+                bool hasLongRange = best.Any(u => Definition(u).BaseStats.AttackRange >= 5);
+                var rows = best.Select(u => PreferredRow(p, u, hasLongRange)).ToArray();
+                var taken = new HashSet<BoardPosition>();
+                foreach (int i in Enumerable.Range(0, best.Length).OrderByDescending(i => Definition(best[i]).BaseStats.AttackRange >= 5))
+                {
+                    var cell = Destination(p,rows[i],rows.Count(row => row == rows[i]),taken);
+                    taken.Add(cell.Position);
+                    if (best[i].Placement.Kind == PlacementKind.Bench && p.RemainingDeploymentCapacity == 0 &&
+                        cell.IsEmpty)
+                    {
+                        var outgoing = p.Units.First(u => u.Placement.Kind == PlacementKind.Board && !best.Contains(u));
+                        var swap = placements.Move(match, p.PlayerId, best[i].InstanceId, outgoing.Placement, p.PlacementRevision);
+                        if (!swap.Accepted) throw new InvalidOperationException("Bot swap rejected: " + swap.Reason);
+                    }
+                    var move=placements.Move(match,p.PlayerId,best[i].InstanceId,UnitPlacement.OnBoard(cell.Position),p.PlacementRevision);
                     if(!move.Accepted)throw new InvalidOperationException("Bot deployment rejected: "+move.Reason);
                 }
-                foreach(var unit in best.Where(u=>u.ItemInstanceIds.Count==0)){
-                    string item=p.ItemInventory.FirstOrDefault(id=>ItemCatalog.DefinitionId(id)!=null);
-                    if(item==null)break;
-                    new ItemSystem().Equip(match,p.PlayerId,unit.InstanceId,item,p.ItemRevision);
-                }
-            }
-        }
-        private void BuyOffers(MatchState match,PlayerState p,int reserve)
-        {
-            int offset=random.NextInt(ShopRules.SlotCount);
-            var slots=Enumerable.Range(0,ShopRules.SlotCount).OrderByDescending(i=>!p.Shop.Slots[i].IsEmpty && p.Units.Any(u=>u.DefinitionId==p.Shop.Slots[i].DefinitionId))
-                .ThenBy(i=>(i+offset)%ShopRules.SlotCount).ToArray();
-            foreach(int i in slots)
-            {
-                var slot=p.Shop.Slots[i];if(slot.IsEmpty || p.Gold-slot.Cost<reserve)continue;
-                // Capacity and depleted shared stock are expected purchase rejections.
-                PurchasePreview preview;
-                try { preview = trades.PreviewBuy(match,p.PlayerId,i,p.Shop.Revision); }
-                catch(InvalidOperationException) { continue; }
-                if (p.Gold - preview.Price < reserve) continue;
-                var purchase = trades.BuyWithRankUp(match,p.PlayerId,i,p.Shop.Revision);
-                purchaseCounts.TryGetValue(slot.DefinitionId,out int count);purchaseCounts[slot.DefinitionId]=count+purchase.PurchasedSlots.Count;
+                EquipTeam(match,p,best);
             }
         }
     }
 
     public sealed class LocalMatchSimulation
     {
-        public const string PolicyVersion="basic-v1";
+        public const string PolicyVersion="strategy-v2";
         public const string ContentVersion="simulation-fixture-v1";
         private readonly LocalSimulationBot bot;
         private readonly Stopwatch clock=Stopwatch.StartNew();

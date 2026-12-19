@@ -9,7 +9,7 @@ namespace PokeChess.Core.Match
         public int BaseDamage(int round)
         {
             if(round<1)throw new ArgumentOutOfRangeException(nameof(round));
-            return round<=4 ? 2 : round<=8 ? 4 : round<=12 ? 6 : round<=16 ? 8 : 10;
+            return round<=4 ? 1 : round<=8 ? 3 : round<=12 ? 6 : round<=16 ? 10 : 15;
         }
         public int Calculate(int round,RoundOutcome outcome,int opponentSurvivors)
         {
@@ -36,9 +36,17 @@ namespace PokeChess.Core.Match
         internal PlayerDamageResult(PlayerState player,int round,RoundOutcome outcome,int survivors,PlayerDamageRules rules)
         {
             PlayerId=player.PlayerId;Round=round;Outcome=outcome;OpponentSurvivors=survivors;
-            TotalDamage=rules.Calculate(round,outcome,survivors);
+            TotalDamage=AdjustedDamage(player,round,outcome,rules.Calculate(round,outcome,survivors));
             BaseDamage=outcome==RoundOutcome.Loss ? rules.BaseDamage(round) : 0;
-            SurvivorDamage=TotalDamage-BaseDamage;HPBefore=player.HP;RawHPAfter=HPBefore-TotalDamage;HPAfter=Math.Max(0,RawHPAfter);
+            SurvivorDamage=TotalDamage-BaseDamage;HPBefore=player.HP;RawHPAfter=HPBefore-TotalDamage;
+            HPAfter = RawHPAfter <= 0 && HPBefore > 0 && player.Perks.Has(TacticalPerks.Stand) &&
+                !player.Perks.Survived ? 1 : Math.Max(0, RawHPAfter);
+        }
+        internal static int AdjustedDamage(PlayerState player, int round, RoundOutcome outcome, int damage)
+        {
+            bool wild = player.Rules.EnableWildRounds && WildRoundSystem.IsWildRound(round);
+            return !wild && outcome == RoundOutcome.Loss && player.Perks.Has(TacticalPerks.Crown)
+                ? checked(damage + (damage + 1) / 2) : damage;
         }
     }
 
@@ -50,7 +58,7 @@ namespace PokeChess.Core.Match
         public PlayerDamageResult Preview(PlayerState player,int round,RoundOutcome outcome,int opponentSurvivors)
         {
             if(player==null)throw new ArgumentNullException(nameof(player));
-            int total=Rules.Calculate(round,outcome,opponentSurvivors);
+            int total=PlayerDamageResult.AdjustedDamage(player,round,outcome,Rules.Calculate(round,outcome,opponentSurvivors));
             if(player.LastDamageRound==round)
             {
                 var prior=player.LastDamage;

@@ -22,8 +22,8 @@ public static class VerifyResultUI {
         double remaining=v.RoundFlow.RemainingSeconds;v.ResultDetailsButton.onClick.Invoke();v.ResultDetailsButton.onClick.Invoke();
         Check(v.RoundFlow.RemainingSeconds==remaining,"Details changed timer");
         v.AdvanceRoundTime(3.1);Check(!v.RoundResultVisible&&v.Match.Phase==MatchPhase.Preparation,"Result closes next preparation");
-        v.SurrenderLocalPlayer();Check(v.EliminationVisible&&!v.RoundResultVisible&&!v.FinalResultVisible&&v.EliminationText.Contains("PLACEMENT #8"),"Own elimination priority");
-        v.ContinueWatchingButton.onClick.Invoke();v.RefreshFromState();Check(!v.EliminationVisible&&v.HudProfileText("p1").Contains("SURRENDER"),"Dismiss once / persistent HUD");
+        v.SurrenderLocalPlayer();Check(v.EliminationVisible&&!v.RoundResultVisible&&!v.FinalResultVisible&&v.EliminationText=="8위","Own elimination priority");
+        v.ContinueWatchingButton.onClick.Invoke();v.RefreshFromState();Check(!v.EliminationVisible&&v.ViewedPlayerId!="p1"&&v.Player.IsEliminated,"Continue watching a survivor");
         foreach(var p in v.Match.Players.Where(p=>p.PlayerId!="p2"&&!p.IsEliminated).ToArray())v.RoundLoop.Surrender(p.PlayerId,v.Match.RoundNumber,v.Match.Phase);
         v.RefreshFromState();Check(v.FinalResultVisible&&!v.EliminationVisible&&!v.RoundResultVisible&&v.FinalResultText.Contains("최종 8위"),"Final priority");
         Check(v.Match.FinalResult.Standings.Count==8,"Eight standings");
@@ -38,7 +38,8 @@ public static class VerifyResultUI {
         v.ResetPairingDemo(4);v.Player.SetHP(1);v.RoundLoop.StartCombat(v.Match.RoundNumber);v.RoundFlow.RefreshState();
         own=v.RoundLoop.GetBattleFor("p1");ownTeam=own.Pairing.PlayerOneId=="p1"?1:2;
         foreach(var u in own.Battle.Units.Where(u=>u.TeamId==ownTeam))u.SetVitals(0,0);Tick(v,2);EndPairs(v);
-        Check(v.EliminationVisible&&v.EliminationText.Contains("HP depleted"),"Damage elimination");
+        Check(v.EliminationVisible&&v.Player.HP==0&&v.ContinueWatchingButton.isActiveAndEnabled,"Damage elimination");
+        Check(v.ContinueWatchingButton.transform.parent.Find("나가기").gameObject.activeInHierarchy,"Immediate exit available");
         Check(!v.ShopExpanded&&!v.SellButton.interactable&&!v.RerollButton.interactable,"Eliminated inputs / shop");
         v.ResetRosterDemo();foreach(var p in v.Match.Players)p.SetHP(1);v.RoundLoop.StartCombat(v.Match.RoundNumber);v.RoundFlow.RefreshState();
         foreach(var u in v.RoundLoop.Battle.Units)u.SetShield(1000000);Tick(v,1352);
@@ -48,7 +49,7 @@ public static class VerifyResultUI {
             v.ResetPairingDemo(4);v.RoundLoop.StartCombat(v.Match.RoundNumber);v.RoundFlow.RefreshState();
             if(phase==MatchPhase.Result)EndPairs(v);
             v.RefreshFromState();v.SurrenderLocalPlayer();
-            Check(v.EliminationVisible&&!v.RoundResultVisible&&v.EliminationText.Contains("Surrender"),"Surrender UI in "+phase);
+            Check(v.EliminationVisible&&!v.RoundResultVisible&&v.Player.Elimination.Reason==EliminationReason.Surrender,"Surrender UI in "+phase);
         }
         v.ResetPairingDemo(8);foreach(var p in v.Match.Players.Where(p=>p.PlayerId!="p1").ToArray())v.RoundLoop.Surrender(p.PlayerId,v.Match.RoundNumber,v.Match.Phase);
         v.RefreshFromState();Check(v.FinalResultVisible&&v.FinalResultText.Contains("최종 1위"),"Own victory");

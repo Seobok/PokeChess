@@ -4,6 +4,7 @@ using System.Reflection;
 using NUnit.Framework;
 using PokeChess.Client.UI;
 using PokeChess.Core.Match;
+using PokeChess.Core.Pokemon;
 using UnityEngine;
 
 namespace PokeChess.Core.Tests
@@ -80,6 +81,151 @@ namespace PokeChess.Core.Tests
             finally { Object.DestroyImmediate(root); }
         }
 
+        [Test] public void SynergyObjectsFollowOwnerAndFreeRerollsRestoreNormalCost()
+        {
+            var root=new GameObject("SynergyObjectTest");
+            try
+            {
+                var view=root.AddComponent<PlacementSandboxView>();
+                if(view.Match==null) Invoke(view,"Awake");
+                const BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic;
+                var render=typeof(PlacementSandboxView).GetMethod("RenderSynergyObjects",flags);
+                var reroll=typeof(PlacementSandboxView).GetMethod("RenderFreeReroll",flags);
+                void Show(bool own,int tier,int points) => render.Invoke(view,new object[]{
+                    view.Match,view.Match.RoundNumber,own,tier,points,3,0,default(AdversitySettlement),tier,32,10});
+                var nodes=root.GetComponentsInChildren<RectTransform>(true);
+                var chest=nodes.Single(r=>r.name=="AdversityChest");
+                var flask=nodes.Single(r=>r.name=="VenomFlask");
+                var hint=nodes.Single(r=>r.name=="SynergyObjectHint");
+                var cost=nodes.Single(r=>r.name=="Reroll").GetComponentInChildren<UnityEngine.UI.Text>(true);
+                Show(true,4,18);
+                Assert.That(chest.anchoredPosition.y,Is.LessThan(flask.anchoredPosition.y));
+                reroll.Invoke(view,new object[]{2,2});
+                Assert.That(cost.text,Is.EqualTo("무료 ×2"));
+                var events=chest.GetComponent<UnityEngine.EventSystems.EventTrigger>();
+                events.OnPointerEnter(new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current));
+                Invoke(view,"TickSynergyObjects");
+                Assert.That(hint.gameObject.activeSelf,Is.True);
+                if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null) Capture(root,"synergy-chest");
+                var flaskEvents=flask.GetComponent<UnityEngine.EventSystems.EventTrigger>();
+                flaskEvents.OnPointerEnter(new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current));
+                Invoke(view,"TickSynergyObjects");
+                Assert.That(hint.Find("Heading").GetComponent<UnityEngine.UI.Text>().text,Does.Contain("맹독"));
+                if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null) Capture(root,"synergy-flask");
+                Show(false,4,18);
+                Assert.That(hint.gameObject.activeSelf||chest.gameObject.activeSelf||flask.gameObject.activeSelf,Is.False);
+                Show(true,0,18);
+                Assert.That(chest.gameObject.activeSelf && !flask.gameObject.activeSelf,Is.True);
+                Show(true,0,0);
+                Assert.That(chest.gameObject.activeSelf,Is.False);
+                reroll.Invoke(view,new object[]{1,2});
+                Assert.That(cost.text,Is.EqualTo("무료"));
+                reroll.Invoke(view,new object[]{0,2});
+                Assert.That(cost.text,Is.EqualTo("2G"));
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test] public void TraitPortraitsExcludeBenchWhileHoverIncludesItAndInactiveUniqueSortsLast()
+        {
+            var root=new GameObject("TraitHoverTest");
+            try
+            {
+                var view=root.AddComponent<PlacementSandboxView>();
+                if(view.Match==null) Invoke(view,"Awake");
+                var catalog=PokeChess.Content.GameContent.CreateCatalog();
+                view.Player.SetProgress(5,0,5);
+                void Add(string id,UnitPlacement placement) => SharedPoolSystem.RegisterUnit(view.Match,
+                    catalog.CreateUnit(id,id,"p1",UnitRank.One,0,placement),id);
+                Add("bulbasaur",UnitPlacement.OnBoard(new BoardPosition(1,1)));
+                Add("caterpie",UnitPlacement.OnBoard(new BoardPosition(3,1)));
+                Add("ekans",UnitPlacement.OnBoard(new BoardPosition(5,1)));
+                Add("paras",UnitPlacement.OnBench(0));
+                Invoke(view,"Render");
+                Assert.That(view.SynergyDisplay.IndexOf("교란자"),Is.LessThan(view.SynergyDisplay.IndexOf("스타팅")));
+                var row=root.GetComponentsInChildren<RectTransform>().Single(r=>r.name=="SynergyRow_0");
+                Assert.That(row.Find("Name").GetComponent<UnityEngine.UI.Text>().text,Is.EqualTo("교란자"));
+                row.GetComponent<UnityEngine.EventSystems.EventTrigger>().OnPointerEnter(
+                    new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current));
+                var nodes=root.GetComponentsInChildren<RectTransform>();
+                Assert.That(nodes.Count(r=>r.name=="OwnedBackground"),Is.EqualTo(2));
+                Assert.That(nodes.Where(r=>r.name=="TraitHighlight").Select(r=>r.parent.name),
+                    Is.EquivalentTo(new[]{"Unit_caterpie","Unit_ekans","Unit_paras"}));
+                if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null) Capture(root,"trait-hover");
+                view.BoardObjectButton(BoardObjectWindow.Synergies).onClick.Invoke();
+                Assert.That(root.GetComponentsInChildren<RectTransform>().Any(r=>r.name=="TraitHighlight"),Is.False);
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test] public void OverlappingBoardingAndMountainTilesKeepBothSymbolsVisible()
+        {
+            var root=new GameObject("SharedTileTest");
+            try
+            {
+                var view=root.AddComponent<PlacementSandboxView>();
+                if(view.Match==null) Invoke(view,"Awake");
+                var catalog=PokeChess.Content.GameContent.CreateCatalog();
+                view.Player.SetProgress(5,0,3);
+                var center=new BoardPosition(4,2);
+                var rear=PokeChess.Core.Battle.SynergySystem.MountainProtectionTiles(center,1).First();
+                void Add(string id,BoardPosition cell)=>SharedPoolSystem.RegisterUnit(view.Match,
+                    catalog.CreateUnit(id,id,"p1",UnitRank.One,0,UnitPlacement.OnBoard(cell)),id);
+                Add("snorlax",center);
+                Add("lapras",new BoardPosition(rear.Column-1,rear.Row));
+                Invoke(view,"Render");
+                var boarding=root.GetComponentsInChildren<RectTransform>().Single(t=>t.name=="BoardingTargetTile");
+                var mountain=boarding.parent.Find("MountainProtectionTile");
+                Assert.That(mountain.Find("TileSymbol").gameObject.activeInHierarchy,Is.True);
+                Assert.That(boarding.Find("TileSymbol").gameObject.activeInHierarchy,Is.True);
+                if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null) Capture(root,"unique-shared");
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test] public void PreparationBadgesIdentifyBothProtectedAlliesAndPassenger()
+        {
+            var root=new GameObject("TraitBadgeTest");
+            try
+            {
+                var view=root.AddComponent<PlacementSandboxView>();
+                if(view.Match==null) Invoke(view,"Awake");
+                var catalog=PokeChess.Content.GameContent.CreateCatalog();
+                view.Player.SetProgress(5,0,7);
+                void Add(string id,BoardPosition cell)=>SharedPoolSystem.RegisterUnit(view.Match,
+                    catalog.CreateUnit(id,id,"p1",UnitRank.One,0,UnitPlacement.OnBoard(cell)),id);
+                var center=new BoardPosition(4,2);
+                var rear=PokeChess.Core.Battle.SynergySystem.MountainProtectionTiles(center,1).ToArray();
+                Add("snorlax",center);
+                Add("lapras",new BoardPosition(0,2));
+                view.BoardObjectButton(BoardObjectWindow.Inventory).onClick.Invoke();
+                Invoke(view,"Render");
+                var tiles=root.GetComponentsInChildren<RectTransform>()
+                    .Where(r=>r.name=="MountainProtectionTile" || r.name=="BoardingTargetTile").ToArray();
+                Assert.That(tiles.Length,Is.EqualTo(3));
+                Assert.That(tiles.All(t=>t.Find("TileSymbol").gameObject.activeInHierarchy),Is.True);
+                Assert.That(tiles.SelectMany(t=>t.GetComponentsInChildren<UnityEngine.UI.Graphic>()).Any(g=>g.raycastTarget),Is.False);
+                if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null) Capture(root,"unique-empty");
+                Add("caterpie",rear[0]);
+                Add("ekans",rear[1]);
+                Add("paras",new BoardPosition(1,2));
+                Add("nidoran-f",new BoardPosition(1,0));
+                Add("nidoran-m",new BoardPosition(3,0));
+                Invoke(view,"Render");
+                Assert.That(tiles.All(t=>t.Find("TileSymbol").gameObject.activeInHierarchy),Is.True);
+                Invoke(view,"TickTraitFeedback");
+                foreach(var pulse in root.GetComponentsInChildren<RectTransform>().Where(r=>r.name=="TierPulse"))
+                    pulse.gameObject.SetActive(false); // Capture the settled board in EditMode.
+                var marks=root.GetComponentsInChildren<RectTransform>().Where(r=>r.name=="Relation").ToArray();
+                Assert.That(marks.Select(r=>r.parent.name),Is.EquivalentTo(new[]{
+                    "Unit_nidoran-f","Unit_nidoran-m"}));
+                Assert.That(marks.All(r=>r.Find("Effect").GetComponent<UnityEngine.UI.Graphic>().isActiveAndEnabled),Is.True);
+                Assert.That(marks.Any(r=>r.GetComponent<UnityEngine.UI.Image>().enabled),Is.False);
+                if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null) Capture(root,"trait-badges");
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
         [Test] public void CaptureBoardObjectDockAndWindows()
         {
             if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)Assert.Ignore("Requires graphics device for UI capture.");
@@ -105,12 +251,12 @@ namespace PokeChess.Core.Tests
                 root.GetComponentsInChildren<RectTransform>(true).Single(r=>r.name=="TacticalPerks").Find("보드 보기").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
                 Invoke(view,"UpdateTacticalPerksUI");Invoke(view,"UpdateBoardObjectDock");Capture(root,"board-objects-perk-pending");
                 if(!view.SynergyWindowVisible)view.BoardObjectButton(BoardObjectWindow.Synergies).onClick.Invoke();
-                var stackRender=typeof(PlacementSandboxView).GetMethod("RenderSynergyStacks",BindingFlags.NonPublic|BindingFlags.Instance);
-                stackRender.Invoke(view,new object[]{true,4,1,true,2,1,0,1,1,false,true,false,1,0d,30});
-                var effects=root.GetComponentsInChildren<RectTransform>(true).Single(r=>r.name=="SynergyEffects");
-                var scroll=effects.GetComponent<UnityEngine.UI.ScrollRect>();
-                Assert.That(effects.parent.name,Is.EqualTo("Synergies"));
-                Assert.That(scroll.content.rect.height,Is.GreaterThan(scroll.viewport.rect.height));
+                var render=typeof(PlacementSandboxView).GetMethod("RenderSynergyObjects",BindingFlags.NonPublic|BindingFlags.Instance);
+                render.Invoke(view,new object[]{view.Match,view.Match.RoundNumber,true,4,18,6,0,default(AdversitySettlement),2,32,10});
+                var nodes=root.GetComponentsInChildren<RectTransform>(true);
+                Assert.That(nodes.Any(r=>r.name=="SynergyEffects"),Is.False);
+                Assert.That(nodes.Single(r=>r.name=="AdversityChest").gameObject.activeSelf,Is.True);
+                Assert.That(nodes.Single(r=>r.name=="VenomFlask").gameObject.activeSelf,Is.True);
                 Capture(root,"board-objects-synergy-effects");
             }
             finally { Object.DestroyImmediate(root); }
@@ -178,6 +324,38 @@ namespace PokeChess.Core.Tests
             finally { Object.DestroyImmediate(root); }
         }
 
+        [Test] public void RefitShowsThreeFixedOptionsAndConsumesOnlyConfirmedChoice()
+        {
+            var root=new GameObject("Refit-UI");
+            try
+            {
+                var view=root.AddComponent<PlacementSandboxView>();
+                if(view.Match==null) Invoke(view,"Awake");
+                var state=view.Player.Perks;
+                state.SetOffers(view.Match.RoundNumber,new[]{TacticalPerks.Refit});
+                TacticalPerks.Choose(view.Match,view.Player.PlayerId,TacticalPerks.Refit,state.Revision);
+                Invoke(view,"BeginInventoryRefit");
+                var slot=root.GetComponentsInChildren<UnityEngine.UI.Button>(true).Single(b=>b.name=="InventoryItem_1");
+                var buttons=(UnityEngine.UI.Button[])typeof(PlacementSandboxView)
+                    .GetField("refitOptions",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(view);
+                slot.onClick.Invoke();
+                Assert.That(buttons.Count(b=>b.gameObject.activeInHierarchy && b.interactable),Is.EqualTo(3));
+                string[] Labels()=>buttons.Select(b=>b.GetComponentInChildren<UnityEngine.UI.Text>().text).ToArray();
+                var initial=Labels();
+                Assert.That(initial.Distinct().Count(),Is.EqualTo(3));
+                if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null) Capture(root,"refit-options");
+                Invoke(view,"CancelInventoryRefit");
+                Assert.That(view.Player.Perks.RefitPreparations,Is.Zero);
+                Invoke(view,"BeginInventoryRefit");
+                slot.onClick.Invoke();
+                Assert.That(Labels(),Is.EqualTo(initial));
+                buttons[1].onClick.Invoke();
+                Assert.That(view.Player.Perks.RefitPreparations,Is.EqualTo(1));
+                Assert.That(initial[1],Does.Contain(ItemCatalog.DisplayName(view.Player.Perks.RefitToItem)));
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
         [Test] public void CaptureTacticalPerkSelectionAndOwnedPanel()
         {
             if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)Assert.Ignore("Requires graphics device for UI capture.");
@@ -211,6 +389,11 @@ namespace PokeChess.Core.Tests
                 Assert.That(claim.interactable, Is.True);
                 claim.onClick.Invoke();
                 Assert.That(view.Player.ItemInventory.Count,Is.EqualTo(1));
+                Assert.That(picker.gameObject.activeInHierarchy,Is.True);
+                Assert.That(claim.interactable,Is.False);
+                picker.GetChild(0).GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                claim.onClick.Invoke();
+                Assert.That(view.Player.ItemInventory.Distinct().Count(),Is.EqualTo(2));
                 Assert.That(picker.gameObject.activeInHierarchy,Is.False);
             }
             finally { Object.DestroyImmediate(root); }

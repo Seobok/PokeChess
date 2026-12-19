@@ -76,12 +76,43 @@ namespace PokeChess.Client.UI
         private void RefreshGuardianTiles(IEnumerable<UnitInstance> roster)
         {
             var board = roster.Where(u => u.Placement.Kind == PlacementKind.Board).ToArray();
-            RefreshSideTiles(guardianTiles, SynergySystem.PreviewGuardianTiles(board, catalog), "GuardianSideTile", new Color(1, .82f, .22f, .9f));
+            var guardPairs=SynergySystem.PreviewGuardianLinks(board,catalog).ToArray();
+            RefreshRelations(board,guardPairs);
+            var protectedTiles=board.Where(u=>guardPairs.Any(pair=>pair.target==u.InstanceId)).Select(u=>u.Placement.Position.Value);
+            RefreshSideTiles(guardianTiles, protectedTiles, "GuardianSideTile", new Color(1, .82f, .22f, .9f));
             var texture = board.Where(u => SynergyTraits.Family(u.DefinitionId) == SynergyTraits.Family("porygon"))
                 .SelectMany(u => SynergySystem.GuardianSideTiles(u.Placement.Position.Value)).Where(PokeChess.Core.Board.HexBoardBounds.Preparation.Contains);
             RefreshSideTiles(textureTiles, texture, "TextureSideTile", new Color(.72f, .52f, 1, .95f));
-            RefreshSideTiles(mountainTiles, SynergySystem.PreviewMountainTiles(board), "MountainProtectionTile", new Color(.36f, .9f, .72f, .95f));
-            RefreshSideTiles(boardingTiles, SynergySystem.PreviewBoardingTiles(board), "BoardingTargetTile", new Color(.3f, .8f, 1, .95f));
+            var mountain = SynergySystem.PreviewMountainTiles(board).ToArray();
+            var boarding = SynergySystem.PreviewBoardingTiles(board).ToArray();
+            RefreshSideTiles(mountainTiles, mountain, "MountainProtectionTile", new Color32(112,255,151,255));
+            RefreshSideTiles(boardingTiles, boarding, "BoardingTargetTile", new Color32(80,227,255,255));
+            foreach (var tile in mountain)
+                StyleUniqueTile(mountainTiles[tile], board, tile, "unique-2", boarding.Contains(tile));
+            foreach (var tile in boarding)
+                StyleUniqueTile(boardingTiles[tile], board, tile, "unique-1", mountain.Contains(tile));
+        }
+
+        private void StyleUniqueTile(PlacementHexGraphic fill, UnitInstance[] board, BoardPosition cell, string key, bool shared)
+        {
+            var root = fill.rectTransform;
+            var edge = (RectTransform)root.Find("Outline");
+            var symbol = root.Find("TileSymbol");
+            if (symbol == null)
+            {
+                edge.anchorMin = Vector2.zero;
+                edge.anchorMax = Vector2.one;
+                edge.sizeDelta = Vector2.zero;
+                edge.GetComponent<PlacementHexGraphic>().LineWidth = 2.5f;
+                symbol = Rect("TileSymbol",root,BoardCellSize,Vector2.zero);
+                symbol.gameObject.AddComponent<UniqueTraitGraphic>().raycastTarget=false;
+            }
+            // Keep both outlines readable when Lapras's passenger is also protected.
+            root.SetAsLastSibling();
+            bool inner = shared && key=="unique-1";
+            root.sizeDelta = inner ? BoardCellSize-new Vector2(10,10) : BoardCellSize;
+            symbol.GetComponent<UniqueTraitGraphic>().Configure(key,
+                board.Any(unit=>unit.Placement.Position.Value.Equals(cell)),shared);
         }
 
         private void RefreshSideTiles(Dictionary<BoardPosition, PlacementHexGraphic> markers, IEnumerable<BoardPosition> tiles, string name, Color color)
@@ -109,8 +140,9 @@ namespace PokeChess.Client.UI
             float alpha = .18f + .04f * Mathf.Sin(Time.unscaledTime * 3);
             foreach (var tile in guardianTiles.Values) tile.color = new Color(1, .76f, .18f, alpha);
             foreach (var tile in textureTiles.Values) tile.color = new Color(.64f, .38f, 1, alpha);
-            foreach (var tile in mountainTiles.Values) tile.color = new Color(.2f, .78f, .58f, alpha);
-            foreach (var tile in boardingTiles.Values) tile.color = new Color(.2f, .7f, 1, alpha);
+            float emphasis = .52f + .07f * Mathf.Sin(Time.unscaledTime * 3);
+            foreach (var tile in mountainTiles.Values) tile.color = new Color(.03f, .68f, .32f, emphasis);
+            foreach (var tile in boardingTiles.Values) tile.color = new Color(.02f, .48f, .95f, emphasis);
         }
 
         private void AnimateRosterSprites()

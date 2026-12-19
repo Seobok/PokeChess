@@ -5,6 +5,15 @@ namespace PokeChess.Client.UI
     public sealed class CombatSoundPlayer : MonoBehaviour
     {
         private readonly AudioSource[] voices=new AudioSource[3];
+        private readonly float[] levels = new float[3];
+        private float gain = 1;
+        private void Awake() => gain = GetComponent<PlacementSandboxView>()?.CombatVolume ?? 1f;
+        internal void ApplyVolume(float value)
+        {
+            gain = value;
+            for (int i = 0; i < voices.Length; i++)
+                if (voices[i] != null) voices[i].volume = levels[i] * gain;
+        }
         private readonly double[] endTimes=new double[3];
         private readonly double[] categoryTimes=new double[4];
         private double nextTime;
@@ -21,7 +30,8 @@ namespace PokeChess.Client.UI
             if(index<0)return false;
             if(voices[index]==null){voices[index]=gameObject.AddComponent<AudioSource>();voices[index].playOnAwake=false;voices[index].loop=false;voices[index].spatialBlend=0;}
             var source=voices[index];source.mute=Mute;source.clip=clip;source.pitch=Mathf.Clamp(pitch,.85f,1.15f);
-            source.volume=kind==CombatSoundKind.Impact?.13f:kind==CombatSoundKind.Swing?.08f:kind==CombatSoundKind.Heal?.22f:.2f;
+            levels[index]=kind==CombatSoundKind.Impact?.13f:kind==CombatSoundKind.Swing?.08f:kind==CombatSoundKind.Heal?.22f:.2f;
+            source.volume = levels[index] * gain;
             source.Play();endTimes[index]=now+clip.length/source.pitch;
             nextTime=now+.1;categoryTimes[(int)kind]=now+(kind==CombatSoundKind.Impact?.22:kind==CombatSoundKind.Swing?.4:.65);
             PlaybackCount++;LastClip=clip;return true;

@@ -37,6 +37,7 @@ namespace PokeChess.Core.Battle
             return earned>0?earned:contaminatedPvP.Contains(team)?1:0;
         }
         internal void OnEnemySkillEffectApplied(UnitCombatState source,UnitCombatState target) {
+            WeakenOnSkillHit(source,target);
             if(target.CurrentHP>0&&target.IsOnBoard)Contaminate(source,target,true);
         }
         private void Contaminate(UnitCombatState source,UnitCombatState target,bool direct, BoardPosition? transferFrom = null) {
@@ -123,7 +124,7 @@ namespace PokeChess.Core.Battle
                 foreach(var enemy in Enemies(u).ToArray()) {
                     Record(SynergyTraits.Storm,u,enemy,"DISCHARGE",rules.Origins.StormOverchargeDamage);
                     Deal(u,enemy,rules.Origins.StormOverchargeDamage);
-                    if(enemy.IsTargetable)battle.StatusEffects.Apply(new StatusEffectDefinition("synergy-storm-overcharge",1,
+                    if(u.IsActiveOnBoard && enemy.IsActiveOnBoard && enemy.IsTargetable)battle.StatusEffects.Apply(new StatusEffectDefinition("synergy-storm-overcharge",1,
                         modifiers:new[]{new StatModifierDefinition(CombatStat.AttackSpeed,StatModifierType.Percentage,-.30f)}),u.UnitInstanceId,enemy.UnitInstanceId);
                 }
             }
@@ -161,13 +162,9 @@ namespace PokeChess.Core.Battle
             if(tier<10)Shield(SynergyTraits.Nature,guardian,guardian,tier>=6?300:tier>=4?200:120,3);
             else
             {
-                foreach (var enemy in Enemies(guardian).ToArray())
-                    NatureHit(guardian, enemy, rules.Origins.GuardianDamage * guardian.EffectiveStats.SpellPower / 100, "JUDGMENT_HIT");
-                foreach (var ally in Allies(guardian).ToArray())
-                {
-                    float healed = battle.Healing.Apply(ally, (ally.Stats.MaxHP - ally.CurrentHP) * rules.Origins.GuardianHeal);
-                    if (healed > 0) RecordNature(guardian, ally, "HEAL", healed);
-                }
+                StartWave(guardian, WaveKind.Judgment, rules.Origins.GuardianDamage * guardian.EffectiveStats.SpellPower / 100);
+                foreach (var enemy in Enemies(guardian))
+                    RecordNature(guardian, enemy, "JUDGMENT_CHARGE", tier);
             }
             RecordNature(guardian, guardian, "GUARDIAN_CAST", tier);
         }
@@ -186,10 +183,15 @@ namespace PokeChess.Core.Battle
         internal void WorldTreePulse(UnitCombatState guardian)
         {
             RecordNature(guardian, guardian, "PULSE", 10);
-            foreach (var enemy in Enemies(guardian).ToArray())
+            StartWave(guardian, WaveKind.Pulse, rules.Origins.WorldTreeDamage);
+        }
+
+        private void HealJudgment(UnitCombatState guardian)
+        {
+            foreach (var ally in Allies(guardian).ToArray())
             {
-                NatureHit(guardian, enemy, rules.Origins.WorldTreeDamage, "PULSE_HIT");
-                if (enemy.IsTargetable) Control(guardian, enemy, CrowdControlKind.Root, 1.5f);
+                float healed = battle.Healing.Apply(ally, (ally.Stats.MaxHP - ally.CurrentHP) * rules.Origins.GuardianHeal);
+                if (healed > 0) RecordNature(guardian, ally, "HEAL", healed);
             }
         }
     }

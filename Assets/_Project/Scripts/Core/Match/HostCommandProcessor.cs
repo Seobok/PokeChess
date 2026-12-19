@@ -38,7 +38,7 @@ namespace PokeChess.Core.Match
         public long evolutionRevision;
         public OwnerShopEvolution[] shopEvolutions;
         public TacticalPerkView perks;
-        public int BoardCapacity => level + ItemCatalog.DeploymentBonus(
+        public int BoardCapacity => level + TacticalPerks.CapacityBonus(perks?.selected) + ItemCatalog.DeploymentBonus(
             (inventory ?? Array.Empty<string>()).Concat(
                 (units ?? Array.Empty<OwnerUnit>()).SelectMany(unit => unit.items ?? Array.Empty<string>())));
     }
@@ -134,7 +134,7 @@ namespace PokeChess.Core.Match
                             case MatchCommandKind.ChooseTacticalComponent:result=executor.ChooseTacticalComponent(c.itemId,c.itemRevision);break;
                             case MatchCommandKind.ReplaceTacticalOffer:result=executor.ReplaceTacticalOffer(c.itemId,c.itemRevision);break;
                             case MatchCommandKind.ChooseTacticalPerk:result=executor.ChooseTacticalPerk(c.itemId,c.itemRevision);break;
-                            case MatchCommandKind.RefitTacticalItem:result=executor.RefitTacticalItem(c.itemId,c.itemRevision);break;
+                            case MatchCommandKind.RefitTacticalItem:result=executor.RefitTacticalItem(c.itemId,c.itemRevision,c.targetItemId);break;
                             case MatchCommandKind.ConfigureSynergy:result=executor.ConfigureSynergy(c.bench,c.unitId,c.itemId,c.slot,c.column,c.row);break;
                             case MatchCommandKind.Buy:result=executor.Buy(c.slot,c.shopRevision);break;
                             case MatchCommandKind.Sell:result=executor.Sell(c.unitId,c.placementRevision);break;

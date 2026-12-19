@@ -11,7 +11,6 @@ namespace PokeChess.Client.UI
     public sealed partial class PlacementSandboxView
     {
         private RectTransform detailPopup, developerPanel;
-        private UnityEngine.UI.Button developerToggle;
         private string hoveredUnitId;
         private bool unitInfoPinned,selectingHover;
         public bool UnitInfoPinned=>unitInfoPinned;
@@ -103,7 +102,6 @@ namespace PokeChess.Client.UI
             developerPanel.sizeDelta=new Vector2(240,Mathf.Max(475,index*22+20));
             developerPanel.gameObject.SetActive(false);
             BuildBoardObjectDock();
-            developerToggle=ActionButton("DEV",new Vector2(45,22),new Vector2(374,332),()=>{developerPanel.gameObject.SetActive(!developerPanel.gameObject.activeSelf);developerPanel.SetAsLastSibling();});
         }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         public void StartSharedDraftDemo()

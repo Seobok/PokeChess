@@ -20,12 +20,20 @@ namespace PokeChess.Client.UI
             public int PurchasePrice, PurchaseQuantity;
             public UnityEngine.UI.Image PurchaseEffect;
             public Sprite[] PurchaseFrames;
+            public Color BaseColor = Color.white;
+            public float FlashStart;
+            public string OfferId;
+            public long OfferVersion;
+            public UnitRank PreviewRank;
         }
         private ShopPurchaseEffects shopPurchaseEffects;
-        private const float ShopPurchaseFramesPerSecond = 12f;
+        private const float ShopPurchaseFramesPerSecond = 24f;
         private readonly ShopCardView[] shopViews=new ShopCardView[ShopRules.SlotCount];
         private UnityEngine.UI.Text economyGold,economyLevel,economyStreak,economyDelta;
-        private UnityEngine.UI.Text shopOddsLabel;
+        private RectTransform shopOddsPanel;
+        private const int ShopCostCount = 5;
+        private readonly UnityEngine.UI.Image[] costBalls = new UnityEngine.UI.Image[ShopCostCount];
+        private readonly UnityEngine.UI.Text[] costPercentages = new UnityEngine.UI.Text[ShopCostCount];
         private RectTransform plannedRefundBadge;
         private RectTransform streakTooltip, interestTooltip;
         private ShopRules displayedOddsRules;
@@ -41,7 +49,7 @@ namespace PokeChess.Client.UI
             var c=shopViews[slot];return c.Name.text+" / "+c.Price.text+" / "+c.Types.text;
         }
         private static readonly Color32 ShopInk = new Color32(13, 23, 55, 255);
-        private readonly Sprite[] shopCostFrames = new Sprite[5];
+        private readonly Sprite[] shopCostFrames = new Sprite[ShopCostCount];
         private readonly UnityEngine.UI.Image[] shopXpSegments = new UnityEngine.UI.Image[7];
         private readonly EconomyRules shopEconomyRules = new EconomyRules();
         private UnityEngine.UI.Text economyXPText, economyInterest;
@@ -102,6 +110,9 @@ namespace PokeChess.Client.UI
                     PurchaseEffect = UiPrefab.Get<UnityEngine.UI.Image>(root, "PurchaseEffect")
                 };
 
+                // Keep the sweep behind the portrait, labels and price.
+                shopViews[i].PurchaseEffect.transform.SetAsFirstSibling();
+
                 for (int row = 0; row < shopViews[i].TraitNames.Length; row++)
                 {
                     string path = $"SynergyBadge/TraitRow_{row}";
@@ -117,14 +128,30 @@ namespace PokeChess.Client.UI
         }
         private void BindShopOddsAndEconomyTooltips(Transform level, Transform gold)
         {
-            var badge = HudImage("CostOdds", level, new Vector2(294, 17), new Vector2(0, 31),
-                new Color(.06f, .11f, .22f, .95f));
-            shopOddsLabel = Label("Percentages", badge.transform, "", 11, new Vector2(288, 17), Vector2.zero);
+            // Keep the right edge just before the bench, with room for 100% in every cell.
+            const float width = 60;
+            const float panelWidth = ShopCostCount * width + 10;
+            shopOddsPanel = HudImage("CostOdds", level, new Vector2(panelWidth, 28),
+                new Vector2(105 - panelWidth / 2, 42), ShopInk).rectTransform;
+            HudImage("Rim", shopOddsPanel, new Vector2(panelWidth - 4, 24), Vector2.zero, new Color32(97, 157, 211, 255));
+            HudImage("Inset", shopOddsPanel, new Vector2(panelWidth - 6, 22), Vector2.zero, new Color32(13, 36, 75, 255));
+            float left = -ShopCostCount * width / 2;
+            for (int i = 0; i < costPercentages.Length; i++)
+            {
+                if (i > 0) HudImage("Separator", shopOddsPanel, new Vector2(1, 14), new Vector2(left, 0), new Color32(68, 94, 136, 255));
+                costBalls[i] = HudImage("Cost" + (i+1), shopOddsPanel, new Vector2(20, 20),
+                    new Vector2(left + 11, 0), Color.white);
+                var percent = Label("Odds" + (i+1), shopOddsPanel, "", 13,
+                    new Vector2(width - 20, 22), new Vector2(left + 10 + width / 2, 0));
+                percent.fontStyle = FontStyle.Bold;
+                costPercentages[i] = percent;
+                left += width;
+            }
             var refundSize = new Vector2(108, 17);
             var refund = HudImage("PlannedRefundBadge", level, refundSize, new Vector2(205, 31),
                 new Color(.06f, .11f, .22f, .95f));
             refund.raycastTarget = false;
-            var refundLabel = Label("Text", refund.transform, "2G 환급 가능", 11, refundSize, Vector2.zero);
+            var refundLabel = Label("Text", refund.transform, "3G 환급 가능", 11, refundSize, Vector2.zero);
             refundLabel.color = new Color32(255, 222, 108, 255);
             refundLabel.fontStyle = FontStyle.Bold;
             refundLabel.raycastTarget = false;
@@ -167,7 +194,7 @@ namespace PokeChess.Client.UI
         private void RenderShopOdds(int level, ShopRules rules)
         {
             bool expanded = ShopExpanded;
-            shopOddsLabel.transform.parent.gameObject.SetActive(expanded);
+            shopOddsPanel.gameObject.SetActive(expanded);
             if (!expanded)
             {
                 streakTooltip.gameObject.SetActive(false);
@@ -176,12 +203,69 @@ namespace PokeChess.Client.UI
             if (level == displayedOddsLevel && ReferenceEquals(rules, displayedOddsRules)) return;
 
             var odds = rules.ForLevel(Mathf.Clamp(level, 1, rules.MaxLevel));
-            shopOddsLabel.text = string.Join("  |  ", odds.Select((percent, index) => $"{index + 1}C {percent}%"));
+            for (int i = 0; i < costPercentages.Length; i++)
+            {
+                // The shared icon catalog is bound after the shop during UI construction.
+                costBalls[i].sprite = synergyPanelIcons.FindCostBallIcon(i + 1);
+                costBalls[i].color = odds[i] == 0 ? new Color(1, 1, 1, .48f) : Color.white;
+                costPercentages[i].text = odds[i] + "%";
+                costPercentages[i].color = odds[i] == 0 ? new Color32(146,166,194,255) : Color.white;
+            }
             displayedOddsLevel = level;
             displayedOddsRules = rules;
         }
 
-        private void RenderShopToolbar(int gold, int level, int xp, int wins, int losses, bool locked, bool freeReroll,
+        private UnityEngine.UI.Text rerollCost;
+        private UnityEngine.UI.Outline freeBorder;
+        private RectTransform rerollIcon;
+        private Vector2 normalIconSize, normalIconPosition;
+        private Color normalCostColor, normalRerollColor;
+        private int normalCostSize;
+        private float freeSince;
+        private bool showingFree;
+
+        private void RenderFreeReroll(int count, int cost)
+        {
+            if (rerollCost == null)
+            {
+                rerollCost = rerollButton.GetComponentInChildren<UnityEngine.UI.Text>(true);
+                normalCostColor = rerollCost.color;
+                normalRerollColor = rerollButton.image.color;
+                normalCostSize = rerollCost.fontSize;
+                rerollIcon = rerollButton.transform.Find("RerollIcon") as RectTransform;
+                if (rerollIcon != null)
+                {
+                    normalIconSize = rerollIcon.sizeDelta;
+                    normalIconPosition = rerollIcon.anchoredPosition;
+                }
+                freeBorder = rerollButton.gameObject.AddComponent<UnityEngine.UI.Outline>();
+                freeBorder.effectDistance = new Vector2(2,-2);
+            }
+            if (count > 0 && !showingFree) freeSince = Time.unscaledTime;
+            showingFree = count > 0;
+            freeBorder.enabled = showingFree;
+            rerollCost.text = count > 1 ? $"무료 ×{count}" : showingFree ? "무료" : $"{cost}G";
+            rerollCost.fontSize = count > 1 ? 12 : showingFree ? 17 : normalCostSize;
+            rerollButton.image.color = showingFree ? new Color32(255,204,65,255) : normalRerollColor;
+            rerollCost.color = showingFree ? new Color32(64,29,4,255) : normalCostColor;
+            if (rerollIcon != null)
+            {
+                rerollIcon.anchoredPosition = normalIconPosition + (count > 1 ? Vector2.left * 5 : Vector2.zero);
+                if (!showingFree) rerollIcon.sizeDelta = normalIconSize;
+            }
+            TickFreeReroll();
+        }
+
+        private void TickFreeReroll()
+        {
+            if (!showingFree || freeBorder == null || !freeBorder.isActiveAndEnabled) return;
+            float age = Time.unscaledTime - freeSince;
+            freeBorder.effectColor = new Color(1,.79f,.12f,.8f + .2f * Mathf.Cos(age * 4));
+            if (rerollIcon != null)
+                rerollIcon.sizeDelta = Vector2.one * (20 + 4 * Mathf.Sin(Mathf.Min(age,.4f) * Mathf.PI / .4f));
+        }
+
+        private void RenderShopToolbar(int gold, int level, int xp, int wins, int losses, bool locked, int freeRerolls,
             LevelRules levels, ShopRules shopRules, bool plannedRefund)
         {
             bool max = level >= levels.MaxLevel;
@@ -195,13 +279,18 @@ namespace PokeChess.Client.UI
             for (int i = 0; i < shopXpSegments.Length; i++)
                 shopXpSegments[i].sprite = i < filled ? shopXpFilled : shopXpEmpty;
             economyGold.text = $"{gold} G";
-            int interest = Math.Min(gold / shopEconomyRules.GoldPerInterest, shopEconomyRules.MaxInterest);
+            bool wealth = IsOnlineMatch ? onlineService?.LocalMatchState?.perks?.selected?.Contains(TacticalPerks.Wealth) == true
+                : Player.Perks.Has(TacticalPerks.Wealth);
+            int cap = shopEconomyRules.MaxInterest + (wealth ? 2 : 0);
+            int interest = Math.Min(gold / shopEconomyRules.GoldPerInterest, cap);
+            interestTooltip.GetComponentInChildren<UnityEngine.UI.Text>(true).text =
+                $"이자\n보유 골드 {shopEconomyRules.GoldPerInterest}G당 +1G\n최대 +{cap}G";
             economyInterest.text = $"+{interest}";
             economyStreak.text = wins > 0 ? $"{wins}연승" : losses > 0 ? $"{losses}연패" : "–";
             economyDelta.text = Time.unscaledTime < economyMessageUntil ? economyMessage : "";
             economyDelta.color = economyMessage.StartsWith("-") ? new Color32(255, 168, 117, 255) : new Color32(108, 255, 187, 255);
             ButtonText(xpButton, max ? "XP 최대" : $"XP 구매\n{levels.PurchaseGoldCost}G");
-            ButtonText(rerollButton, freeReroll ? "0G" : $"{shopRules.RerollGoldCost}G");
+            RenderFreeReroll(freeRerolls, shopRules.RerollGoldCost);
             ButtonText(lockButton, "");
             lockButton.GetComponent<UnityEngine.UI.Image>().color = locked
                 ? new Color32(110, 110, 110, 255) : Color.white;
@@ -259,7 +348,8 @@ namespace PokeChess.Client.UI
             bool hasOffer = cost > 0;
             card.Frame.sprite = hasOffer ? shopCostFrames[Mathf.Clamp(cost, 1, 5) - 1] : shopEmptyFrame;
             card.Frame.type = hasOffer ? UnityEngine.UI.Image.Type.Sliced : UnityEngine.UI.Image.Type.Simple;
-            card.Frame.color = !hasOffer || shopCards[slot].interactable ? Color.white : new Color(.81f, .85f, .9f);
+            card.BaseColor = !hasOffer || shopCards[slot].interactable ? Color.white : new Color(.81f, .85f, .9f);
+            UpdateUpgradeColor(card, Time.unscaledTime);
             card.PriceBadge.gameObject.SetActive(hasOffer);
             card.TraitBadge.gameObject.SetActive(hasOffer);
         }
@@ -270,18 +360,47 @@ namespace PokeChess.Client.UI
         internal static string ShopPurchasePrice(int price, int quantity) =>
             quantity > 1 ? $"{quantity}장 · {price}G" : $"{price}G";
 
-        private void SetShopPurchaseEffect(ShopCardView card, bool owned, UnitRank projectedRank)
+        private void SetShopPurchaseEffect(ShopCardView card, bool owned, UnitRank projectedRank, string offerId, long version)
         {
+            bool gold = projectedRank == UnitRank.Three;
+            bool upgrade = gold || projectedRank == UnitRank.Two;
+            if (upgrade && (card.PreviewRank != projectedRank || card.OfferId != offerId || card.OfferVersion != version))
+                card.FlashStart = Time.unscaledTime;
+            card.PreviewRank = projectedRank;
+            card.OfferId = offerId;
+            card.OfferVersion = version;
             card.PurchaseFrames = projectedRank == UnitRank.Three ? shopPurchaseEffects?.UpgradeThree
                 : projectedRank == UnitRank.Two ? shopPurchaseEffects?.UpgradeTwo
                 : owned ? shopPurchaseEffects?.Owned : null;
             card.PurchaseEffect.enabled = card.PurchaseFrames != null && card.PurchaseFrames.Length > 0;
-            if (card.PurchaseEffect.enabled) AnimateShopPurchaseEffect(card, Time.unscaledTime);
+            if (!card.PurchaseEffect.enabled) return;
+            // Upgrade sheets are authored at one pixel per canvas unit, including glow padding.
+            card.PurchaseEffect.rectTransform.sizeDelta = projectedRank == UnitRank.Two || projectedRank == UnitRank.Three
+                ? card.PurchaseFrames[0].rect.size
+                : new Vector2(197, 124);
+            AnimateShopPurchaseEffect(card, Time.unscaledTime);
+        }
+
+        private static void UpdateUpgradeColor(ShopCardView card, float now)
+        {
+            bool gold = card.PreviewRank == UnitRank.Three;
+            if (!gold && card.PreviewRank != UnitRank.Two)
+            {
+                card.Frame.color = card.BaseColor;
+                return;
+            }
+            // Tint the sliced artwork itself so the flash follows the clipped corners.
+            float flash = 1f - Mathf.Clamp01((now - card.FlashStart - .08f) / .24f);
+            Color tint = gold ? new Color32(255, 241, 197, 255) : new Color32(208, 239, 255, 255);
+            Color peak = gold ? new Color32(255, 215, 75, 255) : new Color32(92, 224, 255, 255);
+            card.Frame.color = card.BaseColor * Color.Lerp(tint, peak, flash);
         }
 
         private static void AnimateShopPurchaseEffect(ShopCardView card, float now)
         {
-            int frame = Mathf.FloorToInt(now * ShopPurchaseFramesPerSecond) % card.PurchaseFrames.Length;
+            UpdateUpgradeColor(card, now);
+            float elapsed = card.PreviewRank == UnitRank.One ? now : Mathf.Max(0f, now - card.FlashStart);
+            int frame = Mathf.FloorToInt(elapsed * ShopPurchaseFramesPerSecond) % card.PurchaseFrames.Length;
             card.PurchaseEffect.sprite = card.PurchaseFrames[frame];
         }
         private void RenderShopEconomyUI() {
@@ -305,7 +424,7 @@ namespace PokeChess.Client.UI
             }
             economyPreviousGold=Player.Gold;
             RenderShopToolbar(Player.Gold, Player.Level, Player.XP, Player.WinStreak, Player.LoseStreak,
-                Player.Shop.IsLocked, (Player.Perks.HasFreeReroll || SynergyProgress.IsFreeRerollAvailable(Player.Synergy.FreeRerollRound, Match.RoundNumber)), commands.LevelRules, commands.ShopRules, Player.Perks.PlannedRefund);
+                Player.Shop.IsLocked, Player.Perks.RoundRerolls + Player.Perks.StoredRerolls + (SynergyProgress.IsFreeRerollAvailable(Player.Synergy.FreeRerollRound, Match.RoundNumber) ? 1 : 0), commands.LevelRules, commands.ShopRules, Player.Perks.PlannedRefund);
             for(int i=0;i<shopCards.Length;i++) {
                 var c=shopViews[i];var offer=Player.Shop.Slots[i];
                 if(offer.IsEmpty) {

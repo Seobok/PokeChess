@@ -201,9 +201,9 @@ namespace PokeChess.Client.UI
     internal sealed class NatureBattleVisuals
     {
         private const double Fps = 12;
-        private const double JudgmentWindup = .2;
+        private const double JudgmentWindup = SynergyOriginTuning.JudgmentDelay;
         private const double JudgmentBeamDuration = .15;
-        private const double PulseImpactDelay = 3 / Fps;
+        private const double PulseImpactDelay = SynergyOriginTuning.PulseDelay;
         private const string RootStatus = "synergy-control-Root";
 
         private enum ShieldPhase { None, Enter, Hold, Break, Expire }
@@ -249,6 +249,7 @@ namespace PokeChess.Client.UI
                     break;
                 case "PULSE": BurstAt(root, "Pulse", unit, cell, tick, tier); break;
                 case "PULSE_HIT": BurstAt(root, "PulseHit", unit, cell, tick, tier, source); break;
+                case "JUDGMENT_CHARGE": BurstAt(root, "JudgmentCharge", unit, cell, tick, tier); break;
                 case "JUDGMENT_HIT": BurstAt(root, "JudgmentHit", unit, cell, tick, tier); break;
                 case "HEAL":
                     if (unit != null && amount > 0 && (!heals.TryGetValue(unit, out var previous) || tick > previous.tick))
@@ -260,7 +261,7 @@ namespace PokeChess.Client.UI
         public (float amount, float alpha) HealHighlight(string unit, double tick, int rate)
         {
             if (!heals.TryGetValue(unit, out var heal)) return default;
-            double age = (tick - heal.tick) / Math.Max(1, rate) - JudgmentWindup - JudgmentBeamDuration;
+            double age = (tick - heal.tick) / Math.Max(1, rate) - JudgmentBeamDuration;
             return age >= 0 && age < .2 ? (heal.amount, 1f - (float)(age / .2)) : default;
         }
 
@@ -314,9 +315,9 @@ namespace PokeChess.Client.UI
             state.ShieldPhase = phase;
         }
 
-        public void Render(Transform root, SkillVisualUnit[] units, Func<int, int, Vector2> point, double tick, int rate, bool complete)
+        public void Render(Transform root, SkillVisualUnit[] units, Func<int, int, Vector2> point, double tick, int rate, bool complete, double impactTick)
         {
-            if (complete) { Clear(); return; }
+            if (complete && !bursts.Any(b => (b.Key.Clip == "Pulse" || b.Key.Clip == "Judgment" || b.Key.Clip == "JudgmentHit" || b.Key.Clip == "PulseHit") && tick - b.Value.Tick < rate * 1.45)) { Clear(); return; }
             if (point == null || bursts.Count == 0 && layers.Count == 0 && !units.Any(unit => unit.NatureTier > 0)) return;
             art ??= Resources.Load<NatureVisuals>("NatureVisuals");
             if (art == null) return;
@@ -325,7 +326,10 @@ namespace PokeChess.Client.UI
             rate = Math.Max(1, rate);
             var roster = units.ToDictionary(unit => unit.Id, StringComparer.Ordinal);
             foreach (var entry in bursts.OrderBy(entry => entry.Key.Clip == "Judgment" ? 0 : 1))
-                RenderBurst(entry.Key.Clip, entry.Value, point, tick, rate, width);
+            {
+                bool timed = entry.Key.Clip is "Pulse" or "PulseHit" or "Judgment" or "JudgmentCharge" or "JudgmentHit";
+                RenderBurst(entry.Key.Clip, entry.Value, point, timed ? impactTick : tick, rate, width);
+            }
 
             foreach (var entry in layers)
             {
@@ -386,17 +390,15 @@ namespace PokeChess.Client.UI
                 RenderJudgmentDim(burst, point, spriteAge, width);
                 return;
             }
+            if (clip == "JudgmentCharge")
+            {
+                if (spriteAge < JudgmentWindup)
+                    RenderJudgmentBeam(burst, point(burst.Cell.Column, burst.Cell.Row), spriteAge - JudgmentWindup, width);
+                else Hide(burst.JudgmentBeam);
+                return;
+            }
             if (clip == "JudgmentHit")
-            {
-                spriteAge -= JudgmentWindup;
                 RenderJudgmentBeam(burst, point(burst.Cell.Column, burst.Cell.Row), spriteAge, width);
-            }
-            if (clip == "PulseHit")
-            {
-                spriteAge -= PulseImpactDelay;
-                if (burst.Source != null && bursts.TryGetValue(("Pulse", burst.Source), out var cast) && cast.Tick == burst.Tick)
-                    spriteAge -= HexCoordinates.Distance(cast.Cell, burst.Cell) * PulseTileStep;
-            }
             if (!Draw(image, frames, spriteAge)) return;
             var position = point(burst.Cell.Column, burst.Cell.Row);
             float scale = clip switch
@@ -457,7 +459,7 @@ namespace PokeChess.Client.UI
             CombatDepthAnchor.SetGround(burst.JudgmentBeam.rectTransform, position);
         }
 
-        private const double PulseTileStep = .05;
+        private const double PulseTileStep = SynergyOriginTuning.PulseStep;
         private const double PulseTileDuration = .32;
 
         private void RenderPulse(Burst burst, Func<int, int, Vector2> point, double age, float width)

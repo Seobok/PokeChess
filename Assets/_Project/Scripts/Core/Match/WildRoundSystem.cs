@@ -33,6 +33,8 @@ namespace PokeChess.Core.Match
         }
         public static bool IsWild(MatchState match)=>match.Rules.EnableWildRounds&&IsWildRound(match.RoundNumber);
         public static bool IsWildRound(int round)=>round>=1&&(round<=3||round>=9&&(round-9)%6==0);
+        // 4-6 is round 21. Roll once per player, independently of the three materials.
+        public static int DuplicatorChancePercent(int round) => round >= 21 && IsWildRound(round) ? 15 : 0;
         public static int ItemRewardCount(int round)
             => !IsWildRound(round) ? 0 : round <= 2 ? 1 : round == 3 ? 2 : 3;
         public static int EnemyCount(int round)=>round==1?2:round<=3?3:1;
@@ -42,7 +44,9 @@ namespace PokeChess.Core.Match
             string encounter = round <= 3
                 ? $"약한 야생 포켓몬 {EnemyCount(round)}마리 · 일반 공격만 사용"
                 : $"갸라도스 1마리 · 강화 {BossStage(round)+1}단계 · 일반 공격만 사용";
-            return $"{encounter} · 처치 시 무작위 재료 드롭 · 총 {ItemRewardCount(round)}개";
+            int chance = DuplicatorChancePercent(round);
+            return $"{encounter} · 처치 시 무작위 재료 {ItemRewardCount(round)}개" +
+                (chance > 0 ? $" · 메타몽 복제기 추가 {chance}%" : "");
         }
         internal static BattleState CreateBattle(MatchState match,PokemonCatalog catalog,PlayerState player,
             IEnumerable<BattleUnitSetup> allies,int tickRate)

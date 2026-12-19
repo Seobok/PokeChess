@@ -26,7 +26,6 @@ namespace PokeChess.Client.UI
         private GameObject recoveryPanel;
         private UnityEngine.UI.Text recoveryText;
         private UnityEngine.UI.Button recoveryRetry;
-        private GameObject roomsToggle;
         private void Awake()
         {
             font = UiFont.Default;
@@ -36,12 +35,12 @@ namespace PokeChess.Client.UI
             recoveryText = UiPrefab.Get<UnityEngine.UI.Text>(recoveryPanel.transform, "ReconnectStatus");
             recoveryRetry = UiPrefab.Bind(recoveryPanel.transform, "Reconnect now", async () => await OnlineConnection.Instance.ReconnectAsync());
             UiPrefab.Bind(recoveryPanel.transform, "Leave match", async () => await OnlineConnection.Instance.LeaveAsync());
-            roomsToggle = UiPrefab.Bind(root, "Online rooms", () => panel.SetActive(!panel.activeSelf)).gameObject;
+            root.Find("Online rooms").gameObject.SetActive(false);
 
             var body = root.Find("RoomPanel");
             panel = body.gameObject;
             UiPrefab.Bind(body, "Local play", StartLocalMatch);
-            UiPrefab.Bind(body, "Quit game", QuitGame);
+            back = UiPrefab.Bind(body, "Back", BackToMenu);
             BindBrowser(body.Find("Browse"));
             var waiting = body.Find("Lobby");
             lobby = waiting.gameObject;
@@ -53,7 +52,7 @@ namespace PokeChess.Client.UI
                 var service = OnlineConnection.Instance;
                 await service.SetReadyAsync(!service.LocalReady);
             });
-            startButton = UiPrefab.Bind(waiting, "Start", async () => await OnlineConnection.Instance.StartMatchAsync());
+            startButton = UiPrefab.Bind(waiting, "Start", RequestMatchStart);
             copy = UiPrefab.Bind(waiting, "Copy code", () =>
             {
                 GUIUtility.systemCopyBuffer = roomCodeLabel.text ?? "";
@@ -61,18 +60,24 @@ namespace PokeChess.Client.UI
             });
             leave = UiPrefab.Bind(waiting, "Leave room", Leave);
             BindRoomLobbyArt(waiting);
+            BuildLoadingScreen(root);
+            BuildProfileEditor(root);
+            loadingScreen.SetAsLastSibling();
             BindOnlineCommandUI(body.Find("OnlineMatch"));
             feedback = UiPrefab.Get<UnityEngine.UI.Text>(body, "Feedback");
             panel.SetActive(FindFirstObjectByType<PlacementSandboxView>() == null);
+            panel.AddComponent<RoomMusic>();
         }
 
-        private static void QuitGame()
+        private UnityEngine.UI.Button back;
+
+        private void BackToMenu()
         {
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-#else
-            Application.Quit();
-#endif
+            var service = OnlineConnection.Instance;
+            if (!panel.activeSelf || service.IsBusy || service.IsRecovering || service.Room != null) return;
+            panel.SetActive(false);
+            initialRefresh = false;
+            MainMenu.Show(transform, ShowRooms);
         }
 
         internal void ShowRooms() => panel.SetActive(true);
@@ -81,7 +86,16 @@ namespace PokeChess.Client.UI
         {
             panel.SetActive(false);
             var view = FindFirstObjectByType<PlacementSandboxView>();
-            if (view == null) view = new GameObject("LocalMatch").AddComponent<PlacementSandboxView>();
+            if (view == null)
+            {
+                // Configure the roster before Awake builds the UI and the first shop.
+                var root = new GameObject("LocalMatch");
+                root.SetActive(false);
+                view = root.AddComponent<PlacementSandboxView>();
+                view.ConfigureSoloMatch();
+                root.SetActive(true);
+            }
+            else view.ConfigureSoloMatch();
             view.SkillVisuals = SkillVisuals ?? view.SkillVisuals;
             view.ShowLocalMatch();
         }
@@ -108,12 +122,13 @@ namespace PokeChess.Client.UI
         private void Update()
         {
             var s=OnlineConnection.Instance;bool ready=OnlineAuthenticationService.Instance.IsReady;
-            bool inRoom=s.Room!=null;bool idle=ready&&!s.IsBusy&&!inRoom;
+            var room=s.Room;bool inRoom=room!=null;bool idle=ready&&!s.IsBusy&&!inRoom;
+            back.interactable = !s.IsBusy && !s.IsRecovering && !inRoom;
             bool inMatch=(inRoom||s.IsRecovering)&&s.MatchPresentationReady;onlineMatchPanel.SetActive(false);
             recoveryPanel.SetActive(s.IsRecovering);if(s.IsRecovering){recoveryPanel.transform.SetAsLastSibling();recoveryText.text=s.RecoveryFeedback+"\n"+Math.Ceiling(s.ReconnectRemainingSeconds)+"s remaining\nThe match continues. Input resumes after state recovery.";recoveryRetry.interactable=!s.IsBusy&&s.State==ConnectionState.DisconnectedGrace;}
-            roomsToggle.SetActive(!inMatch&&!panel.activeSelf);
             if(inMatch){if(matchClient==null)matchClient=FindFirstObjectByType<PlacementSandboxView>();if(matchClient==null)matchClient=new GameObject("MatchClient").AddComponent<PlacementSandboxView>();matchClient.SkillVisuals=SkillVisuals??matchClient.SkillVisuals;matchClient.EnterOnlineMatch(s);panel.SetActive(false);}
             else if(matchClient!=null&&matchClient.IsOnlineMatch){matchClient.ExitOnlineMatch();panel.SetActive(true);}
+            UpdateLoading(s,room,inMatch);
             var connectionTest=FindFirstObjectByType<OnlineConnectionView>();if(connectionTest!=null)connectionTest.SetVisible(!inMatch&&!panel.activeSelf);
             feedback.gameObject.SetActive(!inMatch);
             browse.SetActive(!inRoom);lobby.SetActive(inRoom&&!inMatch);SetRoomLobbyChrome(inRoom);UpdateOnlineCommandUI(s);
@@ -127,7 +142,7 @@ namespace PokeChess.Client.UI
             else if(hadRoom&&!s.IsBusy){hadRoom=false;if(ready)Refresh();}
             if(inRoom)
             {
-                RenderRoomLobby(s.Room, OnlineAuthenticationService.Instance.PlayerId, s.IsHost, s.LocalReady,
+                RenderRoomLobby(room, OnlineAuthenticationService.Instance.PlayerId, s.IsHost, s.LocalReady,
                     s.State == ConnectionState.Connected, s.LobbyConnectionConfirmed, s.LobbyBusy,
                     s.LobbyState, s.StartBlockedReason);
                 if(s.Error!=lastLobbyError){lastLobbyError=s.Error;feedback.text=s.Error??"";}

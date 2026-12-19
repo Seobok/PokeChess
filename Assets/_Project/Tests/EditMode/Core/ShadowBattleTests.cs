@@ -31,7 +31,7 @@ namespace PokeChess.Core.Tests
         private void Complete()
         {
             for(int i=0;i<1400 && match.Phase==MatchPhase.Combat;i++)loop.Step();
-            Assert.That(match.Phase,Is.EqualTo(MatchPhase.Result));Assert.That(loop.IsSettled,Is.True);
+            Assert.That(match.Phase,Is.EqualTo(MatchPhase.Result));loop.SettleResult();Assert.That(loop.IsSettled,Is.True);
         }
         private static string Signature(RoundPairingPlan plan) => string.Join("|",plan.Pairs.Select(p=>p.PlayerOneId+":"+p.PlayerTwoId))+"/"+plan.ShadowPair?.PlayerOneId+":"+plan.ShadowPair?.PlayerTwoId;
         private static void Advance(MatchState state)
@@ -41,20 +41,21 @@ namespace PokeChess.Core.Tests
         {
             Setup(count,startingHP:1000);foreach(var p in match.Players)Add(p.PlayerId);
             var flow=new RoundFlowController(loop,new RoundFlowRules(.1,.1));
-            for(int round=1;round<=10;round++)
+            for(int round=1;round<=11;round=RoundTestSchedule.NextBattle(round))
             {
-                flow.AdvanceTime(.1);Assert.That(match.Phase,Is.EqualTo(MatchPhase.Combat));Assert.That(flow.Fault,Is.Null);
+                flow.AdvanceTime(flow.RemainingSeconds);Assert.That(match.Phase,Is.EqualTo(MatchPhase.Combat));Assert.That(flow.Fault,Is.Null);
                 Assert.That(loop.Battles.Count,Is.EqualTo((count+1)/2));Assert.That(loop.Battles.Count(b=>b.IsShadow),Is.EqualTo(1));
                 Assert.That(loop.Battles.SelectMany(b=>b.Pairing.ParticipantIds).Distinct().Count(),Is.EqualTo(count));
                 Assert.That(loop.Battles.Select(b=>b.Battle.BattleSeed).Distinct().Count(),Is.EqualTo(loop.Battles.Count));
                 for(int frame=0;frame<1400 && match.Phase==MatchPhase.Combat;frame++)flow.AdvanceTime(1d/30);
-                Assert.That(flow.Fault,Is.Null);Assert.That(loop.IsSettled,Is.True);
+                Assert.That(flow.Fault,Is.Null);loop.SettleResult();Assert.That(loop.IsSettled,Is.True);
                 Assert.That(loop.LastResult.PlayerResults.Count,Is.EqualTo(count));Assert.That(loop.LastResult.PlayerResults.Values.Count(r=>r.IsShadow),Is.EqualTo(1));
                 Assert.That(loop.LastResult.Income.Count,Is.EqualTo(count));Assert.That(loop.LastResult.XP.Count,Is.EqualTo(count));
                 Assert.That(match.Players.All(p=>p.LastEconomyRound==round && p.LastAutomaticXPRound==round && p.Units.Count==1),Is.True);
                 var gold=match.Players.Select(p=>p.Gold).ToArray();loop.SettleResult();Assert.That(match.Players.Select(p=>p.Gold),Is.EqualTo(gold));
                 match.Pool.AssertConservation(match);flow.AdvanceTime(.2);
-                Assert.That(match.Phase,Is.EqualTo(MatchPhase.Preparation));Assert.That(match.RoundNumber,Is.EqualTo(round+1));
+                RoundTestSchedule.FinishDraft(match,catalog,flow);
+                Assert.That(match.Phase,Is.EqualTo(MatchPhase.Preparation));Assert.That(match.RoundNumber,Is.EqualTo(RoundTestSchedule.NextBattle(round)));
             }
         }
         [TestCase(3)][TestCase(5)][TestCase(7)]
@@ -118,7 +119,7 @@ namespace PokeChess.Core.Tests
         public void EmptyShadowBoardsResolveWithoutFakeParticipants(bool targetUnit,bool sourceUnit,RoundOutcome outcome)
         {
             Setup(3);var pair=match.PairingPlan.ShadowPair;if(targetUnit)Add(pair.PlayerOneId);if(sourceUnit)Add(pair.PlayerTwoId);
-            loop.StartCombat(1);Assert.That(loop.IsSettled,Is.True);Assert.That(loop.GetBattleFor(pair.PlayerOneId).Battle,Is.Null);
+            loop.StartCombat(1);loop.SettleResult();Assert.That(loop.IsSettled,Is.True);Assert.That(loop.GetBattleFor(pair.PlayerOneId).Battle,Is.Null);
             Assert.That(loop.LastResult.PlayerResults[pair.PlayerOneId].Outcome,Is.EqualTo(outcome));Assert.That(loop.LastResult.PlayerResults.Count,Is.EqualTo(3));
         }
         [Test] public void NormalPairsWaitForLongShadowBeforeAnyPayout()
@@ -206,7 +207,7 @@ namespace PokeChess.Core.Tests
         [Test] public void SettlementFailureIncludesShadowRecipientAndRetriesExactlyOnce()
         {
             Setup(3);var target=match.GetPlayer(match.PairingPlan.UnpairedPlayerId);target.SetProgress(int.MaxValue,0,1);
-            Assert.Throws<OverflowException>(()=>loop.StartCombat(1));Assert.That(match.Phase,Is.EqualTo(MatchPhase.Result));Assert.That(match.Players.All(p=>p.LastEconomyRound==0),Is.True);
+            loop.StartCombat(1);Assert.Throws<OverflowException>(()=>loop.SettleResult());Assert.That(match.Phase,Is.EqualTo(MatchPhase.Result));Assert.That(match.Players.All(p=>p.LastEconomyRound==0),Is.True);
             target.SetProgress(5,0,1);loop.SettleResult();Assert.That(loop.IsSettled,Is.True);Assert.That(loop.LastResult.XP.Count,Is.EqualTo(3));
             var gold=match.Players.Select(p=>p.Gold).ToArray();loop.SettleResult();Assert.That(match.Players.Select(p=>p.Gold),Is.EqualTo(gold));
         }

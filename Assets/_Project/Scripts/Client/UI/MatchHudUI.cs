@@ -182,6 +182,7 @@ namespace PokeChess.Client.UI
             if (RoundLoop.LastResult != null)
                 RecordRoundLosses(Match, RoundLoop.LastResult.Round, RoundLoop.LastResult.PlayerResults.Values
                     .Where(result => result.Outcome == RoundOutcome.Loss).Select(result => result.PlayerId));
+            if(kind=="Preparation" && !Player.IsEliminated) CheckPreparationAlert(Match,Match.RoundNumber,remaining);
             RenderRoundStrip(Match.RoundNumber, Match.Rules.EnableWildRounds, remaining);
             RenderHudTimer(Match.Phase!=MatchPhase.Finished&&!(Match.Phase==MatchPhase.Combat&&(own==null||own.IsComplete)),
                 kind=="Overtime"||kind=="Preparation"&&remaining<=5);

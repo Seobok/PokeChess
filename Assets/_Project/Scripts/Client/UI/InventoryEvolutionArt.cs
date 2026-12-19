@@ -61,14 +61,18 @@ namespace PokeChess.Client.UI
                     RenderItemWildUI();
                 });
             }
-            confirmRefitItem = ActionButton("무작위 교체", new Vector2(144, 26), Vector2.zero, ConfirmInventoryRefit);
+            for (int i = 0; i < refitOptions.Length; i++)
+            {
+                int index = i;
+                refitOptions[i] = ActionButton("재료 선택", new Vector2(152, 26), Vector2.zero, () => ConfirmInventoryRefit(index));
+                PlaceRefitButton(refitOptions[i], -14 - 28 * i);
+            }
             cancelRefitItem = ActionButton("취소", new Vector2(72, 24), Vector2.zero, () =>
             {
                 CancelInventoryRefit();
                 RenderItemWildUI();
             });
-            PlaceRefitButton(confirmRefitItem, -14);
-            PlaceRefitButton(cancelRefitItem, -42);
+            PlaceRefitButton(cancelRefitItem, -98);
             inventoryPrev = BindInventoryPageButton("PreviousPage", -1);
             inventoryNext = BindInventoryPageButton("NextPage", 1);
         }

@@ -30,7 +30,11 @@ namespace PokeChess.Core.Battle
             }
             if(result.Killed&&settled.Add(target.UnitInstanceId)) {
                 if(participants.TryGetValue(target.UnitInstanceId,out var ids))
-                    foreach(var id in ids.OrderBy(x=>x,StringComparer.Ordinal))battle.StatusEffects.ExtendSwordDance(battle.Units.Single(u=>u.UnitInstanceId==id));
+                    foreach(var id in ids.OrderBy(x=>x,StringComparer.Ordinal))
+                    {
+                        var participant = battle.Units.Single(u=>u.UnitInstanceId==id);
+                        if (participant.IsActiveOnBoard) battle.StatusEffects.ExtendSwordDance(participant);
+                    }
                 if(bounties.TryGetValue(target.UnitInstanceId,out ids))foreach(var id in ids.OrderBy(x=>x,StringComparer.Ordinal)) {
                     var unit=battle.Units.Single(u=>u.UnitInstanceId==id);
                     int gold=unit.PersistentUnit.AddBountyParticipation();if(gold>0){goldAwards.Add(new KeyValuePair<string,int>(id,gold));GoldAwarded?.Invoke(unit,gold);}
@@ -41,12 +45,20 @@ namespace PokeChess.Core.Battle
             var splash=battle.StatusEffects.AttackSplash(source);
             if(splash>0)foreach(var victim in battle.Units.Where(u=>u!=target&&u.TeamId!=source.TeamId&&u.IsTargetable&&
                 HexCoordinates.Distance(target.Position,u.Position)<=1).OrderBy(u=>u.UnitInstanceId,StringComparer.Ordinal).ToArray())
+            {
+                if (!victim.IsTargetable) continue;
                 damage.Apply(battle,new DamageRequest(source.UnitInstanceId,victim.UnitInstanceId,
                     result.Calculation.AfterAmplification*splash,DamageType.Physical,sourceSnapshot:new DamageSourceSnapshot(0,1,source.EffectiveStats.CritChance,source.EffectiveStats.ArmorPenetration)));
+            }
+            if (!source.IsActiveOnBoard) return;
             float coefficient=battle.StatusEffects.AdvanceSwordDance(source);
             if(coefficient>0)foreach(var victim in battle.Units.Where(u=>u.TeamId!=source.TeamId&&u.IsTargetable&&
                 HexCoordinates.Distance(source.Position,u.Position)<=1).OrderBy(u=>u.UnitInstanceId,StringComparer.Ordinal).ToArray())
+            {
+                if (!source.IsActiveOnBoard) break;
+                if (!victim.IsTargetable) continue;
                 damage.Apply(battle,new DamageRequest(source.UnitInstanceId,victim.UnitInstanceId,source.EffectiveStats.Attack*coefficient,DamageType.Physical));
+            }
         }
     }
 }

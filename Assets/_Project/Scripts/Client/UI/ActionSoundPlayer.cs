@@ -56,7 +56,12 @@ namespace PokeChess.Client.UI
             if(library==null)library=Resources.Load<ActionSoundLibrary>("ActionSounds");
             if(source!=null)return;
             source=gameObject.AddComponent<AudioSource>();source.playOnAwake=false;source.loop=false;source.spatialBlend=0;
-            purchaseSource=gameObject.AddComponent<AudioSource>();purchaseSource.playOnAwake=false;purchaseSource.loop=false;purchaseSource.spatialBlend=0;purchaseSource.volume=.25f;
+            purchaseSource=gameObject.AddComponent<AudioSource>();purchaseSource.playOnAwake=false;purchaseSource.loop=false;purchaseSource.spatialBlend=0;ApplyVolume(GetComponent<PlacementSandboxView>()?.UiVolume ?? 1f);
+        }
+        internal void ApplyVolume(float gain)
+        {
+            if (source != null) source.volume = .18f * gain;
+            if (purchaseSource != null) purchaseSource.volume = .25f * gain;
         }
         public bool Play(ActionSoundKind kind)
         {
@@ -67,7 +72,7 @@ namespace PokeChess.Client.UI
                 LastKind=kind;PlaybackCount++;return true;
             }
             if(Time.unscaledTimeAsDouble<nextTime||source.isPlaying)return false;
-            source.clip=clip;source.volume=.18f;source.Play();
+            source.clip=clip;source.Play();
             nextTime=Time.unscaledTimeAsDouble+.08;LastKind=kind;PlaybackCount++;return true;
         }
         private void OnDisable(){if(source!=null)source.Stop();if(purchaseSource!=null)purchaseSource.Stop();nextTime=0;}

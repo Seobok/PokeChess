@@ -13,33 +13,34 @@ namespace PokeChess.Client.UI
 {
     public sealed partial class PlacementSandboxView
     {
-        private static readonly Color32 SynergyInk = new Color32(13, 22, 45, 255);
         private const int SynergiesPerPage = 8;
+        private const string RepresentativeRule = "\n\n대표 선정\n같은 진화 계열에서는 진화 단계가 높은 한 마리가 대표가 됩니다. 진화 단계가 같으면 성급이 높은 쪽이 우선입니다.";
         private static readonly (string name, string[] species, string description)[] UniqueSynergies =
         {
             ("텍스처", new[] { "porygon" },
-                "폴리곤 양옆 같은 행의 두 칸에 아군을 배치하세요. 양쪽 유닛의 기본 계열이 같으면 폴리곤이 해당 계열을 추가로 얻습니다.\n" +
-                "한쪽이라도 비어 있거나 공통 계열이 없으면 발동하지 않습니다. 직업 시너지와 상징으로 얻은 계열은 복사하지 않습니다.\n" +
-                "기존 신비는 유지하며, 신비를 얻어도 중복 집계하지 않습니다. 같은 진화 계열은 시너지 인원에 1회만 포함됩니다."),
+                "폴리곤과 같은 줄의 바로 왼쪽과 오른쪽에 기본 계열이 같은 아군이 있으면 폴리곤도 그 계열을 얻습니다." +
+                "\n\n복사 규칙\n신비 계열은 유지됩니다. 이미 가진 계열은 중복으로 세지 않습니다.\n직업과 상징으로 얻은 계열은 복사할 수 없습니다. 폴리곤마다 양옆의 아군을 따로 확인합니다."),
             ("승선", new[] { "lapras" },
-                "배치 단계에 라프라스 바로 오른쪽 칸에 아군을 놓으면 전투 시작 시 승선하며, 승객은 하선 전까지 전투에서 비활성화됩니다.\n" +
-                "라프라스는 승객 최대 체력의 15%와 공격력의 20%를 얻으며, 하선 후에도 라운드 종료까지 유지합니다.\n" +
-                "라프라스 체력이 75% 미만이 되거나 군중 제어에 걸리면 승객이 뒤쪽에 하선합니다. 막혔으면 인접 빈칸, 이후 가장 가까운 빈칸 중 무작위로 나옵니다.\n" +
-                "하선한 승객은 자신의 최대 체력 15% 보호막을 4초간 얻습니다. 라프라스가 여러 마리면 진화 단계 → 성급 순으로 높은 대표 1마리만 적용됩니다."),
+                "전투가 시작되면 대표 라프라스의 바로 오른쪽 아군이 탑승합니다. 승객은 하선할 때까지 전투에 참여하지 않습니다." +
+                "\n\n승선 보너스\n라프라스는 승객 최대 체력의 15%와 공격력의 20%를 얻습니다. 하선 후에도 전투가 끝날 때까지 유지됩니다." +
+                "\n\n하선\n라프라스의 체력이 75% 미만이 되거나 군중 제어에 걸리거나 쓰러지면 승객이 내립니다. 실명과 혼란도 포함됩니다." +
+                "\n승객은 라프라스 뒤쪽에 내리고, 자리가 없으면 가장 가까운 빈칸에 내립니다. 4초간 승객 최대 체력의 15%만큼 보호막을 얻습니다." + RepresentativeRule),
             ("움직이지 않는 산", new[] { "snorlax" },
-                "잠만보 자신은 강제이동에 면역입니다.\n" +
-                "전투 시작 시 뒤쪽에 인접한 아군 1명을 자동 선택해, 그 아군이 받는 첫 강제이동을 전투당 1회 막습니다. 일반 군중 제어는 막지 않습니다.\n" +
-                "잠만보가 기술을 완료할 때마다 선택한 아군에게 해당 아군 최대 HP의 10% 보호막을 4초간 부여합니다.\n" +
-                "아군 보호는 진화 단계 → 성급 순으로 높은 대표 잠만보 1마리만 적용됩니다."),
+                "모든 잠만보는 강제 이동에 면역입니다. 대표 잠만보는 전투 시작 시 뒤쪽에 인접한 아군을 최대 2명까지 보호합니다." +
+                "\n\n아군 보호\n강제 이동 방어  보호받는 아군마다 첫 강제 이동을 한 번 막습니다. 기절이나 수면은 막지 못합니다." +
+                "\n보호막  대표 잠만보가 스킬을 마치면 4초간 보호받는 아군 각자 최대 체력의 10%만큼 보호막을 얻습니다." +
+                "\n전투 중 이동해도 보호 대상은 바뀌지 않습니다." + RepresentativeRule),
             ("왕가의 결속", new[] { "nidoran-f", "nidoran-m" },
-                "니도란♀·니도란♂ 계열을 함께 배치하면 발동합니다. 각 계열은 진화 단계 → 성급 순으로 높은 대표 1마리가 참여하며, 두 대표가 모두 살아 있어야 합니다.\n" +
-                "♀ 기술 완료: ♂이 기술 사용자의 현재 대상(없으면 가까운 적)에게 물리 피해 90/130/175, 주변 1칸의 다른 적에게 그 절반의 피해를 줍니다.\n" +
-                "♂ 기술 완료: 같은 대상 위치에 반경 1칸의 독 지대를 3초간 생성합니다. 매초 마법 피해 30/45/60을 주고 20% 둔화를 적용합니다.\n" +
-                "피해 수치는 효과를 제공하는 상대 대표의 1/2/3성 기준입니다. 두 효과의 재발동 대기시간은 각각 6초입니다."),
+                "니도란♀와 니도란♂ 계열의 대표가 모두 전장에 살아 있으면 한쪽이 스킬을 마칠 때 다른 쪽이 추가 공격을 합니다." +
+                "\n\n왕의 일격 · 암컷이 스킬을 마치면\n수컷이 대상에게 물리 피해를 줍니다. 주변 1칸의 다른 적에게는 절반의 피해를 줍니다." +
+                "\n\n여왕의 독지대 · 수컷이 스킬을 마치면\n암컷이 대상 주변 1칸에 3초간 독지대를 만듭니다. 안에 있는 적은 매초 특수 피해를 받고 20% 느려집니다." +
+                "\n\n추가 공격자의 성급별 피해\n성급|왕의 일격|독지대 · 매초\n1성|90|30\n2성|130|45\n3성|175|60" +
+                "\n\n연계 규칙\n대상  스킬 사용자가 노리는 적을 공격합니다. 대상이 없으면 가장 가까운 적을 선택합니다.\n재사용 대기시간  두 효과는 각각 6초입니다." + RepresentativeRule),
             ("스타팅", new[] { "bulbasaur", "charmander", "squirtle" },
-                "이상해씨·파이리·꼬부기 계열 중 서로 다른 2계열부터 발동합니다. 각 계열은 진화 단계 → 성급 순으로 높은 대표 1마리가 참여하며, 이전 단계 효과도 유지됩니다.\n" +
-                "(2) 적 처치에 관여한 스타팅 대표가 에너지를 15 획득합니다.\n" +
-                "(3) 스타팅 대표가 적 처치에 관여하면 세 대표 중 현재 체력이 가장 낮은 생존 유닛이 자신의 최대 체력 10%를 회복합니다. 적 하나당 1회 발동합니다.")
+                "이상해씨, 파이리, 꼬부기 중 서로 다른 두 진화 계열부터 발동합니다. 진화한 포켓몬도 포함됩니다." +
+                "\n(2) 적 처치에 관여한 스타팅 대표가 각각 에너지 15를 얻습니다." +
+                "\n(3) 에너지 효과에 더해, 스타팅 대표가 적 처치에 관여하면 살아 있는 대표 중 현재 체력이 가장 낮은 한 마리가 최대 체력의 10%를 회복합니다." +
+                "\n\n회복 규칙\n처치에 관여하지 않은 대표도 회복할 수 있습니다. 여러 대표가 함께 처치해도 적 한 마리당 한 번만 회복합니다." + RepresentativeRule)
         };
 
         private sealed class SynergyHudRow
@@ -61,10 +62,9 @@ namespace PokeChess.Client.UI
         private UnityEngine.UI.Button[] mysticOriginChoices;
         private bool mysticChoiceAvailable;
         private RectTransform synergyPager, synergyTargetPanel, mysticOriginVisuals;
-        private UnityEngine.UI.Text synergyPageLabel, synergyTooltipTitle, synergyMemberLabel, synergyTargetTitle,
+        private UnityEngine.UI.Text synergyPageLabel, synergyTargetTitle,
             synergyTargetSource, synergyTargetCurrent, synergyTargetEffect;
         private UnityEngine.UI.Image synergyLink, synergySourcePortrait, synergyCurrentPortrait;
-        private readonly UnityEngine.UI.Image[] synergyThresholdRows = new UnityEngine.UI.Image[4];
         private Sprite synergyRowDefault, synergyRowInactive, synergyRowSelected, synergyPortraitSlot,
             synergyPortraitDeployed, synergyHex;
         private string synergyTargetKey, synergyTargetSourceId, synergyTooltipSignature;
@@ -133,11 +133,11 @@ namespace PokeChess.Client.UI
             synergyTooltip.GetComponent<UnityEngine.UI.Image>().raycastTarget = true;
             AddSynergyRowEvent(synergyRoot.gameObject.AddComponent<EventTrigger>(), EventTriggerType.PointerExit, EndSynergyHover);
             AddSynergyRowEvent(synergyTooltip.gameObject.AddComponent<EventTrigger>(), EventTriggerType.PointerExit, EndSynergyHover);
-            synergyTooltipTitle = UiPrefab.Get<UnityEngine.UI.Text>(synergyTooltip, "Header/Title");
-            synergyHelp = UiPrefab.Get<UnityEngine.UI.Text>(synergyTooltip, "Description");
-            for (int i = 0; i < synergyThresholdRows.Length; i++)
-                synergyThresholdRows[i] = UiPrefab.Get<UnityEngine.UI.Image>(synergyTooltip, $"Threshold_{i}");
-            synergyMemberLabel = UiPrefab.Get<UnityEngine.UI.Text>(synergyTooltip, "Members");
+            foreach (Transform child in synergyTooltip) child.gameObject.SetActive(false);
+            synergyTooltip.GetComponent<UnityEngine.UI.Image>().color = Color.clear;
+            traitPanel = HudImage("TraitPanel", synergyTooltip, Vector2.zero, Vector2.zero,
+                new Color32(19, 29, 51, 255)).rectTransform;
+            FrameTooltip(traitPanel);
 
             synergyTargetPanel = UiPrefab.Instantiate("SynergyTargetPanel", MatchLayer(MatchUiLayer.Popup), itemFont);
             synergyTargetTitle = UiPrefab.Get<UnityEngine.UI.Text>(synergyTargetPanel, "Header/Title");
@@ -244,6 +244,7 @@ namespace PokeChess.Client.UI
         {
             visible=visible&&synergyWindowOpen&&BoardObjectWindowsAllowed;
             synergyRoot.gameObject.SetActive(visible);
+            if (!visible) ClearTraitHighlights();
             if (!visible)
             {
                 synergyHovered = null;
@@ -291,7 +292,9 @@ namespace PokeChess.Client.UI
                 .OrderByDescending(c => Array.IndexOf(SynergyTraits.Thresholds(c.TraitId), c.Tier))
                 .ThenByDescending(c => c.Count)
                 .Select(c => (c.TraitId, TraitName(c.TraitId), c.Count, c.NextThreshold == 0 ? c.Tier : c.NextThreshold, c.Tier, -1));
-            synergyEntries = unique.Concat(normal).ToArray();
+            synergyEntries = unique.Where(e=>e.Item5>0).Concat(normal.Where(e=>e.Tier>0))
+                .Concat(unique.Where(e=>e.Item5==0)).Concat(normal.Where(e=>e.Tier==0)).ToArray();
+            TrackTierChanges();
             RefreshSynergyRows();
             RenderSynergyTarget();
         }
@@ -342,10 +345,12 @@ namespace PokeChess.Client.UI
             }
             bool showTooltip = hovered.key != null && synergyTargetKey == null && (hoveredUnitTrait != null || synergyRows.Any(row => row.Key == hovered.key));
             synergyTooltip.gameObject.SetActive(showTooltip);
+            HighlightTraitMembers(showTooltip ? synergyHovered : null);
             if (showTooltip)
             {
-                AlignSynergyTooltip();
                 RenderSynergyTooltip(hovered);
+                AlignSynergyTooltip();
+                FitTraitTooltip();
             }
             else
             {
@@ -364,48 +369,11 @@ namespace PokeChess.Client.UI
         private void RenderSynergyTooltip((string key, string name, int count, int next, int tier, int unique) entry)
         {
             string signature = entry.key + ":" + entry.count + ":" + string.Join(",", synergyBoard.Select(unit => unit.species + "/" + string.Join("/", unit.traits)));
-            var ownedSpecies = IsOnlineMatch
-                ? (onlineService.LocalMatchState?.units ?? Array.Empty<OwnerUnit>())
-                    .Where(unit => unit.placement == PlacementKind.Board || unit.placement == PlacementKind.Bench)
-                    .Select(unit => unit.definitionId)
-                : Player.Units.Where(unit => unit.Placement.Kind == PlacementKind.Board || unit.Placement.Kind == PlacementKind.Bench)
-                    .Select(unit => unit.DefinitionId);
-            var ownedFamilies = new HashSet<string>(ownedSpecies.Select(SynergyTraits.Family));
-            signature += ":" + string.Join(",", ownedFamilies.OrderBy(family => family, StringComparer.Ordinal));
+            string progress = entry.unique < 0 ? OriginProgress(entry.key) : "";
+            signature += "|" + progress;
             if (signature == synergyTooltipSignature) return;
             synergyTooltipSignature = signature;
             HideSynergyPokemonPreview();
-            synergyTooltipTitle.text = entry.name;
-            bool stagedUnique = entry.unique == 4;
-            string[] lines = entry.unique >= 0 && !stagedUnique ? Array.Empty<string>() :
-                (stagedUnique ? UniqueSynergies[entry.unique].description : SynergyDescription(entry.key)).Split('\n');
-            int[] thresholds = stagedUnique ? new[] { 2, 3 } : entry.unique >= 0 ? Array.Empty<int>() : SynergyTraits.Thresholds(entry.key);
-            bool IsStageLine(string line) => thresholds.Any(value => line.TrimStart().StartsWith("(" + value + ")", StringComparison.Ordinal));
-            var commonLines = lines.TakeWhile(line => !IsStageLine(line)).ToArray();
-            var stageLines = lines.Skip(commonLines.Length).ToArray();
-            bool hasIntroduction = commonLines.Length > 0;
-            synergyHelp.text = entry.unique >= 0 && !stagedUnique ? UniqueSynergies[entry.unique].description :
-                string.Join("\n", hasIntroduction ? commonLines : stageLines.Skip(thresholds.Length));
-            synergyHelp.gameObject.SetActive(synergyHelp.text.Length > 0);
-            synergyHelp.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
-                entry.unique >= 0 || hasIntroduction ? Mathf.Ceil(synergyHelp.preferredHeight) : 49);
-            // Place the first effect directly below the measured introduction instead of
-            // adding its height to the prefab's existing description clearance.
-            float firstStageY = hasIntroduction ? 147 - synergyHelp.rectTransform.rect.height - 22 : 100;
-            for (int i = 0; i < synergyThresholdRows.Length; i++)
-            {
-                var row = synergyThresholdRows[i];
-                row.gameObject.SetActive(i < thresholds.Length);
-                if (i >= thresholds.Length) continue;
-                int threshold = thresholds[i];
-                row.rectTransform.anchoredPosition = new Vector2(0, firstStageY - i * 51);
-                row.color = threshold == entry.tier ? Color.white : new Color(1, 1, 1, 0);
-                row.transform.Find("Badge/Count").GetComponent<UnityEngine.UI.Text>().text = threshold.ToString();
-                var effect = row.transform.Find("Effect").GetComponent<UnityEngine.UI.Text>();
-                string stage = stageLines.FirstOrDefault(line => line.TrimStart().StartsWith("(" + threshold + ")", StringComparison.Ordinal));
-                effect.text = stage == null ? "" : stage.Substring(stage.IndexOf(')') + 1).Trim();
-                effect.color = threshold <= entry.count ? SynergyInk : new Color32(99, 104, 117, 255);
-            }
             var deployed = synergyBoard.Where(unit => entry.unique >= 0
                 ? UniqueSynergies[entry.unique].species.Any(species => SynergyTraits.Family(species) == SynergyTraits.Family(unit.species))
                 : unit.traits.Contains(entry.key)).Select(unit => unit.species).ToArray();
@@ -415,27 +383,13 @@ namespace PokeChess.Client.UI
                 .Concat(deployed).GroupBy(SynergyTraits.Family)
                 .Select(group => deployed.FirstOrDefault(id => SynergyTraits.Family(id) == group.Key) ??
                     group.OrderBy(PokeChess.Content.GameContent.Stage).First()).ToArray();
-            float membersY = thresholds.Length == 0 ? 87 : firstStageY - 45 - (thresholds.Length - 1) * 51;
-            if (hasIntroduction)
-                synergyHelp.rectTransform.anchoredPosition = new Vector2(0, 147 - synergyHelp.rectTransform.rect.height * .5f);
-            else if (thresholds.Length > 0 && synergyHelp.gameObject.activeSelf)
-            {
-                synergyHelp.rectTransform.anchoredPosition = new Vector2(0, membersY - 10);
-                membersY -= 44;
-            }
-            else if (entry.unique >= 0)
-            {
-                float descriptionHeight = synergyHelp.rectTransform.rect.height;
-                synergyHelp.rectTransform.anchoredPosition = new Vector2(0, 147 - descriptionHeight * .5f);
-                membersY = 147 - descriptionHeight - 18;
-            }
-            else synergyHelp.rectTransform.anchoredPosition = new Vector2(0, 123);
-            synergyMemberLabel.rectTransform.anchoredPosition = new Vector2(0, membersY);
-            RenderSynergyPortraits(membership, deployed, ownedFamilies, membersY - 26);
+            float firstY = RenderTraitTooltip(entry.key, entry.name, entry.count, entry.tier, progress, membership.Length, entry.unique);
+            RenderSynergyPortraits(membership, deployed, firstY);
             synergyTooltip.SetAsLastSibling();
         }
 
-        private void RenderSynergyPortraits(string[] members, string[] deployed, HashSet<string> ownedFamilies, float firstY)
+
+        private void RenderSynergyPortraits(string[] members, string[] deployed, float firstY)
         {
             synergyMembers = members;
             const int columns = 9;
@@ -458,7 +412,7 @@ namespace PokeChess.Client.UI
                 }
                 var (portrait, background, frame) = synergyPortraits[i];
                 portrait.gameObject.SetActive(true);
-                background.gameObject.SetActive(ownedFamilies.Contains(SynergyTraits.Family(members[i])));
+                background.gameObject.SetActive(deployed.Contains(members[i]));
                 portrait.sprite = deployed.Contains(members[i]) ? synergyPortraitDeployed : synergyPortraitSlot;
                 var definition = FindSynergyPokemon(members[i]);
                 frame.sprite = synergyPanelIcons?.FindPortraitCostFrame(definition?.Cost ?? 0);

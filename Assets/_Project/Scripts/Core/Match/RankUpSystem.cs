@@ -125,6 +125,20 @@ namespace PokeChess.Core.Match
             var poolPlan=match.Pool?.ValidateRankUp(plan,purchases);
             if(match.Pool==null && plan.Before.Any(u=>u.PoolOriginDefinitionId!=null)) throw new InvalidOperationException("Missing owning pool.");
             player.ApplyRankUp(plan,revision);
+            foreach (var change in plan.Events)
+            {
+                int stacks = 0;
+                foreach (var id in change.ConsumedUnitIds.Append(change.ResultUnitId))
+                {
+                    if (player.Perks.RadiantStacks.TryGetValue(id, out int value)) stacks = Math.Max(stacks, value);
+                    player.Perks.RadiantStacks.Remove(id);
+                }
+                if (stacks > 0) player.Perks.RadiantStacks[change.ResultUnitId] = stacks;
+                if (change.Rank != UnitRank.Three || !player.Perks.Has(TacticalPerks.Stars) || player.Perks.StarRewards >= 3) continue;
+                player.Perks.StarRewards++;
+                player.SetProgress(player.Gold + 5, player.XP, player.Level);
+                player.Perks.GrantStoredRerolls(2);
+            }
             if(poolPlan!=null) match.Pool.ApplyRankUp(plan,poolPlan,purchases);
         }
     }

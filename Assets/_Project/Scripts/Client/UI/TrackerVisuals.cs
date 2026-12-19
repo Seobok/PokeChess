@@ -28,31 +28,26 @@ namespace PokeChess.Client.UI
             public Vector2 Position, Departure, ExitPosition, HitPosition;
             public double PulseAt = double.NegativeInfinity, ExitAt = double.NegativeInfinity;
             public long TransferTick = -1, HitTick = -1;
-            public Image Owner, TargetOwner, StacksImage, Pulse, Exit, Flight, Hit;
+            public Image StacksImage, Pulse, Exit, Flight, Hit;
         }
 
         private const double Fps = 12, TravelSeconds = .32;
-        private static readonly Color[] OwnerColors =
-        {
-            new(.62f, .91f, 1), new(1, .75f, .45f), new(.75f, .99f, .61f),
-            new(1, .65f, .82f), new(.83f, .75f, 1), new(1, .91f, .53f)
-        };
         private readonly Dictionary<string, Mark> marks = new();
         private TrackerVisuals art;
-        private Font font;
 
-        public void Transfer(string owner, string target, long tick, Vector2 departure)
+
+        public void Transfer(string target, long tick, Vector2 departure)
         {
-            var mark = Get(owner);
+            var mark = Get(target);
             if (tick <= mark.TransferTick) return;
             mark.TransferTick = tick;
             mark.TransferTarget = target;
             mark.Departure = departure;
         }
 
-        public void Completion(string owner, long tick, Vector2 position)
+        public void Completion(string target, long tick, Vector2 position)
         {
-            var mark = Get(owner);
+            var mark = Get(target);
             if (tick < mark.HitTick) return;
             mark.HitTick = tick;
             mark.HitPosition = position;
@@ -63,19 +58,13 @@ namespace PokeChess.Client.UI
             art ??= Resources.Load<TrackerVisuals>("TrackerVisuals");
             if (art == null) return;
 
-            var owners = units.Where(unit => unit.TrackerTier > 0).OrderBy(unit => unit.Id, StringComparer.Ordinal);
-            var rows = new Dictionary<string, int>();
-            int number = 0;
             double now = tick / rate;
-            foreach (var owner in owners)
+            foreach (var target in units)
             {
-                var mark = Get(owner.Id);
-                var color = OwnerColors[number % OwnerColors.Length];
-                string label = (++number).ToString();
-                bool show = owner.Alive && !complete;
-                var target = show && owner.TrackerExpiry > tick
-                    ? Array.Find(units, unit => unit.Alive && unit.Id == owner.TrackerTarget) : null;
-                int stacks = target == null ? 0 : owner.TrackerStacks;
+                if (target.TrackerStacks==0 && !marks.ContainsKey(target.Id)) continue;
+                var mark = Get(target.Id);
+                bool show = target.Alive && !complete;
+                int stacks = show && target.TrackerExpiry > tick ? target.TrackerStacks : 0;
                 string targetId = stacks > 0 ? target.Id : null;
                 double transferAge = (tick - mark.TransferTick) / rate;
                 bool transferred = targetId != null && targetId == mark.TransferTarget &&
@@ -92,15 +81,10 @@ namespace PokeChess.Client.UI
 
                 if (targetId != null)
                 {
-                    rows.TryGetValue(targetId, out int row);
-                    rows[targetId] = row + 1;
-                    mark.Position = target.Position + new Vector2(0, 72 + row * 11);
+                    mark.Position = target.Position + new Vector2(0, 72);
                 }
                 bool flying = transferred && transferAge < TravelSeconds;
                 var rowPosition = mark.Position;
-                DrawGlyph(root, ref mark.Owner, "Owner", show, owner.Position + new Vector2(-28, 55), color, label);
-                DrawGlyph(root, ref mark.TargetOwner, "TargetOwner", targetId != null && !flying,
-                    rowPosition + Vector2.left * 22, color, label);
                 Draw(root, ref mark.StacksImage, "Stacks", targetId != null && !flying ? art.stacks[stacks - 1] : null,
                     rowPosition, new Vector2(38, 19));
 
@@ -124,34 +108,10 @@ namespace PokeChess.Client.UI
             }
         }
 
-        private void DrawGlyph(Transform root, ref Image image, string name, bool visible, Vector2 at, Color color, string label)
-        {
-            Draw(root, ref image, name, visible ? art.glyph[0] : null, at, Vector2.one * 12);
-            if (image == null) return;
-            var text = image.GetComponentInChildren<Text>(true);
-            if (text == null)
-            {
-                font ??= UiFont.Default;
-                text = new GameObject("TrackerNumber", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
-                text.transform.SetParent(image.transform, false);
-                text.rectTransform.anchoredPosition = Vector2.left * 9;
-                text.rectTransform.sizeDelta = new Vector2(14, 13);
-                text.font = font;
-                text.fontSize = 9;
-                text.alignment = TextAnchor.MiddleCenter;
-                text.raycastTarget = false;
-            }
-            text.enabled = visible;
-            text.text = label;
-            text.color = image.color = color;
-        }
-
         public void Clear()
         {
             foreach (var mark in marks.Values)
             {
-                Release(mark.Owner);
-                Release(mark.TargetOwner);
                 Release(mark.StacksImage);
                 Release(mark.Pulse);
                 Release(mark.Exit);

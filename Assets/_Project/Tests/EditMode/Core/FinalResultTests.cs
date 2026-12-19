@@ -21,7 +21,7 @@ namespace PokeChess.Core.Tests
         [Test] public void LastAliveDamageWinnerKeepsUnitsAndFinalRoundNeverAdvances()
         {
             Setup(hp:1);Add("p2");Assert.That(loop.StartCombat(1),Is.True);
-            Assert.That(m.Phase,Is.EqualTo(MatchPhase.Finished));var result=m.FinalResult;
+            loop.SettleResult();Assert.That(m.Phase,Is.EqualTo(MatchPhase.Finished));var result=m.FinalResult;
             Assert.That(result.Reason,Is.EqualTo(MatchEndReason.LastPlayerAlive));Assert.That(result.WinnerPlayerId,Is.EqualTo("p2"));Assert.That(result.EndRound,Is.EqualTo(1));
             var winner=m.GetPlayer("p2");Assert.That(winner.FinalPlacement,Is.EqualTo(1));Assert.That(winner.IsEliminated,Is.False);Assert.That(winner.Elimination,Is.Null);Assert.That(winner.Units.Count,Is.EqualTo(1));
             Assert.That(result.Standings.Select(r=>r.Placement),Is.EqualTo(new[]{1,2}));Assert.That(loop.IsSettled,Is.True);
@@ -40,12 +40,12 @@ namespace PokeChess.Core.Tests
             var pair=loop.Battles.Single(b=>!b.IsShadow).Pairing;var shadow=loop.Battles.Single(b=>b.IsShadow);
             loop.Surrender(pair.PlayerOneId,1,MatchPhase.Combat);loop.Surrender(pair.PlayerTwoId,1,MatchPhase.Combat);
             Assert.That(m.Phase,Is.EqualTo(MatchPhase.Combat));Assert.That(m.FinalResult,Is.Null);Assert.That(loop.TryFinishMatch(1),Is.False);Assert.That(shadow.IsComplete,Is.False);
-            Complete();Assert.That(m.Phase,Is.EqualTo(MatchPhase.Finished));Assert.That(m.FinalResult.WinnerPlayerId,Is.EqualTo(shadow.Pairing.PlayerOneId));
+            Complete();loop.SettleResult();Assert.That(m.Phase,Is.EqualTo(MatchPhase.Finished));Assert.That(m.FinalResult.WinnerPlayerId,Is.EqualTo(shadow.Pairing.PlayerOneId));
             Assert.That(m.GetPlayer(shadow.Pairing.PlayerOneId).LastEconomyRound,Is.EqualTo(1));Assert.That(m.GetPlayer(shadow.Pairing.PlayerOneId).LastAutomaticXPRound,Is.EqualTo(1));
         }
         [Test] public void ResultLastSurrenderPreservesPreviousBattleAndRewards()
         {
-            Setup();loop.StartCombat(1);var round=loop.LastResult;int gold=m.GetPlayer("p1").Gold;
+            Setup();loop.StartCombat(1);loop.SettleResult();var round=loop.LastResult;int gold=m.GetPlayer("p1").Gold;
             Assert.That(loop.Surrender("p1",1,MatchPhase.Result).Accepted,Is.True);Assert.That(m.Phase,Is.EqualTo(MatchPhase.Finished));
             Assert.That(loop.LastResult,Is.SameAs(round));Assert.That(round.PlayerResults["p1"].Outcome,Is.EqualTo(RoundOutcome.Draw));Assert.That(m.GetPlayer("p1").Gold,Is.EqualTo(gold));
             Assert.That(m.FinalResult.Standings[1].EliminationReason,Is.EqualTo(EliminationReason.Surrender));
@@ -54,7 +54,7 @@ namespace PokeChess.Core.Tests
         {
             Setup(hp:1);foreach(var p in m.Players)Add(p.PlayerId);loop.StartCombat(1);
             for(int i=0;i<1400 && m.Phase==MatchPhase.Combat;i++) {foreach(var u in loop.Battle.Units)if(u.IsAlive)u.SetShield(100000);loop.Step();}
-            Assert.That(m.Phase,Is.EqualTo(MatchPhase.Finished));var result=m.FinalResult;
+            loop.SettleResult();Assert.That(m.Phase,Is.EqualTo(MatchPhase.Finished));var result=m.FinalResult;
             Assert.That(result.Reason,Is.EqualTo(MatchEndReason.AllPlayersEliminated));Assert.That(result.WinnerPlayerId,Is.EqualTo(m.Players.Single(p=>p.FinalPlacement==1).PlayerId));
             Assert.That(m.Players.All(p=>p.IsEliminated && p.HP==0),Is.True);Assert.That(result.Standings.All(r=>!r.WasAlive),Is.True);Assert.That(result.Standings.Count(r=>r.IsWinner),Is.EqualTo(1));m.Pool.AssertConservation(m);
         }

@@ -38,8 +38,9 @@ namespace PokeChess.Core.Match
             if(expectedPhase==MatchPhase.Preparation)RepairSurrenderPairings(prior,snapshot);
             else if(expectedPhase==MatchPhase.Combat)
             {
-                var battle=GetBattleFor(playerId);battle?.Surrender(playerId);
-                if(battles.All(b=>b.IsComplete))Finish();
+                var battle=GetBattleFor(playerId);
+                if (battle != null && !battle.IsComplete) battle.Surrender(playerId);
+                SettleCompletedBattles();
             }
             if(Match.Phase==MatchPhase.Preparation || Match.Phase==MatchPhase.Result)TryFinishMatch(Match.RoundNumber);
             Match.Pool.AssertConservation(Match);

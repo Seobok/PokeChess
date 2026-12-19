@@ -146,7 +146,7 @@ namespace PokeChess.Client.UI
                 {
                     pendingCelebrationId = null;
                     perkCelebrationStart = Time.unscaledTime;
-                    closePanelAfterBurst = true;
+                    closePanelAfterBurst = state.componentChoices == 0;
                     perkCelebration.gameObject.SetActive(true);
                 }
                 else if (state.offers?.Contains(pendingCelebrationId) != true)

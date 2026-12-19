@@ -45,7 +45,7 @@ namespace PokeChess.Core.Tests
         {
             if (fixture.m.Phase != MatchPhase.SharedDraft) return;
             var flow = new RoundFlowController(fixture.rounds);
-            flow.AdvanceTime(60);
+            for(int i=0;i<4 && fixture.m.Phase==MatchPhase.SharedDraft;i++) flow.AdvanceTime(60);
             Assert.That(flow.Fault, Is.Null);
             Assert.That(fixture.m.Phase, Is.EqualTo(MatchPhase.Preparation));
         }
@@ -54,9 +54,9 @@ namespace PokeChess.Core.Tests
         {
             var f=Fixture(4);foreach(var p in f.m.Players)Assert.That(p.EvolutionPoints,Is.Zero);
             f.rounds.StartCombat(4);f.rounds.NextRound(4);
-            foreach(var p in f.m.Players){Assert.That(p.EvolutionPoints,Is.EqualTo(1));Assert.That(p.LastEvolutionPointRound,Is.EqualTo(5));}
+            foreach(var p in f.m.Players){Assert.That(p.EvolutionPoints,Is.EqualTo(2));Assert.That(p.LastEvolutionPointRound,Is.EqualTo(5));}
             Assert.That(EvolutionPointRules.GrantForPreparation(f.m,"p1"),Is.False);
-            new LocalRoundCoordinator(f.m,f.c);Assert.That(f.m.GetPlayer("p1").EvolutionPoints,Is.EqualTo(1));
+            new LocalRoundCoordinator(f.m,f.c);Assert.That(f.m.GetPlayer("p1").EvolutionPoints,Is.EqualTo(2));
             while(f.m.RoundNumber<11)
             {
                 Assert.That(f.rounds.StartCombat(f.m.RoundNumber), Is.True);
@@ -66,7 +66,7 @@ namespace PokeChess.Core.Tests
                 Assert.That(f.rounds.NextRound(f.m.RoundNumber), Is.True);
                 FinishDraft(f);
             }
-            foreach(var p in f.m.Players)Assert.That(p.EvolutionPoints,Is.EqualTo(2));
+            foreach(var p in f.m.Players)Assert.That(p.EvolutionPoints,Is.EqualTo(4));
             Assert.That(EvolutionPointRules.NextGrantRound(11),Is.EqualTo(17));
         }
         [Test] public void EliminatedPlayersCannotReceivePoints()
@@ -80,7 +80,7 @@ namespace PokeChess.Core.Tests
             var evolved=Evolve(f.m,f.c);Assert.That(evolved,Is.SameAs(unit));Assert.That(unit.DefinitionId,Is.EqualTo("ivysaur"));
             Assert.That(unit.EvolutionStage,Is.EqualTo(1));Assert.That(unit.Rank,Is.EqualTo(UnitRank.Two));Assert.That(unit.Placement.Kind,Is.EqualTo(kind));
             Assert.That(unit.ItemInstanceIds,Is.EqualTo(new[]{"item:choice-scarf:1:p1"}));Assert.That(unit.PoolOriginDefinitionId,Is.EqualTo("bulbasaur"));
-            Assert.That(p.EvolutionPoints,Is.Zero);Assert.That(p.PlacementRevision,Is.EqualTo(revision+1));Assert.That(f.m.Pool.GetStock("bulbasaur").Available,Is.EqualTo(before));f.m.Pool.AssertConservation(f.m);
+            Assert.That(p.EvolutionPoints,Is.EqualTo(1));Assert.That(p.PlacementRevision,Is.EqualTo(revision+1));Assert.That(f.m.Pool.GetStock("bulbasaur").Available,Is.EqualTo(before));f.m.Pool.AssertConservation(f.m);
         }
         [Test] public void InsufficientPointsAndStaleRevisionLeaveStateUnchanged()
         {
@@ -90,12 +90,12 @@ namespace PokeChess.Core.Tests
             f.m.TransitionTo(MatchPhase.Combat);f.m.TransitionTo(MatchPhase.Result);f.m.TransitionTo(MatchPhase.Preparation);EvolutionPointRules.GrantForPreparation(f.m,"p1");
             Assert.Throws<InvalidOperationException>(()=>system.Evolve(f.m,"p1","a",p.EvolutionRevision-1,revision));
             Assert.Throws<InvalidOperationException>(()=>system.Evolve(f.m,"p1","a",p.EvolutionRevision,revision-1));
-            Assert.That(p.EvolutionPoints,Is.EqualTo(1));Assert.That(p.ShopEvolutions,Is.Empty);
+            Assert.That(p.EvolutionPoints,Is.EqualTo(2));Assert.That(p.ShopEvolutions,Is.Empty);
         }
         [Test] public void PreviewIsReadOnlyAndForeignEvolutionIsRejected()
         {
             var f=Fixture();Add(f.m,f.c);var p=f.m.GetPlayer("p1");var system=new EvolutionSystem(f.c);
-            Assert.That(system.Preview(f.m,"p1","a",p.EvolutionRevision,p.PlacementRevision).Id,Is.EqualTo("ivysaur"));Assert.That(p.EvolutionPoints,Is.EqualTo(1));
+            Assert.That(system.Preview(f.m,"p1","a",p.EvolutionRevision,p.PlacementRevision).Id,Is.EqualTo("ivysaur"));Assert.That(p.EvolutionPoints,Is.EqualTo(2));
             Assert.Throws<System.Collections.Generic.KeyNotFoundException>(()=>system.Evolve(f.m,"p2","a",f.m.GetPlayer("p2").EvolutionRevision,0));
         }
         [Test] public void RefreshReplacesOnlyOwnersShopAndBuyingConsumesBasePool()
@@ -115,7 +115,7 @@ namespace PokeChess.Core.Tests
             var f=Fixture();Add(f.m,f.c);var p=f.m.GetPlayer("p1");new ShopSystem().SetLocked(f.m,"p1",true);Evolve(f.m,f.c);
             // Empty both boards so advancing the fixture stays deterministic.
             f.rounds.StartCombat(5);f.rounds.NextRound(5);FinishDraft(f);
-            Assert.That(p.Shop.IsLocked,Is.True);
+            Assert.That(p.Shop.IsLocked,Is.False);
             Assert.That(p.Shop.Slots.All(s=>s.DefinitionId=="ivysaur"&&s.EvolutionStage==1),Is.True);
             var unit=new ShopTransactionSystem(f.c).Buy(f.m,"p1",0,p.Shop.Revision);Assert.That(unit.DefinitionId,Is.EqualTo("ivysaur"));Assert.That(unit.EvolutionStage,Is.EqualTo(1));
             new ShopSystem().Reroll(f.m,"p1");Assert.That(p.Shop.Slots.All(s=>s.DefinitionId=="ivysaur"),Is.True);
@@ -145,11 +145,11 @@ namespace PokeChess.Core.Tests
             Assert.That(copy.PoolOriginDefinitionId,Is.EqualTo("bulbasaur"));
             Assert.That(field.DefinitionId,Is.EqualTo("ivysaur"));Assert.That(field.EvolutionStage,Is.EqualTo(1));
             Assert.That(field.Placement.Position,Is.EqualTo(new BoardPosition(1,0)));Assert.That(enemy.DefinitionId,Is.EqualTo("bulbasaur"));
-            Assert.That(p.EvolutionPoints,Is.EqualTo(1));Assert.That(p.PlacementRevision,Is.EqualTo(revision+1));
+            Assert.That(p.EvolutionPoints,Is.EqualTo(3));Assert.That(p.PlacementRevision,Is.EqualTo(revision+1));
             Evolve(f.m,f.c);
             Assert.That(copy.DefinitionId,Is.EqualTo("venusaur"));Assert.That(copy.EvolutionStage,Is.EqualTo(2));
             Assert.That(field.DefinitionId,Is.EqualTo("venusaur"));Assert.That(field.EvolutionStage,Is.EqualTo(2));
-            Assert.That(p.EvolutionPoints,Is.Zero);Assert.That(f.m.Pool.GetStock("bulbasaur").Available,Is.EqualTo(originalStock));
+            Assert.That(p.EvolutionPoints,Is.EqualTo(2));Assert.That(f.m.Pool.GetStock("bulbasaur").Available,Is.EqualTo(originalStock));
             f.m.Pool.AssertConservation(f.m);
         }
         [Test] public void FinalEvolutionDoesNotRegressWhenAnotherBaseUnitEvolves()
@@ -199,7 +199,7 @@ namespace PokeChess.Core.Tests
             var f=Fixture();Add(f.m,f.c,placement:UnitPlacement.OnBoard(new BoardPosition(0,0)));var host=new HostCommandProcessor(f.m,f.c,f.rounds);var p=f.m.GetPlayer("p1");
             var command=new MatchCommand{matchId=f.m.MatchId,playerId="p1",commandId="evolve-1",sequence=1,kind=MatchCommandKind.Evolve,round=5,phase=MatchPhase.Preparation,evolutionRevision=p.EvolutionRevision,placementRevision=p.PlacementRevision,unitId="a"};
             var ack=host.Process("p1",command);Assert.That(ack.accepted,Is.True);Assert.That(host.Process("p1",command),Is.SameAs(ack));
-            Assert.That(p.EvolutionPoints,Is.Zero);Assert.That(ack.state.units.Single().evolutionStage,Is.EqualTo(1));Assert.That(ack.state.shopEvolutions.Single().definitionId,Is.EqualTo("ivysaur"));
+            Assert.That(p.EvolutionPoints,Is.EqualTo(1));Assert.That(ack.state.units.Single().evolutionStage,Is.EqualTo(1));Assert.That(ack.state.shopEvolutions.Single().definitionId,Is.EqualTo("ivysaur"));
             var snapshot=host.FullSnapshot("p1");Assert.That(snapshot.publicState.players.Single(v=>v.id=="p1").board.Single().definitionId,Is.EqualTo("ivysaur"));
             Assert.That(new MatchSnapshotStore().Apply(snapshot,f.m.MatchId,"p1"),Is.True);
             var conflict=command.Copy();conflict.evolutionRevision++;Assert.That(host.Process("p1",conflict).code,Is.EqualTo("DuplicateConflict"));
@@ -248,7 +248,7 @@ namespace PokeChess.Core.Tests
             }
             Assert.That(c.Get(unit.DefinitionId).Evolutions,Is.Empty);
             Assert.That(m.GetPlayer("p2").ShopEvolutions,Is.Empty);
-            Assert.That(p.EvolutionPoints,Is.EqualTo(2-forms.Length));
+            Assert.That(p.EvolutionPoints,Is.EqualTo(4-forms.Length));
         }
         [Test] public void PrototypeCatalogHasSinglePathsAndOnlyBasesEnterInitialPool()
         {

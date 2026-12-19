@@ -12,6 +12,9 @@ public float FlameExplosion { get; }
 public float StormDamage { get; }
 public float TorrentShield { get; }
 public float TorrentDamage { get; }
+public const double WaveRowSeconds = .055, PulseDelay = .25, PulseStep = .05, JudgmentDelay = .2;
+public float SurgeDamage { get; }
+public float WorldTreeShield { get; }
 public float UltimateWaveDamage { get; }
 public float EarthReduction { get; }
 public float EarthShield { get; }
@@ -26,7 +29,9 @@ public float WorldTreeDamage { get; }
 public float GuardianHeal { get; }
 public float WorldTreeRootSeconds { get; }
 public float VenomReactionDamage { get; }
-public SynergyOriginTuning(float flameDamage=25f,float flameExplosion=60f,float stormDamage=80f,float torrentShield=60f,float torrentDamage=30f,float ultimateWaveDamage=120f,float earthReduction=.12f,float earthShield=160f,float earthFortressReduction=.10f,float guardianHP=700f,float worldTreeHP=7500f,float guardianAttack=35f,float worldTreeAttack=135f,float guardianPeriod=8f,float guardianDamage=250f,float worldTreeDamage=150f,float guardianHeal=0.15f,float worldTreeRootSeconds=2f,float venomReactionDamage=50f) {
+public SynergyOriginTuning(float flameDamage=25f,float flameExplosion=60f,float stormDamage=80f,float torrentShield=60f,float torrentDamage=30f,float ultimateWaveDamage=1000f,float earthReduction=.12f,float earthShield=160f,float earthFortressReduction=.10f,float guardianHP=700f,float worldTreeHP=15000f,float guardianAttack=35f,float worldTreeAttack=135f,float guardianPeriod=5f,float guardianDamage=1500f,float worldTreeDamage=6000f,float guardianHeal=0.30f,float worldTreeRootSeconds=2f,float venomReactionDamage=50f,float surgeDamage=4500f,float worldTreeShield=3000f) {
+DamageCalculator.Validate(surgeDamage,true);SurgeDamage=surgeDamage;
+DamageCalculator.Validate(worldTreeShield,true);WorldTreeShield=worldTreeShield;
 DamageCalculator.Validate(flameDamage,true);FlameDamage=flameDamage;
 DamageCalculator.Validate(flameExplosion,true);FlameExplosion=flameExplosion;
 DamageCalculator.Validate(stormDamage,true);StormDamage=stormDamage;

@@ -23,10 +23,10 @@ namespace PokeChess.Core.Tests
         private void Complete()
         {
             for(int i=0;i<1400 && match.Phase==MatchPhase.Combat;i++)loop.Step();
-            Assert.That(match.Phase,Is.EqualTo(MatchPhase.Result).Or.EqualTo(MatchPhase.Finished));Assert.That(loop.IsSettled,Is.True);
+            Assert.That(match.Phase,Is.EqualTo(MatchPhase.Result).Or.EqualTo(MatchPhase.Finished));loop.SettleResult();Assert.That(loop.IsSettled,Is.True);
         }
-        [TestCase(1,2)][TestCase(4,2)][TestCase(5,4)][TestCase(8,4)][TestCase(9,6)]
-        [TestCase(12,6)][TestCase(13,8)][TestCase(16,8)][TestCase(17,10)][TestCase(int.MaxValue,10)]
+        [TestCase(1,1)][TestCase(4,1)][TestCase(5,3)][TestCase(8,3)][TestCase(9,6)]
+        [TestCase(12,6)][TestCase(13,10)][TestCase(16,10)][TestCase(17,15)][TestCase(int.MaxValue,15)]
         public void LossUsesRoundBandAndSurvivors(int round,int basic)
         {
             var rules=new PlayerDamageRules();Assert.That(rules.BaseDamage(round),Is.EqualTo(basic));
@@ -50,7 +50,7 @@ namespace PokeChess.Core.Tests
         {
             Setup(hp:5);var p=match.GetPlayer("p1");var service=new PlayerDamageSystem();var plan=service.Preview(p,1,RoundOutcome.Loss,8);
             Assert.That(p.HP,Is.EqualTo(5));Assert.That(p.LastDamageRound,Is.Zero);
-            Assert.That(plan.TotalDamage,Is.EqualTo(10));Assert.That(plan.RawHPAfter,Is.EqualTo(-5));Assert.That(plan.HPAfter,Is.Zero);Assert.That(plan.AppliedDamage,Is.EqualTo(5));
+            Assert.That(plan.TotalDamage,Is.EqualTo(9));Assert.That(plan.RawHPAfter,Is.EqualTo(-4));Assert.That(plan.HPAfter,Is.Zero);Assert.That(plan.AppliedDamage,Is.EqualTo(5));
             var applied=service.Apply(p,1,RoundOutcome.Loss,8);Assert.That(p.HP,Is.Zero);Assert.That(p.LastDamageRound,Is.EqualTo(1));Assert.That(p.LastDamage,Is.SameAs(applied));
             Assert.That(p.IsEliminated,Is.False);
         }
@@ -59,7 +59,7 @@ namespace PokeChess.Core.Tests
             Setup();var p=match.GetPlayer("p1");var service=new PlayerDamageSystem();
             Assert.Throws<InvalidOperationException>(()=>service.Apply(p,2,RoundOutcome.Loss,1));
             var first=service.Apply(p,1,RoundOutcome.Loss,1);
-            Assert.That(service.Apply(p,1,RoundOutcome.Loss,1),Is.SameAs(first));Assert.That(p.HP,Is.EqualTo(57));
+            Assert.That(service.Apply(p,1,RoundOutcome.Loss,1),Is.SameAs(first));Assert.That(p.HP,Is.EqualTo(58));
             Assert.Throws<InvalidOperationException>(()=>service.Apply(p,1,RoundOutcome.Loss,2));
             service.Apply(p,2,RoundOutcome.Win,1);Assert.Throws<InvalidOperationException>(()=>service.Apply(p,1,RoundOutcome.Loss,1));
         }
@@ -69,7 +69,7 @@ namespace PokeChess.Core.Tests
             service.Apply(p,1,RoundOutcome.Win,2);service.Apply(p,2,RoundOutcome.Draw,0);
             Assert.That(p.HP,Is.EqualTo(60));Assert.That(p.LastDamageRound,Is.EqualTo(2));
         }
-        [TestCase(false,false,0,0)][TestCase(true,false,0,3)][TestCase(false,true,3,0)]
+        [TestCase(false,false,0,0)][TestCase(true,false,0,2)][TestCase(false,true,2,0)]
         public void EmptyBoardResultsUseDeploymentSnapshotCounts(bool one,bool two,int firstDamage,int secondDamage)
         {
             Setup();if(one)Add("p1");if(two)Add("p2");loop.StartCombat(1);
@@ -93,7 +93,7 @@ namespace PokeChess.Core.Tests
         [Test] public void RankThreeIsOneSurvivorAndBenchDoesNotCount()
         {
             Setup();Add("p2",rank:UnitRank.Three);Add("p2",1);loop.StartCombat(1);
-            var damage=loop.LastResult.Damage["p1"];Assert.That(damage.OpponentSurvivors,Is.EqualTo(1));Assert.That(damage.TotalDamage,Is.EqualTo(3));
+            var damage=loop.LastResult.Damage["p1"];Assert.That(damage.OpponentSurvivors,Is.EqualTo(1));Assert.That(damage.TotalDamage,Is.EqualTo(2));
         }
         [Test] public void LivingUnitsRemovedFromBoardDoNotCountAsSurvivors()
         {
@@ -102,23 +102,27 @@ namespace PokeChess.Core.Tests
             Assert.That(removed.IsAlive,Is.True);Assert.That(removed.IsOnBoard,Is.False);
             loop.Battle.Units.Single(u=>u.TeamId==2).SetVitals(0,0);Complete();
             Assert.That(loop.LastResult.Damage["p2"].OpponentSurvivors,Is.EqualTo(1));
-            Assert.That(loop.LastResult.Damage["p2"].TotalDamage,Is.EqualTo(3));
+            Assert.That(loop.LastResult.Damage["p2"].TotalDamage,Is.EqualTo(2));
         }
-        [Test] public void CountsFreezeWhenEachBattleEndsAndHpWaitsForAllPairs()
+        [Test] public void CompletedPairReceivesDamageAndVictoryGoldWhileOthersFight()
         {
-            Setup(4,longBattle:true);foreach(var p in match.Players)Add(p.PlayerId);loop.StartCombat(1);
+            Setup(8,longBattle:true);foreach(var p in match.Players)Add(p.PlayerId);loop.StartCombat(1);
             var first=loop.Battles[0];first.Battle.Units.Single(u=>u.TeamId==2).SetVitals(0,0);loop.Step();
             Assert.That(first.IsComplete,Is.True);Assert.That(first.OpponentSurvivorsOf(first.Pairing.PlayerTwoId),Is.EqualTo(1));
             first.Battle.Units.Single(u=>u.TeamId==1).SetVitals(0,0);
-            Assert.That(match.Players.All(p=>p.HP==60 && p.LastDamageRound==0),Is.True);
-            Complete();Assert.That(loop.LastResult.Damage[first.Pairing.PlayerTwoId].TotalDamage,Is.EqualTo(3));
+            Assert.That(match.GetPlayer(first.Pairing.PlayerTwoId).HP, Is.EqualTo(58));
+            Assert.That(match.GetPlayer(first.Pairing.PlayerOneId).Gold, Is.EqualTo(6));
+            Assert.That(match.Players.Count(p=>p.LastDamageRound==0), Is.EqualTo(6));
+            Complete();Assert.That(loop.LastResult.Damage[first.Pairing.PlayerTwoId].TotalDamage,Is.EqualTo(2));
+            Assert.That(match.GetPlayer(first.Pairing.PlayerOneId).Gold, Is.EqualTo(11));
+            Assert.That(match.GetPlayer(first.Pairing.PlayerTwoId).HP, Is.EqualTo(58));
         }
         [Test] public void ShadowLossDamagesOnlyTargetAndSourceUsesNormalVictory()
         {
             Setup(3);var pair=match.PairingPlan.ShadowPair;Add(pair.PlayerTwoId);loop.StartCombat(1);
             var target=loop.LastResult.Damage[pair.PlayerOneId];var source=loop.LastResult.Damage[pair.PlayerTwoId];
-            Assert.That(target.TotalDamage,Is.EqualTo(3));Assert.That(source.TotalDamage,Is.Zero);
-            Assert.That(match.GetPlayer(pair.PlayerOneId).HP,Is.EqualTo(57));Assert.That(match.GetPlayer(pair.PlayerTwoId).HP,Is.EqualTo(60));
+            Assert.That(target.TotalDamage,Is.EqualTo(2));Assert.That(source.TotalDamage,Is.Zero);
+            Assert.That(match.GetPlayer(pair.PlayerOneId).HP,Is.EqualTo(58));Assert.That(match.GetPlayer(pair.PlayerTwoId).HP,Is.EqualTo(60));
             Assert.That(loop.LastResult.Damage.Count,Is.EqualTo(3));
         }
         [Test] public void ShadowDrawUsesCloneSurvivorsAndDoesNotDuplicateSourceDamage()
@@ -128,12 +132,15 @@ namespace PokeChess.Core.Tests
             Assert.That(loop.LastResult.Damage[pair.PlayerOneId].TotalDamage,Is.EqualTo(1));
             Assert.That(match.Players.All(p=>p.HP==59 && p.LastDamageRound==1),Is.True);Assert.That(loop.LastResult.Damage.Count,Is.EqualTo(3));
         }
-        [Test] public void EconomyFailurePreventsAllHpChangesAndRetryAppliesOnce()
+        [Test] public void EconomyFailureDoesNotRepeatAlreadyAppliedDamage()
         {
             Setup();Add("p2");match.GetPlayer("p2").SetProgress(int.MaxValue,0,1);
-            Assert.Throws<OverflowException>(()=>loop.StartCombat(1));Assert.That(match.Players.All(p=>p.HP==60 && p.LastDamageRound==0),Is.True);
-            match.GetPlayer("p2").SetProgress(5,0,1);loop.SettleResult();Assert.That(match.GetPlayer("p1").HP,Is.EqualTo(57));
-            loop.SettleResult();loop.Step();Assert.That(match.GetPlayer("p1").HP,Is.EqualTo(57));Assert.That(loop.LastResult.Damage.Count,Is.EqualTo(2));
+            loop.StartCombat(1);
+            Assert.That(match.GetPlayer("p1").HP, Is.EqualTo(58));
+            Assert.Throws<OverflowException>(() => loop.SettleResult());
+            Assert.That(match.Players.All(p => p.LastEconomyRound == 0 && p.LastDamageRound == 1), Is.True);
+            match.GetPlayer("p2").SetProgress(5,0,1);loop.SettleResult();Assert.That(match.GetPlayer("p1").HP,Is.EqualTo(58));
+            loop.SettleResult();loop.Step();Assert.That(match.GetPlayer("p1").HP,Is.EqualTo(58));Assert.That(loop.LastResult.Damage.Count,Is.EqualTo(2));
         }
         [Test] public void InvalidDamageRoundPreventsAnyPayoutOrHpMutation()
         {

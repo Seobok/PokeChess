@@ -94,7 +94,8 @@ namespace PokeChess.Client.UI
         }
 
         private void ResetBoardObjectWindows()
-        { inventoryWindowOpen=synergyWindowOpen=true;perksExpanded=false;hoveredBoardObject=-1;ResetPerkCelebration(); }
+        {
+            ClearObjectHint(); inventoryWindowOpen=synergyWindowOpen=true;perksExpanded=false;hoveredBoardObject=-1;ResetPerkCelebration(); }
 
         private IEnumerable<RectTransform> BoardObjectDepth(Transform parent)
         {

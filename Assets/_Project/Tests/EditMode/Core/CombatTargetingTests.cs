@@ -21,9 +21,101 @@ namespace PokeChess.Core.Tests
         private static UnitCombatState U(BattleState b,string id)=>b.Units.Single(u=>u.UnitInstanceId==id);
         private sealed class StationaryPolicy:CombatBehaviorPolicy
         {
+            public string SelfHitTarget;
+            public override void OnAttackTiming(BattleState b, UnitCombatState u, UnitCombatState target)
+            {
+                if (u.UnitInstanceId == "self") SelfHitTarget = target.UnitInstanceId;
+            }
             public override bool CanMove(BattleState b,UnitCombatState u)=>u.TeamId==1;
             public override bool CanAttack(BattleState b,UnitCombatState u)=>u.TeamId==1;
         }
+        private sealed class CasterPolicy : SkillCombatBehaviorPolicy
+        {
+            public CasterPolicy(SkillDefinition skill):base(new SkillCatalog(new[]{skill})) {}
+            public override bool CanMove(BattleState b,UnitCombatState u)=>u.UnitInstanceId=="self";
+            public override bool CanAttack(BattleState b,UnitCombatState u)=>u.UnitInstanceId=="self";
+        }
+
+        private static BattleSimulation CastAndPursue(BattleState b, SkillMovementKind kind)
+        {
+            var move=new SkillEffectDefinition(SkillEffectType.Move,EffectTargetSelector.CastTarget,0,
+                movement:new SkillMovementDefinition(kind,2));
+            var skill=new SkillDefinition("s",0,.1f,SkillTargetRule.Enemy,TargetLostPolicy.Cancel,new[]{move});
+            var sim=new BattleSimulation(b,new CasterPolicy(skill));
+            U(b,"self").SetEnergy(100);
+            sim.Step();
+            Assert.That(sim.GetRuntime("self").SkillCast.TargetId,Is.EqualTo("first"));
+            return sim;
+        }
+
+        [TestCase(SkillMovementKind.Knockback)]
+        [TestCase(SkillMovementKind.Retreat)]
+        public void SkillPursuitFollowsOriginalTargetPastCloserEnemy(SkillMovementKind kind)
+        {
+            var b=Battle(1,("self",1,P(3,3)),("first",2,P(4,3)),("other",2,P(1,3)));
+            var sim=CastAndPursue(b,kind);
+            for(int i=0;i<20;i++) sim.Step();
+            float afterDisplacement=U(b,"first").CurrentHP;
+            for(int i=0;i<75 && U(b,"first").CurrentHP==afterDisplacement;i++) sim.Step();
+            Assert.That(U(b,"self").CurrentTargetId,Is.EqualTo("first"));
+            Assert.That(U(b,"first").CurrentHP,Is.LessThan(afterDisplacement));
+            Assert.That(U(b,"other").CurrentHP,Is.EqualTo(100));
+            Assert.That(U(b,"first").Position,Is.EqualTo(kind==SkillMovementKind.Knockback?P(6,3):P(4,3)));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void SkillPursuitDoesNotApplyToExternalMovementOrPassiveKnockback(bool passive)
+        {
+            var b=Battle(1,("self",1,P(3,3)),("first",2,P(4,3)),("other",2,P(1,3)));
+            var sim=new BattleSimulation(b,new StationaryPolicy());
+            sim.Step();
+            if (passive)
+                Assert.That(b.Movement.TryStart(U(b,"self"),U(b,"first"),
+                    new SkillMovementDefinition(SkillMovementKind.Knockback,2),generated:true),Is.True);
+            else
+                Assert.That(b.TryMoveUnit("first",P(6,3)),Is.EqualTo(BoardOperationResult.Success));
+            for(int i=0;i<20;i++) sim.Step();
+            Assert.That(U(b,"self").CurrentTargetId,Is.EqualTo("other"));
+        }
+
+        [Test] public void SkillPursuitTauntInterruptsChase()
+        {
+            var b=Battle(1,("self",1,P(3,3)),("first",2,P(4,3)),("other",2,P(1,3)));
+            var sim=CastAndPursue(b,SkillMovementKind.Retreat);
+            for(int i=0;i<10 && U(b,"self").ActionState!=CombatActionState.Moving;i++) sim.Step();
+            Assert.That(sim.GetRuntime("self").MovementTargetId,Is.EqualTo("first"));
+            U(b,"self").SetTauntSource("other");
+            sim.Step();
+            Assert.That(U(b,"self").CurrentTargetId,Is.EqualTo("other"));
+            Assert.That(sim.GetRuntime("self").MoveDestination,Is.Null);
+        }
+
+        [Test] public void SkillPursuitCanAttackAdjacentEnemyWhenSurrounded()
+        {
+            var b=Battle(1,("self",1,P(3,3)),("first",2,P(4,3)),("other",2,P(1,3)),
+                ("a",1,P(2,2)),("b",1,P(3,2)),("c",1,P(2,4)),("d",1,P(3,4)),("e",1,P(0,0)));
+            var sim=CastAndPursue(b,SkillMovementKind.Retreat);
+            Assert.That(b.TryMoveUnit("e",P(3,3)),Is.EqualTo(BoardOperationResult.Success));
+            for(int i=0;i<15;i++) sim.Step();
+            Assert.That(U(b,"other").CurrentHP,Is.LessThan(100));
+        }
+
+        [Test] public void SkillPursuitSelfCastPreservesInRangeAttackLock()
+        {
+            var b=Battle(1,("self",1,P(2,3)),("first",2,P(1,3)),("other",2,P(6,3)));
+            var skill=new SkillDefinition("s",0,.1f,SkillTargetRule.Self,TargetLostPolicy.ContinueWithoutTarget,
+                SkillEffectKind.SelfShield,10);
+            var sim=new BattleSimulation(b,new CasterPolicy(skill));
+            sim.Step();
+            U(b,"self").SetEnergy(100);
+            b.TryMoveUnit("other",P(3,3));
+            for(int i=0;i<45;i++) sim.Step();
+            Assert.That(sim.GetRuntime("self").SkillCast.Finished,Is.True);
+            Assert.That(U(b,"self").CurrentTargetId,Is.EqualTo("first"));
+            Assert.That(U(b,"other").CurrentHP,Is.EqualTo(100));
+        }
+
         [Test]
         public void NearestEnemyWinsRegardlessOfCentralityAndIds()
         {
@@ -105,6 +197,46 @@ namespace PokeChess.Core.Tests
             self.SetTauntSource("ally");Assert.That(policy.SelectTarget(b,self),Is.EqualTo("near"));
             self.SetTauntSource("missing");Assert.That(policy.SelectTarget(b,self),Is.EqualTo("near"));
         }
+        [TestCase(false)]
+        [TestCase(true)]
+        public void BlockedCornerRedirectsToReachableEnemyUnlessTaunted(bool taunted)
+        {
+            var b = Battle(1, ("self",1,P(2,0)), ("corner",2,P(0,0)),
+                ("guard1",1,P(1,0)), ("guard2",1,P(0,1)), ("open",2,P(6,0)));
+            var self = U(b,"self");
+            if (taunted) self.SetTauntSource("corner");
+            var policy = new StationaryPolicy();
+            var sim = new BattleSimulation(b,policy);
+            sim.Step();
+            Assert.That(self.CurrentTargetId, Is.EqualTo(taunted ? "corner" : "open"));
+            Assert.That(sim.GetRuntime("self").MovementTargetId, Is.EqualTo(taunted ? null : "open"));
+            if (taunted) return;
+            for (int tick = 0; tick < 65; tick++) sim.Step();
+            Assert.That(policy.SelfHitTarget, Is.EqualTo("open"));
+        }
+
+        [Test]
+        public void ConfusionCancelsPursuitAndOnlyRandomStepsMoveTheUnit()
+        {
+            var b=Battle(1,("self",1,P(0,0)),("far",2,P(6,7)));
+            var sim=new BattleSimulation(b,new StationaryPolicy());
+            var unit=U(b,"self");
+            sim.Step();
+            Assert.That(unit.ActionState,Is.EqualTo(CombatActionState.Moving));
+            b.StatusEffects.Apply(new StatusEffectDefinition("confused",2,behavior:StatusBehavior.Confusion),"far","self");
+            var start=b.CurrentTick;
+            for(int i=0;i<60;i++)
+            {
+                var previous=unit.Position;
+                sim.Step();
+                Assert.That(sim.GetRuntime("self").MoveDestination,Is.Null);
+                Assert.That(HexCoordinates.Distance(previous,unit.Position),Is.EqualTo(i>0 && i%15==0 ? 1 : 0));
+            }
+            Assert.That(b.CurrentTick,Is.EqualTo(start+60));
+            sim.Step();
+            Assert.That(unit.ActionState,Is.EqualTo(CombatActionState.Moving));
+        }
+
         [Test]
         public void MovingTargetIsReevaluatedAfterEachCompletedHex()
         {

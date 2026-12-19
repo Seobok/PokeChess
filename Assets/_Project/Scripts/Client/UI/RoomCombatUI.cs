@@ -71,7 +71,9 @@ namespace PokeChess.Client.UI
                 f.label.color=u.team==1?new Color(.5f,.85f,1):new Color(1,.65f,.55f);f.popup.gameObject.SetActive(Time.unscaledTimeAsDouble<f.popupUntil);
             }
             foreach(var id in combatProjectiles.Keys.Where(id=>!frame.projectiles.Any(p=>p.id==id)).ToArray()){Destroy(combatProjectiles[id].gameObject);combatProjectiles.Remove(id);}
-            foreach(var p in frame.projectiles){if(!combatProjectiles.TryGetValue(p.id,out var marker)){marker=Rect("Projectile "+p.id,combatLayer,new Vector2(5,5),Vector2.zero);var image=marker.gameObject.AddComponent<UnityEngine.UI.Image>();image.color=Color.yellow;image.raycastTarget=false;combatProjectiles[p.id]=marker;}
+            foreach(var p in frame.projectiles){
+                if(string.IsNullOrEmpty(p.skillId))continue;
+                if(!combatProjectiles.TryGetValue(p.id,out var marker)){marker=Rect("Projectile "+p.id,combatLayer,new Vector2(5,5),Vector2.zero);var image=marker.gameObject.AddComponent<UnityEngine.UI.Image>();image.color=Color.yellow;image.raycastTarget=false;combatProjectiles[p.id]=marker;}
                 marker.gameObject.SetActive(renderTick < p.arrivalTick && !SkillVisualBattleView.UsesProjectileVisual(SkillVisuals,p.skillId,p.stepIndex,p.iteration));
                 var target=frame.units.FirstOrDefault(u=>u.id==p.target);var end=target==null?ReplayPoint(p.targetColumn,p.targetRow):ReplayPoint(target.column,target.row);
                 marker.anchoredPosition=Vector2.Lerp(ReplayPoint(p.column,p.row),end,(float)((renderTick-p.spawnTick)/Math.Max(1,p.arrivalTick-p.spawnTick)));}

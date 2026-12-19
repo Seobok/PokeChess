@@ -137,7 +137,7 @@ namespace PokeChess.Core.Tests
             match.TransitionTo(MatchPhase.Combat);match.TransitionTo(MatchPhase.Result);match.TransitionTo(MatchPhase.Preparation);
             Assert.That(shop.RefreshForRound(match,"p1"),Is.False); Assert.That(player.Shop.Revision,Is.EqualTo(revision));
             Assert.That(player.Shop.Slots[0].IsEmpty,Is.True);shop.Reroll(match,"p1");
-            Assert.That(player.Shop.Slots.All(s=>!s.IsEmpty),Is.True);Assert.That(player.Shop.IsLocked,Is.True);
+            Assert.That(player.Shop.Slots.All(s=>!s.IsEmpty),Is.True);Assert.That(player.Shop.IsLocked,Is.False);
         }
         [Test] public void EvolvedBoardSaleReturnsAllItemsAndClearsRetiredReference()
         {

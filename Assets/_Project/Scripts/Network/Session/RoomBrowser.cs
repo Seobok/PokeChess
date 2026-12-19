@@ -26,7 +26,20 @@ namespace PokeChess.Network.Session
         public bool IsHost { get; }
         public bool IsReady { get; }
         public bool IsConnected { get; }
-        public RoomMember(string id,bool host,bool ready=false,bool connected=false){Id=id;IsHost=host;IsReady=ready;IsConnected=connected;}
+        public string Nickname { get; }
+        public int Avatar { get; }
+        public bool StartConfirmed { get; }
+        public RoomMember(string id,bool host,bool ready=false,bool connected=false,
+            string nickname=null,int avatar=-1,bool startConfirmed=false)
+        {
+            Id=id; IsHost=host; IsReady=ready; IsConnected=connected;
+            Nickname=ValidNickname(nickname) ? nickname : "트레이너 " + id.Substring(Math.Max(0,id.Length-6));
+            Avatar=avatar>=0 && avatar<8 ? avatar : -1;
+            StartConfirmed=startConfirmed;
+        }
+        public const int MaxNicknameLength = 16;
+        public static bool ValidNickname(string name) => !string.IsNullOrWhiteSpace(name) && name.Length<=MaxNicknameLength &&
+            name==name.Trim() && !name.Any(c=>char.IsControl(c)||char.IsSurrogate(c)||char.GetUnicodeCategory(c)==System.Globalization.UnicodeCategory.Format);
         public string Label => "Player " + Id.Substring(Math.Max(0,Id.Length-6)) + (IsHost?" (Host)":"");
     }
     public sealed class RoomSnapshot

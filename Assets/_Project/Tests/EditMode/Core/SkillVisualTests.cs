@@ -13,6 +13,46 @@ namespace PokeChess.Core.Tests
 {
     public sealed class SkillVisualTests
     {
+        [Test]
+        public void BasicMeteorTracksMovingTargetAndFadesAfterMiss()
+        {
+            var shot=new CombatProjectileView{id=1,source="caster",target="target",column=2,row=2,arrivalTick=10};
+            frame.projectiles=new[]{shot};
+            view.RenderPlayback(frame,5,Point);
+            var graphic=root.GetComponentInChildren<BasicAttackProjectileGraphic>();
+            Assert.IsNotNull(graphic.GetComponent<CanvasRenderer>());
+            Assert.IsFalse(graphic.raycastTarget);
+            using var mesh=new UnityEngine.UI.VertexHelper();
+            var build=graphic.GetType().GetMethod("OnPopulateMesh",
+                System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic,
+                null,new[]{typeof(UnityEngine.UI.VertexHelper)},null);
+            Vector2 Head()
+            {
+                build.Invoke(graphic,new object[]{mesh});
+                var vertex=new UIVertex();
+                mesh.PopulateUIVertex(ref vertex,mesh.currentVertCount-9);
+                return vertex.position;
+            }
+            Assert.AreEqual(Point(3,2),Head());
+            var target=frame.units[1];
+            target.action=CombatActionState.Moving;
+            target.moveColumn=4;
+            target.moveRow=4;
+            target.startTick=5;
+            target.endTick=10;
+            view.RenderPlayback(frame,7.5,Point);
+            Assert.AreEqual(new Vector2(210,-87.5f),Head());
+            frame.projectiles=Array.Empty<CombatProjectileView>();
+            frame.events=new[]{
+                new CombatEventView{kind="Damage",tick=10,source="caster",target="target",isBasicAttack=true,detail="Miss"},
+                new CombatEventView{kind="ProjectileHit",tick=10,source="caster",target="target",projectile=shot}
+            };
+            view.RenderPlayback(frame,10,Point);
+            view.RenderPlayback(frame,13,Point);
+            build.Invoke(graphic,new object[]{mesh});
+            Assert.Zero(mesh.currentVertCount);
+        }
+
         private GameObject root;
         private SkillVisualBattleView view;
         private SkillVisualCatalog catalog,custom;
@@ -34,6 +74,25 @@ namespace PokeChess.Core.Tests
         private void Render(double tick)=>view.RenderPlayback(frame,tick,Point);
         private CombatEventView Skill(string id,long cast=1)=>new CombatEventView{kind="SkillEffectApplied",detail=id,source="caster",target="target",castId=cast,tick=12};
         private CombatEventView Damage(long tick,int step=0)=>new CombatEventView{kind="EffectDamage",detail="Applied",source="caster",target="target",castId=1,stepIndex=step,tick=tick};
+        [Test] public void HardenReflectionFlashesOnDefenderAndShowsDamageAtAttacker()
+        {
+            frame.events=new[]{new CombatEventView{kind="Synergy",detail="harden:REFLECT",
+                source="target",target="caster",value=8,tick=12}};
+            Render(12);
+            var graphics=root.GetComponentsInChildren<UnityEngine.UI.Graphic>(true);
+            var flash=graphics.Single(g=>g.name=="HardenImpact");
+            var text=(UnityEngine.UI.Text)graphics.Single(g=>g.name=="harden:REFLECT");
+            Assert.That(flash.rectTransform.anchoredPosition.x,Is.EqualTo(Point(4,2).x));
+            Assert.That(text.rectTransform.anchoredPosition.x,Is.EqualTo(Point(2,2).x));
+            Assert.That(text.text,Is.EqualTo("반사 8"));
+            Assert.That(flash.raycastTarget||text.raycastTarget,Is.False);
+            frame.events=Array.Empty<CombatEventView>();
+            Render(21);
+            Assert.That(flash.enabled,Is.False);
+            Assert.That(text.enabled,Is.True);
+            Render(40);
+            Assert.That(text.enabled,Is.False);
+        }
         [TestCase("mankey")] [TestCase("machop")]
         public void KarateChopHitsTargetAndKeepsBuffOnCasterUntilConsumed(string pokemon)
         {
@@ -319,14 +378,14 @@ namespace PokeChess.Core.Tests
             Render(102);Assert.That(Images(),Is.Empty);
         }
         [TestCase(false)] [TestCase(true)]
-        public void SonicBoomUsesThreeOrderedSheetsWithAuthoredDelayAndDirection(bool left)
+        public void SonicBoomCoversFourCellsWithAuthoredDelayAndDirection(bool left)
         {
             frame.units[0].action=CombatActionState.Idle;int origin=left?5:1;
-            var cells=Enumerable.Range(1,3).Select(n=>new CombatCellView{column=origin+(left?-n:n),row=3}).ToArray();
+            var cells=Enumerable.Range(1,4).Select(n=>new CombatCellView{column=origin+(left?-n:n),row=3}).ToArray();
             frame.events=new[]{Skill("skill-magneton-r1"),new CombatEventView{kind="SkillArea",castId=1,tick=12,
                 area=new CombatAreaView{cells=cells,origin=new CombatCellView{column=origin,row=3},aim=cells[0]}}};
-            Render(12);Render(12);Assert.That(Images().Length,Is.EqualTo(3));
-            for(int n=1;n<=3;n++) {
+            Render(12);Render(12);Assert.That(Images().Length,Is.EqualTo(4));
+            for(int n=1;n<=4;n++) {
                 var entry=catalog.Entries.Single(e=>e.Name=="SonicBoom"+n);var image=Images().Single(i=>i.name=="SkillVisual_SonicBoom"+n);
                 Assert.That(image.rectTransform.anchoredPosition,Is.EqualTo(Point(cells[n-1].column,3)+Vector2.up*14));
                 Assert.That(image.rectTransform.localEulerAngles.z,Is.EqualTo(left?180:0).Within(.01));
@@ -992,7 +1051,7 @@ namespace PokeChess.Core.Tests
             Render(50);Assert.That(Images().Any(i=>i.enabled),Is.False);
         }
         [TestCase("aerodactyl",3,false)] [TestCase("aerodactyl",3,true)]
-        [TestCase("dragonite",4,false)] [TestCase("dragonite",4,true)]
+        [TestCase("dragonite",5,false)] [TestCase("dragonite",5,true)]
         public void HyperBeamChargesCoversFullLineAndShowsActualRecoil(string species,int count,bool left)
         {
             frame.units[0].action=CombatActionState.Idle;

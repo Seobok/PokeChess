@@ -49,6 +49,8 @@ namespace PokeChess.Client.UI
                 pub.phase == MatchPhase.Preparation ? pub.round - 1 : pub.round;
             RecordRoundLosses(pub.matchId, resultRound, (pub.results ?? Array.Empty<PublicRoundResult>())
                 .Where(result => resultRound > 0 && result.outcome == "Loss").Select(result => result.playerId));
+            if(pub.phase==MatchPhase.Preparation && onlineService.LocalMatchState?.eliminated==false)
+                CheckPreparationAlert(pub.matchId,pub.round,remaining);
             RenderRoundStrip(pub.round, true, remaining);
             RenderHudTimer(pub.phase != MatchPhase.Finished && (pub.phase != MatchPhase.Combat || hasBattle),
                 HudTimerKind == "Overtime" || pub.phase == MatchPhase.Preparation && remaining <= 5);
@@ -68,8 +70,7 @@ namespace PokeChess.Client.UI
             combatInfo.text=string.Empty;
             double tick=playback.Tick+(frame.complete?playback.EndHold*frame.tickRate:0);
             var visuals=SkillVisualBattleView.Get(combatRoot,SkillVisuals);
-            visuals.SetVenomHud(venomHud, frame.units.FirstOrDefault(unit => unit.owner == onlineService.WatchingPlayerId)?.team ?? 0);
-            visuals.SetStormHud(stormBattleHud, frame.units.FirstOrDefault(unit => unit.owner == onlineService.WatchingPlayerId)?.team ?? 0);
+            visuals.SetVenomHud(onlineService.WatchingPlayerId == onlineService.LocalMatchState?.playerId ? venomHud : null, frame.units.FirstOrDefault(unit => unit.owner == onlineService.WatchingPlayerId)?.team ?? 0);
             visuals.RenderPlayback(frame,tick,(column,row)=>CombatPoint(new BoardPosition(column,row)));
             foreach(var unit in frame.units){
                 if(!combatTokens.TryGetValue(unit.id,out var label)){
@@ -108,6 +109,7 @@ namespace PokeChess.Client.UI
             }
             foreach(var shot in combatShots.Values)shot.gameObject.SetActive(false);
             foreach(var projectile in frame.projectiles){
+                if(string.IsNullOrEmpty(projectile.skillId))continue;
                 if(!combatShots.TryGetValue(projectile.id,out var shot)){shot=Rect("Projectile_"+projectile.id,combatRoot,new Vector2(7,7),Vector2.zero);shot.gameObject.AddComponent<UnityEngine.UI.Image>().color=new Color(1,.8f,.15f);shot.GetComponent<UnityEngine.UI.Image>().raycastTarget=false;combatShots[projectile.id]=shot;}
                 shot.gameObject.SetActive(tick < projectile.arrivalTick && !SkillVisualBattleView.UsesProjectileVisual(SkillVisuals,projectile.skillId,projectile.stepIndex,projectile.iteration));shot.anchoredPosition=Vector2.Lerp(CombatPoint(new BoardPosition(projectile.column,projectile.row)),CombatPoint(new BoardPosition(projectile.targetColumn,projectile.targetRow)),(float)((tick-projectile.spawnTick)/Math.Max(1,projectile.arrivalTick-projectile.spawnTick)));
             }
@@ -143,8 +145,7 @@ namespace PokeChess.Client.UI
             finalRoot.gameObject.SetActive(final);finalBackdrop.gameObject.SetActive(final);
             var own=pub.players.First(p=>p.id==owner.playerId);
             bool eliminated=own.eliminated&&!final&&!eliminationDismissed&&!playing;
-            eliminationRoot.gameObject.SetActive(eliminated);
-            if(eliminated){eliminationInfo.text="ELIMINATED · PLACEMENT #"+own.placement+"\n\nRound "+own.eliminationRound+" · "+own.eliminationReason+"\nThe remaining match continues.";eliminationRoot.SetAsLastSibling();}
+            ShowEliminationChoice(eliminated,own.placement);
             resultRoot.gameObject.SetActive(false);
             if(resultRoot.gameObject.activeSelf){
                 var result=pub.results.FirstOrDefault(r=>r.playerId==owner.playerId);var reward=owner.reward;

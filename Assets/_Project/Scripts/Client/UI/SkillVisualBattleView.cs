@@ -50,6 +50,9 @@ namespace PokeChess.Client.UI
         private readonly Dictionary<string,Visual> continuous=new Dictionary<string,Visual>();
         private readonly List<Visual> visuals=new List<Visual>();
         private int rate=30;
+        private BasicAttackProjectileGraphic meteors;
+        private BasicAttackProjectileGraphic Meteors => meteors != null ? meteors :
+            (meteors = BasicAttackProjectileGraphic.Create(transform));
         private float pixelScale=1.5f;
         private readonly TacticalPerkCombatEffects perkEffects = new TacticalPerkCombatEffects();
         private const float SkillEffectSizeMultiplier = 1.5f;
@@ -84,6 +87,7 @@ namespace PokeChess.Client.UI
         }
 
         private readonly NatureBattleVisuals nature = new NatureBattleVisuals();
+        private readonly UniqueBattleFeedback uniqueFeedback = new();
         private readonly PassengerBattleVisuals passenger = new PassengerBattleVisuals();
         private readonly EarthBattleVisuals earth=new EarthBattleVisuals();
         private (int team,int column,int row)[] earthTiles=Array.Empty<(int,int,int)>();
@@ -118,13 +122,13 @@ namespace PokeChess.Client.UI
             Context(pair.Battle);point=project;pixelScale=scale;rate=pair.Battle.TickRate;
             if(localPair!=pair){Unsubscribe();localPair=pair;localPair.Stepped+=CaptureLocal;}
             localRuntime=pair.GetActionRuntime;
-            units=SkillVisualSnapshot.Local(pair,tick,point);
-            CaptureLocal(pair.Battle);Render(tick);
+            var displayUnits=SkillVisualSnapshot.Local(pair,tick,point);
+            CaptureLocal(pair.Battle);units=displayUnits;Render(tick);
         }
-        private void TrackerSignal(string detail, string source, string target, long tick, Vector2 position)
+        private void TrackerSignal(string detail, string target, long tick, Vector2 position)
         {
-            if (detail == "COMPLETION") tracker.Completion(source, tick, position);
-            if (detail == "TRANSFER") tracker.Transfer(source, target, tick, position + Vector2.up * 72);
+            if (detail == "COMPLETION") tracker.Completion(target, tick, position);
+            if (detail == "TRANSFER") tracker.Transfer(target, tick, position + Vector2.up * 72);
         }
 
         private void CaptureLocal(BattleState battle)
@@ -160,8 +164,10 @@ namespace PokeChess.Client.UI
                 earth.ShieldSignal(transform,e.Shield.TargetId,e.Shield.Group,e.Kind.ToString(),e.Shield.Remaining,e.Tick);
             foreach (var e in battle.Synergies.EventsThisTick)
             {
+                if (e.TraitId=="harden" || e.TraitId=="royal" || e.TraitId=="starter" || e.TraitId=="passenger")
+                    uniqueFeedback.Signal(e.TraitId+":"+e.Detail,e.SourceId,e.TargetId,e.Value,e.Tick);
                 if (e.TraitId == SynergyTraits.Tracker && e.Cell.HasValue)
-                    TrackerSignal(e.Detail, e.SourceId, e.TargetId, e.Tick, point(e.Cell.Value.Column, e.Cell.Value.Row));
+                    TrackerSignal(e.Detail, e.TargetId, e.Tick, point(e.Cell.Value.Column, e.Cell.Value.Row));
                 if (e.TraitId == SynergyTraits.Supporter)
                 {
                     if (e.Detail == "SHIELD") supporter.Apply(e.SourceId, e.TargetId, e.Tick);
@@ -201,9 +207,22 @@ namespace PokeChess.Client.UI
                     if(e.Cell.HasValue)torrent.Tile(transform,e.Detail,e.Cell.Value.Column,e.Cell.Value.Row,(int)e.Value,e.Tick,e.TargetId,e.Destination.HasValue?(e.Destination.Value.Column,e.Destination.Value.Row):((int,int)?)null);
                     else if(e.Detail=="MANA"&&e.Value>0)torrent.Mana(e.TargetId,e.Tick,e.Value);
                 }
-            if(catalog==null)return;
+            foreach(var d in battle.DamageResultsThisTick)
+                if(d.Request.IsBasicAttack && !d.Missed)
+                    Meteors.Contact(d.Request.SourceId,d.Request.TargetId,battle.CurrentTick);
+            foreach(var e in battle.Projectiles.EventsThisTick)
+            {
+                var p=e.Projectile;
+                if(e.Kind!=ProjectileEventKind.Hit || p.SkillDamage.HasValue)continue;
+                var target=battle.Units.FirstOrDefault(u=>u.UnitInstanceId==p.TargetId);
+                if(target!=null)Meteors.Impact(p.Id,p.SourceId,p.TargetId,e.Tick,point(target.Position.Column,target.Position.Row));
+            }
             units=SkillVisualSnapshot.Local(battle,localRuntime,battle.CurrentTick,point);
-            projectiles=battle.Projectiles.Active.Select(OnlineCombatRuntime.Projectile).ToArray();
+            foreach (var item in battle.Items.EventsThisTick)
+                if (item.ItemId == ItemCatalog.Moonstone)
+                    ShowMoonstoneGold(item.SourceId, item.TargetId, battle.CurrentTick);
+            projectiles=battle.Projectiles.Active.Where(p=>!p.SkillDamage.HasValue || !string.IsNullOrEmpty(p.SkillId)).Select(OnlineCombatRuntime.Projectile).ToArray();
+            if(catalog==null)return;
             paths=battle.PathProjectiles.Active.Select(OnlineCombatRuntime.PathProjectile).ToArray();
             grounds=battle.WorldEffects.Grounds.Select(g=>new CombatGroundView{id=g.Id,source=g.SourceId,status=g.StatusId,startTick=g.StartTick,endTick=g.EndTick,
                 column=g.Center.Column,row=g.Center.Row,radius=g.Radius}).ToArray();
@@ -269,6 +288,13 @@ namespace PokeChess.Client.UI
         public void PlaybackEvent(CombatEventView e,CombatFrame frame,Func<int,int,Vector2> project,float scale=1.5f)
         {
             Context(frame.battleId);point=project;pixelScale=scale;rate=frame.tickRate;
+            if(e.kind=="Damage" && e.isBasicAttack && e.detail!="Miss")
+                Meteors.Contact(e.source,e.target,e.tick);
+            if(e.kind=="ProjectileHit" && e.projectile!=null && string.IsNullOrEmpty(e.projectile.skillId))
+            {
+                var target=frame.units.FirstOrDefault(u=>u.id==e.target);
+                if(target!=null)Meteors.Impact(e.projectile.id,e.source,e.target,e.tick,point(target.column,target.row));
+            }
             if (e.kind == "TacticalPerk" && e.synergyCell != null && e.synergyDestination != null)
                 perkEffects.Signal(transform, e.detail, e.source, e.target, e.tick,
                     point(e.synergyCell.column, e.synergyCell.row),
@@ -307,9 +333,10 @@ namespace PokeChess.Client.UI
             if(e.kind=="SynergyTile" && e.synergyCell!=null && e.detail?.StartsWith("flame:",StringComparison.Ordinal)==true)
                 flame.Trigger(transform,(e.synergyCell.column,e.synergyCell.row),e.detail.Substring(6),e.tick);
             if (e.kind == "SynergyTile" && e.synergyCell != null && e.detail?.StartsWith("tracker:", StringComparison.Ordinal) == true)
-                TrackerSignal(e.detail.Substring(8), e.source, e.target, e.tick, point(e.synergyCell.column, e.synergyCell.row));
+                TrackerSignal(e.detail.Substring(8), e.target, e.tick, point(e.synergyCell.column, e.synergyCell.row));
             if (e.kind == "SynergyTile" && e.synergyCell != null && e.detail?.StartsWith("invoker:", StringComparison.Ordinal) == true)
                 invoker.Signal(e.detail.Substring(8), e.target, e.tick);
+            if (e.kind=="Synergy") uniqueFeedback.Signal(e.detail,e.source,e.target,e.value,e.tick);
             if (e.kind == "Synergy" && e.detail == "supporter:SHIELD")
                 supporter.Apply(e.source, e.target, e.tick);
             if (e.kind == "Synergy" && e.detail == "supporter:MANA" && e.value > 0)
@@ -330,6 +357,12 @@ namespace PokeChess.Client.UI
                 GuardianSignal(e.target,e.detail=="guardian:FIRST_HIT"?"first-hit":e.detail=="guardian:GUARD_START"?"battle-guard":null,e.tick);
             if(e.detail==SynergyTraits.Guardian && e.kind?.StartsWith("Shield",StringComparison.Ordinal)==true)
                 GuardianSignal(e.target,GuardianBattleVisuals.ShieldClip(e.kind.Substring(6),e.value),e.tick);
+            if (e.kind == "Item" && e.detail == ItemCatalog.Moonstone)
+            {
+                units = SkillVisualSnapshot.Playback(frame, e.tick, point);
+                ShowMoonstoneGold(e.source, e.target, e.tick);
+                return;
+            }
             if(catalog==null)return;
             units=SkillVisualSnapshot.Playback(frame,e.tick,point);
             if(e.kind=="ProjectileHit"&&e.projectile!=null) {
@@ -581,14 +614,69 @@ namespace PokeChess.Client.UI
                 if(siblings[i].GetSiblingIndex()!=i)siblings[i].SetSiblingIndex(i);
         }
 
+        private sealed class GoldPopup
+        {
+            public UnityEngine.UI.Text Label;
+            public Vector2 Origin;
+            public long Start;
+            public int Amount;
+        }
+        private readonly Dictionary<string, GoldPopup> moonGold = new Dictionary<string, GoldPopup>();
+
+        private void ShowMoonstoneGold(string holder, string victim, long tick)
+        {
+            var unit = Find(holder);
+            if (unit == null || !seen.Add("moonstone:" + holder + ":" + victim)) return;
+            Signal(SkillVisualTrigger.GoldAwarded, "bounty", null, holder, holder, tick, -1, 0, tick);
+            if (!moonGold.TryGetValue(holder, out var popup))
+            {
+                var node = new GameObject("MoonstoneGold", typeof(RectTransform), typeof(UnityEngine.UI.Text), typeof(UnityEngine.UI.Outline));
+                node.transform.SetParent(transform, false);
+                var label = node.GetComponent<UnityEngine.UI.Text>();
+                label.font = UiFont.Default;
+                label.fontSize = 22;
+                label.alignment = TextAnchor.MiddleCenter;
+                label.raycastTarget = false;
+                label.rectTransform.sizeDelta = new Vector2(100, 42);
+                CombatDepthAnchor.SetLayer(label.rectTransform, CombatDepthLayer.Overlay);
+                moonGold[holder] = popup = new GoldPopup { Label = label };
+            }
+            popup.Origin = unit.Position;
+            popup.Start = tick;
+            popup.Label.text = "+" + (++popup.Amount) + "G";
+        }
+
+        private void RenderGold(double tick)
+        {
+            if (moonGold.Count == 0) return;
+            foreach (var pair in moonGold.ToArray())
+            {
+                var popup = pair.Value;
+                float age = (float)((tick - popup.Start) / rate);
+                if (age >= 1)
+                {
+                    Destroy(popup.Label.gameObject);
+                    moonGold.Remove(pair.Key);
+                    continue;
+                }
+                popup.Label.rectTransform.anchoredPosition = popup.Origin + Vector2.up * (56 + 34 * age);
+                popup.Label.color = new Color(1, .85f, .22f, Mathf.Clamp01((1 - age) * 4));
+            }
+        }
+
         private void Render(double tick)
         {
             lastTick=tick;
+            if(meteors!=null || projectiles.Length>0)Meteors.Draw(projectiles,units,point,tick,rate);
+            RenderGold(tick);
             perkEffects.Render(tick, rate, Find);
             flame.Render(transform,flameTiles,point,tick,rate);
-            torrent.Render(transform,units,point,tick,rate);
+            // In progress CurrentTick points at the next step. A terminal step does
+            // not advance it, and the presentation clock continues through end hold.
+            double impactTick=earthComplete ? tick : Math.Max(0,Math.Floor(tick)-1);
+            torrent.Render(transform,units,point,tick,rate,impactTick);
             earth.Render(transform,units,earthTiles,earthComplete,tick,rate,point);
-            nature.Render(transform, units, point, tick, rate, earthComplete);
+            nature.Render(transform, units, point, tick, rate, earthComplete, impactTick);
             venom.Render(transform, units, point, tick, rate, earthComplete);
             storm.Render(transform,units,tick,rate,point);
             duelist.Render(transform, units, tick, rate, earthComplete);
@@ -599,6 +687,7 @@ namespace PokeChess.Client.UI
             assassin.Render(transform, units, tick, rate, earthComplete);
             supporter.Render(transform, units, tick, rate, earthComplete);
             passenger.Render(tick, rate, pixelScale);
+            uniqueFeedback.Render(transform,units,tick,rate);
             guardian.Render(transform,units,tick,rate,pixelScale);if(catalog==null)return;
             foreach(var bolt in bolts.ToArray()) {
                 double elapsed=(tick-bolt.Start)/Math.Max(1,rate);var source=Find(bolt.Source);var target=Find(bolt.Target);
@@ -866,11 +955,14 @@ namespace PokeChess.Client.UI
         }
         private void ResetVisuals()
         {
+            if(meteors!=null)meteors.ClearShots();
+            foreach (var popup in moonGold.Values) if (popup.Label != null) Destroy(popup.Label.gameObject);
+            moonGold.Clear();
             perkEffects.Clear();
             foreach(var bolt in bolts.ToArray())RemoveBolt(bolt);
             foreach(var actor in GetComponentsInChildren<PokemonSpriteView>()){actor.SetSkillLungeOffset(Vector2.zero);actor.SetSkillHidden(false);actor.SetSkillScale(1);}
             lunges.Clear();
-            foreach(var visual in visuals.ToArray())Remove(visual);continuous.Clear();passenger.Clear();guardian.Clear();duelist.Clear();tracker.Clear();sorcerer.Clear();invoker.Clear();disruptor.Clear();assassin.Clear();supporter.Clear();flame.Clear();torrent.Clear();storm.Clear();earth.Clear();nature.Clear();venom.Clear();earthTiles=Array.Empty<(int,int,int)>();earthComplete=false;flameTiles=Array.Empty<(int,int)>();casts.Clear();castTargets.Clear();seen.Clear();afterimages.Clear();lastTick=-1;
+            foreach(var visual in visuals.ToArray())Remove(visual);continuous.Clear();passenger.Clear();uniqueFeedback.Clear();guardian.Clear();duelist.Clear();tracker.Clear();sorcerer.Clear();invoker.Clear();disruptor.Clear();assassin.Clear();supporter.Clear();flame.Clear();torrent.Clear();storm.Clear();earth.Clear();nature.Clear();venom.Clear();earthTiles=Array.Empty<(int,int,int)>();earthComplete=false;flameTiles=Array.Empty<(int,int)>();casts.Clear();castTargets.Clear();seen.Clear();afterimages.Clear();lastTick=-1;
         }
         private void RemoveBolt(BoltVisual bolt)
         {

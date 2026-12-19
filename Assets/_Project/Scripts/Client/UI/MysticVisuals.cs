@@ -21,25 +21,17 @@ namespace PokeChess.Client.UI
 
     internal sealed class MysticShopVisuals
     {
-        private readonly Image[] slots;
-        private readonly Image tick, token, reroll, glyph, selection, reveal, badge, badgeGlyph;
+        private readonly Image reroll, glyph, selection, reveal, badge, badgeGlyph;
         private MysticVisuals art;
         private object match;
         private string player, selected;
-        private int battles, consumed;
+        private int consumed;
         private bool ready;
-        private double tickAt, rerollAt, selectionAt, revealAt;
+        private double rerollAt, selectionAt, revealAt;
         private Sprite[] rerollClip;
 
-        public MysticShopVisuals(Transform hud, Transform originVisuals, RectTransform button, RectTransform card)
+        public MysticShopVisuals(Transform originVisuals, RectTransform button, RectTransform card)
         {
-            slots = new[]
-            {
-                Image(hud, "Progress1", new Vector2(-13, -8), new Vector2(21, 21)),
-                Image(hud, "Progress2", new Vector2(13, -8), new Vector2(21, 21))
-            };
-            tick = Image(hud, "ProgressTick", new Vector2(-13, -8), new Vector2(36, 36));
-            token = Image(button, "FreeToken", new Vector2(-20, 0), new Vector2(18, 18));
             reroll = Image(button, "Reroll", Vector2.zero, new Vector2(112, 64));
             glyph = Image(originVisuals, "SelectedOrigin", Vector2.zero, new Vector2(24, 24));
             selection = Image(originVisuals, "SelectionFlash", Vector2.zero, new Vector2(42, 42));
@@ -50,7 +42,7 @@ namespace PokeChess.Client.UI
         }
 
         public void Show(object matchKey, string playerId, int round, MatchPhase phase, int tier, int lastTier,
-            int completedBattles, int freeRound, int consumedRound, string prophecy, string favoredOrigin)
+            int freeRound, int consumedRound, string prophecy, string favoredOrigin)
         {
             art ??= Resources.Load<MysticVisuals>("MysticVisuals");
             if (art == null) return;
@@ -69,12 +61,6 @@ namespace PokeChess.Client.UI
             }
             else
             {
-                if (completedBattles > battles)
-                {
-                    tickAt = now;
-                    int index = lastTier == 2 && completedBattles % 2 == 0 ? 1 : 0;
-                    tick.rectTransform.anchoredPosition = slots[index].rectTransform.anchoredPosition;
-                }
                 if (consumedRound == round && consumedRound != consumed)
                 {
                     rerollClip = art.spent;
@@ -89,23 +75,13 @@ namespace PokeChess.Client.UI
                 if (prophecy != null && selected != prophecy && (tier >= 6 || lastTier >= 6))
                     selectionAt = now;
             }
-            battles = completedBattles;
             ready = hasFree;
             consumed = consumedRound;
             selected = prophecy;
 
-            int shownTier = phase == MatchPhase.Result ? lastTier : tier;
-            if (shownTier == 0 && hasFree) shownTier = lastTier;
-            int total = shownTier == 2 ? 2 : shownTier >= 4 ? 1 : 0;
-            bool awardReady = hasFree || phase == MatchPhase.Result && freeRound == round + 1;
-            int filled = awardReady ? total : shownTier == 2 ? completedBattles % 2 : 0;
-            for (int i = 0; i < slots.Length; i++)
-                Static(slots[i], i < total ? art.progressSlot[i < filled ? 1 : 0] : null);
-            Static(token, hasFree && canReroll ? art.freeToken[0] : null);
             Static(glyph, phase == MatchPhase.Preparation && (tier >= 6 || lastTier >= 6) ? Glyph(prophecy) : null);
             Static(badge, favoredGlyph != null ? art.cardBadge[0] : null);
             Static(badgeGlyph, favoredGlyph);
-            Draw(tick, total > 0 ? art.progressTick : null, now - tickAt);
             Draw(reroll, canReroll ? rerollClip : null, now - rerollAt);
             Draw(selection, glyph.enabled ? art.select : null, now - selectionAt);
             Draw(reveal, badge.enabled ? art.cardReveal : null, now - revealAt);
@@ -121,7 +97,7 @@ namespace PokeChess.Client.UI
 
         private void ResetTimes()
         {
-            tickAt = rerollAt = selectionAt = revealAt = double.NegativeInfinity;
+            rerollAt = selectionAt = revealAt = double.NegativeInfinity;
             rerollClip = null;
         }
 

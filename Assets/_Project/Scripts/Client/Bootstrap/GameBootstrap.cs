@@ -46,13 +46,22 @@ namespace PokeChess.Client.Bootstrap
             }
             if (FindFirstObjectByType<OnlineConnectionView>() == null)
                 new GameObject("OnlineConnectionView").AddComponent<OnlineConnectionView>();
-            if (FindFirstObjectByType<RoomFlowView>() == null)
-                new GameObject("RoomFlowView").AddComponent<RoomFlowView>();
-            FindFirstObjectByType<RoomFlowView>().SkillVisuals = SkillVisuals;
+            if (UseAccountLogin || FindFirstObjectByType<RoomFlowView>() != null ||
+                FindFirstObjectByType<PlacementSandboxView>() != null)
+                OpenRooms();
+            else
+                MainMenu.Show(transform, OpenRooms);
             if(UseAccountLogin) {
                 AccountChanged();
                 await AccountSessionService.Instance.RestoreAsync();
             } else await OnlineAuthenticationService.Instance.EnsureSignedInAsync();
+        }
+        private void OpenRooms()
+        {
+            var rooms = FindFirstObjectByType<RoomFlowView>();
+            if (rooms == null)
+                rooms = new GameObject("RoomFlowView").AddComponent<RoomFlowView>();
+            rooms.SkillVisuals = SkillVisuals;
         }
         private void OnDestroy() { if(UseAccountLogin) AccountSessionService.Instance.Changed -= AccountChanged; }
         private async void AccountChanged()

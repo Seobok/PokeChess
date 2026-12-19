@@ -14,7 +14,7 @@ namespace PokeChess.Client.UI
     {
         // Board content starts on PlacementCanvas. Higher roles sort independently,
         // so raising a sibling within one role cannot cover a higher role.
-        private enum MatchUiLayer { Hud = 10, BenchRank = 15, Popup = 20, Tooltip = 30, Drag = 40, Modal = 50 }
+        private enum MatchUiLayer { Hud = 10, BenchRank = 15, Popup = 20, Tooltip = 30, Drag = 40, Modal = 50, Settings = 60 }
         private readonly Dictionary<MatchUiLayer, RectTransform> matchUiLayers = new();
 
         private void ConfigureMatchSorting(Canvas canvas, MatchUiLayer layer)
@@ -65,16 +65,34 @@ namespace PokeChess.Client.UI
         public string LastFeedback { get; private set; }
         public PlacementCommandResult LastResult { get; private set; }
         private static Color Navy => new Color(.09f,.14f,.21f);
-        private void Awake() { BuildUI();ResetMatchUI(); }
+        private void Awake()
+        {
+            if (menuSettingsOnly)
+            {
+                font = UiFont.Default;
+                BuildSettings();
+                StartTitleMusic();
+                return;
+            }
+            BuildUI();
+            BuildSettings();
+            ResetMatchUI();
+        }
         private void Update()
         {
+            if (menuSettingsOnly) { UpdateSettingsInput(); return; }
             UpdateMatchMusic();
             UpdateNatureGuardianReveal();
             UpdateTacticalPerksUI();
+            TickSynergyObjects();
+            TickTraitFeedback();
+            TickFreeReroll();
             venomHud?.Tick(Time.unscaledTimeAsDouble);
             adversityHud?.Tick(Time.unscaledTimeAsDouble);
             if(Keyboard.current?.escapeKey.wasPressedThisFrame==true){CancelEarthRockDrag();CancelNatureGuardianDrag();CancelItemDrag();HideItemHint();HideUnitInfoHint();}
-            UpdateMatchHotkeys();
+            if (alertBanner.gameObject.activeSelf && (Time.unscaledTime >= hideAlertAt || !preparationAlert))
+                alertBanner.gameObject.SetActive(false);
+            UpdateSettingsInput();
             if(IsOnlineMatch){UpdateOnlineMatch();UpdateSharedDraftUI();UpdateTablePresentation();return;}
             var keyboard=Keyboard.current;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -82,7 +100,10 @@ namespace PokeChess.Client.UI
                 StartSharedDraftDemo();
 #endif
             if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame) CancelDrag("Drag cancelled.");
-            if(keyboard!=null && keyboard.spaceKey.wasPressedThisFrame) AdvanceRound();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(!settingsPanel.gameObject.activeSelf && !salePanel.gameObject.activeSelf &&
+                keyboard!=null && keyboard.ctrlKey.isPressed && keyboard.spaceKey.wasPressedThisFrame) AdvanceRound();
+#endif
             if(IsDragging)
             {
                 var source=Player.Units.FirstOrDefault(u=>u.InstanceId==dragged);
@@ -90,8 +111,8 @@ namespace PokeChess.Client.UI
             }
             UpdateTokenFeedback();AnimateShop();UpdateRoundLoop();UpdateSharedDraftUI();RenderShopEconomyUI();RenderLocalMystic();AnimateRosterSprites();UpdateTablePresentation();
         }
-        private void OnApplicationFocus(bool focus) { if(!focus){CancelEarthRockDrag();CancelNatureGuardianDrag();CancelItemDrag();HideItemHint();if(canvasRect!=null && IsDragging) CancelDrag("Drag cancelled.");} }
-        private void OnDisable() { StopMatchMusic();CancelEarthRockDrag();CancelNatureGuardianDrag();combatAudio?.ResetPlayback();CancelItemDrag();HideItemHint();if(canvasRect!=null && IsDragging) CancelDrag("Drag cancelled."); }
+        private void OnApplicationFocus(bool focus) { unfocused=!focus;ApplySoundSettings(); if(menuSettingsOnly)return; if(!focus){CancelEarthRockDrag();CancelNatureGuardianDrag();CancelItemDrag();HideItemHint();if(canvasRect!=null && IsDragging) CancelDrag("Drag cancelled.");} }
+        private void OnDisable() { CloseSettings();if(menuSettingsOnly)return;ClearEvolutionReward();StopMatchMusic();CancelEarthRockDrag();CancelNatureGuardianDrag();combatAudio?.ResetPlayback();CancelItemDrag();HideItemHint();if(canvasRect!=null && IsDragging) CancelDrag("Drag cancelled."); }
         private RectTransform Rect(string name,Transform parent,Vector2 size,Vector2 position)
         {
             var obj=new GameObject(name,typeof(RectTransform));var rect=obj.GetComponent<RectTransform>();
@@ -133,6 +154,8 @@ namespace PokeChess.Client.UI
                 Label("Index",rect,"B"+i,11,new Vector2(70,16),new Vector2(0,-24)).color=new Color(.55f,.65f,.74f);
             }
             var placementArt = BindPlacementArt();
+            // Draw board-side synergy objects above the tiles and below all unit sprites.
+            synergyObjectLayer = Rect("SynergyObjects", canvasRect, Vector2.zero, Vector2.zero);
             foreach(var id in new[]{"A","B","C","D"}) CreateToken(id);
             BuildMinimumUI();
             foreach (var label in placementArt.GetComponentsInChildren<UnityEngine.UI.Text>(true))
@@ -281,7 +304,7 @@ namespace PokeChess.Client.UI
             if(HitSellDrop(point))
             {
                 string id=dragged;long revision=dragRevision;LastResult=null;
-                if(CanSellDraggedUnit()) Perform(()=>commands.Sell(id,revision), playSaleSound: true);
+                if(CanSellDraggedUnit()) RequestSale(id,revision);
                 else CancelDrag("Sale unavailable for this unit.");
                 return;
             }

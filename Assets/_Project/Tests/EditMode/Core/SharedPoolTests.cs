@@ -178,7 +178,7 @@ namespace PokeChess.Core.Tests
             var c=Catalog();var m=Create(c);Prepare(m);var p=m.GetPlayer("p1");var shop=new ShopSystem();shop.RefreshForRound(m,"p1");
             var stocks=m.Pool.Stocks.Select(s=>s.Available).ToArray();shop.SetLocked(m,"p1",true);var rng=p.Shop.RandomState;var revision=p.Shop.Revision;
             NextRound(m);Assert.That(shop.RefreshForRound(m,"p1"),Is.False);Assert.That(p.Shop.RandomState,Is.EqualTo(rng));Assert.That(p.Shop.Revision,Is.EqualTo(revision));
-            shop.Reroll(m,"p1");Assert.That(p.Shop.IsLocked,Is.True);Assert.That(m.Pool.Stocks.Select(s=>s.Available),Is.EqualTo(stocks));m.Pool.AssertConservation(m);
+            shop.Reroll(m,"p1");Assert.That(p.Shop.IsLocked,Is.False);Assert.That(m.Pool.Stocks.Select(s=>s.Available),Is.EqualTo(stocks));m.Pool.AssertConservation(m);
         }
         [Test] public void EliminationReturnsBoardBenchUnplacedAndNeverReturnsSoldCopiesTwice()
         {

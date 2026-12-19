@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using NUnit.Framework;
 using PokeChess.Core.Battle;
@@ -21,6 +21,84 @@ namespace PokeChess.Core.Tests
         private static UnitCombatState U(BattleState b,string id)=>b.Units.Single(u=>u.UnitInstanceId==id);
         private static DamageResult Hit(BattleState b,float amount,DamageOrigin origin=DamageOrigin.Direct,DamageType type=DamageType.Physical,bool basic=true)
             =>new DamageProcessor().Apply(b,new DamageRequest("a","z",amount,type,isBasicAttack:basic,origin:origin));
+        [Test] public void FollowUpSafetyZeroHpCannotReceiveEnergyOrTriggerRedCardDuringSimultaneousHits()
+        {
+            var b=Battle(targetItem:"crafted-red-card");
+            var attacker=U(b,"a");
+            attacker.BeginSimultaneousAttacks();
+            try
+            {
+                attacker.SetVitals(0,0);
+                var defender=U(b,"z");
+                float damage=defender.Stats.MaxHP*.6f;
+                Hit(b,damage);
+                Assert.That(attacker.CurrentEnergy,Is.Zero);
+                Assert.That(defender.CurrentHP,Is.EqualTo(defender.Stats.MaxHP-damage).Within(.01f));
+                Assert.That(b.StatusEffects.Active.Any(s=>s.Definition.Id=="item-red-card-stun"),Is.False);
+                Assert.That(U(b,"z").CurrentShield,Is.GreaterThan(0));
+            }
+            finally { attacker.EndSimultaneousAttacks(); }
+        }
+
+        [Test] public void FollowUpSafetyRemovedCasterCannotPayLifeOrbCost()
+        {
+            var b=Battle("crafted-life-orb");
+            var caster=U(b,"a");
+            b.TryRemoveUnit("a");
+            b.Items.OnSkillCompleted(caster);
+            Assert.That(caster.CurrentHP,Is.EqualTo(caster.Stats.MaxHP));
+        }
+
+        [Test] public void DuplicatorOnlyDropsFromStageFourWildBosses()
+        {
+            for (int round = 1; round <= 33; round++)
+            {
+                int chance = round == 21 || round == 27 || round == 33 ? 15 : 0;
+                Assert.That(WildRoundSystem.DuplicatorChancePercent(round), Is.EqualTo(chance));
+                if (chance > 0) Assert.That(WildRoundSystem.ItemRewardCount(round), Is.EqualTo(3));
+                var draft = SharedDraftRules.SelectItems(round, 8, new PokeChess.Core.Random.DeterministicRandom((ulong)round));
+                Assert.That(draft, Does.Not.Contain(ItemCatalog.Duplicator));
+            }
+        }
+
+        [TestCase(1, 1)]
+        [TestCase(2, 1)]
+        [TestCase(3, 2)]
+        [TestCase(4, 1)]
+        [TestCase(5, 1)]
+        public void DittoCopiesOnlyLowCostUnitsAndResolvesRankUp(int cost, int owned)
+        {
+            var catalog = new PokemonCatalog(new[] { new PokemonDefinition("test", "Test", cost,
+                new PokemonStats(100,10,0,1,0,0,1,2,100,0,.25f), "role", "skill") });
+            var match = MatchStateFactory.CreateWithPool("copy", new[] { "p1", "p2" }, catalog, new[] { "test" });
+            match.TransitionTo(MatchPhase.Starting);
+            match.TransitionTo(MatchPhase.Preparation);
+            var player = match.GetPlayer("p1");
+            for (int i = 0; i < owned; i++)
+                SharedPoolSystem.RegisterUnit(match, catalog.CreateUnit("u" + i, "test", "p1",
+                    UnitRank.One, 0, UnitPlacement.OnBench(i)), "test");
+            string item = Id(ItemCatalog.Duplicator);
+            player.AddInventoryItem(item);
+            long revision = player.ItemRevision;
+            int stock = match.Pool.GetStock("test").Available;
+            void Use() => new ItemSystem().Equip(match, "p1", "u0", item, revision);
+            if (cost > 3)
+            {
+                Assert.Throws<InvalidOperationException>(Use);
+                Assert.That(player.ItemInventory, Does.Contain(item));
+                Assert.That(player.ItemRevision, Is.EqualTo(revision));
+                Assert.That(match.Pool.GetStock("test").Available, Is.EqualTo(stock));
+                return;
+            }
+            Use();
+            Assert.That(player.ItemInventory, Is.Empty);
+            Assert.That(player.ItemRevision, Is.EqualTo(revision + 1));
+            Assert.That(match.Pool.GetStock("test").Available, Is.EqualTo(stock - 1));
+            Assert.That(player.Units.Count, Is.EqualTo(owned == 2 ? 1 : 2));
+            Assert.That(player.Units.All(u => u.Rank == (owned == 2 ? UnitRank.Two : UnitRank.One)
+                && u.ItemInstanceIds.Count == 0), Is.True);
+        }
+
         [Test] public void HelmetReflectsActualHPAfterReductionAndShield()
         {
             var b=Battle(targetItem:ItemCatalog.RockyHelmet);U(b,"z").SetDamageModifiers(new DamageModifiers(reduction:.2f));U(b,"z").SetShield(30);
@@ -158,19 +236,19 @@ namespace PokeChess.Core.Tests
         }
         [Test] public void EmptyWildBoardsLoseHPAndReceiveNoReward()
         {
-            var f=Match();Assert.That(f.rounds.StartCombat(1),Is.True);Assert.That(f.rounds.IsSettled,Is.True);
+            var f=Match();Assert.That(f.rounds.StartCombat(1),Is.True);f.rounds.SettleResult();Assert.That(f.rounds.IsSettled,Is.True);
             Assert.That(f.rounds.LastResult.PlayerResults.Count,Is.EqualTo(2));Assert.That(f.rounds.Battles.All(b=>b.IsWild&&!b.IsShadow),Is.True);
-            foreach(var p in f.match.Players){Assert.That(p.HP,Is.EqualTo(56));Assert.That(p.WinStreak+p.LoseStreak,Is.Zero);Assert.That(p.ItemInventory,Is.Empty);}
+            foreach(var p in f.match.Players){Assert.That(p.HP,Is.EqualTo(f.match.Rules.StartingHP-3));Assert.That(p.WinStreak+p.LoseStreak,Is.Zero);Assert.That(p.ItemInventory,Is.Empty);}
             f.rounds.SettleResult();Assert.That(f.match.GetPlayer("p1").ItemInventory,Is.Empty);
         }
-        [Test] public void ImmediateWildTransitionPreservesGrantedComponents()
+        [Test] public void TimedWildTransitionPreservesGrantedComponents()
         {
             var f=RewardMatch();var flow=new RoundFlowController(f.rounds);flow.AdvanceTime(1000);
             Assert.That(flow.Fault,Is.Null);
             Assert.That(f.match.Phase,Is.EqualTo(MatchPhase.Preparation));
             Assert.That(f.match.RoundNumber,Is.EqualTo(4));
-            Assert.That(flow.RemainingSeconds,Is.EqualTo(30));
-            Assert.That(flow.ResultElapsedSeconds,Is.Zero);
+            Assert.That(flow.RemainingSeconds,Is.EqualTo(45));
+            Assert.That(flow.ResultElapsedSeconds,Is.EqualTo(RoundFlowRules.DefaultResultSeconds));
             var player = f.match.GetPlayer("p1");
             Assert.That(player.ItemInventory.Count, Is.EqualTo(4));
             Assert.That(player.ItemInventory.All(ItemCatalog.IsComponent), Is.True);
@@ -425,8 +503,8 @@ namespace PokeChess.Core.Tests
         {
             var f=Match(units:true);Assert.That(f.rounds.StartCombat(1),Is.True);
             for(int i=0;i<1400&&f.match.Phase==MatchPhase.Combat;i++)f.rounds.Step();
-            Assert.That(f.rounds.IsSettled,Is.True);Assert.That(f.rounds.LastResult.PlayerResults.Values.All(r=>r.Outcome==RoundOutcome.Win),Is.True);
-            Assert.That(f.match.Players.All(p=>p.WinStreak==0&&p.LoseStreak==0&&p.HP==60),Is.True);
+            f.rounds.SettleResult();Assert.That(f.rounds.IsSettled,Is.True);Assert.That(f.rounds.LastResult.PlayerResults.Values.All(r=>r.Outcome==RoundOutcome.Win),Is.True);
+            Assert.That(f.match.Players.All(p=>p.WinStreak==0&&p.LoseStreak==0&&p.HP==f.match.Rules.StartingHP),Is.True);
             Assert.That(f.match.Players.All(p=>p.ItemInventory.Count==1 && p.ItemInventory.All(ItemCatalog.IsComponent)),Is.True);
             Assert.That(f.rounds.LastResult.Income.Values.All(i=>i.TotalIncome>=7),Is.True);
             Assert.That(f.rounds.NextRound(1),Is.True);Assert.That(f.rounds.StartCombat(2),Is.True);Assert.That(f.rounds.Battles.All(b=>b.IsWild),Is.True);
@@ -434,16 +512,18 @@ namespace PokeChess.Core.Tests
         [Test] public void WildBattlePreservesStreaksButLossCostsHP()
         {
             var f=Match();SharedPoolSystem.RegisterUnit(f.match,f.catalog.CreateUnit("winner","bulbasaur","p1",UnitRank.One,0,UnitPlacement.OnBoard(new BoardPosition(0,0))),"bulbasaur");
-            for(int round=1;round<=8;round++){
+            for(int round=1;round<=8;round=RoundTestSchedule.NextBattle(round)){
                 Assert.That(f.rounds.StartCombat(round),Is.True);for(int tick=0;tick<1400&&f.match.Phase==MatchPhase.Combat;tick++)f.rounds.Step();Assert.That(f.rounds.NextRound(round),Is.True);
+                RoundTestSchedule.FinishDraft(f.match,f.catalog,new RoundFlowController(f.rounds));
             }
             var one=f.match.GetPlayer("p1");var two=f.match.GetPlayer("p2");int hp1=one.HP,hp2=two.HP;
-            Assert.That(one.WinStreak,Is.EqualTo(5));Assert.That(two.LoseStreak,Is.EqualTo(5));
+            Assert.That(one.WinStreak,Is.EqualTo(4));Assert.That(two.LoseStreak,Is.EqualTo(4));
+            int itemsOne=one.ItemInventory.Count,itemsTwo=two.ItemInventory.Count;
             f.rounds.StartCombat(9);for(int i=0;i<1400&&f.match.Phase==MatchPhase.Combat;i++)f.rounds.Step();
-            Assert.That(one.WinStreak,Is.EqualTo(5));Assert.That(two.LoseStreak,Is.EqualTo(5));Assert.That(one.HP,Is.EqualTo(hp1));Assert.That(two.HP,Is.LessThan(hp2));
-            Assert.That(one.ItemInventory.Count, Is.EqualTo(7));
+            Assert.That(one.WinStreak,Is.EqualTo(4));Assert.That(two.LoseStreak,Is.EqualTo(4));Assert.That(one.HP,Is.EqualTo(hp1));Assert.That(two.HP,Is.LessThan(hp2));
+            Assert.That(one.ItemInventory.Count, Is.EqualTo(itemsOne+3));
             Assert.That(one.LastItemRewardRound, Is.EqualTo(9));
-            Assert.That(two.ItemInventory, Is.Empty);
+            Assert.That(two.ItemInventory.Count, Is.EqualTo(itemsTwo));
         }
         [Test] public void WildPreparationSurrenderRepairsOnlyPvEPairings()
         {
@@ -472,8 +552,9 @@ namespace PokeChess.Core.Tests
             var f=Match(units:true);
             for(int round=1;round<=3;round++){
                 f.rounds.StartCombat(round);for(int tick=0;tick<1400&&f.match.Phase==MatchPhase.Combat;tick++)f.rounds.Step();
+                f.rounds.SettleResult();
                 foreach(var p in f.match.Players){
-                    Assert.That(p.HP,Is.EqualTo(120));
+                    Assert.That(p.HP,Is.EqualTo(100));
                     Assert.That(p.LastItemRewardRound, Is.EqualTo(round));
                     Assert.That(p.ItemInventory.Count, Is.EqualTo(round < 3 ? round : 4));
                     Assert.That(p.ItemInventory.All(ItemCatalog.IsComponent), Is.True);
@@ -491,7 +572,7 @@ namespace PokeChess.Core.Tests
                 foreach(var p in f.match.Players)Assert.That(p.ItemInventory,Is.Empty);
                 if(round<3)f.rounds.NextRound(round);
             }
-            Assert.That(f.match.Players.All(p=>p.HP==46),Is.True);
+            Assert.That(f.match.Players.All(p=>p.HP==f.match.Rules.StartingHP-11),Is.True);
             var lethal=Match(playerCount:8);
             for(int round=1;round<=3;round++){
                 if(round==3)lethal.match.GetPlayer("p1").SetHP(1);

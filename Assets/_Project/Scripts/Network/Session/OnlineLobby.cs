@@ -139,7 +139,7 @@ namespace PokeChess.Network.Session
             lobbyPublishing=true;var current=session;
             try {
                 if(acknowledge)current.CurrentPlayer.SetProperty("startAck",new PlayerProperty(matchId,VisibilityPropertyOptions.Member));
-                else {current.CurrentPlayer.SetProperty("connected",new PlayerProperty("1",VisibilityPropertyOptions.Member));current.CurrentPlayer.SetProperty("ready",new PlayerProperty("0",VisibilityPropertyOptions.Member));current.CurrentPlayer.SetProperty("startAck",new PlayerProperty("",VisibilityPropertyOptions.Member));}
+                else {PublishSavedProfile(current);current.CurrentPlayer.SetProperty("connected",new PlayerProperty("1",VisibilityPropertyOptions.Member));current.CurrentPlayer.SetProperty("ready",new PlayerProperty("0",VisibilityPropertyOptions.Member));current.CurrentPlayer.SetProperty("startAck",new PlayerProperty("",VisibilityPropertyOptions.Member));}
                 await current.SaveCurrentPlayerDataAsync();if(session==current){if(acknowledge)acknowledgedMatch=matchId;else connectedPublished=true;}
             }catch(Exception e){if(session==current){Error="LobbySaveFailed: "+e.GetType().Name;nextLobbyAttempt=Time.realtimeSinceStartupAsDouble+2;}}
             finally {lobbyPublishing=false;}

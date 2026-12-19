@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using NUnit.Framework;
 using PokeChess.Core.Match;
@@ -17,7 +17,7 @@ namespace PokeChess.Core.Tests
             foreach(var p in m.Players)new ShopSystem().RefreshForRound(m,p.PlayerId);loop=new LocalRoundCoordinator(m,catalog);
         }
         private void Add(string id,UnitRank rank=UnitRank.One)=>SharedPoolSystem.RegisterUnit(m,catalog.CreateUnit("u-"+id,"t",id,rank,0,UnitPlacement.OnBoard(new BoardPosition(0,0))),"t");
-        private void Complete(){for(int i=0;i<1400 && m.Phase==MatchPhase.Combat;i++)loop.Step();Assert.That(loop.IsSettled,Is.True);}
+        private void Complete(){for(int i=0;i<1400 && m.Phase==MatchPhase.Combat;i++)loop.Step();loop.SettleResult();Assert.That(loop.IsSettled,Is.True);}
         [Test] public void DamageBatchRanksRawHpThenLowerDamageAndReleasesOnce()
         {
             Setup(4);Add("p1",UnitRank.Two);Add("p2");Add("p3");m.TransitionTo(MatchPhase.Combat);m.TransitionTo(MatchPhase.Result);
@@ -65,7 +65,7 @@ namespace PokeChess.Core.Tests
         }
         [Test] public void ResultSurrenderPreservesFinalBattleAndSettlement()
         {
-            Setup();loop.StartCombat(1);var result=loop.LastResult;var outcome=result.PlayerResults["p1"];var damage=result.Damage["p1"];int gold=m.GetPlayer("p1").Gold;
+            Setup();loop.StartCombat(1);loop.SettleResult();var result=loop.LastResult;var outcome=result.PlayerResults["p1"];var damage=result.Damage["p1"];int gold=m.GetPlayer("p1").Gold;
             Assert.That(loop.Surrender("p1",1,MatchPhase.Result).Accepted,Is.True);loop.SettleResult();Assert.That(loop.LastResult,Is.SameAs(result));Assert.That(result.PlayerResults["p1"],Is.SameAs(outcome));Assert.That(result.Damage["p1"],Is.SameAs(damage));Assert.That(m.GetPlayer("p1").Gold,Is.EqualTo(gold));
         }
         [Test] public void SurrenderReplayIsIdempotentAndStaleCommandRejected()
@@ -90,7 +90,7 @@ namespace PokeChess.Core.Tests
         [Test] public void ReleaseOverflowRejectsSurrenderWithoutMutation()
         {
             Setup();Add("p1");var p=m.GetPlayer("p1");typeof(ShopState).GetProperty("Revision").SetValue(p.Shop,long.MaxValue);
-            Assert.Throws<OverflowException>(()=>loop.Surrender("p1",1,MatchPhase.Preparation));Assert.That(p.HP,Is.EqualTo(120));Assert.That(p.IsEliminated,Is.False);Assert.That(p.Units.Count,Is.EqualTo(1));m.Pool.AssertConservation(m);
+            Assert.Throws<OverflowException>(()=>loop.Surrender("p1",1,MatchPhase.Preparation));Assert.That(p.HP,Is.EqualTo(100));Assert.That(p.IsEliminated,Is.False);Assert.That(p.Units.Count,Is.EqualTo(1));m.Pool.AssertConservation(m);
         }
     }
 }

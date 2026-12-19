@@ -55,7 +55,7 @@ namespace PokeChess.Client.UI
         {
             inventoryLabel=Label("InventoryText",canvasRect,"",12,new Vector2(190,80),new Vector2(-510,-88));
             detailLabel=Label("UnitDetailText",canvasRect,"Select your unit\nto inspect or sell",12,new Vector2(210,175),new Vector2(490,173));
-            if (randomizedPlaytest)
+            if (UsesLocalBots)
                 ActionButton("New match",new Vector2(225,25),new Vector2(490,-18),ResetMatchUI).gameObject.SetActive(false);
             else
             {
@@ -95,17 +95,18 @@ namespace PokeChess.Client.UI
         {
             ResetBoardObjectWindows();
             CancelDrag("Reset.");catalog=PokeChess.Content.GameContent.CreateCatalog();
-            playtestSeed = randomizedPlaytest ? BitConverter.ToUInt64(Guid.NewGuid().ToByteArray(), 0) : 123UL;
+            playtestSeed = UsesLocalBots ? BitConverter.ToUInt64(Guid.NewGuid().ToByteArray(), 0) : 123UL;
+            var roster = Enumerable.Range(1, soloMatch ? 8 : 2).Select(i => "p" + i).ToArray();
             var rules = new MatchRules(enableWildRounds: true);
             Match = MatchStateFactory.CreateWithPool(
-                randomizedPlaytest ? "playtest-" + playtestSeed : "minimum-ui", new[] { "p1", "p2" },
+                soloMatch ? "solo-" + playtestSeed : randomizedPlaytest ? "playtest-" + playtestSeed : "minimum-ui", roster,
                 catalog, PokeChess.Content.GameContent.CreateDefinitions().Select(d => d.Id),
                 rules: rules, matchSeed: playtestSeed);
             Match.TransitionTo(MatchPhase.Starting);Match.TransitionTo(MatchPhase.Preparation);AttachMinimumMatch();LastResult=null;
-            if (randomizedPlaytest)
+            if (UsesLocalBots)
             {
                 playtestBot = new LocalSimulationBot(catalog, playtestSeed);
-                PreparePlaytestOpponent();
+                PrepareLocalOpponents();
             }
             else ResetOpponent();
             Feedback("Buy and arrange units within 30 seconds. Empty board slots fill from the bench before battle.");Render();
@@ -213,9 +214,9 @@ namespace PokeChess.Client.UI
         }
         public void SellSelected()
         {
-            if(IsOnlineMatch){if(selectedUnitId!=null)SendOnlineCommand(MatchCommandKind.Sell,c=>c.unitId=selectedUnitId);return;}
+            if(IsOnlineMatch){if(selectedUnitId!=null && CanOnlineSell(onlineService.LocalMatchState?.units.FirstOrDefault(u=>u.id==selectedUnitId)))RequestSale(selectedUnitId,onlineService.LocalMatchState.placementRevision);return;}
             if(localViewedPlayerId!="p1"||selectedUnitId==null) { Feedback("Select your unit first.");return; }
-            string id=selectedUnitId;long revision=displayedPlacementRevision;Perform(()=>commands.Sell(id,revision), playSaleSound: true);
+            string id=selectedUnitId;long revision=displayedPlacementRevision;RequestSale(id,revision);
         }
         public void ToggleShop() { if(IsOnlineMatch){shopCollapsed=!shopCollapsed;RenderOnlineMatch();return;}if(Simulation?.Status==SimulationStatus.Running)return;if(Player.HP>0&&!Player.IsEliminated&&(Match.Phase==MatchPhase.Preparation || Match.Phase.IsBattlePhase())) { shopCollapsed=!shopCollapsed;Render(); } }
         private Color BaseSlotColor(Slot slot) => slot.Placement.Kind==PlacementKind.Board ? new Color(.35f,.62f,.65f,.6f) : slot.Color;
@@ -258,7 +259,7 @@ namespace PokeChess.Client.UI
                 bool owned = !offer.IsEmpty && Player.Units.Any(unit => unit.DefinitionId == offer.DefinitionId);
                 shopViews[i].PurchasePrice = availability?.Preview?.Price ?? offer.Cost;
                 shopViews[i].PurchaseQuantity = availability?.Preview?.Quantity ?? 1;
-                SetShopPurchaseEffect(shopViews[i], owned, availability?.Preview?.ProjectedRank ?? UnitRank.One);
+                SetShopPurchaseEffect(shopViews[i], owned, availability?.Preview?.ProjectedRank ?? UnitRank.One, offer.DefinitionId, Player.Shop.RandomDrawCount);
             }
             bool economy=commands.CanBuy && !busy && !RoundLoop.NextPreparationPending;
             rerollButton.interactable=economy && (Player.Perks.HasFreeReroll || SynergyProgress.IsFreeRerollAvailable(Player.Synergy.FreeRerollRound, Match.RoundNumber) || Player.Gold>=commands.ShopRules.RerollGoldCost);

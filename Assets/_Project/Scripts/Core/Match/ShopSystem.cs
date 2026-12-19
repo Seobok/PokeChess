@@ -108,7 +108,7 @@ namespace PokeChess.Core.Match
             var revision = checked(player.Shop.Revision + 1);
             var slots = Generate(match, player, out var state, out var count, mysticFree);
             player.SetProgress(player.Gold - (free?0:Rules.RerollGoldCost), player.XP, player.Level);
-            player.Perks.PlannedRefund = !free && player.Perks.Has(TacticalPerks.PlannedBuy) && player.Perks.PaidRerolls++ < 2;
+            player.Perks.PlannedRefund = !free && player.Perks.Has(TacticalPerks.PlannedBuy) && player.Perks.PaidRerolls < 4;
             if (perkFree)
             {
                 if (player.Perks.RoundRerolls > 0) player.Perks.RoundRerolls--;
@@ -120,6 +120,9 @@ namespace PokeChess.Core.Match
                 player.Synergy.MysticBattles = 0;
                 player.Synergy.FreeRerollConsumedRound = match.RoundNumber;
             }
+            if (player.Perks.Has(TacticalPerks.Ticket) &&
+                TacticalPerks.Random(match, player, 7400 + player.Perks.TicketRolls++).NextInt(100) < 40)
+                player.Perks.GrantStoredRerolls(1);
             player.Shop.Apply(slots, state, count, null, revision);
             return slots;
         }

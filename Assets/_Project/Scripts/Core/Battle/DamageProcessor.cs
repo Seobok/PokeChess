@@ -69,7 +69,9 @@ namespace PokeChess.Core.Battle
     }
     public sealed class DamageProcessor : IDamageProcessor
     {
-        public DamageResult Apply(BattleState battle,DamageRequest request)
+        public DamageResult Apply(BattleState battle,DamageRequest request) => Resolve(battle,request,false);
+
+        private DamageResult Resolve(BattleState battle,DamageRequest request,bool hardenReturn)
         {
             if(battle==null)throw new ArgumentNullException(nameof(battle));
             var source=battle.Units.SingleOrDefault(u=>u.UnitInstanceId==request.SourceId);
@@ -79,6 +81,8 @@ namespace PokeChess.Core.Battle
                 throw new InvalidOperationException("Invalid damage participants.");
             var numeric=request.SkillPolicy?.Numeric;
             float reflection=request.Origin==DamageOrigin.Direct?battle.StatusEffects.Reflection(target):0;
+            float harden=request.Origin==DamageOrigin.Direct && (request.IsBasicAttack || request.SkillPolicy!=null)
+                ? battle.StatusEffects.HardenReflection(target) : 0;
             bool? lensCritical = null;
             if(request.IsBasicAttack) {
                 if (request.Type != DamageType.True && ItemCombatSystem.Has(source, "crafted-wide-lens"))
@@ -108,7 +112,8 @@ namespace PokeChess.Core.Battle
                 float before=target.CurrentHP;if(!battle.PreserveHealthForPreview){target.SetVitals(0,target.CurrentEnergy);target.DeathCause=DeathReason.Damage;battle.TryRemoveUnit(target.UnitInstanceId);}
                 var executed=new DamageResult(battle.CurrentTick,request,before,before,0,before,target.CurrentHP,target.CurrentShield,!battle.PreserveHealthForPreview);
                 battle.RecordDamage(executed);battle.Synergies.OnDamageResolved(executed);battle.SkillProcs.OnDamage(executed);
-                if(numeric.Lifesteal>0)battle.Healing.Apply(source,before*numeric.Lifesteal);
+                battle.Items.DrainEmblem(source, before, ItemCombatSystem.AdversityStacks(source));
+                if(numeric.Lifesteal>0)battle.Healing.Apply(source,before*numeric.Lifesteal,source:source);
                 return executed;
             }
             float rawValue=request.SkillPolicy?.Resolve(request.RawDamage,target)??request.RawDamage;
@@ -126,7 +131,11 @@ namespace PokeChess.Core.Battle
             if (request.Type == DamageType.True && request.SkillPolicy != null)
                 raw = rawValue * battle.Synergies.OutgoingMultiplier(source, target) *
                     battle.Items.SkillDamageMultiplier(source, request.SkillPolicy.CastId);
+            int adversity = ItemCombatSystem.AdversityStacks(source);
+            raw *= 1 + .04f * adversity;
             if(request.Type==DamageType.True)raw*=battle.Synergies.IncomingMultiplier(target,request);
+            // Harden already uses the attacker's amplified value. Do not amplify it twice.
+            if (hardenReturn) raw=rawValue;
             if (request.Origin == DamageOrigin.Direct || request.Origin == DamageOrigin.Periodic)
                 raw *= battle.Items.ExposureMultiplier(target);
             float amplification=request.SourceSnapshot?.Amplification??source.EffectiveDamageModifiers.Amplification;
@@ -164,13 +173,22 @@ namespace PokeChess.Core.Battle
             var result=new DamageResult(battle.CurrentTick,request,calculation.AfterAmplification,post,shield,hpDamage,
                 target.CurrentHP,target.CurrentShield,killed,calculation);
             battle.RecordDamage(result);
+            if (!battle.PreserveHealthForPreview) battle.Tactics.DrainHealth(source, hpDamage);
+            battle.Items.DrainEmblem(source, hpDamage, adversity);
             if (request.Origin == DamageOrigin.Item) return result;
             battle.Energy.OnDamage(result);
             battle.Synergies.OnDamageResolved(result);
             battle.StatusEffects.OnDamage(result);
-            if(numeric?.Lifesteal>0&&request.Origin==DamageOrigin.Direct)battle.Healing.Apply(source,hpDamage*numeric.Lifesteal);
+            if(numeric?.Lifesteal>0&&request.Origin==DamageOrigin.Direct)battle.Healing.Apply(source,hpDamage*numeric.Lifesteal,source:source);
             battle.SkillProcs.OnDamage(result);
             battle.Items.AfterDamage(source,target,result,this);
+            if(harden>0 && post>0 && source.CurrentHP>0 && source.IsOnBoard)
+            {
+                var reflected=Resolve(battle,new DamageRequest(target.UnitInstanceId,source.UnitInstanceId,
+                    calculation.AfterAmplification*harden,DamageType.True,origin:DamageOrigin.Reflection),true);
+                float dealt=reflected.AppliedDamage+reflected.ShieldAbsorbed;
+                if(dealt>0) battle.Synergies.OnHardenReflection(target,source,dealt);
+            }
             if(reflection>0&&source.CurrentHP>0&&source.IsOnBoard&&post>0)Apply(battle,new DamageRequest(target.UnitInstanceId,source.UnitInstanceId,calculation.AfterAmplification*reflection,DamageType.True,origin:DamageOrigin.Reflection));
             return result;
         }

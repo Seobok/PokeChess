@@ -33,11 +33,60 @@ namespace PokeChess.Client.UI
             resultDetailsButton=ActionButton("ResultDetails",new Vector2(180,28),new Vector2(0,-76),()=>{resultExpanded=!resultExpanded;if(IsOnlineMatch)RenderOnlineMatch();else RenderRoundUI();});
             resultDetailsButton.transform.SetParent(resultRoot,false);
             resultDetails=Label("ResultBreakdown",resultRoot,"",13,new Vector2(560,110),new Vector2(0,-150));
-            eliminationRoot=Panel("EliminationNotice",new Vector2(550,235),new Vector2(0,110));
+            eliminationRoot=SettingsOverlay("EliminationNotice");
             eliminationRoot.SetParent(MatchLayer(MatchUiLayer.Modal), false);
-            eliminationInfo=Label("EliminationText",eliminationRoot,"",22,new Vector2(510,160),new Vector2(0,25));
-            continueWatchingButton=ActionButton("Continue watching",new Vector2(230,32),new Vector2(0,-82),()=>{eliminationDismissed=true;if(IsOnlineMatch)RenderOnlineMatch();else RenderRoundUI();});
-            continueWatchingButton.transform.SetParent(eliminationRoot,false);eliminationRoot.gameObject.SetActive(false);
+            var dialog=Rect("Dialog",eliminationRoot,new Vector2(720,420),Vector2.zero);
+            dialog.gameObject.AddComponent<EliminationGraphic>().raycastTarget=false;
+            EliminationLabel(dialog,"Heading","탈락했습니다",50,490,0,165,Color.white);
+            eliminationInfo=EliminationLabel(dialog,"EliminationText","",134,600,0,24,EliminationGraphic.Ink);
+            EliminationButton(dialog,"나가기",false,ExitResults);
+            continueWatchingButton=EliminationButton(dialog,"관전하기",true,ContinueWatching);
+        }
+
+        private UnityEngine.UI.Text EliminationLabel(Transform parent,string id,string text,int size,
+            float width,float x,float y,Color tint)
+        {
+            var label=Label(id,parent,text,size,new Vector2(width,size*2),new Vector2(x,y));
+            label.color=tint;
+            label.fontStyle=FontStyle.Bold;
+            label.horizontalOverflow=HorizontalWrapMode.Overflow;
+            label.alignByGeometry=true;
+            var stroke=label.gameObject.AddComponent<UnityEngine.UI.Outline>();
+            stroke.effectColor=tint;
+            stroke.effectDistance=Vector2.one*(size*.025f);
+            return label;
+        }
+
+        private UnityEngine.UI.Button EliminationButton(Transform parent,string title,bool watch,System.Action action)
+        {
+            var rect=Rect(title,parent,new Vector2(300,92),new Vector2(watch?156:-156,-133));
+            var face=rect.gameObject.AddComponent<EliminationGraphic>();
+            face.Shape=watch?EliminationGraphic.Part.Watch:EliminationGraphic.Part.Leave;
+            var button=rect.gameObject.AddComponent<UnityEngine.UI.Button>();
+            button.targetGraphic=face;
+            button.onClick.AddListener(()=>action());
+            EliminationLabel(rect,"Label",title,36,202,32,3,watch?Color.white:EliminationGraphic.Ink);
+            return button;
+        }
+
+        private void ContinueWatching()
+        {
+            if (!EliminationVisible) return;
+            eliminationDismissed=true;
+            if (!IsOnlineMatch && ViewedPlayer.IsEliminated)
+            {
+                var next=Match.Players.FirstOrDefault(p=>!p.IsEliminated);
+                if (next!=null) SetLocalPlayerView(next.PlayerId);
+            }
+            Render();
+        }
+
+        private void ShowEliminationChoice(bool visible,int placement)
+        {
+            eliminationRoot.gameObject.SetActive(visible);
+            if (!visible) return;
+            eliminationInfo.text=$"{placement}위";
+            eliminationRoot.SetAsLastSibling();
         }
         private void RenderResultPresentation()
         {
@@ -47,15 +96,9 @@ namespace PokeChess.Client.UI
             }
             if(presentationRound!=Match.RoundNumber){presentationRound=Match.RoundNumber;resultExpanded=false;}
             bool finished=Match.Phase==MatchPhase.Finished&&Match.FinalResult!=null;
-            bool eliminated=Player.Elimination!=null;
-            bool showElimination=eliminated&&!eliminationDismissed&&!finished;
-            eliminationRoot.gameObject.SetActive(showElimination);
-            if(showElimination)
-            {
-                var e=Player.Elimination;
-                eliminationInfo.text="ELIMINATED · PLACEMENT #"+e.Placement+"\n\nRound "+e.Round+" · "+(e.Reason==EliminationReason.Surrender?"Surrender":"HP depleted")+"\nThe remaining match continues.";
-                eliminationRoot.SetAsLastSibling();
-            }
+            var loss=Player.Elimination;
+            bool eliminated=loss!=null;
+            ShowEliminationChoice(eliminated&&!eliminationDismissed&&!finished,loss?.Placement??0);
             var pair=RoundLoop.GetBattleFor("p1");
             bool early=!WildRoundSystem.IsWild(Match)&&!eliminated&&Match.Phase==MatchPhase.Combat&&pair!=null&&pair.IsComplete;
             bool settled=!WildRoundSystem.IsWild(Match)&&Match.Phase==MatchPhase.Result&&RoundLoop.LastResult!=null;

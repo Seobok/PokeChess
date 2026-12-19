@@ -11,7 +11,7 @@ namespace PokeChess.Client.UI
         private RectTransform sidebar, spectatorBanner;
         private UnityEngine.UI.Text hudPlayers, spectatorCaption;
         private UnityEngine.UI.Button spectatorReturn;
-        private Sprite spectatorSelected, spectatorEliminated;
+        private Sprite spectatorSelected, spectatorEliminated, opponentArrow;
         private readonly Sprite[] spectatorAvatars = new Sprite[8];
 
         private sealed class ProfileRow
@@ -33,6 +33,7 @@ namespace PokeChess.Client.UI
         {
             spectatorSelected = LoadSpectatorSprite("RowSelected");
             spectatorEliminated = LoadSpectatorSprite("RowEliminated");
+            opponentArrow = LoadSpectatorSprite("OpponentArrow");
             for (int i = 0; i < spectatorAvatars.Length; i++)
                 spectatorAvatars[i] = LoadSpectatorSprite($"Avatar{i + 1:00}");
 
@@ -40,8 +41,11 @@ namespace PokeChess.Client.UI
             hudPlayers = UiPrefab.Get<UnityEngine.UI.Text>(sidebar, "PlayerListHeader/PlayerCount");
             spectatorBanner = UiPrefab.Instantiate("SpectatorBanner", canvasRect, itemFont);
             spectatorCaption = UiPrefab.Get<UnityEngine.UI.Text>(spectatorBanner, "WatchBanner/WatchCaption");
-            spectatorReturn = UiPrefab.Bind(spectatorBanner, "ReturnToOwnBoard",
-                () => RequestPlayerView(IsOnlineMatch ? onlineService.LocalMatchState.playerId : "p1"));
+            spectatorReturn = UiPrefab.Bind(spectatorBanner, "ReturnToOwnBoard", () =>
+            {
+                if (eliminationDismissed) ExitResults();
+                else RequestPlayerView(IsOnlineMatch ? onlineService.LocalMatchState.playerId : "p1");
+            });
             BuildCombatDamageSidebar();
         }
 
@@ -78,7 +82,7 @@ namespace PokeChess.Client.UI
         }
 
         private void RenderProfileRow(string id, string name, int index, int avatarIndex, int hp, int maxHP, int level, int placement,
-            bool eliminated, bool selected, bool selectable, string status)
+            bool eliminated, bool selected, bool selectable, bool opponent, string status)
         {
             if (!hudProfiles.TryGetValue(id, out var row))
                 row = BuildProfileRow(id, hp, avatarIndex);
@@ -95,7 +99,8 @@ namespace PokeChess.Client.UI
             }
             row.Background.color = draft?.currentPlayer == id ? Color.Lerp(Color.white, DraftColors[avatarIndex], .24f) : Color.white;
             row.Avatar.color = eliminated ? new Color(.7f, .7f, .7f, .75f) : Color.white;
-            row.Arrow.gameObject.SetActive(selected && !eliminated);
+            row.Arrow.overrideSprite = opponent ? opponentArrow : null;
+            row.Arrow.gameObject.SetActive(opponent || (selected && !eliminated));
             row.Button.interactable = selectable && !eliminated && !selected;
             row.Name.text = name;
             row.State.text = eliminated ? (placement > 0 ? $"{placement}위 탈락" : "탈락") : $"Lv. {level}";
@@ -116,10 +121,18 @@ namespace PokeChess.Client.UI
 
         private void RenderSpectatorBanner(string watchedName, bool canReturn, bool shadow)
         {
-            spectatorBanner.gameObject.SetActive(watchedName != null || shadow);
+            bool watching = eliminationDismissed &&
+                (IsOnlineMatch ? onlineService.PublicState.phase != MatchPhase.Finished :
+                    resultPresentationMatch == Match && Match.Phase != MatchPhase.Finished);
+            // Keep the exit reachable over the shared draft and while switching targets.
+            var parent = watching ? MatchLayer(MatchUiLayer.Modal) : canvasRect;
+            if (spectatorBanner.parent != parent) spectatorBanner.SetParent(parent, false);
+            spectatorBanner.gameObject.SetActive(watching || watchedName != null || shadow);
             spectatorCaption.text = watchedName == null ? "그림자 상대"
                 : shadow ? watchedName + " 관전 · 그림자 상대" : watchedName + "의 보드 관전 중";
-            spectatorReturn.gameObject.SetActive(watchedName != null && canReturn);
+            if (watching && watchedName == null) spectatorCaption.text = "관전 중";
+            ButtonText(spectatorReturn, watching ? "나가기" : "내 보드로");
+            spectatorReturn.gameObject.SetActive(watching || watchedName != null && canReturn);
         }
 
         private void ClearSpectatorRows()
@@ -140,20 +153,21 @@ namespace PokeChess.Client.UI
                 hudMatch = Match;
             }
             var roster = Match.Players.ToArray();
-            var ordered = roster.OrderBy(p => p.PlayerId == "p1" ? 0 : p.IsEliminated ? 2 : 1).ToArray();
+            var ordered = roster.OrderByDescending(p => p.HP)
+                .ThenBy(p => p.PlayerId == "p1" ? 0 : p.IsEliminated ? 2 : 1).ToArray();
             hudPlayers.text = "";
             float rowHeight = 51;
             sidebar.sizeDelta = new Vector2(sidebar.sizeDelta.x, 48 + roster.Length * rowHeight + Mathf.Max(0, roster.Length - 1) * SpectatorRowGap);
-            bool combat = Match.Phase == MatchPhase.Combat && battle != null;
-            string opponent = combat && localViewedPlayerId == "p1" && !battle.IsWild
-                ? battle.Pairing.OpponentOf("p1") : null;
+            bool combat = Match.Phase.IsBattlePhase() && battle != null;
+            string opponent = combat && !battle.IsWild
+                ? battle.Pairing.OpponentOf(localViewedPlayerId) : null;
             for (int i = 0; i < ordered.Length; i++)
             {
                 var player = ordered[i];
-                string status = player.PlayerId == opponent ? "VS" : "";
                 RenderProfileRow(player.PlayerId, player.PlayerId == "p1" ? "나" : player.PlayerId.ToUpperInvariant(),
-                    i, System.Array.IndexOf(roster, player), player.HP, player.Rules.StartingHP, player.Level, player.FinalPlacement ?? 0,
-                    player.IsEliminated, player.PlayerId == localViewedPlayerId, Match.Phase != MatchPhase.Finished, status);
+                    i, System.Array.IndexOf(roster, player), player.HP, player.MaxHP, player.Level, player.FinalPlacement ?? 0,
+                    player.IsEliminated, player.PlayerId == localViewedPlayerId, Match.Phase != MatchPhase.Finished,
+                    player.PlayerId == opponent, "");
             }
             RefreshCombatDamageSidebar();
             RenderSpectatorBanner(localViewedPlayerId == "p1" ? null : localViewedPlayerId.ToUpperInvariant(),
@@ -164,20 +178,23 @@ namespace PokeChess.Client.UI
         {
             var roster = match.players;
             string watched = onlineService.WatchingPlayerId;
-            var ordered = roster.OrderBy(p => p.id == owner.playerId ? 0 : p.eliminated ? 2 : 1).ToArray();
+            var ordered = roster.OrderByDescending(p => p.hp)
+                .ThenBy(p => p.id == owner.playerId ? 0 : p.eliminated ? 2 : 1).ToArray();
             hudPlayers.text = "";
             float rowHeight = 51;
             sidebar.sizeDelta = new Vector2(sidebar.sizeDelta.x, 48 + roster.Length * rowHeight + Mathf.Max(0, roster.Length - 1) * SpectatorRowGap);
-            bool combat = match.phase == MatchPhase.Combat && frame != null && frame.round == match.round;
-            string opponent = combat && !frame.wild && watched == owner.playerId
-                ? (frame.one == watched ? frame.two : frame.one) : null;
+            bool combat = match.phase.IsBattlePhase() && frame != null && frame.round == match.round;
+            // A previous board's frame can still be present while changing spectators.
+            string opponent = combat && !frame.wild && synchronized
+                ? (frame.one == watched ? frame.two : !frame.shadow && frame.two == watched ? frame.one : null)
+                : null;
             for (int i = 0; i < ordered.Length; i++)
             {
                 var player = ordered[i];
-                string status = player.disconnected ? "연결 끊김" : player.id == opponent ? "VS" : "";
+                string status = player.disconnected ? "연결 끊김" : "";
                 RenderProfileRow(player.id, player.id == owner.playerId ? "나" : PlayerLabel(player.id, owner.playerId),
                     i, System.Array.IndexOf(roster, player), player.hp, player.maxHP, player.level, player.placement, player.eliminated,
-                    player.id == watched, synchronized && match.phase != MatchPhase.Finished, status);
+                    player.id == watched, synchronized && match.phase != MatchPhase.Finished, player.id == opponent, status);
             }
             RefreshCombatDamageSidebar();
             RenderSpectatorBanner(watched == owner.playerId ? null : PlayerLabel(watched, owner.playerId),

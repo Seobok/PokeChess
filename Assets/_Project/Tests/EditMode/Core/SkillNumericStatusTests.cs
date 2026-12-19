@@ -11,6 +11,20 @@ namespace PokeChess.Core.Tests
 {
     public sealed class SkillNumericStatusTests
     {
+        [Test] public void RootSkipsUntargetablePulseAndResumesAtNextInterval()
+        {
+            var battle = Battle();
+            var sim = Sim(battle);
+            var victim = U(battle,"z");
+            battle.StatusEffects.Apply(new StatusEffectDefinition("root",3,crowdControl:CrowdControlKind.Root,
+                effectValue:.5f),"a","z");
+            victim.SetUntargetable(true);
+            Through(battle,sim,8);
+            Assert.That(victim.CurrentHP,Is.EqualTo(1000));
+            victim.SetUntargetable(false);
+            Through(battle,sim,16);
+            Assert.That(victim.CurrentHP,Is.EqualTo(950));
+        }
         private static BoardPosition P(int c,int r)=>new BoardPosition(c,r);
         private static UnitCombatState U(BattleState b,string id)=>b.Units.Single(u=>u.UnitInstanceId==id);
         private static BattleState Battle(bool boss=false,bool sash=false,float victimHp=1000)
@@ -122,6 +136,27 @@ namespace PokeChess.Core.Tests
             U(b,"a").SetVitals(1000,100);var sim=Sim(b,Skill(new SkillEffectDefinition(SkillEffectType.Damage,EffectTargetSelector.CastTarget,50)));
             sim.Step();Assert.That(U(b,"z").CurrentHP,Is.EqualTo(950));
         }
+        [Test] public void ConfusionStopsAttackAndPreventsCastingUntilExpiry()
+        {
+            var b=Battle();
+            var skill=new SkillDefinition("numeric",0,.2f,SkillTargetRule.Self,
+                TargetLostPolicy.ContinueWithoutTarget,SkillEffectKind.SelfShield,10);
+            var sim=new BattleSimulation(b,skillCatalog:new SkillCatalog(new[]{skill}));
+            var unit=U(b,"a");
+            sim.Step();
+            Assert.That(unit.ActionState,Is.EqualTo(CombatActionState.Attacking));
+            b.StatusEffects.Apply(State(StatusBehavior.Confusion,2),"z","a");
+            unit.SetEnergy(100);
+            for(int i=0;i<16;i++)
+            {
+                sim.Step();
+                Assert.That(unit.ActionState,Is.EqualTo(CombatActionState.Idle));
+                Assert.That(sim.GetRuntime("a").SkillCast,Is.Null);
+            }
+            sim.Step();
+            Assert.That(sim.GetRuntime("a").SkillCast,Is.Not.Null);
+        }
+
         [Test] public void ConfusionMovesOneHexEveryHalfSecondAndReplaysIdentically()
         {
             Func<string> run=()=>{var b=Battle();b.StatusEffects.Apply(State(StatusBehavior.Confusion,2),"z","a");var sim=Sim(b);var log=new List<string>();

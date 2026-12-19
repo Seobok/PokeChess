@@ -17,8 +17,7 @@ namespace PokeChess.Core.Battle
         private readonly Dictionary<string,long> stormReady=new Dictionary<string,long>();
         private readonly Dictionary<int,List<BoardPosition>> rocks=new Dictionary<int,List<BoardPosition>>();
         private readonly HashSet<string> earthRecipients=new HashSet<string>();
-        private readonly Dictionary<string,string> passengers=new Dictionary<string,string>();
-        private readonly Dictionary<string,bool> protectionForcedOnly=new Dictionary<string,bool>();
+        private readonly Dictionary<string,string> mountainSources = new Dictionary<string,string>();
         private readonly HashSet<string> protectedOnce=new HashSet<string>();
         private readonly Dictionary<string,long> royalReady=new Dictionary<string,long>();
         public IReadOnlyList<BoardPosition> RockTiles(int team)=>rocks.TryGetValue(team,out var r)?r.AsReadOnly():Array.Empty<BoardPosition>();
@@ -75,16 +74,16 @@ namespace PokeChess.Core.Battle
                     int families=group.Select(v=>SynergyTraits.Family(v.DefinitionId)).Distinct().Count();
                     foreach(var v in group)circuitBonus[v.UnitInstanceId]=families>=3?.25f:families==2?.15f:0;
                 }
-                var snorlax=Representative(team,"snorlax");if(snorlax!=null)AssignPassenger(snorlax,true);
+                var snorlax=Representative(team,"snorlax");if(snorlax!=null)
+                {
+                    var behind = MountainProtectionTiles(snorlax.Position, team).ToArray();
+                    foreach (var ally in Allies(snorlax).Where(a => behind.Contains(a.Position)))
+                        mountainSources[ally.UnitInstanceId] = snorlax.UnitInstanceId;
+                }
                 if(TeamTier(team,SynergyTraits.Torrent)==10)
                 {
                     var source=battle.Units.First(u=>u.TeamId==team&&Tier(u,SynergyTraits.Torrent)>0);
-                    RecordTorrent(source,new BoardPosition(3,team==1?4:3),"surge");
-                    foreach(var enemy in Enemies(source).ToArray())
-                    {
-                        Control(source,enemy,CrowdControlKind.Stun,1.5f);
-                        Push(source,enemy,2);
-                    }
+                    StartWave(source,WaveKind.Surge,rules.Origins.SurgeDamage);
                 }
                 int nature = TeamTier(team, SynergyTraits.Nature);
                 var guardian = battle.Units.FirstOrDefault(unit => unit.TeamId == team && unit.IsSynergySummon);
@@ -95,7 +94,7 @@ namespace PokeChess.Core.Battle
                     {
                         foreach (var enemy in Enemies(guardian).ToArray())
                             Control(guardian, enemy, CrowdControlKind.Root, rules.Origins.WorldTreeRootSeconds);
-                        Shield(SynergyTraits.Nature, guardian, guardian, 1000, 5);
+                        Shield(SynergyTraits.Nature, guardian, guardian, rules.Origins.WorldTreeShield, 5);
                     }
                 }
             }
@@ -113,16 +112,14 @@ namespace PokeChess.Core.Battle
                 MountainProtectionTiles(source.Placement.Position.Value, 1).Where(HexBoardBounds.Preparation.Contains);
         }
 
-        private void AssignPassenger(UnitCombatState source,bool mountain)
-        {
-            var target=(!mountain&&source.PersistentUnit.SynergyTargetId!=null?Allies(source).Where(u=>u.UnitInstanceId==source.PersistentUnit.SynergyTargetId):Allies(source).Where(u=>u!=source&&HexCoordinates.Distance(u.Position,source.Position)==1&&(!mountain||MountainProtectionTiles(source.Position,source.TeamId).Contains(u.Position)))).OrderByDescending(u=>u.UnitInstanceId==source.PersistentUnit.SynergyTargetId).ThenBy(u=>u.UnitInstanceId,StringComparer.Ordinal).FirstOrDefault();
-            if(target!=null){passengers[source.UnitInstanceId]=target.UnitInstanceId;protectionForcedOnly[source.UnitInstanceId]=mountain;}
-        }
         internal bool PreventControl(UnitCombatState unit,bool forced=false)
         {
             if(!rules.Enabled)return false;
             if(forced&&SynergyTraits.Family(unit.DefinitionId)==SynergyTraits.Family("snorlax"))return true;
-            foreach(var source in passengers.Keys.OrderBy(id=>id,StringComparer.Ordinal))if(passengers[source]==unit.UnitInstanceId&&!protectedOnce.Contains(source)&&(forced||!protectionForcedOnly[source])){protectedOnce.Add(source);Record("passenger",unit,unit,"IMMUNE",1);return true;}return false;
+            if (!forced || !mountainSources.TryGetValue(unit.UnitInstanceId, out var source) ||
+                !protectedOnce.Add(unit.UnitInstanceId)) return false;
+            Record("passenger",battle.Units.First(a=>a.UnitInstanceId==source),unit,"IMMUNE",1);
+            return true;
         }
 
         private bool InEarthRange(UnitCombatState unit) => earthRecipients.Contains(unit.UnitInstanceId);
@@ -134,6 +131,77 @@ namespace PokeChess.Core.Battle
         {
             float reduction = EarthReduction(target, request, TeamTier(target.TeamId, SynergyTraits.Earth));
             if (damage > 0 && reduction > 0) Record(SynergyTraits.Earth, source, target, "FORTRESS_GUARD", reduction);
+        }
+
+        private enum WaveKind { Surge, Flood, Pulse, Judgment }
+
+        private sealed class OriginWave
+        {
+            public WaveKind Kind;
+            public UnitCombatState Source;
+            public BoardPosition Center;
+            public long Start;
+            public UnitCombatState[] Targets;
+            public float Damage;
+        }
+
+        private readonly List<OriginWave> originWaves = new List<OriginWave>();
+        internal long OriginVisualEndTick { get; private set; }
+
+        private void StartWave(UnitCombatState source, WaveKind kind, float damage)
+        {
+            originWaves.Add(new OriginWave {
+                Kind = kind, Source = source, Center = source.Position, Start = battle.CurrentTick,
+                Damage = damage, Targets = Enemies(source).ToArray()
+            });
+            // Keep the last row of the wave visible even if an earlier row ends combat.
+            double duration = kind == WaveKind.Judgment ? 1.05 : 1.45;
+            OriginVisualEndTick = Math.Max(OriginVisualEndTick, battle.CurrentTick + BattleSimulation.ToTicks(duration,battle.TickRate));
+        }
+
+        private void AdvanceWaves()
+        {
+            for (int i = 0; i < originWaves.Count;)
+            {
+                var wave = originWaves[i];
+                var source = wave.Source;
+                long age = battle.CurrentTick - wave.Start;
+                bool pending = false;
+                for (int j = 0; j < wave.Targets.Length; j++)
+                {
+                    var enemy = wave.Targets[j];
+                    if (enemy == null || !enemy.IsActiveOnBoard) continue;
+                    var cell = enemy.Position;
+                    double delay = wave.Kind switch {
+                        WaveKind.Pulse => SynergyOriginTuning.PulseDelay +
+                            HexCoordinates.Distance(wave.Center,cell) * SynergyOriginTuning.PulseStep,
+                        WaveKind.Judgment => SynergyOriginTuning.JudgmentDelay,
+                        _ => (source.TeamId == 1 ? cell.Row : 7 - cell.Row) * SynergyOriginTuning.WaveRowSeconds
+                    };
+                    if (age < BattleSimulation.ToTicks(delay,battle.TickRate,false)) { pending = true; continue; }
+                    wave.Targets[j] = null;
+                    if (!enemy.IsTargetable) continue;
+                    if (wave.Kind == WaveKind.Pulse)
+                    {
+                        NatureHit(source,enemy,wave.Damage,"PULSE_HIT");
+                        if (enemy.IsTargetable) Control(source,enemy,CrowdControlKind.Root,2);
+                    }
+                    else if (wave.Kind == WaveKind.Judgment)
+                        NatureHit(source,enemy,wave.Damage,"JUDGMENT_HIT");
+                    else
+                    {
+                        Deal(source,enemy,wave.Damage);
+                        if (!enemy.IsTargetable || !source.IsActiveOnBoard) continue;
+                        bool surge = wave.Kind == WaveKind.Surge;
+                        if (surge) Control(source,enemy,CrowdControlKind.Stun,1.5f);
+                        Push(source,enemy,surge ? 2 : 1);
+                    }
+                }
+                if (pending || wave.Kind == WaveKind.Judgment &&
+                    age < BattleSimulation.ToTicks(SynergyOriginTuning.JudgmentDelay,battle.TickRate)) { i++; continue; }
+                if (wave.Kind == WaveKind.Judgment && source.IsActiveOnBoard) HealJudgment(source);
+                originWaves.RemoveAt(i);
+            }
         }
 
         private void AdvanceOrigins()
@@ -153,13 +221,19 @@ namespace PokeChess.Core.Battle
             }
             foreach(int team in new[]{1,2})
             {
+                if(battle.CurrentTick==0 && TeamTier(team,SynergyTraits.Torrent)==10)
+                {
+                    var caster=battle.Units.First(u=>u.TeamId==team&&Tier(u,SynergyTraits.Torrent)>0);
+                    RecordTorrent(caster,new BoardPosition(3,team==1?4:3),"surge");
+                }
                 int torrent=TeamTier(team,SynergyTraits.Torrent);long interval=T(torrent==10?4:7);
                 if(torrent>0&&battle.CurrentTick>=T(4)&&(battle.CurrentTick-T(4))%interval==0)
                 {
                     var source=battle.Units.FirstOrDefault(u=>u.TeamId==team&&Tier(u,SynergyTraits.Torrent)>0&&u.CurrentHP>0&&u.IsOnBoard);if(source==null)continue;
                     bool flood=((battle.CurrentTick-T(4))/interval)%2==0;
                     if(torrent==10)RecordTorrent(source,new BoardPosition(3,team==1?4:3),flood?"field":"field-ebb");
-                    if(flood)
+                    if(flood && torrent==10)StartWave(source,WaveKind.Flood,rules.Origins.UltimateWaveDamage);
+                    else if(flood)
                     {
                         var front=Enemies(source).OrderBy(e=>team==1?e.Position.Row:-e.Position.Row)
                             .ThenBy(e=>e.UnitInstanceId,StringComparer.Ordinal).ToArray();
@@ -169,10 +243,10 @@ namespace PokeChess.Core.Battle
                             front=front.Where(e=>Math.Abs(e.Position.Row-row)<=1).ToArray();
                         }
                         if(torrent<10&&front.Length>0)RecordTorrent(source,new BoardPosition(3,front[0].Position.Row),"flood");
-                        foreach(var enemy in front.Take(torrent==10?int.MaxValue:torrent>=6?5:torrent>=4?3:2))
+                        foreach(var enemy in front.Take(torrent>=6?5:torrent>=4?3:2))
                         {
-                            if(torrent>=6)Deal(source,enemy,torrent==10?rules.Origins.UltimateWaveDamage:rules.Origins.TorrentDamage);
-                            if(enemy.CurrentHP>0)Push(source,enemy,1);
+                            if(torrent>=6)Deal(source,enemy,rules.Origins.TorrentDamage);
+                            if(source.IsActiveOnBoard && enemy.IsActiveOnBoard && enemy.IsTargetable)Push(source,enemy,1);
                         }
                     }
                     else
@@ -191,9 +265,10 @@ namespace PokeChess.Core.Battle
                 var guardian=battle.Units.FirstOrDefault(u=>u.TeamId==team&&u.IsSynergySummon&&u.CurrentHP>0&&u.IsOnBoard);
                 if(guardian!=null&&TeamTier(team,SynergyTraits.Nature)==10&&battle.CurrentTick>0&&battle.CurrentTick%T(rules.Origins.GuardianPeriod)==0)WorldTreePulse(guardian);
             }
+            AdvanceWaves();
         }
         private void Control(UnitCombatState source,UnitCombatState target,CrowdControlKind kind,float duration,float slow=0)
-        {if(source.CurrentHP>0&&source.IsOnBoard&&target.IsTargetable)battle.StatusEffects.Apply(new StatusEffectDefinition("synergy-control-"+kind,duration,crowdControl:kind,slowFraction:slow),source.UnitInstanceId,target.UnitInstanceId);}
+        {if(source.IsActiveOnBoard&&target.IsActiveOnBoard&&target.IsTargetable)battle.StatusEffects.Apply(new StatusEffectDefinition("synergy-control-"+kind,duration,crowdControl:kind,slowFraction:slow),source.UnitInstanceId,target.UnitInstanceId);}
         private void RecordTorrent(UnitCombatState source,BoardPosition cell,string clip,BoardPosition? destination=null,UnitCombatState target=null)
             =>events.Add(new SynergyEvent(SynergyTraits.Torrent,source.UnitInstanceId,(target??source).UnitInstanceId,clip,source.TeamId,battle.CurrentTick,cell,destination));
 
@@ -268,11 +343,12 @@ namespace PokeChess.Core.Battle
         {
             if(!rules.Enabled)return;
             int team=u.TeamId;var family=SynergyTraits.Family(u.DefinitionId);
-            if(passengers.TryGetValue(u.UnitInstanceId,out string passenger)&&family==SynergyTraits.Family("snorlax"))
-            {var ally=battle.Units.First(a=>a.UnitInstanceId==passenger);if(ally.CurrentHP>0&&ally.IsOnBoard)Shield("passenger",u,ally,ally.Stats.MaxHP*.10f,4);}
+            if (family==SynergyTraits.Family("snorlax"))
+                foreach (var ally in Allies(u).Where(a=>mountainSources.TryGetValue(a.UnitInstanceId,out var id) && id==u.UnitInstanceId))
+                    Shield("passenger",u,ally,ally.Stats.MaxHP*.10f,4);
             var queen=Representative(team,"nidoran-f");var king=Representative(team,"nidoran-m");
             if(queen!=null&&king!=null&&queen.CurrentHP>0&&king.CurrentHP>0&&queen.IsOnBoard&&king.IsOnBoard&&(u==queen||u==king)&&(!royalReady.TryGetValue(u.UnitInstanceId,out long ready)||battle.CurrentTick>=ready))
-            {royalReady[u.UnitInstanceId]=battle.CurrentTick+T(6);var enemy=Enemies(u).FirstOrDefault(e=>e.UnitInstanceId==u.CurrentTargetId)??Enemies(u).OrderBy(e=>HexCoordinates.Distance(u.Position,e.Position)).ThenBy(e=>e.UnitInstanceId,StringComparer.Ordinal).FirstOrDefault();if(enemy!=null){if(u==queen){float value=king.Rank==UnitRank.Three?175:king.Rank==UnitRank.Two?130:90;foreach(var e in Enemies(king).Where(e=>HexCoordinates.Distance(e.Position,enemy.Position)<=1).ToArray())new DamageProcessor().Apply(battle,new DamageRequest(king.UnitInstanceId,e.UnitInstanceId,value*(e==enemy?1:.5f),DamageType.Physical,origin:DamageOrigin.Synergy));}else{poisonZones.Add(new PoisonZone{Source=queen,Tile=enemy.Position,End=battle.CurrentTick+T(3),Next=battle.CurrentTick+T(1),Damage=queen.Rank==UnitRank.Three?60:queen.Rank==UnitRank.Two?45:30});foreach(var e in Enemies(queen).Where(e=>HexCoordinates.Distance(e.Position,enemy.Position)<=1).ToArray())Control(queen,e,CrowdControlKind.Slow,3,.20f);}}}
+            {royalReady[u.UnitInstanceId]=battle.CurrentTick+T(6);var enemy=Enemies(u).FirstOrDefault(e=>e.UnitInstanceId==u.CurrentTargetId)??Enemies(u).OrderBy(e=>HexCoordinates.Distance(u.Position,e.Position)).ThenBy(e=>e.UnitInstanceId,StringComparer.Ordinal).FirstOrDefault();if(enemy!=null){Record("royal",u,u==queen?king:queen,"LINK",1);if(u==queen){float value=king.Rank==UnitRank.Three?175:king.Rank==UnitRank.Two?130:90;foreach(var e in Enemies(king).Where(e=>HexCoordinates.Distance(e.Position,enemy.Position)<=1).ToArray())new DamageProcessor().Apply(battle,new DamageRequest(king.UnitInstanceId,e.UnitInstanceId,value*(e==enemy?1:.5f),DamageType.Physical,origin:DamageOrigin.Synergy));}else{poisonZones.Add(new PoisonZone{Source=queen,Tile=enemy.Position,End=battle.CurrentTick+T(3),Next=battle.CurrentTick+T(1),Damage=queen.Rank==UnitRank.Three?60:queen.Rank==UnitRank.Two?45:30});foreach(var e in Enemies(queen).Where(e=>HexCoordinates.Distance(e.Position,enemy.Position)<=1).ToArray())Control(queen,e,CrowdControlKind.Slow,3,.20f);}}}
         }
     }
 }

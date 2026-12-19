@@ -16,7 +16,7 @@ namespace PokeChess.Core.Match
     public static class EvolutionPointRules
     {
         public const int RoundInterval = 6;
-        public const int PointsPerGrant = 1;
+        public const int PointsPerGrant = 2;
         public static int NextGrantRound(int round) => checked(((round + 1) / RoundInterval + 1) * RoundInterval - 1);
         // Host preparation hook; safe to retry after a partially completed round refresh.
         public static bool GrantForPreparation(MatchState match, string playerId)
@@ -79,13 +79,19 @@ namespace PokeChess.Core.Match
             // Keep the owned instance, rank, placement, items and pool ledger intact.
             foreach (var evolved in player.CommitEvolution(unit, target, root, stage, cost))
             {
-                if (player.Perks.Has(TacticalPerks.Evolution) &&
-                    (player.Perks.EvolutionBattles.ContainsKey(evolved.InstanceId) || player.Perks.EvolutionBattles.Count < 3))
-                {
+                if (player.Perks.Has(TacticalPerks.Evolution))
                     player.Perks.Evolved.Add(evolved.InstanceId);
-                    player.Perks.EvolutionBattles[evolved.InstanceId] = 2;
+                if (player.Perks.Has(TacticalPerks.Radiant))
+                {
+                    player.Perks.RadiantStacks.TryGetValue(evolved.InstanceId, out int count);
+                    player.Perks.RadiantStacks[evolved.InstanceId] = Math.Min(2, count + 1);
                 }
                 match.RefreshCombatUnit(evolved);
+            }
+            if (player.Perks.Has(TacticalPerks.Study) && player.Perks.Studies < 2)
+            {
+                player.Perks.Studies++;
+                player.SetProgress(player.Gold + 3, player.XP, player.Level);
             }
             return unit;
         }

@@ -170,6 +170,8 @@ namespace PokeChess.Core.Tests
         {
             var catalog=Catalog();var m=MatchStateFactory.CreateWithPool("m",new[]{"p1","p2"},catalog,new[]{"test"});
             m.TransitionTo(MatchPhase.Starting);m.TransitionTo(MatchPhase.Preparation);var p=m.GetPlayer("p1");new ShopSystem().RefreshForRound(m,"p1");
+            // Fund two individual purchases without triggering a three-copy checkout.
+            p.SetProgress(2,0,1);
             var trades=new ShopTransactionSystem(catalog);var a=trades.Buy(m,"p1",0,p.Shop.Revision);a.AddItem("kept-item");
             Assert.That(a.Placement.BenchSlot,Is.Zero);AssertViews(p);
             int gold=p.Gold;var revision=p.Shop.Revision;var rng=p.Shop.RandomState;var origin=a.PoolOriginDefinitionId;

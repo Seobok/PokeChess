@@ -4,7 +4,7 @@ using System.Linq;
 namespace PokeChess.Core.Battle
 {
     public enum CrowdControlKind { None, Stun, Root, Silence, Disarm, Taunt, Slow }
-    public enum StatusBehavior { None, Sleep, RestSleep, Freeze, Paralysis, Confusion, Poison, Burn, Untargetable, Blind, Bleed, Focus, GuaranteedCritical, SwordDance, AttackSplash, AttackRecovery, ActionRecovery }
+    public enum StatusBehavior { None, Sleep, RestSleep, Freeze, Paralysis, Confusion, Poison, Burn, Untargetable, Blind, Bleed, Focus, GuaranteedCritical, SwordDance, AttackSplash, AttackRecovery, ActionRecovery, Toxicity }
     public enum StackPolicy { None, Refresh, Stack, Strongest }
     public enum SourceStackRule { PerSource, Shared }
     public enum StatusTargetTeam { Ally, Enemy }
@@ -38,6 +38,7 @@ namespace PokeChess.Core.Battle
         public float EffectApCap { get; }
         public float RestReduction { get; }
         public float ReflectionMultiplier { get; }
+        internal bool IsHarden => Behavior==StatusBehavior.None && ReflectionMultiplier>0;
         public string Id { get; }
         public string StackGroup { get; }
         public float Duration { get; }
@@ -86,11 +87,15 @@ namespace PokeChess.Core.Battle
 
         internal StatusEffectDefinition Scale(float ap, float firstCastMultiplier = 1)
         {
-            if (EffectApIncrement == 0 && !Modifiers.Any(m => m.ApIncrement != 0)) return this;
+            if (!IsHarden && EffectApIncrement == 0 && !Modifiers.Any(m => m.ApIncrement != 0)) return this;
+            // Snapshot bonus AP once per application. Rest uses its own fixed multiplier.
+            float reflection = IsHarden
+                ? Math.Min(.15f, ReflectionMultiplier + Math.Max(0, ap-100)*.0004f)
+                : ReflectionMultiplier;
             float value = EffectApIncrement == 0 ? EffectValue : Math.Min(EffectApCap, EffectValue + Math.Max(0, ap - 100) * EffectApIncrement) * firstCastMultiplier;
             return new StatusEffectDefinition(Id,Duration,TargetTeam,CrowdControl,StackPolicy,SourceRule,MaxStack,
                 Modifiers.Select(m => m.Scale(ap, firstCastMultiplier)),StackGroup,SlowFraction,Behavior,RecoveryFraction,EnergyRefundFraction,
-                value,RestReduction,ReflectionMultiplier,FixedSpellDamage);
+                value,RestReduction,reflection,FixedSpellDamage);
         }
     }
     public sealed class StatusCatalog

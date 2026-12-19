@@ -25,6 +25,33 @@ namespace PokeChess.Core.Tests
             public override bool TryGetSkillDefinition(BattleState b,UnitCombatState u,out SkillDefinition s)
             {if(u.UnitInstanceId=="a")return base.TryGetSkillDefinition(b,u,out s);s=null;return false;}
         }
+        [TestCase("alakazam",5)] [TestCase("dragonite",5)] [TestCase("porygon",5)] [TestCase("articuno",5)]
+        [TestCase("pikachu",4)] [TestCase("raichu",4)] [TestCase("magneton",4)] [TestCase("seadra",4)]
+        [TestCase("butterfree",4)] [TestCase("kadabra",4)] [TestCase("zapdos",4)] [TestCase("mewtwo",4)]
+        [TestCase("pidgey",3)]
+        public void RangeRevisionCastsAtLastAttackCell(string id,int range)
+        {
+            var c = new PokemonCatalog(Roster.Pokemon.Select(p=>p.ToCore()).Concat(new[]{
+                new PokemonDefinition("dummy","Dummy",1,new PokemonStats(1000000,0,0,.1f,0,0,1,1,0,0,0),"test","none")}));
+            var skills = Roster.CreateSkills();
+            var statuses = Roster.CreateStatuses();
+            foreach (var rank in new[]{UnitRank.One,UnitRank.Two,UnitRank.Three})
+            {
+                var b = BattleStateFactory.Create("reach",1,123,30,c,new[]{
+                    new BattleUnitSetup(c.CreateUnit("a",id,"p1",rank,0,UnitPlacement.Unplaced),1,new BoardPosition(0,3)),
+                    new BattleUnitSetup(c.CreateUnit("d","dummy","p2",UnitRank.One,0,UnitPlacement.Unplaced),2,new BoardPosition(range,3))});
+                var caster = b.Units.Single(u=>u.UnitInstanceId=="a");
+                var enemy = b.Units.Single(u=>u.UnitInstanceId=="d");
+                Assert.That(caster.Stats.AttackRange,Is.EqualTo(range));
+                caster.SetVitals(caster.Stats.MaxHP,caster.Stats.MaxEnergy);
+                var sim = new BattleSimulation(b,new OnlyCaster(skills),statusCatalog:statuses);
+                sim.Step();
+                Assert.That(sim.GetRuntime("a").SkillCast,Is.Not.Null,id+"/"+rank);
+                for(int i=0;i<120;i++) sim.Step();
+                if(id!="butterfree") Assert.That(enemy.CurrentHP,Is.LessThan(enemy.Stats.MaxHP),id+"/"+rank);
+            }
+        }
+
         [TestCaseSource(nameof(EveryPokemonAndRank))]
         public void EveryAuthoredSkillCastsAtEveryRankWithoutInvalidParticipants(string id,UnitRank rank)
         {
@@ -40,6 +67,91 @@ namespace PokeChess.Core.Tests
             Assert.That(sim.GetRuntime("a").SkillCast,Is.Not.Null,id+": never started");
             Assert.That(sim.GetRuntime("a").SkillCast.EffectApplied,Is.True,id+": no effect executed");
         }
+        private static BattleState HardenBattle(string species, UnitRank rank)
+        {
+            var catalog=GameContent.CreateCatalog();
+            var setup=new[]{species,"ekans","pidgey"}.Select((id,i)=>new BattleUnitSetup(
+                catalog.CreateUnit("u"+i,id,i==2?"p2":"p1",i==0?rank:UnitRank.One,0,UnitPlacement.Unplaced),
+                i==2?2:1,new BoardPosition(2+i,3)));
+            var battle=BattleStateFactory.Create("harden",1,123,30,catalog,setup);
+            battle.StatusEffects.UseCatalog(Roster.CreateStatuses());
+            battle.Synergies.Initialize();
+            return battle;
+        }
+
+        [TestCase("metapod",1,0,6)]
+        [TestCase("metapod",2,0,8)]
+        [TestCase("metapod",3,0,10)]
+        [TestCase("kakuna",1,0,6)]
+        [TestCase("kakuna",2,100,12)]
+        [TestCase("kakuna",3,200,15)]
+        [TestCase("clefairy",1,25,7)]
+        public void HardenReflectsBeforeMitigationAndOnlyDisruptorsWeaken(string species,int stars,int ap,int expected)
+        {
+            var rank=(UnitRank)stars;
+            var b=HardenBattle(species,rank);
+            if(species=="clefairy") Assert.That(Roster.FindSkill("skill-clefairy").VariantIds,Does.Contain("skill-metapod"));
+            var skill=Roster.FindSkill("skill-"+(species=="clefairy"?"metapod":species)).ToCore(rank);
+            if(ap>0) b.StatusEffects.Apply(new StatusEffectDefinition("ap",8,StatusTargetTeam.Ally,
+                modifiers:new[]{new StatModifierDefinition(CombatStat.SpellPower,StatModifierType.Flat,ap)}),"u0","u0");
+            b.StatusEffects.Apply(skill.Effects.Single().ResolveStatusId(rank),"u0","u0");
+            var enemy=b.Units.Single(u=>u.UnitInstanceId=="u2");
+            float attack=enemy.EffectiveStats.Attack;
+            var hit=new DamageProcessor().Apply(b,new DamageRequest("u2","u0",100,DamageType.Physical,isBasicAttack:true));
+            Assert.That(hit.AppliedDamage,Is.LessThan(100));
+            var counter=b.DamageResultsThisTick.Single(r=>r.Request.Origin==DamageOrigin.Reflection);
+            Assert.That(counter.AppliedDamage,Is.EqualTo(expected));
+            Assert.That(counter.Request.Type,Is.EqualTo(DamageType.True));
+            Assert.That(counter.Request.IsBasicAttack || counter.Request.CanCrit,Is.False);
+            Assert.That(enemy.EffectiveStats.Attack,Is.EqualTo(attack*(species=="metapod"?.92f:1)).Within(.01f));
+        }
+
+        [Test] public void HardenDoesNotGrantExtraEnergyOrTriggerAnAttack()
+        {
+            var b=HardenBattle("kakuna",UnitRank.One);
+            b.StatusEffects.Apply("status-kakuna-r1-s0","u0","u0");
+            var enemy=b.Units.Single(u=>u.UnitInstanceId=="u2");
+            enemy.SetVitals(enemy.Stats.MaxHP,0);
+            var defender=b.Units.Single(u=>u.UnitInstanceId=="u0");
+            defender.SetVitals(defender.Stats.MaxHP,0);
+            var hit=new DamageProcessor().Apply(b,new DamageRequest("u2","u0",100,DamageType.Physical,isBasicAttack:true));
+            Assert.That(enemy.CurrentEnergy,Is.EqualTo(10));
+            Assert.That(defender.CurrentEnergy,Is.EqualTo(1+hit.PostMitigationDamage*.07f).Within(.001));
+            Assert.That(b.Synergies.DuelistStacks(defender),Is.Zero);
+        }
+
+        [Test] public void HardenSnapshotsSpellPowerRefreshesAndExpires()
+        {
+            var b=HardenBattle("metapod",UnitRank.One);
+            var s=b.StatusEffects;
+            s.Apply("status-metapod-r1-s0","u0","u0");
+            s.Apply(new StatusEffectDefinition("ap",8,StatusTargetTeam.Ally,
+                modifiers:new[]{new StatModifierDefinition(CombatStat.SpellPower,StatModifierType.Flat,100)}),"u0","u0");
+            var unit=b.Units.Single(u=>u.UnitInstanceId=="u0");
+            Assert.That(s.HardenReflection(unit),Is.EqualTo(.06f).Within(.00001));
+            b.CurrentTick=20;
+            s.Apply("status-metapod-r1-s0","u0","u0");
+            Assert.That(s.HardenReflection(unit),Is.EqualTo(.10f).Within(.00001));
+            b.CurrentTick=140;
+            Assert.That(s.HardenReflection(unit),Is.Zero);
+        }
+
+        [Test] public void HardenIgnoresIndirectDamageAndNeverReflectsReflection()
+        {
+            var b=HardenBattle("metapod",UnitRank.One);
+            foreach(var id in new[]{"u0","u2"}) b.StatusEffects.Apply("status-metapod-r1-s0",id,id);
+            var processor=new DamageProcessor();
+            foreach(var origin in new[]{DamageOrigin.Item,DamageOrigin.Debuff,DamageOrigin.Periodic,DamageOrigin.Reflection,DamageOrigin.Synergy})
+                processor.Apply(b,new DamageRequest("u2","u0",10,DamageType.Magic,origin:origin));
+            Assert.That(b.DamageResultsThisTick.Count,Is.EqualTo(5));
+            Assert.That(b.Synergies.EventsThisTick.Any(e=>e.Detail=="WEAKEN"),Is.False);
+            processor.Apply(b,new DamageRequest("u2","u0",100,DamageType.Magic,
+                skillPolicy:new SkillDamagePolicy(null,false,0,1000,7)));
+            Assert.That(b.DamageResultsThisTick.Count,Is.EqualTo(7));
+            Assert.That(b.DamageResultsThisTick.Last().AppliedDamage,Is.EqualTo(6));
+            Assert.That(b.Synergies.EventsThisTick.Count(e=>e.Detail=="WEAKEN"),Is.EqualTo(1));
+        }
+
         [Test] public void RegisteredContentValidatesWithoutAnExternalNumericSource()
         {
             Assert.DoesNotThrow(()=>Roster.Validate());

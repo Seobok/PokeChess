@@ -17,20 +17,31 @@ namespace PokeChess.Core.Battle
         internal ItemCombatEvent(long tick,string item,string source,string target,float value)
         { Tick=tick;ItemId=item;SourceId=source;TargetId=target;Value=value; }
     }
-    public sealed class ItemCombatSystem
+    public sealed partial class ItemCombatSystem
     {
         private sealed class TriggerState
         {
             internal int Hits;
             internal int Charges;
-            internal long Ready;
             internal long Until;
+
+            internal void Stack(long tick, int duration, int limit)
+            {
+                Hits = Until > tick ? Math.Min(limit, Hits + 1) : 1;
+                Until = tick + duration;
+            }
+
+            internal void Charge(int limit)
+            {
+                Charges = Math.Min(limit, Charges + 1);
+                Until = long.MaxValue;
+            }
         }
 
         private readonly Dictionary<string, TriggerState> triggers = new Dictionary<string, TriggerState>(StringComparer.Ordinal);
         private readonly Dictionary<string, long> sashRecovery = new Dictionary<string, long>(StringComparer.Ordinal);
         private readonly Dictionary<string, long> choiceBandUntil = new Dictionary<string, long>(StringComparer.Ordinal);
-        private readonly Dictionary<(string item, string target), long> exposure = new Dictionary<(string, string), long>();
+        private readonly Dictionary<(string item, string target), TriggerState> exposure = new Dictionary<(string, string), TriggerState>();
         private readonly Dictionary<string, long> firstCast = new Dictionary<string, long>(StringComparer.Ordinal);
         private readonly Dictionary<string, long> stealthUntil = new Dictionary<string, long>(StringComparer.Ordinal);
         private readonly Dictionary<string, long> nextQuickClaw = new Dictionary<string, long>(StringComparer.Ordinal);
@@ -40,7 +51,40 @@ namespace PokeChess.Core.Battle
         private readonly Dictionary<string,long> shareReady=new Dictionary<string,long>(StringComparer.Ordinal);
         private readonly List<ItemCombatEvent> events=new List<ItemCombatEvent>();
         public IReadOnlyList<ItemCombatEvent> EventsThisTick=>events.AsReadOnly();
-        internal ItemCombatSystem(BattleState battle){this.battle=battle;}
+        private readonly Dictionary<string, HashSet<UnitCombatState>> moonstoneParticipants = new Dictionary<string, HashSet<UnitCombatState>>();
+        private readonly HashSet<string> moonstoneSettled = new HashSet<string>();
+        private readonly PokeChess.Core.Random.DeterministicRandom moonstoneRandom;
+        internal event Action<UnitCombatState, int> GoldAwarded;
+        internal bool ShadowOpponent { get; set; }
+
+        internal ItemCombatSystem(BattleState battle)
+        {
+            this.battle = battle;
+            // Economy rolls must never change combat outcomes.
+            moonstoneRandom = new PokeChess.Core.Random.DeterministicRandom(battle.BattleSeed ^ 0x4D4F4F4E53544F4EUL);
+        }
+
+        internal void TrackMoonstone(UnitCombatState source, UnitCombatState target, bool killed)
+        {
+            string id = target.UnitInstanceId;
+            if (!battle.IsPvP || !target.IsOriginalCombatUnit || target.IsSynergySummon ||
+                (ShadowOpponent && source.TeamId == 2) || moonstoneSettled.Contains(id)) return;
+            moonstoneParticipants.TryGetValue(id, out var holders);
+            if (Has(source, ItemCatalog.Moonstone))
+            {
+                if (holders == null) moonstoneParticipants[id] = holders = new HashSet<UnitCombatState>();
+                holders.Add(source);
+            }
+            if (!killed) return;
+            moonstoneSettled.Add(id);
+            if (holders == null) return;
+            foreach (var holder in holders.OrderBy(u => u.UnitInstanceId, StringComparer.Ordinal))
+            {
+                if (moonstoneRandom.NextInt(10) != 0) continue;
+                Emit(ItemCatalog.Moonstone, holder, target, 1);
+                GoldAwarded?.Invoke(holder, 1);
+            }
+        }
         public static bool Has(UnitCombatState u,string id)=>ItemCatalog.Has(u.ItemInstanceIds,id);
         internal static PokemonStats ApplyStats(UnitInstance unit, PokemonStats s, bool canEvolve)
         {
@@ -55,8 +99,7 @@ namespace PokeChess.Core.Battle
                 * (canEvolve ? 2 : 1);
             float armor = (s.Armor + definitions.Sum(item => item.Stats.armor)) * defenseMultiplier;
             float resistance = (s.MagicResistance + definitions.Sum(item => item.Stats.resistance)) * defenseMultiplier;
-            float power = s.SpellPower + definitions.Sum(item => item.Stats.power)
-                + Math.Min(30, armor * .3f) * definitions.Count(item => item.Id == "crafted-wise-glasses");
+            float power = s.SpellPower + definitions.Sum(item => item.Stats.power);
             float crit = s.CritChance + definitions.Sum(item => item.Stats.crit) / 100f
                 + .15f * definitions.Count(item => item.Id == "crafted-wide-lens");
             float critDamage = s.CritMultiplier + Math.Max(0, crit - 1) * .5f
@@ -74,6 +117,7 @@ namespace PokeChess.Core.Battle
 
         internal void OnCastStarted(UnitCombatState unit, long castId)
         {
+            if (Has(unit, "emblem-storm")) stormCosts[unit] = unit.Stats.MaxEnergy;
             if (!firstCast.ContainsKey(unit.UnitInstanceId)) firstCast.Add(unit.UnitInstanceId, castId);
         }
 
@@ -106,13 +150,7 @@ namespace PokeChess.Core.Battle
                 modifier.Type == StatModifierType.Multiplicative ? modifier.Value < 1 : modifier.Value < 0))
                 return true;
 
-            foreach (var id in Equipment(target, "crafted-covert-cloak"))
-            {
-                var state = Trigger(id);
-                if (state.Ready > battle.CurrentTick) continue;
-                state.Ready = battle.CurrentTick + 6L * battle.TickRate;
-                return true;
-            }
+            if (SpendActiveCharge(target, "crafted-covert-cloak")) return true;
 
             bool control = definition.CrowdControl == CrowdControlKind.Stun || definition.CrowdControl == CrowdControlKind.Root ||
                 definition.Behavior == StatusBehavior.Sleep || definition.Behavior == StatusBehavior.Confusion;
@@ -169,7 +207,7 @@ namespace PokeChess.Core.Battle
             => Equipment(unit, "crafted-protective-pads").Any(id => Trigger(id).Until > battle.CurrentTick);
 
         internal bool HasStatusBlockCharge(UnitCombatState unit)
-            => Equipment(unit, "crafted-covert-cloak").Any(id => Trigger(id).Ready <= battle.CurrentTick);
+            => Equipment(unit, "crafted-covert-cloak").Any(id => Trigger(id).Charges > 0);
 
         internal float Outgoing(UnitCombatState u,DamageRequest request)
         {
@@ -185,7 +223,8 @@ namespace PokeChess.Core.Battle
         internal float SkillDamageMultiplier(UnitCombatState unit, long castId)
             => 1 + .35f * Count(unit, "crafted-life-orb") + FirstCastBonus(unit, castId);
         internal float ExposureMultiplier(UnitCombatState target)
-            => 1 + .08f * exposure.Count(entry => entry.Key.target == target.UnitInstanceId && entry.Value > battle.CurrentTick);
+            => 1 + .04f * exposure.Where(entry => entry.Key.target == target.UnitInstanceId && entry.Value.Until > battle.CurrentTick)
+                .Sum(entry => entry.Value.Hits);
 
         internal float IncomingReduction(UnitCombatState u, DamageRequest request, float reduction)
         {
@@ -255,6 +294,7 @@ namespace PokeChess.Core.Battle
             bonus += .25f * Count(unit, "crafted-quick-claw") * (battle.CurrentTick < 5L * battle.TickRate ? 1 : 0);
             bonus += .05f * Equipment(unit, "crafted-adrenaline-orb")
                 .Where(id => Trigger(id).Until > battle.CurrentTick).Sum(id => Trigger(id).Hits);
+            if (Has(unit, "emblem-torrent") && unit.CurrentShield > 0) bonus += .25f;
             return 1 + bonus;
         }
 
@@ -275,14 +315,14 @@ namespace PokeChess.Core.Battle
             if (result.AppliedDamage > 0 && (request.Origin == DamageOrigin.Direct || request.Origin == DamageOrigin.Periodic))
             {
                 int shellBell = Count(source, "crafted-shell-bell");
-                if (shellBell > 0 && source.IsAlive && source.IsOnBoard)
+                if (shellBell > 0 && source.IsActiveOnBoard)
                     Heal(source, result.AppliedDamage * shellBell * (request.IsAreaDamage || request.Origin == DamageOrigin.Periodic ? .04f : .12f)
                         * (1 + .25f * Count(source, "crafted-big-root")), "crafted-shell-bell");
             }
-            if (result.AppliedDamage > 0 && target.CurrentHP > 0 && !battle.PreserveHealthForPreview)
+            if (result.AppliedDamage > 0 && target.IsActiveOnBoard && !battle.PreserveHealthForPreview)
                 OnHealthThreshold(target);
 
-            if (result.AppliedDamage > 0 && target.CurrentHP > 0 && !battle.PreserveHealthForPreview &&
+            if (result.AppliedDamage > 0 && target.IsActiveOnBoard && !battle.PreserveHealthForPreview &&
                 target.CurrentHP <= target.Stats.MaxHP * .5f)
                 foreach (var id in Equipment(target, "crafted-salac-berry")) consumed.Add(id);
 
@@ -293,48 +333,39 @@ namespace PokeChess.Core.Battle
                     foreach (var id in Equipment(target, "crafted-focus-band"))
                     {
                         var state = Trigger(id);
-                        if (state.Ready > battle.CurrentTick || ++state.Hits < 4) continue;
+                        if (++state.Hits < 4) continue;
                         state.Hits = 0;
-                        state.Charges++;
-                        state.Until = long.MaxValue;
-                        state.Ready = battle.CurrentTick + 8L * battle.TickRate;
-                        battle.Shields.Add(target, target.UnitInstanceId, id, target.Stats.MaxHP * .12f, 4);
+                        state.Charge(3);
+                        battle.Shields.AddStackingItem(target, id, .04f, .20f, 4);
                     }
                     if (request.Type == DamageType.Magic)
                     {
                         foreach (var id in Equipment(target, "crafted-muscle-band"))
-                        {
-                            var state = Trigger(id);
-                            if (state.Ready > battle.CurrentTick) continue;
-                            state.Ready = battle.CurrentTick + 8L * battle.TickRate;
-                            state.Until = battle.CurrentTick + 4L * battle.TickRate;
-                        }
+                            Trigger(id).Stack(battle.CurrentTick, 4 * battle.TickRate, 5);
                         foreach (var id in Equipment(target, "crafted-adrenaline-orb"))
-                        {
-                            var state = Trigger(id);
-                            if (state.Ready > battle.CurrentTick) continue;
-                            state.Hits = state.Until > battle.CurrentTick ? Math.Min(5, state.Hits + 1) : 1;
-                            state.Ready = battle.CurrentTick + BattleSimulation.ToTicks(.5, battle.TickRate);
-                            state.Until = battle.CurrentTick + 5L * battle.TickRate;
-                        }
+                            Trigger(id).Stack(battle.CurrentTick, 5 * battle.TickRate, 8);
                     }
                 }
                 if (result.IsCritical)
                     foreach (var id in Equipment(source, "crafted-expert-belt"))
                     {
                         var key = (id, target.UnitInstanceId);
-                        if (!exposure.TryGetValue(key, out long end) || end <= battle.CurrentTick)
-                            exposure[key] = battle.CurrentTick + 3L * battle.TickRate;
+                        if (!exposure.TryGetValue(key, out var stacks))
+                            exposure.Add(key, stacks = new TriggerState());
+                        stacks.Stack(battle.CurrentTick, 4 * battle.TickRate, 5);
                     }
 
                 if (request.IsBasicAttack && source.CurrentHP > 0 && source.IsOnBoard)
                 {
-                    if (target.IsAlive && target.IsOnBoard)
+                    // Simultaneous attackers can still act at zero HP, but cannot receive item damage.
+                    if (target.CurrentHP > 0 && target.IsOnBoard)
                     {
                         foreach (var id in Equipment(source, "crafted-muscle-band"))
                         {
-                            if (!target.IsAlive || !target.IsOnBoard) break;
-                            float extra = source.EffectiveStats.Attack * (Trigger(id).Until > battle.CurrentTick ? .24f : .12f);
+                            if (target.CurrentHP <= 0 || !target.IsOnBoard) break;
+                            var state = Trigger(id);
+                            int stacks = state.Until > battle.CurrentTick ? state.Hits : 0;
+                            float extra = source.EffectiveStats.Attack * (.12f + .04f * stacks);
                             var hit = processor.Apply(battle, new DamageRequest(source.UnitInstanceId, target.UnitInstanceId,
                                 extra, DamageType.Physical, origin: DamageOrigin.Item));
                             Emit("crafted-muscle-band", source, target, hit.AppliedDamage);
@@ -350,23 +381,17 @@ namespace PokeChess.Core.Battle
                     foreach (var id in Equipment(source, "crafted-punching-glove"))
                     {
                         var state = Trigger(id);
-                        if (state.Ready > battle.CurrentTick || ++state.Hits < 3) continue;
+                        if (++state.Hits < 3) continue;
                         state.Hits = 0;
-                        state.Ready = battle.CurrentTick + 6L * battle.TickRate;
-                        battle.Shields.Add(source, source.UnitInstanceId, id, source.Stats.MaxHP * .12f, 4);
+                        battle.Shields.AddStackingItem(source, id, .05f, .25f, 4);
                     }
                     foreach (var id in Equipment(source, "crafted-choice-scarf"))
-                    {
-                        var state = Trigger(id);
-                        if (state.Ready <= battle.CurrentTick)
-                        {
-                            state.Hits = 0;
-                            state.Ready = battle.CurrentTick + battle.TickRate;
-                        }
-                        if (state.Hits < 2 && battle.Energy.Gain(source, 2, EnergyChangeReason.Item, capAtMax: true)) state.Hits++;
-                    }
+                        battle.Energy.Gain(source, 2, EnergyChangeReason.Item, capAtMax: true);
                 }
             }
+
+            if (request.Origin == DamageOrigin.Direct && result.PostMitigationDamage > 0)
+                OnDirectEmblemHit(source, target, request.IsBasicAttack);
 
             int craftedHelmet = Count(target, "crafted-rocky-helmet");
             if (craftedHelmet > 0 && request.IsBasicAttack && request.Origin == DamageOrigin.Direct &&
@@ -399,7 +424,7 @@ namespace PokeChess.Core.Battle
             if (ratio > .5f) return;
             var cards = Equipment(unit, "crafted-red-card").Where(id => !consumed.Contains(id)).ToArray();
             if (cards.Length == 0) return;
-            var targets = battle.Units.Where(enemy => enemy.TeamId != unit.TeamId && enemy.IsTargetable)
+            var targets = battle.Units.Where(enemy => enemy.TeamId != unit.TeamId && enemy.IsActiveOnBoard && enemy.IsTargetable)
                 .Select(enemy => (enemy, distance: HexCoordinates.Distance(unit.Position, enemy.Position)))
                 .Where(entry => entry.distance <= 2).OrderBy(entry => entry.distance)
                 .ThenBy(entry => entry.enemy.UnitInstanceId, StringComparer.Ordinal).Take(cards.Length).ToArray();
@@ -413,7 +438,9 @@ namespace PokeChess.Core.Battle
                     continue;
                 }
                 var target = targets[i].enemy;
+                if (!unit.IsActiveOnBoard || !target.IsActiveOnBoard || !target.IsTargetable) continue;
                 battle.Movement.TryStart(unit, target, new SkillMovementDefinition(SkillMovementKind.Knockback, distance: 1), generated: true);
+                if (!unit.IsActiveOnBoard || !target.IsActiveOnBoard || !target.IsTargetable) continue;
                 battle.StatusEffects.Apply(new StatusEffectDefinition("item-red-card-stun", 1, crowdControl: CrowdControlKind.Stun),
                     unit.UnitInstanceId, target.UnitInstanceId);
             }
@@ -424,7 +451,11 @@ namespace PokeChess.Core.Battle
 
         private TriggerState Trigger(string itemId)
         {
-            if (!triggers.TryGetValue(itemId, out var state)) triggers.Add(itemId, state = new TriggerState());
+            if (!triggers.TryGetValue(itemId, out var state))
+            {
+                triggers.Add(itemId, state = new TriggerState());
+                if (ItemCatalog.DefinitionId(itemId) == "crafted-covert-cloak") state.Charge(2);
+            }
             return state;
         }
 
@@ -443,6 +474,8 @@ namespace PokeChess.Core.Battle
 
         internal void OnSkillCompleted(UnitCombatState caster)
         {
+            if (!caster.IsActiveOnBoard) return;
+            CompleteStorm(caster);
             int lifeOrb = Count(caster, "crafted-life-orb");
             if (lifeOrb > 0 && caster.CurrentHP > 1 && !battle.PreserveHealthForPreview)
                 caster.SetVitals(Math.Max(1, caster.CurrentHP - caster.Stats.MaxHP * .03f * lifeOrb), caster.CurrentEnergy);
@@ -450,25 +483,18 @@ namespace PokeChess.Core.Battle
 
         internal void OnSkillEffect(UnitCombatState caster)
         {
+            if (!caster.IsActiveOnBoard) return;
             foreach (var id in Equipment(caster, "crafted-big-root"))
-            {
-                var state = Trigger(id);
-                if (state.Ready > battle.CurrentTick) continue;
-                state.Ready = battle.CurrentTick + 5L * battle.TickRate;
-                Heal(caster, caster.Stats.MaxHP * .04f, "crafted-big-root");
-            }
+                Heal(caster, caster.Stats.MaxHP * .03f, "crafted-big-root");
+            foreach (var id in Equipment(caster, "crafted-covert-cloak"))
+                Trigger(id).Charge(2);
             foreach (var id in Equipment(caster, "crafted-blunder-policy"))
             {
                 Trigger(id).Until = battle.CurrentTick + 4L * battle.TickRate;
                 Trigger(id).Charges = 1;
             }
             foreach (var id in Equipment(caster, "crafted-clear-amulet"))
-            {
-                var state = Trigger(id);
-                if (state.Ready > battle.CurrentTick) continue;
-                state.Ready = state.Until = battle.CurrentTick + 6L * battle.TickRate;
-                state.Charges = 1;
-            }
+                Trigger(id).Charge(3);
             if (Has(caster, "crafted-choice-band"))
                 choiceBandUntil[caster.UnitInstanceId] = battle.CurrentTick + 5L * battle.TickRate;
             foreach(var u in battle.Units.Where(u=>u.TeamId==caster.TeamId&&u!=caster&&u.CurrentHP>0&&u.IsOnBoard&&
@@ -482,8 +508,8 @@ namespace PokeChess.Core.Battle
         }
         private void Heal(UnitCombatState u,float amount,string item)
         {
-            float before=u.CurrentHP;battle.Healing.Apply(u,amount,false);
-            if(u.CurrentHP>before)Emit(item,u,u,u.CurrentHP-before);
+            float healed = battle.Healing.Apply(u,amount,false);
+            if (healed > 0) Emit(item,u,u,healed);
         }
         private void Emit(string item,UnitCombatState source,UnitCombatState target,float value)
             =>events.Add(new ItemCombatEvent(battle.CurrentTick,item,source.UnitInstanceId,target.UnitInstanceId,value));

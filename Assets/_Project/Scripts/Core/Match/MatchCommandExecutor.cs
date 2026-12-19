@@ -72,8 +72,8 @@ namespace PokeChess.Core.Match
             TacticalPerks.ReplaceOffer(match,playerId,id,revision);return new MatchCommandResult("특전 후보 교체 완료"); });
         public MatchCommandResult ChooseTacticalPerk(string id, long revision) => Run(() => {
             TacticalPerks.Choose(match,playerId,id,revision);return new MatchCommandResult(TacticalPerks.Get(id).Name+" 선택 완료"); });
-        public MatchCommandResult RefitTacticalItem(string id, long revision) => Run(() => {
-            TacticalPerks.RefitItem(match,playerId,id,revision);return new MatchCommandResult("도구 재정비 완료"); });
+        public MatchCommandResult RefitTacticalItem(string id, long revision, string target) => Run(() => {
+            TacticalPerks.RefitItem(match,playerId,id,revision,target);return new MatchCommandResult("도구 재정비 완료"); });
         public MatchCommandResult ConfigureSynergy(int mode,string unit,string value,int slot=0,int column=0,int row=0) => Run(()=>{SynergyPreparation.Configure(match,synergyCatalog,playerId,mode,unit,value,slot,column,row);return new MatchCommandResult("시너지 설정을 저장했습니다.");});
         public MatchCommandResult Reroll(long revision) => Run(()=> { CheckShopRevision(revision);shops.Reroll(match,playerId);return new MatchCommandResult("Shop refreshed."); });
         public MatchCommandResult Lock(bool locked,long revision) => Run(()=> { CheckShopRevision(revision);shops.SetLocked(match,playerId,locked);return new MatchCommandResult(locked ? "Shop locked for the next round." : "Shop unlocked."); });
@@ -86,6 +86,8 @@ namespace PokeChess.Core.Match
                 return new MatchCommandResult(unit.DefinitionId+" 진화 완료. 다음 상점 갱신부터 진화체가 등장합니다."); });
         public MatchCommandResult EquipItem(string unitId,string itemId,long revision)=>Run(()=>{
             new ItemSystem().Equip(match,playerId,unitId,itemId,revision);
+            if (ItemCatalog.DefinitionId(itemId) == ItemCatalog.Duplicator)
+                return new MatchCommandResult("포켓몬 복제 완료");
             return new MatchCommandResult(ItemCatalog.DisplayName(itemId)+" 장착");
         });
         public MatchCommandResult CombineItems(string sourceId, string targetId, long revision) => Run(() =>
