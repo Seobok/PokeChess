@@ -15,10 +15,10 @@ namespace PokeChess.Client.UI
 
         private void ApplyMusicVolume()
         {
-            if (titleMusic) titleMusic.volume = music.volume * MasterVolume * musicGain;
+            if (titleMusic) titleMusic.volume = (music ? music.Trim(titleMusic.clip) : 1f) * music.volume * MasterVolume * musicGain;
             if (mainMusic == null) return;
-            mainMusic.volume = mainFade * MasterVolume * musicGain;
-            roundMusic.volume = roundFade * MasterVolume * musicGain;
+            mainMusic.volume = (music ? music.Trim(mainMusic.clip) : 1f) * mainFade * MasterVolume * musicGain;
+            roundMusic.volume = (music ? music.Trim(roundMusic.clip) : 1f) * roundFade * MasterVolume * musicGain;
         }
 
         private void ApplySoundSettings()

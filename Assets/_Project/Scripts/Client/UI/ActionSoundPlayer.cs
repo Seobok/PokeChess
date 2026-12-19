@@ -2,7 +2,7 @@ using UnityEngine;
 namespace PokeChess.Client.UI
 {
     public enum ActionSoundKind { Purchase, Placement }
-    public sealed class ActionSoundPlayer : MonoBehaviour
+    public sealed partial class ActionSoundPlayer : MonoBehaviour
     {
         private AudioSource source;
         private AudioSource purchaseSource;
@@ -42,6 +42,7 @@ namespace PokeChess.Client.UI
 
         private void OnDestroy()
         {
+            foreach(var clip in cues.Values) Destroy(clip);
             if (draftChime != null) Destroy(draftChime);
             if (draftPing != null) Destroy(draftPing);
         }
@@ -60,7 +61,7 @@ namespace PokeChess.Client.UI
         }
         internal void ApplyVolume(float gain)
         {
-            if (source != null) source.volume = .18f * gain;
+            if (source != null) source.volume = .26f * gain;
             if (purchaseSource != null) purchaseSource.volume = .25f * gain;
         }
         public bool Play(ActionSoundKind kind)
@@ -68,7 +69,7 @@ namespace PokeChess.Client.UI
             Initialize();var clip=kind==ActionSoundKind.Purchase?library?.purchase:library?.placement;
             if(clip==null)return false;
             if(kind==ActionSoundKind.Purchase){
-                purchaseSource.clip=clip;purchaseSource.PlayOneShot(clip);
+                purchaseSource.PlayOneShot(clip,1.65f);
                 LastKind=kind;PlaybackCount++;return true;
             }
             if(Time.unscaledTimeAsDouble<nextTime||source.isPlaying)return false;

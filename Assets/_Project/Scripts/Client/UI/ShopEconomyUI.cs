@@ -65,10 +65,10 @@ namespace PokeChess.Client.UI
             resources = UiPrefab.Get<UnityEngine.UI.Text>(shopFrame, "Resources");
             status = UiPrefab.Get<UnityEngine.UI.Text>(shopFrame, "Feedback");
             evolutionPointsLabel = UiPrefab.Get<UnityEngine.UI.Text>(shopFrame, "EvolutionPoints");
-            shopToggle = UiPrefab.Bind(shopFrame, "Shop", ToggleShop);
-            rerollButton = UiPrefab.Bind(shopFrame, "Reroll", RequestReroll);
-            lockButton = UiPrefab.Bind(shopFrame, "Lock", RequestLock);
-            xpButton = UiPrefab.Bind(shopFrame, "Buy XP", RequestBuyXP);
+            shopToggle = UiPrefab.Bind(shopFrame, "Shop", ToggleShop, clickSound:false);
+            rerollButton = UiPrefab.Bind(shopFrame, "Reroll", RequestReroll, clickSound:false);
+            lockButton = UiPrefab.Bind(shopFrame, "Lock", RequestLock, clickSound:false);
+            xpButton = UiPrefab.Bind(shopFrame, "Buy XP", RequestBuyXP, clickSound:false);
 
             shopPurchaseEffects = Resources.Load<ShopPurchaseEffects>("ShopEconomy/ShopPurchaseEffects");
             for (int i = 0; i < shopCostFrames.Length; i++)
@@ -96,7 +96,7 @@ namespace PokeChess.Client.UI
             for (int i = 0; i < shopCards.Length; i++)
             {
                 int slot = i;
-                var button = shopCards[i] = UiPrefab.Bind(shopFrame, $"ShopCard_{i}", () => BuySlot(slot));
+                var button = shopCards[i] = UiPrefab.Bind(shopFrame, $"ShopCard_{i}", () => BuySlot(slot), clickSound:false);
                 var root = button.transform;
                 shopViews[i] = new ShopCardView
                 {

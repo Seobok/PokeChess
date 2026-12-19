@@ -6,7 +6,18 @@ namespace PokeChess.Client.UI
     public sealed class MatchMusicLibrary : ScriptableObject
     {
         public AudioClip[] playlist;
-        public AudioClip title, rooms, wild, draft;
+        public AudioClip title, rooms, wild, draft, victory;
+        // Relative trims based on the RMS of the eight source recordings.
+        internal float Trim(AudioClip clip)
+        {
+            if(!clip)return 1;
+            if(clip==victory)return 1.95f;
+            if(clip==rooms)return 1.38f;
+            if(clip==wild)return .66f;
+            if(clip==draft)return 1.5f;
+            if(playlist!=null && playlist.Length>1 && clip==playlist[1])return .98f;
+            return .85f;
+        }
         [Range(0, 1)] public float volume = .14f;
     }
 
@@ -55,9 +66,13 @@ namespace PokeChess.Client.UI
             var snapshot = IsOnlineMatch ? onlineService?.PublicState : null;
             var phase = IsOnlineMatch ? snapshot?.phase : Match?.Phase;
             if (!canvasRect.gameObject.activeInHierarchy || phase == null ||
-                phase == MatchPhase.Waiting || phase == MatchPhase.Starting || phase == MatchPhase.Finished)
+                phase == MatchPhase.Waiting || phase == MatchPhase.Starting)
             {
                 if (mainMusic != null && (mainMusic.clip != null || roundMusic.clip != null)) StopMatchMusic();
+                return;
+            }
+            if (phase == MatchPhase.Finished) {
+                if(mainMusic!=null && (mainMusic.clip!=music?.victory || roundMusic.clip!=null)) StopMatchMusic();
                 return;
             }
             if (mainMusic == null)
@@ -67,6 +82,7 @@ namespace PokeChess.Client.UI
                 roundMusic = CreateMusicSource(true);
             }
             if (music == null || AudioListener.pause) return;
+            if (music.victory != null && mainMusic.clip == music.victory) StopMatchMusic();
             int round = IsOnlineMatch ? snapshot.round : Match.RoundNumber;
             // Keep the regular playlist running through stage 1's three wild rounds.
             bool wild = round > 3 && (IsOnlineMatch || Match.Rules.EnableWildRounds) &&

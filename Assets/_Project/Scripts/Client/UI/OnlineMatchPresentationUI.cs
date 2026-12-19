@@ -71,6 +71,7 @@ namespace PokeChess.Client.UI
             double tick=playback.Tick+(frame.complete?playback.EndHold*frame.tickRate:0);
             var visuals=SkillVisualBattleView.Get(combatRoot,SkillVisuals);
             visuals.SetVenomHud(onlineService.WatchingPlayerId == onlineService.LocalMatchState?.playerId ? venomHud : null, frame.units.FirstOrDefault(unit => unit.owner == onlineService.WatchingPlayerId)?.team ?? 0);
+            OnlineSwings(frame);
             visuals.RenderPlayback(frame,tick,(column,row)=>CombatPoint(new BoardPosition(column,row)));
             foreach(var unit in frame.units){
                 if(!combatTokens.TryGetValue(unit.id,out var label)){

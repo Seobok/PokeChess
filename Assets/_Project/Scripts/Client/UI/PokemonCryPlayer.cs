@@ -30,10 +30,10 @@ namespace PokeChess.Client.UI
         public bool TryPlay(string id,PokemonCryReason reason,double now)
         {
             if(reason!=PokemonCryReason.RankUp&&reason!=PokemonCryReason.Skill)return false;
-            Initialize();var clip=library?.Get(id);if(clip==null||now<nextPlayback||source.isPlaying)return false;
+            Initialize();var entry=library?.Find(id);var clip=entry?.clip;if(clip==null||now<nextPlayback||source.isPlaying)return false;
             string key=id+":"+reason;
             if(nextSpecies.TryGetValue(key,out var next)&&now<next)return false;
-            source.clip=clip;source.pitch=1f;level=reason==PokemonCryReason.Skill?.4f:.65f;
+            source.clip=clip;source.pitch=1f;level=entry.gain*(reason==PokemonCryReason.Skill?.27f:.36f);
             source.volume = level * gain;
             source.Play();nextPlayback=now+System.Math.Max(.35,clip.length/source.pitch);
             nextSpecies[key]=now+1;

@@ -35,7 +35,7 @@ namespace PokeChess.Client.UI
         }
 
         private readonly LoadingPlayer[] loadingPlayers=new LoadingPlayer[8];
-        private readonly Sprite[] profileIcons=new Sprite[8];
+        private readonly Sprite[] profileIcons=new Sprite[RoomMember.AvatarCount];
         private RectTransform loadingScreen;
         private bool startRequested;
         private string presentedMatch;
@@ -77,9 +77,10 @@ namespace PokeChess.Client.UI
         private void BuildLoadingScreen(Transform parent)
         {
             loadingScreen=ProfileOverlay(parent,"MatchLoading",new Color32(27,39,72,255));
-            for(int i=0;i<8;i++)
-            {
+            for(int i=0;i<profileIcons.Length;i++)
                 profileIcons[i]=Resources.Load<Sprite>($"PlayerSpectator/SpectatorAvatar{i+1:00}");
+            for(int i=0;i<loadingPlayers.Length;i++)
+            {
                 var player=loadingPlayers[i]=new LoadingPlayer();
                 player.Root=ProfileRect(loadingScreen,"Player"+i,208,164);
                 var disc=ProfileRect(player.Root,"Portrait",116,116,0,18);

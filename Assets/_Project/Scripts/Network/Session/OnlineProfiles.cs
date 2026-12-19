@@ -49,13 +49,13 @@ namespace PokeChess.Network.Session
             var key="RoomProfile."+room.CurrentPlayer.Id;
             var name=PlayerPrefs.GetString(key);
             int icon=PlayerPrefs.GetInt(key+".icon",-1);
-            if(RoomMember.ValidNickname(name) && icon>=0 && icon<8)SetProfile(room,name,icon);
+            if(RoomMember.ValidNickname(name) && icon>=0 && icon<RoomMember.AvatarCount)SetProfile(room,name,icon);
         }
 
         public async Task<bool> SaveProfileAsync(string name,int icon)
         {
             if(session==null || LobbyBusy || !connectedPublished || LobbyState!=LobbyPhase.Waiting ||
-                !RoomMember.ValidNickname(name) || icon<0 || icon>=8)return false;
+                !RoomMember.ValidNickname(name) || icon<0 || icon>=RoomMember.AvatarCount)return false;
             var current=session;
             lobbyPublishing=true;
             try

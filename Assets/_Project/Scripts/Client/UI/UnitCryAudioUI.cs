@@ -31,6 +31,7 @@ namespace PokeChess.Client.UI
                 }
             }
             bool muted=baseline||Simulation?.Status==SimulationStatus.Running||(IsOnlineMatch&&(!onlineService.StateSynchronized||onlineService.IsRecovering));
+            CheckMatchAudio(owner,muted);
             if(!muted&&chosen!=null)cryPlayer.Play(chosen.Species,PokemonCryReason.RankUp);
             cryUnits.Clear();foreach(var unit in current)cryUnits[unit.Id]=unit;
             if(IsOnlineMatch)return;

@@ -47,10 +47,11 @@ namespace PokeChess.Client.UI
             throw new InvalidOperationException($"Missing {typeof(T).Name} at {root.name}/{path}");
         }
 
-        public static UnityEngine.UI.Button Bind(Transform root, string path, UnityAction action)
+        public static UnityEngine.UI.Button Bind(Transform root, string path, UnityAction action, bool clickSound = true)
         {
             var button = Get<UnityEngine.UI.Button>(root, path);
             button.onClick.AddListener(action);
+            if(clickSound) button.onClick.AddListener(()=>{if(button && button.gameObject.activeInHierarchy)ActionSoundPlayer.Click(button);});
             return button;
         }
     }

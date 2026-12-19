@@ -83,6 +83,7 @@ namespace PokeChess.Client.UI
             venomHud.Show(Match, localViewedPlayerId, Match.RoundNumber,
                 localViewedPlayerId == Player.PlayerId && Match.Phase == MatchPhase.Result && ViewedPlayer.Synergy.VenomMinimumRewardRound == Match.RoundNumber);
             bool ownView = localViewedPlayerId == Player.PlayerId;
+            CheckTierAudio(Match,counts,ownView && Match.Phase==MatchPhase.Preparation);
             adversityHud.Show(Match, localViewedPlayerId, Match.RoundNumber, Match.Phase,
                 ownView && Match.Phase != MatchPhase.Finished, ownView && !Player.IsEliminated,
                 ownView ? progress.Offers : null,
@@ -139,6 +140,7 @@ namespace PokeChess.Client.UI
                     progress.prophecyOrigin, progress.shop.FirstOrDefault(slot => slot.index == 0)?.prophecyOrigin);
             }
             bool ownView = progress != null && watching == progress.playerId;
+            CheckTierAudio(pub.matchId,counts,ownView && pub.phase==MatchPhase.Preparation);
             adversityHud.Show(pub.matchId, progress?.playerId, pub.round, pub.phase,
                 ownView && pub.phase != MatchPhase.Finished, ownView && OnlineInputReady && !progress.eliminated,
                 progress?.adversityOffers,

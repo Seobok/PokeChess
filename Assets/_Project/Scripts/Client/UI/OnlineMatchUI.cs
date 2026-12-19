@@ -29,6 +29,15 @@ namespace PokeChess.Client.UI
             if(IsOnlineMatch&&onlineMatchId==connection.StartInfo?.matchId)return;
             CancelDrag("Online match starting.");Simulation?.Cancel();Simulation=null;
             savedLocalCatalog=catalog;catalog=PokeChess.Content.GameContent.CreateCatalog();onlineService=connection;onlineMatchId=connection.StartInfo.matchId;
+            var members = connection.Room?.Members;
+            var seats = connection.StartInfo.players;
+            for (int seat = 0; seat < spectatorAvatars.Length; seat++)
+            {
+                int icon = seats != null && seat < seats.Length
+                    ? members?.FirstOrDefault(member => member.Id == seats[seat])?.Avatar ?? -1
+                    : -1;
+                spectatorAvatars[seat] = LoadSpectatorSprite($"Avatar{(icon < 0 ? seat : icon) + 1:00}");
+            }
             IsOnlineMatch=true;enabled=true;canvasRect.gameObject.SetActive(true);previousOwner=null;selectedUnitId=null;shopPhase=null;shopCollapsed=false;presentationRound=-1;eliminationDismissed=false;resultExpanded=false;
             ClearOnlineFighters();ClearSpectatorRows();hudMatch=null;
             if(onlineControls==null)BuildOnlineControls();onlineControls.SetActive(true);
@@ -38,6 +47,8 @@ namespace PokeChess.Client.UI
         public void ExitOnlineMatch()
         {
             if(!IsOnlineMatch)return;onlineService.Combat.EventPlayed-=ShowOnlineEffect;IsOnlineMatch=false;
+            for (int seat = 0; seat < spectatorAvatars.Length; seat++)
+                spectatorAvatars[seat] = LoadSpectatorSprite($"Avatar{seat + 1:00}");
             CloseSynergyTarget();
             ClearDragState();ClearOnlineFighters();catalog=savedLocalCatalog;previousOwner=null;onlineMatchId=null;selectedUnitId=null;
             onlineControls.SetActive(false);SetLocalControls(true);hudMatch=null;shopPhase=null;
@@ -104,7 +115,10 @@ namespace PokeChess.Client.UI
             try{
                 var ack=await onlineService.SubmitCommandAsync(command);
                 if(IsOnlineMatch&&onlineMatchId==command.matchId&&ack?.accepted==true){
-                    if(kind==MatchCommandKind.Buy || kind==MatchCommandKind.Sell)PlayActionSound(ActionSoundKind.Purchase);
+                    if(kind==MatchCommandKind.Reroll) PlayCue(Cue.Roll);
+                    else if(kind==MatchCommandKind.BuyXP) PlayCue(Cue.XP);
+                    else if(kind==MatchCommandKind.Lock) PlayCue(command.locked?Cue.Lock:Cue.Unlock);
+                    else if(kind==MatchCommandKind.Buy || kind==MatchCommandKind.Sell)PlayActionSound(ActionSoundKind.Purchase);
                     else if(moved || kind==MatchCommandKind.ConfigureSynergy && (command.bench==1 || command.bench==SynergyPreparation.GuardianPlacementMode))PlayActionSound(ActionSoundKind.Placement);
                 }
             }catch(Exception e){Feedback(e.Message);}

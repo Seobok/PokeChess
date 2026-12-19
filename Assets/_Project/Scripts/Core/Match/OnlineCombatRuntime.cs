@@ -44,7 +44,7 @@ namespace PokeChess.Core.Match
     [Serializable] public sealed class CombatEventView
     {
         public DamageOrigin origin;
-        public long sequence,tick;public string kind,source,target,detail;public float value,hpAfter,shieldAfter;
+        public long sequence,tick;public string kind,source,target,detail;public float shieldAbsorbed,value,hpAfter,shieldAfter;
         public long castId,effectId;public int stepIndex,iteration,effectIndex;
         public CombatCellView synergyCell,synergyDestination,itemRewardCell;
         public CombatAreaView area;public CombatMovementView movement;
@@ -178,7 +178,7 @@ namespace PokeChess.Core.Match
                     if(e.Destination.HasValue)events[events.Count-1].synergyDestination=Cell(e.Destination.Value);
                 }
                 foreach(var e in battle.Items.EventsThisTick)add("Item",e.SourceId,e.TargetId,e.ItemId,e.Value,0,0);
-                foreach(var d in battle.DamageResultsThisTick){add("Damage",d.Request.SourceId,d.Request.TargetId,d.Missed?"Miss":d.IsCritical?"Critical":d.Request.Type.ToString(),d.AppliedDamage,d.RemainingHP,d.RemainingShield);events[events.Count-1].origin=d.Request.Origin;events[events.Count-1].isBasicAttack=d.Request.IsBasicAttack;}
+                foreach(var d in battle.DamageResultsThisTick){add("Damage",d.Request.SourceId,d.Request.TargetId,d.Missed?"Miss":d.IsCritical?"Critical":d.Request.Type.ToString(),d.AppliedDamage,d.RemainingHP,d.RemainingShield);events[events.Count-1].shieldAbsorbed=d.ShieldAbsorbed;events[events.Count-1].origin=d.Request.Origin;events[events.Count-1].isBasicAttack=d.Request.IsBasicAttack;}
                 foreach(var award in battle.SkillProcs.GoldAwardsThisTick)add("SkillGoldAwarded",award.Key,award.Key,"bounty",award.Value,0,0);
                 foreach(var e in battle.Shields.EventsThisTick){add("Shield"+e.Kind,e.Shield.SourceId,e.Shield.TargetId,e.Shield.Group,e.Shield.Remaining,0,0);events[events.Count-1].effectId=e.Shield.Id;}
                 foreach(var e in battle.SkillEventsThisTick){add("Skill"+e.Kind,e.UnitId,e.TargetId,e.SkillId,0,0,0);

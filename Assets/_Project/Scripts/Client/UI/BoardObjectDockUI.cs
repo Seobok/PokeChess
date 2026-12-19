@@ -87,6 +87,9 @@ namespace PokeChess.Client.UI
             if(window==BoardObjectWindow.Inventory)inventoryWindowOpen=!inventoryWindowOpen;
             else if(window==BoardObjectWindow.Synergies)synergyWindowOpen=!synergyWindowOpen;
             else perksExpanded=true;
+            bool opened=window==BoardObjectWindow.Inventory?inventoryWindowOpen:
+                window==BoardObjectWindow.Synergies?synergyWindowOpen:perksExpanded;
+            PlayCue(opened?Cue.Open:Cue.Close);
             CancelDrag("창 전환");CancelItemDrag();HideItemHint();
             CancelEarthRockDrag();CancelNatureGuardianDrag();
             if(!synergyWindowOpen){synergyTooltip.gameObject.SetActive(false);synergySettings.gameObject.SetActive(false);CloseSynergyTarget();}

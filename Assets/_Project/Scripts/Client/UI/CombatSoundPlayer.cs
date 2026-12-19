@@ -20,7 +20,7 @@ namespace PokeChess.Client.UI
         public int PlaybackCount {get;private set;}
         public AudioClip LastClip {get;private set;}
         public bool Mute {get;set;}
-        public bool Play(AudioClip clip,CombatSoundKind kind,double now,float pitch=1)
+        public bool Play(AudioClip clip,CombatSoundKind kind,double now,float pitch=1,float trim=1)
         {
             bool important=kind==CombatSoundKind.Skill||kind==CombatSoundKind.Heal;
             if(clip==null||(!important&&now<nextTime)||now<categoryTimes[(int)kind])return false;
@@ -30,7 +30,13 @@ namespace PokeChess.Client.UI
             if(index<0)return false;
             if(voices[index]==null){voices[index]=gameObject.AddComponent<AudioSource>();voices[index].playOnAwake=false;voices[index].loop=false;voices[index].spatialBlend=0;}
             var source=voices[index];source.mute=Mute;source.clip=clip;source.pitch=Mathf.Clamp(pitch,.85f,1.15f);
-            levels[index]=kind==CombatSoundKind.Impact?.13f:kind==CombatSoundKind.Swing?.08f:kind==CombatSoundKind.Heal?.22f:.2f;
+            levels[index]=kind switch {
+                CombatSoundKind.Swing => .075f,
+                CombatSoundKind.Impact => .18f,
+                CombatSoundKind.Heal => .21f,
+                _ => .20f
+            };
+            levels[index]*=trim;
             source.volume = levels[index] * gain;
             source.Play();endTimes[index]=now+clip.length/source.pitch;
             nextTime=now+.1;categoryTimes[(int)kind]=now+(kind==CombatSoundKind.Impact?.22:kind==CombatSoundKind.Swing?.4:.65);

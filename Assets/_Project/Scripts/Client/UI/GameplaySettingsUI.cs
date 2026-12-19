@@ -34,6 +34,7 @@ namespace PokeChess.Client.UI
             SettingsButton(page,"판매 확인 예시",new Vector2(-235,29),new Vector2(154,42),()=>{
                 saleQuestion.text="예시  ·  2성  ·  1코스트\n3G에 판매할까요? (실제 판매되지 않습니다)";
                 validateSale=()=>true;
+                PlayCue(Cue.Open);
                 salePanel.gameObject.SetActive(true);
             });
             salePanel=SettingsOverlay("ConfirmSalePanel");
@@ -54,6 +55,7 @@ namespace PokeChess.Client.UI
 
         private void CheckPreparationAlert(object matchId,int round,double? remaining)
         {
+            if(preparationAlert && remaining.HasValue) CountdownCue(matchId,round,remaining.Value);
             if (alertBanner==null || !preparationAlert || !remaining.HasValue || remaining<=0 || remaining>5 ||
                 (Equals(alertedMatch,matchId) && alertedRound==round) || !isActiveAndEnabled ||
                 !canvasRect.gameObject.activeInHierarchy || Simulation?.Status==SimulationStatus.Running) return;
@@ -62,8 +64,7 @@ namespace PokeChess.Client.UI
             hideAlertAt=Time.unscaledTime+Mathf.Min(2f,(float)remaining.Value);
             alertBanner.anchoredPosition = new Vector2(0,settingsPanel.gameObject.activeSelf ? 258 : 265);
             alertBanner.gameObject.SetActive(true);
-            if(actionSoundPlayer==null)actionSoundPlayer=gameObject.AddComponent<ActionSoundPlayer>();
-            actionSoundPlayer.PlayDraftPing();
+            if(remaining>3)PlayCue(Cue.Alert);
         }
 
         private bool SaleStillValid() => validateSale?.Invoke()==true;
@@ -72,6 +73,7 @@ namespace PokeChess.Client.UI
         {
             pendingSale=null;
             validateSale=null;
+            if(salePanel.gameObject.activeSelf)PlayCue(Cue.Close);
             salePanel.gameObject.SetActive(false);
         }
 
@@ -115,6 +117,7 @@ namespace PokeChess.Client.UI
             validateSale=Valid;
             var displayName=PokeChess.Content.GameContent.DisplayName(definition) ?? species.DisplayName;
             saleQuestion.text=$"{displayName}  ·  {rank}성  ·  {species.Cost}코스트\n{price}G에 판매할까요?";
+            PlayCue(Cue.Open);
             salePanel.gameObject.SetActive(true);
         }
     }

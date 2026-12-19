@@ -27,6 +27,7 @@ namespace PokeChess.Network.Session
         public bool IsReady { get; }
         public bool IsConnected { get; }
         public string Nickname { get; }
+        public const int AvatarCount = 19;
         public int Avatar { get; }
         public bool StartConfirmed { get; }
         public RoomMember(string id,bool host,bool ready=false,bool connected=false,
@@ -34,7 +35,7 @@ namespace PokeChess.Network.Session
         {
             Id=id; IsHost=host; IsReady=ready; IsConnected=connected;
             Nickname=ValidNickname(nickname) ? nickname : "트레이너 " + id.Substring(Math.Max(0,id.Length-6));
-            Avatar=avatar>=0 && avatar<8 ? avatar : -1;
+            Avatar=avatar>=0 && avatar<AvatarCount ? avatar : -1;
             StartConfirmed=startConfirmed;
         }
         public const int MaxNicknameLength = 16;

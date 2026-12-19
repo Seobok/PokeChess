@@ -43,7 +43,7 @@ namespace PokeChess.Client.UI
         private UnityEngine.UI.Button ActionButton(string name,Vector2 size,Vector2 position,Action action)
         {
             var rect=Rect(name,canvasRect,size,position);var image=rect.gameObject.AddComponent<UnityEngine.UI.Image>();image.color=new Color(.16f,.26f,.35f);
-            var button=rect.gameObject.AddComponent<UnityEngine.UI.Button>();button.targetGraphic=image;button.onClick.AddListener(()=>action());
+            var button=rect.gameObject.AddComponent<UnityEngine.UI.Button>();button.targetGraphic=image;button.onClick.AddListener(()=>{action();if(this && isActiveAndEnabled)PlayCue(Cue.Click);});
             Label("Label",rect,name,14,size-Vector2.one*4,Vector2.zero);return button;
         }
         private RectTransform Panel(string name,Vector2 size,Vector2 position)
@@ -160,7 +160,7 @@ namespace PokeChess.Client.UI
             Match.TransitionTo(MatchPhase.Starting);Match.TransitionTo(MatchPhase.Preparation);AttachMinimumMatch();
             Feedback("Full bench demo: buying a card merges A + B and creates space. Debug pool has 100 copies.");Render();
         }
-        private void Perform(Func<MatchCommandResult> action, bool playSaleSound = false)
+        private void Perform(Func<MatchCommandResult> action, bool playSaleSound = false, Cue? cue = null)
         {
             if(Simulation?.Status==SimulationStatus.Running)return;
             if(busy) return;
@@ -169,6 +169,7 @@ namespace PokeChess.Client.UI
             try
             {
                 var result=action();LastPurchase=result.Purchase;
+                if(result.Accepted && cue.HasValue) PlayCue(cue.Value);
                 if (result.Accepted && playSaleSound) PlayActionSound(ActionSoundKind.Purchase);
                 if(!result.Accepted) Feedback(result.Message);
                 else if(result.Purchase!=null)
@@ -197,13 +198,13 @@ namespace PokeChess.Client.UI
         }); }
         private void RequestReroll() { if(IsOnlineMatch){SendOnlineCommand(MatchCommandKind.Reroll);return;}long revision=displayedShopRevision;Perform(()=> {
             return commands.Reroll(revision);
-        }); }
+        }, cue:Cue.Roll); }
         private void RequestBuyXP() { if(IsOnlineMatch){SendOnlineCommand(MatchCommandKind.BuyXP);return;}Perform(()=> {
             int gold=Player.Gold;var result=commands.BuyXP();
             if(result.Accepted){ShowEconomyChange((Player.Gold-gold)+"G · +"+commands.LevelRules.PurchaseXP+"XP");economyPreviousGold=Player.Gold;}
             return result;
-        }); }
-        private void RequestLock() { if(IsOnlineMatch){SendOnlineCommand(MatchCommandKind.Lock,c=>c.locked=!onlineService.LocalMatchState.locked);return;}long revision=displayedShopRevision;bool locked=!displayedLocked;Perform(()=>commands.Lock(locked,revision)); }
+        }, cue:Cue.XP); }
+        private void RequestLock() { if(IsOnlineMatch){SendOnlineCommand(MatchCommandKind.Lock,c=>c.locked=!onlineService.LocalMatchState.locked);return;}long revision=displayedShopRevision;bool locked=!displayedLocked;Perform(()=>commands.Lock(locked,revision),cue:locked?Cue.Lock:Cue.Unlock); }
         public void SelectUnit(string id)
         {
             if (!selectingHover && TrySelectSynergyTarget(id)) return;
@@ -218,7 +219,7 @@ namespace PokeChess.Client.UI
             if(localViewedPlayerId!="p1"||selectedUnitId==null) { Feedback("Select your unit first.");return; }
             string id=selectedUnitId;long revision=displayedPlacementRevision;RequestSale(id,revision);
         }
-        public void ToggleShop() { if(IsOnlineMatch){shopCollapsed=!shopCollapsed;RenderOnlineMatch();return;}if(Simulation?.Status==SimulationStatus.Running)return;if(Player.HP>0&&!Player.IsEliminated&&(Match.Phase==MatchPhase.Preparation || Match.Phase.IsBattlePhase())) { shopCollapsed=!shopCollapsed;Render(); } }
+        public void ToggleShop() { if(IsOnlineMatch){PlayCue(shopCollapsed?Cue.Open:Cue.Close);shopCollapsed=!shopCollapsed;RenderOnlineMatch();return;}if(Simulation?.Status==SimulationStatus.Running)return;if(Player.HP>0&&!Player.IsEliminated&&(Match.Phase==MatchPhase.Preparation || Match.Phase.IsBattlePhase())) { PlayCue(shopCollapsed?Cue.Open:Cue.Close);shopCollapsed=!shopCollapsed;Render(); } }
         private Color BaseSlotColor(Slot slot) => slot.Placement.Kind==PlacementKind.Board ? new Color(.35f,.62f,.65f,.6f) : slot.Color;
 
         private Color PlacementTokenColor(string id, bool highlighted) => highlighted

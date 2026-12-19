@@ -155,6 +155,7 @@ namespace PokeChess.Client.UI
                 CancelKeyCapture();
                 surrenderMatch = IsOnlineMatch ? null : Match;
                 surrenderOnlineId = IsOnlineMatch ? onlineMatchId : null;
+                PlayCue(Cue.Open);
                 surrenderDialog.gameObject.SetActive(true);
             });
             settingsSurrender.image.color = red;
@@ -165,7 +166,7 @@ namespace PokeChess.Client.UI
                 17,new Vector2(400,80),new Vector2(0,8));
             warning.color = settingsInk;
             SettingsButton(dialog,"취소",new Vector2(-92,-72),new Vector2(146,42),
-                ()=>surrenderDialog.gameObject.SetActive(false));
+                ()=>{PlayCue(Cue.Close);surrenderDialog.gameObject.SetActive(false);});
             SettingsButton(dialog,"항복하기",new Vector2(92,-72),new Vector2(146,42),()=>{
                 if (!surrenderDialog.gameObject.activeInHierarchy || !SurrenderStillValid()) return;
                 CloseSettings();
@@ -216,6 +217,7 @@ namespace PokeChess.Client.UI
             setMenuInteractable?.Invoke(false);
             ShowSettingsTab(currentTab);
             settingsSurrender.interactable = CanSurrenderFromSettings();
+            if(!settingsPanel.gameObject.activeSelf)PlayCue(Cue.Open);
             settingsPanel.gameObject.SetActive(true);
         }
 
@@ -240,6 +242,7 @@ namespace PokeChess.Client.UI
             if (settingsPanel == null || !settingsPanel.gameObject.activeSelf) return;
             CancelKeyCapture();
             discardDisplayChanges?.Invoke();
+            if(settingsPanel.gameObject.activeSelf)PlayCue(Cue.Close);
             settingsPanel.gameObject.SetActive(false);
             setMenuInteractable?.Invoke(true);
             PlayerPrefs.Save();
@@ -258,7 +261,7 @@ namespace PokeChess.Client.UI
                 settingsSurrender.interactable = CanSurrenderFromSettings();
                 if (surrenderDialog.gameObject.activeSelf)
                 {
-                    if (escape || !SurrenderStillValid()) surrenderDialog.gameObject.SetActive(false);
+                    if (escape || !SurrenderStillValid()) {PlayCue(Cue.Close);surrenderDialog.gameObject.SetActive(false);}
                 }
                 else if (captureKey >= 0) CaptureBinding(keyboard);
                 else if (escape) CloseSettings();

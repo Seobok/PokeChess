@@ -12,7 +12,7 @@ namespace PokeChess.Client.UI
         {
             var music = Resources.Load<MatchMusicLibrary>("MatchMusic");
             if (!music || !music.rooms) return;
-            baseVolume = music.volume;
+            baseVolume = music.volume * music.Trim(music.rooms);
             source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.loop = true;
